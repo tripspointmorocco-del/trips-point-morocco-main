@@ -105,7 +105,11 @@ while ( have_posts() ) :
             </header>
 
             <?php if ( $gallery ) :
-                $gallery_sizes = '(max-width: 719px) 100vw, ' . ( count( $gallery ) > 1 ? '(min-width: 1000px) calc(80vw - 11.75rem), 80vw' : '80vw' );
+                $gallery_sizes = '(max-width: 719px) calc(100vw - 2rem), ';
+                if ( count( $gallery ) > 1 ) {
+                    $gallery_sizes .= '(min-width: 1000px) calc(min(80vw, 1240px) - 11.75rem), ';
+                }
+                $gallery_sizes .= 'min(80vw, 1240px)';
                 ?>
                 <section class="tpm92-gallery<?php echo 1 === count( $gallery ) ? ' is-single' : ''; ?>" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_ui_tour_gallery', __( 'Tour gallery', 'mde' ) ) ); ?>">
                     <div class="tpm92-gallery-stage">
@@ -146,29 +150,27 @@ while ( have_posts() ) :
                 </section>
             <?php endif; ?>
 
-            <div class="tp-container">
-                <?php if ( $facts ) : ?>
-                    <dl class="tpm92-facts">
-                        <?php foreach ( $facts as $fact ) : ?>
-                            <div>
-                                <span class="tpm92-facts__icon"><?php echo tpm9_icon( $fact[0], 22 ); // phpcs:ignore ?></span>
-                                <dt><?php echo esc_html( $fact[1] ); ?></dt>
-                                <dd><?php echo esc_html( $fact[2] ); ?></dd>
-                            </div>
-                        <?php endforeach; ?>
-                    </dl>
-                <?php endif; ?>
-            </div>
+            <?php if ( $facts ) : ?>
+                <dl class="tpm92-facts">
+                    <?php foreach ( $facts as $fact ) : ?>
+                        <div>
+                            <span class="tpm92-facts__icon"><?php echo tpm9_icon( $fact[0], 22 ); // phpcs:ignore ?></span>
+                            <dt><?php echo esc_html( $fact[1] ); ?></dt>
+                            <dd><?php echo esc_html( $fact[2] ); ?></dd>
+                        </div>
+                    <?php endforeach; ?>
+                </dl>
+            <?php endif; ?>
 
             <nav class="tpm92-tabs" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_ui_tour_sections', __( 'Tour sections', 'mde' ) ) ); ?>" data-section-nav>
                 <ul class="tp-container">
                     <?php foreach ( $tabs as $anchor => $label ) : ?>
-                        <li><a href="#<?php echo esc_attr( $anchor ); ?>"><?php echo esc_html( $label ); ?></a></li>
+                        <li><a href="#<?php echo esc_attr( $anchor ); ?>"<?php if ( 'overview' === $anchor ) : ?> aria-current="true"<?php endif; ?>><?php echo esc_html( $label ); ?></a></li>
                     <?php endforeach; ?>
                 </ul>
             </nav>
 
-            <div class="tp-container">
+            <div class="tp-container tpm92-tour-content">
                 <div class="tpm92-layout">
                     <div class="tpm92-content">
                         <section id="overview" class="tpm92-section" aria-labelledby="overview-title">

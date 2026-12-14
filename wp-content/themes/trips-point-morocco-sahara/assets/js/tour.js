@@ -273,8 +273,14 @@
       (entries) => {
         entries.forEach((en) => (en.isIntersecting ? visible.add(en.target.id) : visible.delete(en.target.id)));
         const current = [...byId.keys()].find((id) => visible.has(id));
-        navLinks.forEach((a) => a.removeAttribute("aria-current"));
-        if (current) byId.get(current).setAttribute("aria-current", "true");
+        if (!current) return;
+        navLinks.forEach((a) => {
+          if (a === byId.get(current)) {
+            if (!a.hasAttribute("aria-current")) a.setAttribute("aria-current", "true");
+          } else {
+            a.removeAttribute("aria-current");
+          }
+        });
       },
       { rootMargin: "-30% 0px -60% 0px" },
     );
