@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tpm/route-map",
+  "title": "Illustrated Route Map",
+  "category": "widgets",
+  "icon": "location-alt",
+  "description": "Draw a tour through illustrated mountains, dunes or coast.",
+  "textdomain": "tpm-blocks",
+  "attributes": {
+    "route": { "type": "object" }
+  },
+  "supports": { "html": false, "multiple": false },
+  "editorScript": "file:./editor.js",
+  "style": "tpm-illustrated-route"
+}

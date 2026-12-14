@@ -1,0 +1,149 @@
+.tpm-illustrated-route {
+    color: #30261e;
+    font-family: system-ui, sans-serif;
+    margin: 2rem 0;
+}
+
+.tpm-illustrated-route .tpm-route-map-title {
+    color: inherit;
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0 0 .625rem;
+    text-align: start;
+}
+
+.tpm-route-map-frame {
+    background: #f6e8c8;
+    border: 1px solid #cfb893;
+    border-radius: 12px;
+    container: route-map / inline-size;
+}
+
+.tpm-route-map-scroll {
+    overflow-x: auto;
+}
+
+.tpm-route-map-scroll:focus-visible,
+.tpm-route-map-stops summary:focus-visible {
+    outline: 2px solid #176d6b;
+    outline-offset: 3px;
+}
+
+.tpm-illustrated-route .tpm-route-map-scroll-hint {
+    display: none;
+    font-size: .8125rem;
+    margin: .2rem 1rem .55rem;
+}
+
+@container route-map (width < 720px) {
+    .tpm-illustrated-route .tpm-route-map-scroll-hint {
+        display: block;
+    }
+}
+
+.tpm-route-map-key {
+    align-items: flex-start;
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    padding: .65rem 1rem 0;
+}
+
+.tpm-illustrated-route .tpm-route-map-key ul {
+    background: #fcf2db;
+    border: 1px solid #d8c29b;
+    border-radius: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem .9rem;
+    list-style: none;
+    margin: 0;
+    padding: .48rem .65rem;
+}
+
+.tpm-illustrated-route .tpm-route-map-key li {
+    align-items: center;
+    display: flex;
+    font-size: .8125rem;
+    font-weight: 650;
+    gap: .35rem;
+    margin: 0;
+    padding: 0;
+}
+
+.tpm-route-map-compass {
+    flex: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.tpm-illustrated-route .tpm-route-map-art {
+    display: block;
+    height: auto;
+    min-width: 720px;
+    width: 100%;
+}
+
+.tpm-route-map-place,
+.tpm-route-map-water {
+    fill: #29231a;
+    font-size: 19px;
+    font-weight: 700;
+    paint-order: stroke;
+    stroke: #f8eaca;
+    stroke-linejoin: round;
+    stroke-width: 4px;
+}
+
+.tpm-route-map-note {
+    font-size: 15px;
+    font-weight: 550;
+}
+
+.tpm-route-map-tag {
+    font-size: 13px;
+    letter-spacing: .06em;
+}
+
+.tpm-route-map-water {
+    fill: #285364;
+    font-size: 16px;
+    font-style: italic;
+}
+
+.tpm-route-map-summary {
+    background: #fcf2db;
+    border: 1px solid #d8c29b;
+    border-radius: 6px;
+    font-size: .8125rem;
+    font-weight: 650;
+    margin: .65rem 1rem .85rem;
+    padding: .5rem .7rem;
+    width: fit-content;
+    max-width: min(310px, 100% - 2rem);
+    overflow-wrap: anywhere;
+}
+
+.tpm-route-map-stops {
+    color: inherit;
+    margin-top: .75rem;
+}
+
+.tpm-route-map-stops summary {
+    cursor: pointer;
+    font-weight: 650;
+    padding-block: .35rem;
+}
+
+.tpm-route-map-stops dt {
+    font-weight: 700;
+}
+
+.tpm-illustrated-route .tpm-route-map-stops dd {
+    margin: 0 0 .8rem;
+}
+
+.tpm-route-map-stops small {
+    display: inline-block;
+    margin-inline-start: .35em;
+}

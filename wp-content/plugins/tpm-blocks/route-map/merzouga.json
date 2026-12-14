@@ -1,0 +1,20 @@
+{
+  "terrain": "desert",
+  "water": "",
+  "summary": "Approx. 1,120 km round trip · 18–19 hours of driving over 3 days",
+  "points": [
+    { "id": "start", "name": "Marrakech", "role": "start", "x": 1, "y": 22 },
+    { "id": "tichka", "name": "Tizi n’Tichka", "note": "2,260 m", "x": 19, "y": 44, "label": "below" },
+    { "id": "ait", "name": "Aït Ben Haddou", "x": 35, "y": 32 },
+    { "id": "ouarzazate", "name": "Ouarzazate", "x": 46, "y": 61, "label": "below" },
+    { "id": "dades", "name": "Dades Valley", "note": "Night 1", "x": 59, "y": 28 },
+    { "id": "todra", "name": "Todra Gorge", "x": 77, "y": 37 },
+    { "id": "merzouga", "name": "Merzouga", "x": 89, "y": 64 },
+    { "id": "destination", "name": "Erg Chebbi", "note": "DESERT CAMP", "role": "destination", "x": 97, "y": 87, "label": "below" }
+  ],
+  "days": [
+    { "label": "Day 1", "color": "#232019", "pattern": "solid", "stops": ["start", "tichka", "ait", "ouarzazate", "dades"] },
+    { "label": "Day 2", "color": "#232019", "pattern": "dashed", "stops": ["dades", "todra", "merzouga", "destination"] },
+    { "label": "Day 3", "color": "#9a502d", "pattern": "dotted", "stops": ["destination", "merzouga", "ouarzazate", "tichka", "start"] }
+  ]
+}
