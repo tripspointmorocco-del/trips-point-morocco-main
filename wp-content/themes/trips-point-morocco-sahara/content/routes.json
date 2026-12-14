@@ -1,0 +1,132 @@
+{
+  "places": {
+    "marrakech": "Marrakech",
+    "tichka": "Tizi n’Tichka",
+    "ait": "Aït Ben Haddou",
+    "ouarzazate": "Ouarzazate",
+    "roses": "Valley of Roses",
+    "dades": "Dades Valley",
+    "todra": "Todra Gorge",
+    "merzouga": "Merzouga",
+    "erg": "Erg Chebbi",
+    "agdz": "Agdz",
+    "zagora": "Zagora",
+    "ziz": "Ziz Valley",
+    "midelt": "Midelt",
+    "middle-atlas": "Middle Atlas",
+    "fes": "Fes",
+    "essaouira": "Essaouira",
+    "asni": "Asni",
+    "imlil": "Imlil",
+    "atlas": "High Atlas valleys"
+  },
+  "layouts": {
+    "southern": {
+      "marrakech": [5, 22], "tichka": [18, 42, "below"], "ait": [29, 33],
+      "ouarzazate": [42, 59, "below"], "roses": [54, 49], "dades": [65, 28],
+      "todra": [76, 43, "below"], "merzouga": [93, 65], "erg": [98, 85, "below"],
+      "agdz": [53, 80, "below"]
+    },
+    "cross-country": {
+      "marrakech": [2, 32], "tichka": [15, 51, "below"], "ait": [26, 43],
+      "ouarzazate": [37, 64, "below"], "dades": [50, 44, "below"],
+      "todra": [63, 52], "merzouga": [77, 70, "below"], "erg": [93, 78],
+      "ziz": [78, 41, "below"], "midelt": [73, 27], "middle-atlas": [74, 12, "below"], "fes": [87, 0]
+    },
+    "draa": {
+      "marrakech": [6, 17], "tichka": [24, 38, "below"], "ait": [41, 31],
+      "ouarzazate": [55, 52], "agdz": [72, 68, "below"], "zagora": [94, 85]
+    },
+    "kasbah": {
+      "marrakech": [6, 23], "tichka": [33, 52, "below"], "ait": [59, 41],
+      "ouarzazate": [91, 67]
+    },
+    "coast": {
+      "marrakech": [84, 39], "essaouira": [19, 58, "below"]
+    },
+    "imlil": {
+      "marrakech": [15, 16], "asni": [48, 49], "imlil": [82, 77, "below"]
+    },
+    "valleys": {
+      "marrakech": [15, 16], "atlas": [82, 77, "below"]
+    }
+  },
+  "routes": {
+    "merzouga-return": {
+      "layout": "southern", "terrain": "desert", "destination": "erg", "water": "Drâa Valley",
+      "legs": [
+        ["Day 1", ["marrakech", "tichka", "ait", "ouarzazate", "roses", "dades"]],
+        ["Day 2", ["dades", "todra", "merzouga", "erg"]],
+        ["Day 3", ["erg", "merzouga", "agdz", "ouarzazate", "tichka", "marrakech"]]
+      ]
+    },
+    "marrakech-fes": {
+      "layout": "cross-country", "terrain": "desert", "destination": "erg",
+      "legs": [
+        ["Day 1", ["marrakech", "tichka", "ait", "ouarzazate", "dades"]],
+        ["Day 2", ["dades", "todra", "merzouga", "erg"]],
+        ["Day 3", ["erg", "merzouga", "ziz", "midelt", "middle-atlas", "fes"]]
+      ]
+    },
+    "fes-marrakech": {
+      "layout": "cross-country", "terrain": "desert", "destination": "erg",
+      "legs": [
+        ["Day 1", ["fes", "middle-atlas", "midelt", "ziz", "merzouga", "erg"]],
+        ["Day 2", ["erg", "merzouga", "todra", "dades"]],
+        ["Day 3", ["dades", "ouarzazate", "ait", "tichka", "marrakech"]]
+      ]
+    },
+    "merzouga-four-day": {
+      "layout": "southern", "terrain": "desert", "destination": "erg",
+      "legs": [
+        ["Day 1", ["marrakech", "tichka", "ouarzazate"]],
+        ["Day 2", ["ouarzazate", "todra"]],
+        ["Day 3", ["todra", "merzouga", "erg"]]
+      ],
+      "note": "Ask for the confirmed Day 4 route and drop-off point."
+    },
+    "zagora-return": {
+      "layout": "draa", "terrain": "desert", "destination": "zagora", "water": "Drâa Valley",
+      "legs": [
+        ["Day 1", ["marrakech", "tichka", "ouarzazate", "agdz", "zagora"]],
+        ["Day 2", ["zagora", "agdz", "ouarzazate", "tichka", "marrakech"]]
+      ]
+    },
+    "zagora-ait-return": {
+      "layout": "draa", "terrain": "desert", "destination": "zagora", "water": "Drâa Valley",
+      "legs": [
+        ["Day 1", ["marrakech", "tichka", "ait", "ouarzazate", "agdz", "zagora"]],
+        ["Day 2", ["zagora", "agdz", "ouarzazate", "tichka", "marrakech"]]
+      ]
+    },
+    "ouarzazate-return": {
+      "layout": "kasbah", "terrain": "mountains", "destination": "ouarzazate",
+      "legs": [
+        ["Outward", ["marrakech", "tichka", "ait", "ouarzazate"]],
+        ["Return", ["ouarzazate", "tichka", "marrakech"]]
+      ]
+    },
+    "essaouira-return": {
+      "layout": "coast", "terrain": "coast", "destination": "essaouira",
+      "legs": [
+        ["Outward", ["marrakech", "essaouira"]],
+        ["Return", ["essaouira", "marrakech"]]
+      ]
+    },
+    "imlil-return": {
+      "layout": "imlil", "terrain": "mountains", "destination": "imlil",
+      "legs": [
+        ["Outward", ["marrakech", "asni", "imlil"]],
+        ["Return", ["imlil", "asni", "marrakech"]]
+      ]
+    },
+    "atlas-valleys": {
+      "layout": "valleys", "terrain": "mountains", "destination": "atlas",
+      "legs": [
+        ["Outward", ["marrakech", "atlas"]],
+        ["Return", ["atlas", "marrakech"]]
+      ],
+      "note": "Confirm the exact villages in your itinerary."
+    }
+  }
+}

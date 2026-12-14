@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: TPM92 Mobile Tour Tabs
- * Description: Keeps the active tour tab in view while scrolling on mobile.
- * Version: 1.0.0
+ * Description: Keeps the active tour tab in view when the navigation overflows.
+ * Version: 1.0.1
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -16,7 +16,7 @@ function tpm92_mobile_tabs_enqueue() {
         'tpm92-mobile-tabs',
         plugin_dir_url( __FILE__ ) . 'assets/mobile-tabs.js',
         array(),
-        '1.0.0',
+        '1.0.1',
         true
     );
 }

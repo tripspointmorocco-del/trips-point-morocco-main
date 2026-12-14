@@ -1,5 +1,4 @@
 (() => {
-  const mobile = window.matchMedia('(max-width: 767px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function initialize() {
@@ -27,21 +26,16 @@
 
       const observer = new MutationObserver(revealActiveTab);
 
-      function updateViewport() {
-        observer.disconnect();
+      observer.observe(list, {
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['aria-current'],
+      });
+      window.addEventListener('resize', () => {
         previousTab = undefined;
-        if (!mobile.matches) return;
-
-        observer.observe(list, {
-          subtree: true,
-          attributes: true,
-          attributeFilter: ['aria-current'],
-        });
         revealActiveTab();
-      }
-
-      mobile.addEventListener('change', updateViewport);
-      updateViewport();
+      }, { passive: true });
+      revealActiveTab();
     });
   }
 

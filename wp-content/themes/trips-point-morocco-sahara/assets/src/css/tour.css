@@ -406,9 +406,25 @@
   margin-block-start: var(--tpm92-frame-gap, 1.25rem);
 }
 
-@media (720px <= width < 1000px) {
-  .tpm92-facts:has(+ .tpm92-tabs) {
-    margin-block-end: 0;
+@media (720px <= width < 1200px) {
+  .tpm92-facts > div {
+    padding: 0.75rem 1rem;
+  }
+
+  .tpm92-tabs ul.tp-container {
+    gap: 0;
+    padding-inline: 0.375rem;
+    scroll-padding-inline: 0.375rem;
+  }
+
+  .tpm92-tabs li {
+    flex: 1 0 auto;
+  }
+
+  .tpm92-tabs a {
+    justify-content: center;
+    min-width: 44px;
+    padding-inline: clamp(0.625rem, 1.2vw, 1rem);
   }
 }
 

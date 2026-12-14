@@ -1,0 +1,145 @@
+{
+  "private-3-day-marrakech-to-merzouga-desert-tour": {
+    "intro": "Cross the High Atlas on a three-day private journey from Marrakech to the Erg Chebbi dunes and back. Break up the drive through southern Morocco with time at Aït Ben Haddou, the Dades Valley and Todra Gorge.",
+    "sections": [
+      ["Who this trip suits", "Choose this option if you want the Marrakech round trip and are comfortable with a long drive on the final day. Ask about the available stops, walking and camp arrangements for your party."],
+      ["Before departure", "Confirm your Marrakech meeting point, the camp room and bathroom arrangements, and whether you would prefer an alternative to the camel ride."]
+    ],
+    "route": "merzouga-return",
+    "days": [
+      ["Marrakech to the Dades Valley", "Cross Tizi n’Tichka, visit the earthen ksar of Aït Ben Haddou and continue through the kasbah landscapes near Ouarzazate and the Valley of Roses to Dades."],
+      ["Todra Gorge and Erg Chebbi", "Follow the route through Todra Gorge toward Merzouga. Leave time at the dunes and ask the team to confirm the transfer to camp."],
+      ["Return to Marrakech", "Leave the dunes for the return through the south. Allow most of the day for the drive and leave a buffer before any onward connection."]
+    ]
+  },
+  "3-day-merzouga-desert-tour": {
+    "intro": "Spend three days between Marrakech and the Sahara, visiting Aït Ben Haddou and the Dades and Todra valleys on the way to Erg Chebbi.",
+    "sections": [
+      ["What to expect", "The road is a major part of the experience. The landscape changes from mountain passes to villages and valleys before the dunes. The return to Marrakech takes most of the last day."],
+      ["Check the camp details", "Ask what the camp stay includes, how the dunes transfer works, and whether the accommodation suits your party before you reserve."]
+    ],
+    "route": "merzouga-return"
+  },
+  "shared-3-day-sahara-tour-from-marrakech": {
+    "intro": "Join other travellers for a three-day return trip from Marrakech to Merzouga. Travel over the High Atlas, spend a night near the Erg Chebbi dunes and return to Marrakech with the group.",
+    "sections": [
+      ["Travelling on a shared schedule", "The group shares departure times and stops. If you need extra time for photography, a different walking pace or a particular arrival time, discuss these needs before booking."],
+      ["What to pack for the dunes", "Bring a day bag with water, shoes suitable for sand and a warm layer for the evening. Confirm how larger luggage is handled during the camp transfer."]
+    ],
+    "route": "merzouga-return",
+    "days": [
+      ["Marrakech to the Dades area", "Travel over the High Atlas towards Aït Ben Haddou and the valleys of southern Morocco. Your departure schedule sets the time at each stop."],
+      ["Todra Gorge to Merzouga", "Continue to Todra Gorge and the Erg Chebbi dunes. Check the camp transfer and evening plans with the team before departure."],
+      ["Merzouga to Marrakech", "Rejoin your group for the drive back to Marrakech. Confirm the final drop-off point and leave time before an onward connection."]
+    ]
+  },
+  "marrakech-to-fes-desert-tour-via-merzouga": {
+    "intro": "Travel from Marrakech to Fes via the Sahara on a private three-day route. Cross the High Atlas, reach Erg Chebbi near Merzouga and continue north through the Ziz Valley and Middle Atlas.",
+    "sections": [
+      ["Make the Sahara part of your journey north", "Use this route when your trip continues in Fes. The first half follows southern Morocco’s kasbah and gorge country. After the dunes, the route heads north instead of returning to Marrakech."],
+      ["Plan your arrival in Fes", "Check your final drop-off point, expected arrival window and how to get to your accommodation. Leave a buffer before any onward transport."]
+    ],
+    "route": "marrakech-fes",
+    "days": [
+      ["Marrakech to the Dades Valley", "Follow the High Atlas road across Tizi n’Tichka, then continue via Aït Ben Haddou and the Ouarzazate area toward Dades."],
+      ["Dades to Erg Chebbi", "Travel through Todra Gorge toward Merzouga. Confirm how you will get to camp and how much time is available at the dunes."],
+      ["Merzouga to Fes", "Travel north through the Ziz Valley and Midelt toward the Middle Atlas and Fes. The final day is primarily a transfer with breaks along the way."]
+    ]
+  },
+  "fes-to-marrakech-desert-tour-via-sahara": {
+    "intro": "Start in Fes, travel south through the Middle Atlas and Ziz Valley to Merzouga, then cross southern Morocco and the High Atlas to finish in Marrakech.",
+    "sections": [
+      ["See the route from north to south", "Begin with a long drive to the dunes. The following days take you through gorge country, past the earthen architecture of Aït Ben Haddou and back over the mountains."],
+      ["Before you book", "Confirm pickup in Fes, overnight arrangements and your Marrakech drop-off location. If you have limited time at either end, ask which stops can fit comfortably."]
+    ],
+    "route": "fes-marrakech",
+    "days": [
+      ["Fes to Merzouga", "Head south through the Middle Atlas and Midelt, then follow the Ziz Valley toward the Erg Chebbi dunes."],
+      ["Merzouga to the Dades Valley", "Leave the dunes and take the southern road through Todra Gorge towards the Dades Valley. Confirm the overnight stop with the team."],
+      ["Dades to Marrakech", "Continue via the Ouarzazate area and Aït Ben Haddou, then cross Tizi n’Tichka to Marrakech."]
+    ]
+  },
+  "4-day-merzouga-desert-tour": {
+    "aliases": ["4-day-merzouga-desert-tour-2"],
+    "intro": "Allow four days for a journey from Marrakech through the High Atlas and southern valleys to Merzouga. The extra day makes more room for the road, oasis landscapes and time near the dunes.",
+    "sections": [
+      ["Where the extra time goes", "The route combines the High Atlas crossing, the Ouarzazate area, the Todra oasis and Erg Chebbi. Speak with the team about your priorities for visits and downtime."],
+      ["Confirm the fourth day", "The final route, overnight locations and drop-off schedule depend on the itinerary confirmed for your dates. Check them before making travel arrangements after the tour."]
+    ],
+    "route": "merzouga-four-day",
+    "days": [
+      ["High Atlas and Ouarzazate", "Climb over Tizi n’Tichka from Marrakech and head into the kasbah landscapes around Ouarzazate."],
+      ["Ouarzazate to the Todra area", "Continue east through the valleys toward the oasis and gorge near Tinghir. Confirm how much time is available on foot."],
+      ["Todra to Merzouga", "Travel onward to Erg Chebbi. Ask the team about the dune activity, camp transfer and overnight arrangements."],
+      ["Departure from the dunes", "Check the confirmed return route, travel time and drop-off point for your departure."]
+    ]
+  },
+  "2-day-zagora-desert-tour-from-marrakech": {
+    "intro": "Follow the road from Marrakech over the High Atlas and through the Drâa Valley for an overnight stay near Zagora.",
+    "sections": [
+      ["An overnight trip with two driving days", "This route suits travellers with two days to spare. The palm groves, settlements and open terrain around Zagora are part of the trip, alongside the overnight desert experience."],
+      ["Before you leave Marrakech", "Confirm the location of the overnight stay, what is included at camp, where the group meets and when you can expect to return."]
+    ],
+    "route": "zagora-return",
+    "days": [
+      ["Marrakech to Zagora", "Travel across the High Atlas toward Ouarzazate, then head into the Drâa Valley and on to the Zagora area. Confirm the stops and camp activities for your departure."],
+      ["Zagora to Marrakech", "Leave the overnight area and travel back toward Marrakech. Confirm the drop-off location and allow for breaks on the mountain road."]
+    ]
+  },
+  "zagora-2-day-desert-tour": {
+    "intro": "Take a two-day desert break from Marrakech through the High Atlas to Zagora, with a visit to Aït Ben Haddou and a night in the desert area.",
+    "sections": [
+      ["What makes Zagora different", "Zagora fits a shorter itinerary. The Drâa Valley and its settlements shape this journey as much as the camp stay. Choose Merzouga if the high Erg Chebbi dunes are your priority."],
+      ["Check the overnight plan", "Confirm the camel ride, dinner, sleeping arrangements and the next day’s return timetable before booking."]
+    ],
+    "route": "zagora-ait-return"
+  },
+  "ait-ben-haddou-ouarzazate-day-trip": {
+    "intro": "Cross the High Atlas from Marrakech to visit the earthen ksar of Aït Ben Haddou and continue to Ouarzazate before returning the same day.",
+    "sections": [
+      ["At Aït Ben Haddou", "Allow time for the lanes and viewpoints of the fortified settlement. Some paths are uneven or uphill, so bring comfortable shoes and ask about a shorter walk if needed."],
+      ["Plan for the road", "The Tizi n’Tichka crossing is part of the day’s experience. Ask how much time is planned in Ouarzazate and whether any visit or entrance fee is optional."]
+    ],
+    "route": "ouarzazate-return"
+  },
+  "ouarzazate-ait-ben-haddou-day-trip": {
+    "intro": "Travel over Tizi n’Tichka to the kasbah landscapes near Ouarzazate and the fortified village of Aït Ben Haddou.",
+    "sections": [
+      ["Architecture and landscape in one day", "Walk through the ksar at Aït Ben Haddou, where the buildings follow the slope above the valley. In Ouarzazate, use the time listed in your itinerary for your planned visit."],
+      ["Before departure", "Bring water and footwear for uneven streets. Check which visits are included and how much time to allow for the drive from Marrakech."]
+    ],
+    "route": "ouarzazate-return"
+  },
+  "essaouira-atlantic-coast-day-trip": {
+    "intro": "Leave Marrakech for a day by the Atlantic. Explore Essaouira’s harbour, walled medina and seafront before returning inland in the evening.",
+    "sections": [
+      ["Make your time in Essaouira count", "Start around the fishing harbour and ramparts, then make time for the medina lanes and a walk near the beach. Keep an eye on your agreed meeting time for the return trip."],
+      ["Pack for coastal weather", "Bring a light layer for wind off the Atlantic and footwear for cobbled lanes. Ask where the vehicle stops and how much free time you will have."]
+    ],
+    "route": "essaouira-return"
+  },
+  "essaouira-day-trip": {
+    "intro": "Spend a day exploring Essaouira from Marrakech. The medina, harbour and wide sandy beach are within walking distance of one another, so you can choose how to use your time.",
+    "sections": [
+      ["Explore at your own pace", "Walk the ramparts, browse the artisan workshops or stop for lunch near the harbour. Leave a little time to walk back to your meeting point."],
+      ["Check the day’s arrangements", "Confirm the pickup location, free time, return schedule and whether any entry fees or meals are included."]
+    ],
+    "route": "essaouira-return"
+  },
+  "atlas-mountains-imlil-day-experience": {
+    "intro": "Head from Marrakech to Imlil for mountain views, village paths and a change of pace in the High Atlas.",
+    "sections": [
+      ["Choose a walking pace that suits you", "The appeal of Imlil is the setting and time on village paths. Check the planned walking distance, terrain and optional shorter routes before departure."],
+      ["Dress for the mountains", "Bring shoes with grip, water and a layer for cooler air. Ask about local guiding, meals and pickup arrangements if they matter to your plans."]
+    ],
+    "route": "imlil-return"
+  },
+  "atlas-mountains-day-trip": {
+    "intro": "Trade the city for the villages and valleys of the High Atlas on a day trip from Marrakech.",
+    "sections": [
+      ["Plan the day around the valley", "The experience centres on mountain villages, with an optional walk. Discuss the length and difficulty before booking, and confirm any visits or lunch arrangements with the team."],
+      ["Check your specific destination", "Several valleys are accessible from Marrakech. The route map shows the direction of travel. Check the village and meeting point named in your confirmation."]
+    ],
+    "route": "atlas-valleys"
+  }
+}
