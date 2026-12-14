@@ -145,6 +145,7 @@ function normalize( $route ) {
         $pattern = plain_text( $day['pattern'] ?? '' );
         $days[] = array(
             'label' => plain_text( $day['label'] ?? '' ) ?: sprintf( __( 'Day %d', 'tpm-blocks' ), count( $days ) + 1 ),
+            'description' => plain_text( $day['description'] ?? '' ),
             'color' => sanitize_hex_color( plain_text( $day['color'] ?? '' ) ) ?: '#232019',
             'dash' => DASHES[ $pattern ] ?? '',
             'stops' => $stops,

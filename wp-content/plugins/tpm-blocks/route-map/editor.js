@@ -1,7 +1,7 @@
 (function (wp) {
     const { registerBlockType } = wp.blocks;
     const { useBlockProps } = wp.blockEditor;
-    const { Button, SelectControl, TextControl, ToggleControl, Notice } = wp.components;
+    const { Button, SelectControl, TextControl, TextareaControl, ToggleControl, Notice } = wp.components;
     const { createElement: el, useState } = wp.element;
     const { __, sprintf } = wp.i18n;
     const Preview = wp.serverSideRender.ServerSideRender || wp.serverSideRender;
@@ -162,6 +162,10 @@
                     el(TextControl, {
                         label: t('Legend label'), placeholder: sprintf(t('Day %d'), i + 1), value: day.label || '',
                         onChange: (label) => updateDay(i, { label }),
+                    }),
+                    el(TextareaControl, {
+                        label: t('Day itinerary (optional)'), value: day.description || '',
+                        onChange: (description) => updateDay(i, { description }),
                     }),
                     el(TextControl, {
                         label: t('Line color'), type: 'color', value: day.color || '#232019',

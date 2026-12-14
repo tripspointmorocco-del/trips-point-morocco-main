@@ -76,6 +76,9 @@ $paths = route_paths( $map['days'], $points );
             <?php foreach ( $map['days'] as $day ) : ?>
                 <dt><?php echo esc_html( $day['label'] ); ?></dt>
                 <dd>
+                    <?php if ( $day['description'] ) : ?>
+                        <p><?php echo esc_html( $day['description'] ); ?></p>
+                    <?php endif; ?>
                     <ol>
                         <?php foreach ( $day['stops'] as $stop ) : ?>
                             <?php $place = $points[ $stop ]; ?>

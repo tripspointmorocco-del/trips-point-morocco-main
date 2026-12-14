@@ -1,20 +1,40 @@
 {
   "terrain": "desert",
-  "water": "",
-  "summary": "Approx. 1,120 km round trip · 18–19 hours of driving over 3 days",
+  "water": "Drâa Valley",
+  "summary": "Approx. 1,150 km round trip · 19–21 hours of driving over 3 days",
   "points": [
     { "id": "start", "name": "Marrakech", "role": "start", "x": 1, "y": 22 },
     { "id": "tichka", "name": "Tizi n’Tichka", "note": "2,260 m", "x": 19, "y": 44, "label": "below" },
     { "id": "ait", "name": "Aït Ben Haddou", "x": 35, "y": 32 },
     { "id": "ouarzazate", "name": "Ouarzazate", "x": 46, "y": 61, "label": "below" },
-    { "id": "dades", "name": "Dades Valley", "note": "Night 1", "x": 59, "y": 28 },
+    { "id": "roses", "name": "Valley of Roses", "x": 58, "y": 51, "label": "above" },
+    { "id": "dades", "name": "Dades Gorges", "note": "Night 1", "x": 64, "y": 24, "label": "above" },
     { "id": "todra", "name": "Todra Gorge", "x": 77, "y": 37 },
     { "id": "merzouga", "name": "Merzouga", "x": 89, "y": 64 },
+    { "id": "agdz", "name": "Agdz", "x": 65, "y": 78, "label": "above" },
     { "id": "destination", "name": "Erg Chebbi", "note": "DESERT CAMP", "role": "destination", "x": 97, "y": 87, "label": "below" }
   ],
   "days": [
-    { "label": "Day 1", "color": "#232019", "pattern": "solid", "stops": ["start", "tichka", "ait", "ouarzazate", "dades"] },
-    { "label": "Day 2", "color": "#232019", "pattern": "dashed", "stops": ["dades", "todra", "merzouga", "destination"] },
-    { "label": "Day 3", "color": "#9a502d", "pattern": "dotted", "stops": ["destination", "merzouga", "ouarzazate", "tichka", "start"] }
+    {
+      "label": "Day 1",
+      "description": "Cross the High Atlas from Marrakech via the Tizi n’Tichka pass. Walk through the earthen ksar of Aït Ben Haddou, then continue through Ouarzazate and the Valley of Roses to your overnight stop in the Dades Gorges. Allow about 6 hours of driving.",
+      "color": "#232019",
+      "pattern": "solid",
+      "stops": ["start", "tichka", "ait", "ouarzazate", "roses", "dades"]
+    },
+    {
+      "label": "Day 2",
+      "description": "Head east to Todra Gorge for a walk between the canyon walls. Continue to Merzouga and ride a camel into the Erg Chebbi dunes near sunset. Spend the night in a desert camp. Allow about 4–5 hours of driving, plus the camel ride.",
+      "color": "#232019",
+      "pattern": "dashed",
+      "stops": ["dades", "todra", "merzouga", "destination"]
+    },
+    {
+      "label": "Day 3",
+      "description": "After sunrise in the dunes, meet your driver in Merzouga and return via Agdz and the palm groves of the Drâa Valley. Continue through Ouarzazate and over the High Atlas to Marrakech. Allow about 9–10 hours of driving.",
+      "color": "#9a502d",
+      "pattern": "dotted",
+      "stops": ["destination", "merzouga", "agdz", "ouarzazate", "tichka", "start"]
+    }
   ]
 }
