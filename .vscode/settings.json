@@ -1,0 +1,20 @@
+{
+  "sqltools.connections": [
+    {
+      "mysqlOptions": {
+        "authProtocol": "default",
+        "enableSsl": "Disabled"
+      },
+      "ssh": "Disabled",
+      "previewLimit": 50,
+      "server": "srv1757.hstgr.io",
+      "port": 3306,
+      "driver": "MySQL",
+      "database": "u530029138_31AmJ",
+      "username": "u530029138_jbxEn",
+      "name": "wordpress",
+      "group": "wordpress",
+      "askForPassword": true
+    }
+  ]
+}
