@@ -11,6 +11,7 @@ namespace TripsPoint\BlockPack;
 defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/sahara-extra.php';
+require_once __DIR__ . '/route-map/route-map.php';
 function native_ready() {
     return function_exists( 'tpm_native_inquiry_form' ) && function_exists( 'tpm92_meta' ) && function_exists( 'tpm9_tour_card' );
 }
