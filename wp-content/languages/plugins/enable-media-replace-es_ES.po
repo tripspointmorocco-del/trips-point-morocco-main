@@ -1,0 +1,1600 @@
+# Translation of Plugins - Enable Media Replace - Stable (latest release) in Spanish (Spain)
+# This file is distributed under the same license as the Plugins - Enable Media Replace - Stable (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-11-29 12:36:35+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: GlotPress/4.1.0\n"
+"Language: es\n"
+"Project-Id-Version: Plugins - Enable Media Replace - Stable (latest release)\n"
+
+#: views/shortpixel-account.php:98 views/shortpixel-account.php:108
+msgid "Paste your API key"
+msgstr "Pega tu clave API"
+
+#: views/shortpixel-account.php:87
+msgid "API key:"
+msgstr "Clave de API:"
+
+#: views/shortpixel-account.php:76
+msgid "Free plan (10 images)"
+msgstr "Plan gratis (10 imágenes)"
+
+#: views/shortpixel-account.php:74
+msgid "Not connected"
+msgstr "Sin conexión"
+
+#: views/shortpixel-account.php:67
+msgid "Unlimited"
+msgstr "Ilimitado"
+
+#: views/shortpixel-account.php:65
+msgid "Unlimited AI"
+msgstr "IA ilimitada"
+
+#: views/shortpixel-account.php:63
+msgid "Connected"
+msgstr "Conectado"
+
+#: views/bulk/part-summary.php:71
+msgid "Start processing"
+msgstr "Iniciar procesamiento"
+
+#: views/bulk/part-summary.php:30
+msgid "Nothing to do: no image matched."
+msgstr "Nada que hacer: sin imagen coincidente"
+
+#: views/bulk/part-summary.php:29
+msgid "%s image(s)"
+msgstr "%s imagen(es)"
+
+#: views/bulk/part-summary.php:29
+msgid "%s will be processed."
+msgstr "%s será procesado."
+
+#: views/bulk/part-steps.php:20
+msgid "Select"
+msgstr "Seleccionar"
+
+#: views/bulk/part-selection.php:87
+msgid "Start with what is queued so far"
+msgstr "Comienza con lo que está en cola hasta ahora"
+
+#: views/bulk/part-selection.php:83
+msgid "Collecting the images"
+msgstr "Recopilando las imágenes"
+
+#: views/bulk/part-selection.php:77
+msgid "Prepare the bulk"
+msgstr "Preparar el paquete"
+
+#: views/bulk/part-selection.php:52
+msgid "Upscale"
+msgstr "Escalar"
+
+#: views/bulk/part-restore.php:23
+msgid "Restore the originals"
+msgstr "Restaurar los originales"
+
+#: views/bulk/part-process.php:65
+msgid "Result"
+msgstr "Resultado"
+
+#: views/bulk/part-process.php:62
+msgid "Latest result:"
+msgstr "Último resultado:"
+
+#: views/bulk/part-process.php:58
+msgid "Resume"
+msgstr "Reanudar"
+
+#: views/bulk/part-process.php:57
+msgid "Pause"
+msgstr "Pausar"
+
+#: views/bulk/part-process.php:56
+msgid "Stop"
+msgstr "Parar"
+
+#: views/bulk/part-process.php:49
+msgid "Show details"
+msgstr "Mostrar los detalles"
+
+#: views/bulk/part-process.php:45
+msgid "Waiting"
+msgstr "Esperando"
+
+#: views/bulk/part-process.php:45
+msgid "Processing"
+msgstr "Procesando"
+
+#: views/bulk/part-process.php:44
+msgid "Processed"
+msgstr "Procesado"
+
+#: views/bulk/part-process.php:41
+msgid "Total"
+msgstr "Total"
+
+#: views/bulk/part-dashboard.php:117
+msgid "Close"
+msgstr "Cerrar"
+
+#: views/bulk/part-dashboard.php:70 views/bulk/part-finished.php:55
+#: views/bulk/part-finished.php:56 views/bulk/part-finished.php:57
+msgid "View in Media Library"
+msgstr "Ver en la biblioteca de medios"
+
+#: views/bulk/part-dashboard.php:69
+msgid "Restore %s original"
+msgid_plural "Restore %s originals"
+msgstr[0] "Restaurar %s original"
+msgstr[1] "Restaurar %s originales"
+
+#: views/bulk/part-dashboard.php:67
+msgid "Start"
+msgstr "Iniciar"
+
+#: views/bulk/part-dashboard.php:52
+msgid "%s image to scan"
+msgid_plural "%s images to scan"
+msgstr[0] "%s imagen a explorar"
+msgstr[1] "%s imágenes a explorar"
+
+#: views/bulk/part-dashboard.php:39
+msgid "%s product to scan"
+msgid_plural "%s products to scan"
+msgstr[0] "%s producto a explorar"
+msgstr[1] "%s productos a explorar"
+
+#: classes/ViewController/BulkViewController.php:252
+msgid "file"
+msgstr "archivo"
+
+#: classes/ViewController/BulkViewController.php:79
+msgid "Date"
+msgstr "Fecha"
+
+#: classes/ViewController/BulkViewController.php:79
+#: views/bulk/part-process.php:46
+msgid "Errors"
+msgstr "Errores"
+
+#: classes/ViewController/BulkViewController.php:79
+msgid "Images"
+msgstr "Imágenes"
+
+#: classes/ViewController/BulkViewController.php:79
+#: views/bulk/part-selection.php:24
+msgid "Operation"
+msgstr "Operación"
+
+#: classes/ViewController.php:231
+msgid "The form could not be validated (nonce). Please try again."
+msgstr "No se ha podido validar el formulario (nonce). Inténtalo de nuevo."
+
+#: classes/uihelper.php:1152
+msgid "New: Bulk Enhance"
+msgstr "Nuevo: mejora del paquete"
+
+#: classes/uihelper.php:1159
+msgid "Open Bulk Enhance"
+msgstr "Abrir la mejora del paquete"
+
+#: classes/uihelper.php:1023
+msgid "Buy Unlimited AI credits"
+msgstr "Comprar créditos de IA ilimitados"
+
+#: classes/uihelper.php:967
+msgid "Upload another file in place of this one"
+msgstr "Subir otro archivo en lugar de este"
+
+#. translators: %d: the largest upscale factor for this image.
+#: classes/uihelper.php:957
+msgid "This image is already large enough"
+msgstr "Esta imagen es ya lo suficientemente grande"
+
+#: views/prepare-remove-background.php:131
+msgid "Transparent (white for JPG)"
+msgstr "Transparente (blanco para JPG)"
+
+#: views/prepare-remove-background.php:116
+msgid "Report a bad result"
+msgstr "Informar de un mal resultado"
+
+#: views/bulk/part-summary.php:25
+msgid "Ready to start"
+msgstr "Listo para empezar"
+
+#: views/bulk/part-steps.php:23
+msgid "Results"
+msgstr "Resultados"
+
+#: views/bulk/part-steps.php:22
+msgid "Process"
+msgstr "Proceso"
+
+#: views/bulk/part-steps.php:21
+msgid "Summary"
+msgstr "Resumen"
+
+#: views/bulk/part-selection.php:85
+msgid "The scan is taking longer than one request allows and continues in the next one."
+msgstr "La exploración está tardando más de lo que una solicitud permite y continúa en la siguiente."
+
+#: views/bulk/part-selection.php:45 views/prepare-remove-background.php:167
+msgid "Opacity (%)"
+msgstr "Opacidad (%)"
+
+#: views/bulk/part-selection.php:36
+msgid "Background"
+msgstr "Fondo"
+
+#: views/bulk/part-selection.php:22
+msgid "What do you want to do?"
+msgstr "¿Qué quieres hacer?"
+
+#: views/bulk/part-restore.php:40 views/bulk/part-selection.php:76
+msgid "Back"
+msgstr "Volver"
+
+#: views/bulk/part-restore.php:37
+msgid "There are no originals to restore."
+msgstr "No hay originales para restaurar."
+
+#: views/bulk/part-process.php:26
+msgid "Restoring originals…"
+msgstr "Restaurar los originales..."
+
+#: views/bulk/part-process.php:25
+msgid "Upscaling images…"
+msgstr "Reescalando imágenes..."
+
+#: views/bulk/part-finished.php:26
+msgid "All done"
+msgstr "Todo hecho"
+
+#: views/prepare-upscale.php:107
+msgid "Upscale options"
+msgstr "Opciones de reescalado"
+
+#: views/bulk/part-summary.php:42
+msgid "Keep this page open while it runs."
+msgstr "Mantén esta página abierta mientras se ejecuta."
+
+#: views/success.php:50
+msgid "If you use a CDN or cache, clear it to see the new version."
+msgstr "Si usas una CDN o una caché, vacíala para ver la nueva versión."
+
+#. translators: %1$s and %2$s: opening and closing tags of the sign-up link.
+#: views/shortpixel-account.php:115
+msgid "Don't have a key yet? %1$sGet a free API key%2$s"
+msgstr "¿Aún no tienes una clave? %1$sObtén una clave de API gratuita%2$s"
+
+#: views/shortpixel-account.php:104
+msgid "The Free plan includes 10 background removals and image upscales. For more, add an API key from a ShortPixel Unlimited plan: it comes with monthly AI credits, and Unlimited AI has no limit."
+msgstr "El plan gratuito incluye 10 eliminaciones de fondo y ampliaciones de imagen. Para más, añade una clave de API de un plan Unlimited de ShortPixel: incluye créditos de IA mensuales, y Unlimited AI no tiene límite."
+
+#. translators: %s: AI credits left this month.
+#: views/shortpixel-account.php:70
+msgid "%s AI credit left"
+msgid_plural "%s AI credits left"
+msgstr[0] "%s crédito de IA restante este mes"
+msgstr[1] "%s créditos de IA restantes este mes"
+
+#: views/shortpixel-account.php:53
+msgid "Remove the API key? Background removal and image upscale go back to the Free plan (10 images)."
+msgstr "¿Quitar la clave de API? La eliminación de fondos y la ampliación de imágenes vuelven al plan gratuito (10 imágenes)."
+
+#: views/shortpixel-account.php:52
+msgid "Remove the API key? Bulk Enhance will stop working until you add one."
+msgstr "¿Quitar la clave de API? La mejora por lotes dejará de funcionar hasta que añadas una."
+
+#: views/screen.php:101
+msgid "Enable Media Replace - Replace media"
+msgstr "Enable Media Replace - Reemplazar medios"
+
+#: views/prepare-upscale.php:127
+msgid "Enlarges the image with the selected factor using AI upscaling. The current image will be replaced with the upscaled version."
+msgstr "Amplía la imagen con el factor seleccionado usando IA. La imagen actual se reemplazará por la versión ampliada."
+
+#: views/prepare-upscale.php:77
+msgid "Enable Media Replace - Upscale image"
+msgstr "Enable Media Replace - Ampliar imagen"
+
+#: views/prepare-remove-background.php:144
+msgid "The result is a PNG image with a transparent background. A JPG image is converted to PNG, so its file name and URLs change; the links to it on your site are updated."
+msgstr "El resultado es una imagen PNG con fondo transparente. Una imagen JPG se convierte en PNG, así que su nombre de archivo y sus URL cambian; los enlaces a ella en tu sitio se actualizan."
+
+#: views/prepare-remove-background.php:115
+msgid "Opens an email to ShortPixel support with the link to the result and your settings."
+msgstr "Abre un correo electrónico al soporte de ShortPixel con el enlace al resultado y tus ajustes."
+
+#: views/prepare-remove-background.php:92
+msgid "Enable Media Replace - Remove background"
+msgstr "Enable Media Replace - Quitar fondo"
+
+#: views/prepare-remove-background.php:80
+msgid "Bad background removal report"
+msgstr "Informe de eliminación de fondo deficiente"
+
+#: views/prepare-remove-background.php:73 views/prepare-upscale.php:58
+msgid "Click Preview to see the result"
+msgstr "Haz clic en Vista previa para ver el resultado"
+
+#: views/bulk/view-bulk.php:45
+msgid "Reload the page after fixing the key or the plan"
+msgstr "Recarga la página después de corregir la clave o el plan"
+
+#: views/bulk/view-bulk.php:43
+msgid "The bulk is paused."
+msgstr "El proceso por lotes está en pausa."
+
+#: views/bulk/view-bulk.php:40
+msgid "The bulk is being processed in another window. This page checks again in a few minutes."
+msgstr "El proceso por lotes se está procesando en otra ventana. Esta página lo comprueba de nuevo en unos minutos."
+
+#: views/bulk/view-bulk.php:36
+msgid "The bulk is paused in this browser. Click to resume."
+msgstr "El proceso por lotes está en pausa en este navegador. Haz clic para reanudarlo."
+
+#: views/bulk/view-bulk.php:28
+msgid "Enable Media Replace - Bulk Enhance"
+msgstr "Enable Media Replace - Mejora por lotes"
+
+#: views/bulk/part-summary.php:43
+msgid "It is fastest with this page open; if you close it, the bulk keeps going in the background."
+msgstr "Es más rápido con esta página abierta; si la cierras, el proceso sigue en segundo plano."
+
+#. translators: %1$s: the backup folder, %2$s: "Restore originals" in bold.
+#: views/bulk/part-summary.php:36
+msgid "Your originals are copied to the %1$s folder first, so you can undo this run anytime with %2$s."
+msgstr "Tus originales se copian primero en la carpeta %1$s, así que puedes deshacer esta ejecución en cualquier momento con %2$s."
+
+#: views/bulk/part-selection.php:84
+msgid "%s image(s) queued so far"
+msgstr "%s imagen(es) en cola hasta ahora"
+
+#: views/bulk/part-selection.php:72
+msgid "Fastest with this page open. In the background it only moves forward when your site gets visitors (WP-Cron)."
+msgstr "Más rápido con esta página abierta. En segundo plano solo avanza cuando tu sitio recibe visitas (WP-Cron)."
+
+#: views/bulk/part-selection.php:70
+msgid "Keep going in the background if I close this page"
+msgstr "Seguir en segundo plano si cierro esta página"
+
+#: views/bulk/part-selection.php:64
+msgid "Images already upscaled by a previous bulk are skipped."
+msgstr "Las imágenes ya ampliadas por un proceso anterior se omiten."
+
+#. translators: %1$s: images in the bulk, %2$s: AI credits left, %3$s: AI
+#. credits one image uses.
+#: views/bulk/part-summary.php:58
+msgid "This bulk has %1$s image(s) at %3$s AI credits each, but only %2$s AI credit is left this month. The images beyond that fail until your credits renew, unless you upgrade to Unlimited AI."
+msgid_plural "This bulk has %1$s image(s) at %3$s AI credits each, but only %2$s AI credits are left this month. The images beyond that fail until your credits renew, unless you upgrade to Unlimited AI."
+msgstr[0] "Este proceso tiene %1$s imagen(es) a %3$s créditos de IA cada una, pero solo queda %2$s crédito de IA este mes. Las imágenes que superen ese número fallarán hasta que tus créditos se renueven, a menos que pases a Unlimited AI."
+msgstr[1] "Este proceso tiene %1$s imagen(es) a %3$s créditos de IA cada una, pero solo quedan %2$s créditos de IA este mes. Las imágenes que superen ese número fallarán hasta que tus créditos se renueven, a menos que pases a Unlimited AI."
+
+#. translators: %s: the factors, for example "2×, 3× or 4×".
+#: views/bulk/part-selection.php:59
+msgid "Each image is enlarged %s, whichever is the largest that keeps it within the size limit."
+msgstr "Cada imagen se amplía %s, con el factor más alto que la mantenga dentro del límite de tamaño."
+
+#: views/bulk/part-selection.php:53
+msgid "Only images narrower than (pixels)"
+msgstr "Solo imágenes más estrechas que (píxeles)"
+
+#: views/bulk/part-selection.php:48
+msgid "Images that already had their background removed by a previous bulk are skipped."
+msgstr "Se omiten las imágenes a las que un proceso anterior ya eliminó el fondo."
+
+#: views/bulk/part-selection.php:40
+msgid "Every image becomes a PNG with a transparent background. JPG images are converted to PNG, so their file names and URLs change; the links to them on your site are updated, and a restore brings the JPG files back."
+msgstr "Cada imagen se convierte en PNG con fondo transparente. Las imágenes JPG se convierten en PNG, así que sus nombres de archivo y sus URL cambian; los enlaces a ellas en tu sitio se actualizan, y al restaurar vuelven los archivos JPG."
+
+#: views/bulk/part-selection.php:38
+msgid "PNG images get a transparent background. JPG images cannot be transparent, so they get a white one; their file names and URLs do not change."
+msgstr "Las imágenes PNG reciben un fondo transparente. Las JPG no pueden tener fondo transparente, así que reciben uno blanco; sus nombres de archivo y sus URL no cambian."
+
+#: views/bulk/part-restore.php:31
+msgid "I want to restore the %1$s original of \"%2$s\". This cannot be undone."
+msgid_plural "I want to restore the %1$s originals of \"%2$s\". This cannot be undone."
+msgstr[0] "Quiero restaurar %1$s original de «%2$s». Esto no se puede deshacer."
+msgstr[1] "Quiero restaurar %1$s originales de «%2$s». Esto no se puede deshacer."
+
+#: views/bulk/part-restore.php:25
+msgid "Edits made to those images after the bulk are lost. Make a full backup first."
+msgstr "Se pierden las ediciones hechas en esas imágenes después del proceso por lotes. Haz antes una copia de seguridad completa."
+
+#: views/bulk/part-restore.php:24
+msgid "Every image a previous bulk of this operation replaced gets its original file back from the %s folder; the thumbnails are regenerated and the backup is removed."
+msgstr "Cada imagen que un proceso anterior de esta operación reemplazó recupera su archivo original de la carpeta %s; las miniaturas se regeneran y la copia de seguridad se elimina."
+
+#: views/bulk/part-process.php:29
+msgid "Keep this page open for the fastest result. The originals are copied back from the backup folder and the thumbnails are regenerated."
+msgstr "Mantén esta página abierta para obtener el resultado más rápido. Los originales se copian de nuevo desde la carpeta de copia de seguridad y las miniaturas se regeneran."
+
+#: views/bulk/part-process.php:28
+msgid "Keep this page open for the fastest result. Your images are sent to ShortPixel for processing, and the originals are backed up first."
+msgstr "Mantén esta página abierta para obtener el resultado más rápido. Tus imágenes se envían a ShortPixel para procesarlas, y antes se hace una copia de seguridad de los originales."
+
+#: views/bulk/part-finished.php:52
+msgid "Back to Bulk Enhance"
+msgstr "Volver a Mejora por lotes"
+
+#: views/bulk/part-finished.php:49
+msgid "The original images are back in place. If your site uses caching or a CDN, clear it to see them."
+msgstr "Los originales vuelven a su sitio. Si tu sitio usa caché o una CDN, vacíala para verlos."
+
+#. translators: %s: the backup folder.
+#: views/bulk/part-finished.php:44
+msgid "Originals are backed up in the %s folder, so you can undo this run anytime. If your site uses caching or a CDN, clear it to see the new images."
+msgstr "Los originales se guardan como copia de seguridad en la carpeta %s, así que puedes deshacer esta ejecución en cualquier momento. Si tu sitio usa caché o una CDN, vacíala para ver las nuevas imágenes."
+
+#. translators: %s: number of errors (no plural form), follows "Backgrounds
+#. removed from 10 image(s)" and the like.
+#: views/bulk/part-finished.php:36
+msgid ", %s error(s)"
+msgstr ", %s error(es)"
+
+#. translators: %s: number of originals, filled in by the script (no plural
+#. form).
+#: views/bulk/part-finished.php:34
+msgid "%s original(s) restored"
+msgstr "%s original(es) restaurado(s)"
+
+#. translators: %s: number of images, filled in by the script (no plural form).
+#: views/bulk/part-finished.php:32
+msgid "%s image(s) upscaled"
+msgstr "%s imagen(es) ampliada(s)"
+
+#. translators: %s: number of images, filled in by the script (no plural form).
+#: views/bulk/part-finished.php:30
+msgid "Backgrounds removed from %s image(s)"
+msgstr "Fondo eliminado en %s imagen(es)"
+
+#: views/bulk/part-dashboard.php:85
+msgid "Bulk history"
+msgstr "Historial por lotes"
+
+#: views/bulk/part-dashboard.php:61
+msgid "Add a ShortPixel API key on an Unlimited plan to start."
+msgstr "Añade una clave de API de un plan Unlimited de ShortPixel para empezar."
+
+#. translators: %1$s: width in pixels, %2$s: the largest upscale factor, for
+#. example 4×.
+#: views/bulk/part-dashboard.php:45
+msgid "Makes small JPG and PNG images in your media library larger. Only images narrower than %1$s px are changed, and each is enlarged as far as its size allows (up to %2$s). Originals are backed up, so you can restore them anytime."
+msgstr "Amplía las imágenes JPG y PNG pequeñas de tu biblioteca de medios. Solo se modifican las imágenes más estrechas que %1$s px, y cada una se amplía hasta donde lo permita su tamaño (hasta %2$s). Los originales se guardan como copia de seguridad, así que puedes restaurarlos en cualquier momento."
+
+#: views/bulk/part-dashboard.php:38
+msgid "Removes the background from all images of your WooCommerce products: featured image, gallery and variations. Originals are backed up, so you can restore them anytime."
+msgstr "Quita el fondo de todas las imágenes de tus productos de WooCommerce: imagen destacada, galería y variaciones. Los originales se guardan como copia de seguridad, así que puedes restaurarlos en cualquier momento."
+
+#. translators: %s: AI credits one image uses.
+#: views/ai-credits.php:45
+msgid "Background removal and image upscale use %s AI credits per image. The Unlimited AI plan has no limit."
+msgstr "La eliminación de fondo y la ampliación de imagen usan %s créditos de IA por imagen. El plan Unlimited AI no tiene límite."
+
+#. translators: %1$s: AI credits left, %2$s: AI credits per month.
+#: views/ai-credits.php:34
+msgid "AI credits: %1$s of %2$s left this month"
+msgstr "Créditos de IA: %1$s de %2$s restantes este mes"
+
+#: views/ai-credits.php:27
+msgid "This site is on the ShortPixel Unlimited AI plan, so you do not have to worry about AI credits. Enjoy!"
+msgstr "Este sitio tiene el plan Unlimited AI de ShortPixel, así que no tienes que preocuparte por los créditos de IA. ¡Disfrútalo!"
+
+#: views/ai-credits.php:25
+msgid "The AI credits of this API key could not be loaded right now."
+msgstr "No se han podido cargar ahora mismo los créditos de IA de esta clave de API."
+
+#: classes/ViewController/BulkViewController.php:213
+msgid "Restore background removals"
+msgstr "Restaurar eliminaciones de fondo"
+
+#: classes/ViewController/BulkViewController.php:211
+msgid "Restore upscaled images"
+msgstr "Restaurar imágenes ampliadas"
+
+#: classes/ViewController/BulkViewController.php:191
+msgid "Upscale images"
+msgstr "Ampliar imágenes"
+
+#. translators: %1$s: comma-separated factors, %2$s: the last factor.
+#: classes/ViewController/BulkViewController.php:178
+msgid "%1$s or %2$s"
+msgstr "%1$s o %2$s"
+
+#. translators: %d: upscale factor.
+#: classes/ViewController/BulkViewController.php:171
+#: views/bulk/part-dashboard.php:48 views/prepare-upscale.php:121
+msgid "%d×"
+msgstr "%d×"
+
+#. translators: %1$s and %2$s: opening and closing tags of the sign-up link.
+#: classes/ViewController/BulkViewController.php:113
+msgid "Bulk Enhance needs a ShortPixel API key on an Unlimited plan. Add your key below to start, or get one %1$shere%2$s."
+msgstr "Mejora por lotes necesita una clave de API de un plan Unlimited. Añade tu clave abajo para empezar, o consigue una %1$saquí%2$s."
+
+#: classes/ViewController/BulkViewController.php:109
+msgid "API key required"
+msgstr "Clave de API obligatoria"
+
+#: classes/uihelper.php:1158
+msgid "The originals are backed up first, so you can restore them anytime. Bulk Enhance needs a ShortPixel API key on an Unlimited plan."
+msgstr "Los originales se guardan antes como copia de seguridad, así que puedes restaurarlos en cualquier momento. Mejora por lotes necesita una clave de API de un plan Unlimited."
+
+#: classes/uihelper.php:1156
+msgid "Upscale the small images of your Media Library"
+msgstr "Amplía las imágenes pequeñas de tu biblioteca de medios"
+
+#: classes/uihelper.php:1155
+msgid "Remove the background of all your WooCommerce product images"
+msgstr "Quita el fondo de todas las imágenes de tus productos de WooCommerce"
+
+#: classes/uihelper.php:1153
+msgid "Enable Media Replace can now process many images at once, from Media > Bulk Enhance:"
+msgstr "Enable Media Replace ya puede procesar muchas imágenes a la vez, desde Medios > Mejora por lotes:"
+
+#: classes/uihelper.php:1053
+msgid "Upscaling image…"
+msgstr "Ampliando imagen…"
+
+#. translators: %d: the largest upscale factor for this image.
+#: classes/uihelper.php:957
+msgid "Enlarge this image up to %d× with AI"
+msgstr "Amplía esta imagen hasta %d× con IA"
+
+#: classes/uihelper.php:947
+msgid "Make this image transparent or a solid color, with AI"
+msgstr "Haz transparente esta imagen o ponle un color sólido, con IA"
+
+#: classes/emr-plugin.php:877
+msgid "Check your internet connection."
+msgstr "Comprueba tu conexión a Internet."
+
+#: classes/emr-plugin.php:876
+msgid "The server could not be reached"
+msgstr "No se pudo contactar con el servidor."
+
+#: classes/emr-plugin.php:873
+msgid "This usually passes on its own."
+msgstr "Esto generalmente pasa por sí solo."
+
+#. translators: %s: HTTP status code.
+#: classes/emr-plugin.php:872
+msgid "The server is unavailable or overloaded (HTTP %s)"
+msgstr "El servidor no está disponible o sobrecargado (HTTP %s)"
+
+#: classes/emr-plugin.php:868
+msgid "The PHP error log or wp-content/debug.log has the cause."
+msgstr "El registro de errores de PHP o wp-content/debug.log tiene la causa."
+
+#: classes/emr-plugin.php:867
+msgid "The server ran into a fatal error (HTTP 500)"
+msgstr "El servidor se encontró con un error fatal (HTTP 500)"
+
+#: classes/emr-plugin.php:863
+msgid "The server answered with an error page instead of a bulk result"
+msgstr "El servidor respondió con una página de error en lugar de un resultado en bloque"
+
+#: classes/emr-plugin.php:855 classes/ViewController/BulkViewController.php:193
+#: views/bulk/part-finished.php:53 views/bulk/part-summary.php:38
+msgid "Restore originals"
+msgstr "Restaurar los originales"
+
+#: classes/Controller/Bulk/Selector/WooCommerceProductImages.php:50
+msgid "WooCommerce is not active, so there are no product images to process."
+msgstr "WooCommerce no está activo, por lo que no hay imágenes de productos para procesar."
+
+#: classes/Controller/Bulk/ResponseController.php:201
+msgid "Done: %s"
+msgstr "Hecho: %s"
+
+#: classes/Controller/Bulk/ResponseController.php:200
+msgid "Original restored for %s"
+msgstr "Original restaurado para %s"
+
+#: classes/Controller/Bulk/ResponseController.php:195
+msgid "Background removed"
+msgstr "Fondo quitado"
+
+#: classes/Controller/Bulk/ResponseController.php:195
+msgid "Image upscaled"
+msgstr "Imagen reescalada"
+
+#: classes/Controller/Bulk/ResponseController.php:190
+msgid "Processing - item has been sent to ShortPixel"
+msgstr "Procesando - el elemento no ha sido enviado a ShortPixel"
+
+#: classes/Controller/Bulk/ResponseController.php:187
+msgid "Processing - waiting for results"
+msgstr "Procesando - esperando por los resultados"
+
+#: classes/emr-plugin.php:474 classes/emr-plugin.php:1242
+#: classes/emr-plugin.php:1301 classes/uihelper.php:955
+#: views/prepare-upscale.php:92
+msgid "Upscale image"
+msgstr "Reescalar imagen"
+
+#: classes/Controller/Bulk/ResponseController.php:172
+msgid " (Attachment ID %d)"
+msgstr " (ID del adjunto %d)"
+
+#: classes/Controller/Bulk/ResponseController.php:169
+msgid " (%s)"
+msgstr " (%s)"
+
+#: classes/Controller/Bulk/ResponseController.php:167
+msgid " - file %s"
+msgstr " - archivo %s"
+
+#: classes/Controller/Bulk/QueueController.php:114
+msgid "Item %s added to the queue. %d items in the queue"
+msgstr "Elemento %s añadido a la cola. %d elementos en cola"
+
+#: classes/Controller/Bulk/QueueController.php:103
+#: classes/Controller/Bulk/QueueController.php:196
+msgid "No action found"
+msgstr "No se encontró ninguna acción"
+
+#: classes/Controller/Bulk/QueueController.php:96
+msgid "This item is already awaiting processing"
+msgstr "Este elemento ya está esperando procesado"
+
+#: classes/Controller/Bulk/QueueController.php:94
+msgid "Action added to the queued item"
+msgstr "Acción añadida al elemento en cola"
+
+#: classes/Controller/Bulk/BulkQueue.php:414
+msgid "Not an image attachment"
+msgstr "No es un adjunto de imagen"
+
+#: classes/Controller/Bulk/BulkApi.php:395
+msgid "The API returned status %d"
+msgstr "La API devolvió el estado %d"
+
+#: classes/Controller/Bulk/BulkApi.php:385
+msgid "The API reported success without a result image"
+msgstr "La API informó de éxito sin una imagen de resultado"
+
+#: classes/Controller/Bulk/BulkApi.php:381
+msgid "Item is waiting"
+msgstr "Elemento en espera"
+
+#: classes/Controller/Bulk/BulkApi.php:352
+msgid "Files need to be from a single domain per request."
+msgstr "Los archivos tienen que ser de un único dominio por petición."
+
+#: classes/Controller/Bulk/BulkApi.php:350
+msgid "File no longer available on remote system"
+msgstr "El archivo ya no está disponible en el sistema remoto"
+
+#: classes/Controller/Bulk/BulkApi.php:348
+msgid "Quota exceeded."
+msgstr "Cuota superada."
+
+#: classes/Controller/Bulk/BulkAjaxController.php:395
+msgid "Error"
+msgstr "Error"
+
+#: classes/Controller/Bulk/BulkAjaxController.php:395
+msgid "ID"
+msgstr "ID"
+
+#: classes/Controller/Bulk/BulkAjaxController.php:395
+msgid "File"
+msgstr "Archivo"
+
+#: classes/Controller/Bulk/BulkAjaxController.php:395
+msgid "Time"
+msgstr "Hora"
+
+#: classes/Controller/Bulk/BulkAjaxController.php:380
+msgid "Could not load the log file"
+msgstr "No se ha podido cargar el archivo de registro"
+
+#: classes/Controller/Bulk/BulkAjaxController.php:175
+msgid "Became processor"
+msgstr "Se convirtió en procesador"
+
+#: classes/Controller/Bulk/ActionController.php:504
+msgid "Original restored"
+msgstr "Original restaurado"
+
+#: classes/Controller/Bulk/ActionController.php:491
+msgid "Restoring the file failed"
+msgstr "Restaurando el archivo fallado"
+
+#: classes/Controller/Bulk/ActionController.php:476
+msgid "The backup could not be read"
+msgstr "No se pudo leer la copia de seguridad"
+
+#: classes/Controller/Bulk/ActionController.php:422
+msgid "Replacing the file failed"
+msgstr "Reemplazando el archivo fallado"
+
+#: classes/Controller/Bulk/ActionController.php:408
+msgid "The backup of the original could not be written"
+msgstr "La copia de seguridad del original no se pudo escribir"
+
+#: classes/Controller/Bulk/ActionController.php:396
+msgid "Download of the result image failed"
+msgstr "La descarga de la imagen de resultado falló"
+
+#: classes/api.php:231
+msgid "Invalid upscale factor"
+msgstr "Factor de reescalado no válido"
+
+#: build/shortpixel/promo-banner/src/PromoBanner.php:342
+msgid "Claim Deal"
+msgstr "Reclamar una oferta"
+
+#. translators: %s: the last day of the offer, in bold.
+#: build/shortpixel/promo-banner/src/PromoBanner.php:340
+msgid "Offer ends %s"
+msgstr "La oferta termina el %s"
+
+#. translators: %s: "2x" in bold.
+#: build/shortpixel/promo-banner/src/PromoBanner.php:333
+msgid "2x"
+msgstr "2x"
+
+#. translators: %s: "25% OFF" in bold.
+#: build/shortpixel/promo-banner/src/PromoBanner.php:331
+msgid "25% OFF"
+msgstr "25% DE DESCUENTO"
+
+#. translators: %s: "25% OFF" in bold.
+#: build/shortpixel/promo-banner/src/PromoBanner.php:331
+msgid "%s any yearly plan for life"
+msgstr "%s cualquier plan anual para toda la vida"
+
+#: build/shortpixel/promo-banner/src/PromoBanner.php:327
+msgid "Black Friday Sale"
+msgstr "Oferta de Black Friday"
+
+#: build/shortpixel/promo-banner/src/PromoBanner.php:326
+msgid "25% off forever!"
+msgstr "¡25% de descuento para siempre!"
+
+#: build/shortpixel/promo-banner/src/PromoBanner.php:315
+msgid "ShortPixel Black Friday offer"
+msgstr "Oferta de Black Friday de ShortPixel"
+
+#: classes/emr-plugin.php:892 views/bulk/part-selection.php:39
+#: views/prepare-remove-background.php:140
+msgid "Transparent PNG"
+msgstr "PNG transparente"
+
+#. translators: summary detail of a background removal to a transparent
+#. background.
+#: classes/emr-plugin.php:891 views/bulk/part-selection.php:37
+msgid "Transparent"
+msgstr "Transparente"
+
+#: classes/emr-plugin.php:889
+msgid "Reload the page"
+msgstr "Recargar la página"
+
+#. translators: %s: the start of the server's answer, as plain text.
+#: classes/emr-plugin.php:886
+msgid "Server answer: %s"
+msgstr "Respuesta del servidor: %s"
+
+#. translators: %s: HTTP status code.
+#: classes/emr-plugin.php:881
+msgid "The server answered with HTTP %s"
+msgstr "El servidor respondió con HTTP %s"
+
+#: classes/emr-plugin.php:848
+msgid "The server answered with a fatal error (500). Check the server error log."
+msgstr "El servidor respondió con un error fatal (500). Comprueba el registro de errores del servidor."
+
+#: classes/emr-plugin.php:761
+msgid "Installing…"
+msgstr "Instalando..."
+
+#: classes/Controller/Bulk/QueueController.php:318
+msgid "Unknown status %s"
+msgstr "Estado desconocido: %s"
+
+#: classes/Controller/Bulk/QueueController.php:295
+msgid "Prepared %s items"
+msgstr "Preparados %s elementos"
+
+#: classes/Controller/Bulk/QueueController.php:214
+msgid "Item is waiting (blocked)"
+msgstr "Elemento en espera (bloqueado)"
+
+#: classes/Controller/Bulk/BulkApi.php:314
+msgid "Unrecognized API response. Please contact support."
+msgstr "Mensaje de API no reconocido. Contacta con soporte."
+
+#: classes/Controller/Bulk/BulkApi.php:319
+msgid "Unrecognized API message. Please contact support."
+msgstr "Mensaje de API no reconocido. Contacta con soporte."
+
+#: classes/Controller/Bulk/BulkApi.php:309
+msgid "The API client was not given a known action"
+msgstr "El cliente API no recibió una acción conocida"
+
+#: classes/Controller/Bulk/BulkApi.php:246
+msgid "Host error, please check configuration or contact support (%s)"
+msgstr "Error de host, comprueba la configuración o contacta con soporte (%s)"
+
+#: classes/Controller/Bulk/BulkApi.php:242
+msgid "Server error, please contact support (%s)"
+msgstr "Error del servidor, contacta con soporte (%s)"
+
+#: classes/Controller/Bulk/ActionController.php:181 classes/uihelper.php:959
+#: views/prepare-upscale.php:129
+msgid "This image is too large to be upscaled."
+msgstr "Esta imagen es demasiado grande para ser reescalada."
+
+#: classes/Controller/Bulk/ActionController.php:179
+msgid "Only JPG and PNG images can be processed."
+msgstr "Solo pueden ser procesadas imágenes JPG y PNG."
+
+#: classes/Controller/Bulk/ActionController.php:177
+msgid "The image file does not exist"
+msgstr "El archivo de imagen no existe"
+
+#. translators: %s: width in pixels.
+#: classes/emr-plugin.php:896
+msgid "Images narrower than %s px"
+msgstr "Imágenes más estrechas que %s px"
+
+#. translators: %1$s: hex color, %2$s: opacity in percent.
+#: classes/emr-plugin.php:894
+msgid "Solid background %1$s, %2$s%% opacity"
+msgstr "Fondo sólido %1$s, opacidad %2$s%%"
+
+#. translators: %1$s: seconds until the next attempt, %2$s: this attempt, %3$s:
+#. the maximum.
+#: classes/emr-plugin.php:888
+msgid "The bulk tries again in about %1$s seconds (attempt %2$s of %3$s). If it keeps failing it stops; reload the page to continue then."
+msgstr "El proceso por lotes vuelve a intentarlo en unos %1$s segundos (intento %2$s de %3$s). Si sigue fallando, se detiene; en ese caso, recarga la página para continuar."
+
+#: classes/emr-plugin.php:864
+msgid "Something on the site printed output into the bulk's answer, for example a PHP notice or another plugin. The PHP error log or wp-content/debug.log has the details."
+msgstr "Algo en el sitio ha escrito texto en la respuesta del proceso por lotes, por ejemplo un aviso de PHP u otro plugin. El registro de errores de PHP o wp-content/debug.log tiene los detalles."
+
+#: classes/emr-plugin.php:860
+msgid "The site's database server could not be reached for a moment, so WordPress answered with an error page instead of a bulk result. This is a server problem and usually temporary. If it keeps happening, check the MySQL error log or ask your host."
+msgstr "No se ha podido conectar con el servidor de la base de datos del sitio durante un momento, así que WordPress ha respondido con una página de error en lugar del resultado del proceso. Es un problema del servidor y suele ser temporal. Si sigue ocurriendo, revisa el registro de errores de MySQL o pregunta a tu proveedor de alojamiento."
+
+#: classes/emr-plugin.php:859
+msgid "The bulk lost its connection to the database"
+msgstr "El proceso por lotes ha perdido la conexión con la base de datos"
+
+#: classes/emr-plugin.php:854
+msgid "The bulk needs an API key on an Unlimited plan."
+msgstr "El proceso por lotes necesita una clave de API de un plan Unlimited."
+
+#: classes/emr-plugin.php:853
+msgid "You have no AI credits left this month. The bulk is paused."
+msgstr "No te quedan créditos de IA este mes. El proceso por lotes está en pausa."
+
+#: classes/emr-plugin.php:852
+msgid "The bulk is being processed in another window."
+msgstr "El proceso por lotes se está procesando en otra ventana."
+
+#: classes/emr-plugin.php:851
+msgid "This stops the bulk and takes you back to the start. Items already processed stay processed. Continue?"
+msgstr "Esto detiene el proceso por lotes y te lleva al inicio. Los elementos ya procesados siguen procesados. ¿Continuar?"
+
+#: classes/emr-plugin.php:850
+msgid "Reload the page to continue. If this keeps happening, contact support."
+msgstr "Recarga la página para continuar. Si esto sigue pasando, contacta con el soporte."
+
+#: classes/emr-plugin.php:849
+msgid "The bulk stopped after repeated errors"
+msgstr "El proceso por lotes se ha detenido tras errores repetidos"
+
+#: classes/emr-plugin.php:847
+msgid "The bulk ran into an error"
+msgstr "El proceso por lotes ha encontrado un error"
+
+#. translators: %1$s: width in pixels, %2$s: height in pixels of the result
+#. image.
+#: classes/emr-plugin.php:779
+msgid "%1$s x %2$s"
+msgstr "%1$s x %2$s"
+
+#: classes/emr-plugin.php:777
+msgid "Enable Media Replace:"
+msgstr "Enable Media Replace:"
+
+#: classes/emr-plugin.php:478
+msgid "Bulk Enhance"
+msgstr "Mejora por lotes"
+
+#: classes/Controller/MediaLibraryFilterController.php:120
+msgid "Filter by Bulk Enhance state"
+msgstr "Filtrar por estado de Mejora por lotes"
+
+#: classes/Controller/MediaLibraryFilterController.php:90
+msgid "Upscaled in bulk"
+msgstr "Ampliada por lotes"
+
+#: classes/Controller/MediaLibraryFilterController.php:89
+msgid "Background removed in bulk"
+msgstr "Fondo eliminado por lotes"
+
+#: classes/Controller/MediaLibraryFilterController.php:88
+msgid "Any Bulk Enhance state"
+msgstr "Cualquier estado de Mejora por lotes"
+
+#: classes/Controller/Bulk/QueueController.php:315
+msgid "Bulk preparation seems to be interrupted. Restart the queue or continue without an accurate count"
+msgstr "La preparación del proceso parece interrumpida. Reinicia la cola o continúa sin un recuento exacto"
+
+#: classes/Controller/Bulk/QueueController.php:310
+msgid "Fetched %d items"
+msgstr "Se han obtenido %d elementos"
+
+#: classes/Controller/Bulk/QueueController.php:307
+msgid "Queue empty and done"
+msgstr "Cola vacía y terminada"
+
+#: classes/Controller/Bulk/QueueController.php:304
+msgid "Queue returned no active items"
+msgstr "La cola no devuelve elementos activos"
+
+#: classes/Controller/Bulk/QueueController.php:301
+msgid "Preparing is done, the queue has %s items"
+msgstr "La preparación ha terminado, la cola tiene %s elementos"
+
+#: classes/Controller/Bulk/QueueController.php:298
+msgid "Prepared %s items, but went over the limit"
+msgstr "Se han preparado %s elementos, pero se ha superado el límite"
+
+#: classes/Controller/Bulk/QueueController.php:141
+msgid "The bulk needs an active Unlimited plan. Please check your API key at shortpixel.com."
+msgstr "El proceso por lotes necesita un plan Unlimited activo. Revisa tu clave de API en shortpixel.com."
+
+#: classes/Controller/Bulk/QueueController.php:134
+msgid "An API key is required for the bulk"
+msgstr "Se necesita una clave de API para el proceso por lotes"
+
+#: classes/Controller/Bulk/CronController.php:82
+msgid "Enable Media Replace bulk interval"
+msgstr "Intervalo del proceso por lotes de Enable Media Replace"
+
+#: classes/Controller/Bulk/BulkController.php:224
+msgid "Unknown bulk operation"
+msgstr "Operación por lotes desconocida"
+
+#: classes/Controller/Bulk/BulkApi.php:239
+msgid "Timeout fetching data from ShortPixel servers. If persistent, check the server connection / whitelist"
+msgstr "Tiempo de espera agotado al obtener datos de los servidores de ShortPixel. Si persiste, revisa la conexión con el servidor o la lista blanca"
+
+#: classes/Controller/Bulk/BulkApi.php:230
+msgid "Item #%d sent for processing"
+msgstr "Elemento #%d enviado para su procesamiento"
+
+#: classes/Controller/Bulk/BulkApi.php:152
+msgid "Item has neither a background nor an upscale parameter"
+msgstr "El elemento no tiene ni parámetro de fondo ni de ampliación"
+
+#: classes/Controller/Bulk/BulkApi.php:123
+msgid "No URL given for this item"
+msgstr "No se ha indicado ninguna URL para este elemento"
+
+#: classes/Controller/Bulk/BulkApi.php:117
+msgid "No API key"
+msgstr "Sin clave de API"
+
+#: classes/Controller/Bulk/BulkAjaxController.php:503
+msgid "The bulk is being processed in another window"
+msgstr "El proceso por lotes se está procesando en otra ventana"
+
+#: classes/Controller/Bulk/BulkAjaxController.php:468
+msgid "This user is not allowed to perform this action"
+msgstr "Este usuario no tiene permisos para realizar esta acción"
+
+#: classes/Controller/Bulk/BulkAjaxController.php:448
+msgid "Nonce is missing or wrong. Try to refresh the page"
+msgstr "Falta el nonce o es incorrecto. Intenta actualizar la página"
+
+#: classes/Controller/Bulk/BulkAjaxController.php:251
+msgid "This bulk cannot run on this site"
+msgstr "Este proceso por lotes no puede ejecutarse en este sitio"
+
+#: classes/Controller/Bulk/BulkAjaxController.php:206
+msgid "Unknown bulk settings action"
+msgstr "Acción de configuración del proceso por lotes desconocida"
+
+#: classes/Controller/Bulk/ActionController.php:366
+msgid "Retry limit reached. The image might be too large, the limit too low or there are network issues."
+msgstr "Se ha alcanzado el límite de reintentos. La imagen podría ser demasiado grande, el límite demasiado bajo o puede haber problemas de red."
+
+#: classes/Controller/Bulk/ActionController.php:244
+#: classes/Controller/Bulk/BulkAjaxController.php:182
+msgid "Unknown bulk action"
+msgstr "Acción por lotes desconocida"
+
+#: classes/Controller/Bulk/ActionController.php:173
+#: classes/Controller/Bulk/ActionController.php:468
+msgid "No bulk backup exists for this image"
+msgstr "No existe ninguna copia de seguridad del proceso por lotes para esta imagen"
+
+#: classes/Controller/Bulk/ActionController.php:144
+#: classes/Controller/Bulk/QueueController.php:206
+msgid "File error. The attachment could not be loaded with this ID"
+msgstr "Error de archivo. No se ha podido cargar el adjunto con este ID"
+
+#: classes/ApiKeyManager.php:193
+msgid "API key saved and verified. Bulk background removal and image upscale is unlocked."
+msgstr "Clave de API guardada y verificada. La eliminación de fondo y la ampliación de imágenes por lotes ya están desbloqueadas."
+
+#: classes/ApiKeyManager.php:182
+msgid "This API key is not on an Unlimited plan. Please <a href=\"%s\" target=\"_blank\" rel=\"noopener\">upgrade</a> to Unlimited or Unlimited AI to unlock background removal and image upscale with it."
+msgstr "Esta clave de API no es de un plan Unlimited. Por favor, <a href=\"%s\" target=\"_blank\" rel=\"noopener\">mejora a Unlimited o Unlimited AI</a> para desbloquear con ella la eliminación de fondo y la ampliación de imágenes."
+
+#: classes/api.php:475
+msgid "This file does not seem to be available anymore. Please try again."
+msgstr "Este archivo ya no parece estar disponible. Inténtalo de nuevo."
+
+#: classes/api.php:406
+msgid "The image could not be upscaled in a reasonable amount of time. The file might be too big, or the API could be busy. Please try again later!"
+msgstr "La imagen no se ha podido ampliar en un tiempo razonable. El archivo podría ser demasiado grande o la API podría estar ocupada. ¡Inténtalo de nuevo más tarde!"
+
+#: classes/api.php:395
+msgid "The Free plan limit is reached. Add an API key from a ShortPixel Unlimited plan (shortpixel.com/pricing) to continue removing backgrounds."
+msgstr "Se ha alcanzado el límite del plan gratuito. Añade una clave de API de un plan Unlimited de ShortPixel (shortpixel.com/pricing) para seguir eliminando fondos."
+
+#: classes/api.php:394
+msgid "The Free plan limit is reached. Add an API key from a ShortPixel Unlimited plan (shortpixel.com/pricing) to continue upscaling images."
+msgstr "Se ha alcanzado el límite del plan gratuito. Añade una clave de API de un plan Unlimited de ShortPixel (shortpixel.com/pricing) para seguir ampliando imágenes."
+
+#: classes/api.php:391
+msgid "You have no AI credits left this month. Upgrade to Unlimited AI at shortpixel.com/pricing for no limit, or wait until your credits renew."
+msgstr "No te quedan créditos de IA este mes. Mejora a Unlimited AI en shortpixel.com/pricing para no tener límite, o espera a que tus créditos se renueven."
+
+#: build/shortpixel/replacer2/src/Classes/Setup.php:189
+msgid "Replacer: the %s side has no main file URL."
+msgstr "Replacer: el lado %s no tiene URL de archivo principal."
+
+#: build/shortpixel/replacer2/src/Classes/Data.php:133
+msgid "Replacer: the %s metadata is not valid attachment metadata."
+msgstr "Replacer: los metadatos de %s no son metadatos de adjunto válidos."
+
+#. translators: %s: "2x" in bold.
+#: build/shortpixel/promo-banner/src/PromoBanner.php:333
+msgid "%s One-Time Credits"
+msgstr "%s créditos puntuales"
+
+#: classes/emr-plugin.php:790
+msgid "Verifying…"
+msgstr "Comprobando…"
+
+#: classes/emr-plugin.php:791
+msgid "Request failed. Please try again."
+msgstr "La solicitud ha fallado. Inténtalo de nuevo."
+
+#: views/shortpixel-account.php:99
+msgid "Save"
+msgstr "Guardar"
+
+#: views/shortpixel-account.php:90
+msgid "Change key"
+msgstr "Cambiar clave"
+
+#: views/shortpixel-account.php:61
+msgid "ShortPixel account"
+msgstr "Cuenta de ShortPixel"
+
+#: views/prepare-remove-background.php:87 views/prepare-upscale.php:72
+msgid "Dismiss this notice."
+msgstr "Cierra este aviso."
+
+#: classes/ApiKeyManager.php:168
+msgid "The API key must be exactly 20 characters."
+msgstr "La clave API debe tener exactamente 20 caracteres."
+
+#: classes/ApiKeyManager.php:136
+msgid "Not set"
+msgstr "No está configurado"
+
+#: classes/ajax.php:98 classes/ajax.php:127
+msgid "Invalid security token. Please reload the page and try again."
+msgstr "Token de seguridad no válido. Vuelve a cargar la página e inténtalo de nuevo."
+
+#: classes/ajax.php:93 classes/ajax.php:122
+msgid "You do not have permission to perform this action."
+msgstr "No tienes permiso para realizar esta acción."
+
+#: views/shortpixel-account.php:96
+msgid "New API key"
+msgstr "Nueva clave de API"
+
+#: views/shortpixel-account.php:106
+msgid "API key"
+msgstr "Clave de API"
+
+#: views/shortpixel-account.php:91
+msgid "Remove key"
+msgstr "Quitar la clave"
+
+#: classes/ApiKeyManager.php:357
+msgid "The API key is not correct. Please try again."
+msgstr "La clave de API no es correcta. Inténtalo de nuevo."
+
+#: classes/ApiKeyManager.php:322
+msgid "The API key could not be validated. Please check your internet connection and try again."
+msgstr "No se ha podido validar la clave de API. Comprueba tu conexión a Internet e inténtalo de nuevo."
+
+#: classes/ApiKeyManager.php:161
+msgid "Please enter an API key."
+msgstr "Introduce una clave de API, por favor."
+
+#: classes/api.php:288
+msgid "Your Unlimited plan is no longer active. Please renew at shortpixel.com/pricing or remove your API key to use the Free plan."
+msgstr "Tu plan «Unlimited» ya no está activo. Renuévalo en shortpixel.com/pricing o elimina tu clave de API para usar el plan gratuito."
+
+#: classes/ajax.php:131
+msgid "API key removed."
+msgstr "Se ha eliminado la clave de API."
+
+#: views/upsell.php:128
+msgid "FastPixel activated!"
+msgstr "¡FastPixel activado!"
+
+#: views/upsell.php:114
+msgid "Made Easy"
+msgstr "Más fácil que nunca"
+
+#: views/upsell.php:113
+msgid "Faster WordPress"
+msgstr "WordPress más rápido"
+
+#: views/upsell.php:79
+msgid "Unlimited Background removal"
+msgstr "Eliminación ilimitada de fondos"
+
+#: views/upsell.php:77
+msgid "Unlimited AI Captioning"
+msgstr "Subtítulos con IA ilimitados"
+
+#: views/upsell.php:75
+msgid "Unlimited Image Optimizations"
+msgstr "Optimizaciones ilimitadas de imágenes"
+
+#: views/upsell.php:109
+msgid "FastPixel Website Accelerator"
+msgstr "FastPixel Website Accelerator"
+
+#: classes/ViewController.php:205
+msgid "This error is shown because you are moving the image to another folder that already has this file."
+msgstr "Este error se muestra debido a que estás tratando de mover la imagen a otra carpeta, que ya tiene este archivo"
+
+#: classes/ViewController.php:223
+msgid "Path: %s is not within basedir reported as: %s"
+msgstr "Ruta: %s no está dentro del basedir reportado como: %s"
+
+#: views/success.php:59
+msgid "( %s ) or %s click here to continue %s"
+msgstr "( %s ) o %s haz clic aquí para continuar %s"
+
+#: views/success.php:58
+msgid "You will be redirected to the image screen in a few seconds."
+msgstr "Serás redirigido a la pantalla de imagen en unos segundos."
+
+#: views/success.php:55
+msgid "Try the %sShortPixel Image Optimizer%s plugin!"
+msgstr "¡Prueba el plugin %sShortPixel Image Optimizer%s!"
+
+#: views/screen.php:230
+msgid "Options"
+msgstr "Opciones"
+
+#: views/screen.php:106
+msgid "Drop file"
+msgstr "Eliminar archivo"
+
+#: views/error.php:46
+msgid "You can return to %s previous page %s"
+msgstr "Puedes volver a la %s página anterior %s"
+
+#: classes/ViewController.php:245
+msgid "An unknown error has occurred."
+msgstr "Se ha producido un error desconocido"
+
+#: classes/ViewController.php:232
+msgid "This can happen when the window is open for a long time and/or there has been a timeout. You can go back to the previous screen and try again. If this happens every time you replace a file, contact us."
+msgstr "Esto puede suceder cuando la ventana está abierta durante mucho tiempo y/o ha habido un tiempo de espera.  Puedes volver a la pantalla anterior e intentarlo de nuevo. Si esto sucede cada vez que se reemplace, ponte en contacto con nosotros"
+
+#: classes/ViewController.php:214
+msgid "Error updating WordPress post in the database"
+msgstr "Error al actualizar la entrada de WordPress en la base de datos"
+
+#: classes/ViewController.php:211
+msgid "Copying replacement file to destination failed"
+msgstr "Error al copiar el archivo de reemplazo al destino"
+
+#: classes/ViewController.php:204
+msgid "The target file already exists in this directory. Please try another name / directory"
+msgstr "El archivo de destino ya existe en este directorio. Por favor, prueba con otro nombre / directorio"
+
+#: classes/ViewController.php:198
+msgid "The file upload was rejected for security reasons. WordPress might not allow uploading this extension or file type."
+msgstr "La subida del archivo ha sido rechazada por razones de seguridad. Es posible que WordPress no permita subir esta extensión o tipo de archivo"
+
+#: classes/ViewController.php:201
+msgid "The upload from your browser seems to have failed."
+msgstr "La subida desde tu navegador parece haber fallado"
+
+#: classes/ViewController.php:195
+msgid "Updating the WordPress attachment failed"
+msgstr "Error al actualizar el archivo adjunto de WordPress"
+
+#: classes/ViewController.php:192
+msgid "The custom time format submitted is invalid"
+msgstr "El formato de hora personalizado enviado no es válido"
+
+#: classes/ViewController.php:189
+msgid "The form submitted is missing various fields"
+msgstr "Al formulario enviado le faltan varios campos"
+
+#: classes/ViewController.php:186
+msgid "You don't have permission to edit this image"
+msgstr "No tienes permiso para editar esta imagen"
+
+#: classes/uihelper.php:744
+msgid "Current"
+msgstr "Actual"
+
+#: classes/uihelper.php:736 classes/uihelper.php:999
+#: views/bulk/part-selection.php:39 views/prepare-remove-background.php:141
+msgid "New"
+msgstr "Nuevo"
+
+#: classes/external/wp-offload.php:137 classes/external/wp-offload.php:147
+msgid "Your S3-Offload plugin version doesn't seem to be compatible. Please upgrade the S3-Offload plugin"
+msgstr "Tu versión del plugin S3-Offload no parece ser compatible. Por favor, actualiza el plugin S3-Offload"
+
+#: classes/api.php:223
+msgid "No permission for user"
+msgstr "No hay permiso para el usuario"
+
+#: views/success.php:53
+msgid "Did you know that you can also optimize the images on your website to make them load faster?"
+msgstr "¿Sabías que también puedes optimizar las imágenes de tu web para que se carguen más rápido?"
+
+#: views/success.php:48
+msgid "Your image has been replaced!"
+msgstr "¡Tu imagen ha sido remplazada!"
+
+#: classes/ViewController.php:183
+msgid "You don't have permission to upload images. Please refer to your administrator"
+msgstr "No tienes permiso para subir imágenes. Por favor, consulta a tu administrador"
+
+#: classes/ViewController.php:208
+msgid "Something went wrong while writing the file or directory"
+msgstr "Algo ha ido mal al escribir el archivo o directorio"
+
+#: classes/ViewController.php:237
+msgid "The replacement image could not be downloaded or does not exist."
+msgstr "La imagen para reemplazar no se ha podido descargar o no existe"
+
+#: views/error.php:38
+msgid "An error occurred"
+msgstr "Ha ocurrido un error"
+
+#: views/error.php:50
+msgid "If you need help, please see the plugin %sdocumentation%s. It contains clear solutions to most of the problems you may encounter when using our plugin."
+msgstr "Si necesitas ayuda, consulta la %sdocumentación%s del plugin. Contiene soluciones claras para la mayoría de los problemas que puedes encontrar al usar nuestro plugin."
+
+#: views/screen.php:131
+msgid "You are about to replace %s in your media library. This will be %spermanent%s. %s You can click on the new image panel and select a file from your computer. You can also drag and drop a file into this window."
+msgstr "\t\t\tEstás a punto de reemplazar %s en tu biblioteca de medios. Esto será %spermanente%s . %s Puedes hacer clic en el nuevo panel de imagen y seleccionar un archivo de tu ordenador. También puedes arrastrar y soltar un archivo en esta ventana"
+
+#: views/screen.php:289
+msgid "The file is offloaded and can't be moved to another directory."
+msgstr "El archivo se ha descargado y no se puede mover a otro directorio"
+
+#: classes/uihelper.php:739
+msgid "Click here to upload, or drop a file in this area"
+msgstr "Haz clic aquí para subir o suelta el archivo en el área"
+
+#: views/prepare-remove-background.php:186 views/prepare-upscale.php:145
+#: views/screen.php:300
+msgid "Replace"
+msgstr "Reemplazar"
+
+#: classes/uihelper.php:744 views/prepare-remove-background.php:185
+#: views/prepare-upscale.php:144
+msgid "Preview"
+msgstr "Previsualizar"
+
+#: views/bulk/part-selection.php:43 views/prepare-remove-background.php:157
+msgid "Background color"
+msgstr "Color de fondo:"
+
+#: views/prepare-remove-background.php:153
+msgid "If you select this option, the image will have a solid color background and you can choose the color code from the color picker below."
+msgstr "Si seleccionas esta opción, la imagen tendrá un fondo de color sólido, del cual puedes elegir el código de color desde el selector de colores que se encuentra a continuación."
+
+#: views/bulk/part-selection.php:41 views/prepare-remove-background.php:150
+msgid "Solid background"
+msgstr "Fondo sólido"
+
+#: views/prepare-remove-background.php:134
+msgid "Returns a transparent background if it is a PNG image, or a white one if it is a JPG image."
+msgstr "Devuelve un fondo transparente si es una imagen PNG, o blanco si es una imagen JPG."
+
+#: views/prepare-remove-background.php:127
+msgid "Background removal options"
+msgstr "Opciones de eliminación del fondo"
+
+#: views/prepare-remove-background.php:107
+msgid "Remove media background"
+msgstr "Eliminar fondo del medio"
+
+#: views/screen.php:284
+msgid "Place the newly uploaded file in this folder:"
+msgstr "Sitúa el archivo recién subido en esta carpeta: "
+
+#: views/screen.php:175
+msgid "Remove the background after replacing this image"
+msgstr "¡Elimina el fondo después de reemplazar esta imagen!"
+
+#: views/screen.php:139
+msgid "The replacement file does not have the same file type. This can lead to unexpected issues ( %s )"
+msgstr "El archivo de reemplazo no es del mismo tipo de archivo. Esto puede llevar a problemas inesperados ( %s )"
+
+#: classes/Controller/Bulk/BulkAjaxController.php:390
+msgid "The log file does not exist"
+msgstr "El archivo temporal no existe"
+
+#: views/bulk/part-process.php:24
+msgid "Removing backgrounds…"
+msgstr "Eliminando fondo…"
+
+#: classes/emr-plugin.php:473 classes/emr-plugin.php:1233
+#: classes/emr-plugin.php:1296 classes/uihelper.php:946
+#: classes/ViewController/BulkViewController.php:195
+msgid "Remove background"
+msgstr "Eliminar fondo"
+
+#: classes/api.php:486
+msgid "Download failed"
+msgstr "La descarga ha fallado"
+
+#: build/shortpixel/notices/src/NoticeModel.php:554
+msgid "Dismiss this notice"
+msgstr "Descartar este aviso"
+
+#: classes/api.php:216
+msgid "No attachment ID given"
+msgstr "No se ha enviado un ID del adjunto"
+
+#: classes/api.php:407
+msgid "The background could not be removed in a reasonable amount of time. The file might be too big, or the API could be busy. Please try again later!"
+msgstr "El fondo no se ha podido eliminar en una cantidad de tiempo razonable. Puede que el archivo sea demasiado grande o que la API esté ocupada. ¡Por favor, inténtalo de nuevo más tarde!"
+
+#: views/screen.php:122
+msgid "Select replacement media"
+msgstr "Selecciona el medio de reemplazo"
+
+#: views/screen.php:198
+msgid "Note: This option requires you to upload a file of the same type (%s) as the file you want to replace. The attachment name will remain the same (%s) regardless of what the file you upload is called. If a CDN is used, remember to clear the cache for this image!"
+msgstr "Nota: Esta opción requiere que subas un archivo del mismo tipo (%s) que el archivo que quieres reemplazar. El nombre del adjunto seguirá siendo el mismo (%s) independientemente de cómo se llame el archivo que subas. Si usas una CDN, ¡recuerda vaciar la caché de esta imagen!"
+
+#: views/prepare-remove-background.php:81
+msgid "Hello! %s This is a report of a background removal that did not go well %s URL: {url} %s Settings: {settings} %s Thank you! %s"
+msgstr "¡Hola! %s Este es un informe de una eliminación de fondo que no funcionó bien %s Url: {url} %s Ajustes : {settings} %s ¡Gracias! %s"
+
+#: classes/ViewController.php:217
+msgid "Specified directory is outside the upload directory. This is not allowed for security reasons"
+msgstr "El directorio especificado está fuera del directorio de subidas. Esto no se permite por motivos de seguridad"
+
+#: views/shortpixel-account.php:109
+msgid "Activate"
+msgstr "Activar"
+
+#: views/upsell.php:148
+msgid "In Minutes"
+msgstr "En minutos"
+
+#: views/upsell.php:90 views/upsell.php:125 views/upsell.php:159
+msgid "ACTIVATE"
+msgstr "ACTIVAR"
+
+#: views/upsell.php:86 views/upsell.php:121 views/upsell.php:155
+msgid "INSTALL NOW"
+msgstr "INSTALAR AHORA"
+
+#: views/upsell.php:73
+msgid "ShortPixel Image Optimizer"
+msgstr "ShortPixel Image Optimizer"
+
+#: views/screen.php:264
+msgid "Now"
+msgstr "Ahora"
+
+#: views/screen.php:201
+msgid "If you replace the file with a different filetype, this file might become unreadable and / or cause unexpected issues"
+msgstr "Si reemplazas el archivo con un tipo de archivo diferente este archivo puede volverse ilegible y/o provocar problemas inesperados"
+
+#: classes/ViewController/RemoveBackgroundViewController.php:122
+#: classes/ViewController/RemoveBackgroundViewController.php:196
+#: classes/ViewController/RemoveBackgroundViewController.php:205
+#: classes/ViewController/ReplaceViewController.php:84
+msgid "You do not have permission to upload files for this author."
+msgstr "No tienes permisos para subir archivos para este autor."
+
+#: views/upsell.php:93
+msgid "ShortPixel activated!"
+msgstr "¡ShortPixel activado!"
+
+#: views/upsell.php:143
+msgid "ShortPixel Adaptive Images"
+msgstr "ShortPixel Adaptive Images"
+
+#: views/upsell.php:162
+msgid "ShortPixel Adaptive Images activated!"
+msgstr "¡ShortPixel Adaptive Images activado!"
+
+#: views/screen.php:248
+msgid "Replace the date with the current date %s(%s)%s"
+msgstr "Reemplaza la fecha con la fecha actual %s(%s)%s"
+
+#: views/upsell.php:147
+msgid "Start Serving %s Optimized, %s Nextgen images %s From a global CDN"
+msgstr "Empieza a servir imágenes %s optimizadas, %s de próxima generación %s desde una CDN global"
+
+#: views/screen.php:221
+msgid "Note: If you enable this option, the name and type of the file you are uploading will replace the old file. All links pointing to the current file (%s) will be updated to point to the new file name. (If other websites link directly to the file, those links will no longer work. Be careful!)"
+msgstr "Nota: Si activas esta opción, el nombre y tipo del archivo que estás subiendo reemplazarán a los del archivo antiguo. Todos los enlaces que apunten al archivo actual (%s) se actualizarán para que apunten al nuevo nombre de archivo. (Si otras webs enlazan directamente al archivo, esos enlaces ya no funcionarán. ¡Ten cuidado!)"
+
+#: build/shortpixel/notices/src/NoticeModel.php:545
+msgid "Hide Details"
+msgstr "Ocultar detalles"
+
+#: build/shortpixel/notices/src/NoticeModel.php:545
+msgid "See Details"
+msgstr "Ver detalles"
+
+#: classes/emr-plugin.php:1357
+msgid "Replaced by"
+msgstr "Reemplazado por"
+
+#: classes/ViewController.php:227
+msgid "Specified new directory does not exist. Path must be a relative path from the upload directory and exist"
+msgstr "El nuevo directorio especificado no existe. La ruta debe existir y ser una ruta relativa desde el directorio de subida"
+
+#: classes/emr-plugin.php:1155 views/bulk/part-process.php:64
+#: views/screen.php:266
+msgid "Original"
+msgstr "Original"
+
+#: build/shortpixel/replacer2/src/Classes/Setup.php:303
+msgid "There was an issue with updating your image URLS: Search and replace have different amount of values. Aborting updating thumbnails"
+msgstr "Ha habido un problema con la actualización de las URL de tu imagen: Buscar y reemplazar tienen valores diferentes. Se aborta la actualización de las miniaturas"
+
+#: build/shortpixel/replacer2/src/Classes/Setup.php:218
+msgid "Fail Safe :: Source Location seems to be a directory."
+msgstr "A prueba de fallos :: La ubicación del origen parece ser un directorio."
+
+#: classes/emr-plugin.php:1072
+msgid "Replaced thumbnails preview"
+msgstr "Visualizar las miniaturas sustituidas"
+
+#: build/shortpixel/log/src/DebugItem.php:111
+msgid "[Data]"
+msgstr "[Datos]"
+
+#: views/screen.php:135
+msgid "Maximum file size: <strong>%s</strong>"
+msgstr "Tamaño máximo de archivo: <strong>%s</strong>"
+
+#: build/shortpixel/promo-banner/src/PromoBanner.php:348
+msgid "Dismiss"
+msgstr "Descartar"
+
+#: views/screen.php:254
+msgid "Custom date"
+msgstr "Fecha personalizada"
+
+#: views/screen.php:250
+msgid "Set a custom date"
+msgstr "Establecer una fecha personalizada"
+
+#: views/screen.php:249
+msgid "Keep the date %s(%s)%s"
+msgstr "Mantener la fecha %s(%s)%s"
+
+#: views/screen.php:246
+msgid "When replacing the media, do you want to:"
+msgstr "Al sustituir los medios, quieres:"
+
+#: views/screen.php:183
+msgid "Replacement options"
+msgstr "Opciones de sustitución"
+
+#: views/screen.php:125
+msgid "NOTE: You are about to replace the media file \"%s\". There is no undo. Think about it!"
+msgstr "NOTA: Estás a punto de sustituir el archivo multimedia \"%s\". No se puede deshacer. ¡Piénsalo!"
+
+#. translators: date and time format of the "Revised" line on the
+#. edit-attachment screen, see
+#. https://wordpress.org/documentation/article/customize-date-and-time-format
+#: classes/emr-plugin.php:1343
+msgid "M j, Y @ H:i"
+msgstr "j M \\d\\e Y @ H:i"
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: enable-media-replace.php
+msgid "https://shortpixel.com"
+msgstr "https://shortpixel.com"
+
+#. Author of the plugin
+#: enable-media-replace.php
+msgid "ShortPixel"
+msgstr "ShortPixel"
+
+#. Plugin Name of the plugin
+#: enable-media-replace.php views/error.php:35 views/success.php:42
+msgid "Enable Media Replace"
+msgstr "Enable Media Replace"
+
+#: views/bulk/part-summary.php:70 views/prepare-remove-background.php:187
+#: views/prepare-upscale.php:146 views/screen.php:301
+#: views/shortpixel-account.php:100
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: views/screen.php:194
+msgid "Just replace the file"
+msgstr "Sólo sustituir el archivo"
+
+#: views/screen.php:87
+msgid "You do not have permission to upload files."
+msgstr "No tienes permisos para subir archivos."
+
+#: classes/emr-plugin.php:1346
+msgid "Revised"
+msgstr "Revisado"
+
+#: classes/emr-plugin.php:472 classes/emr-plugin.php:1068
+#: classes/emr-plugin.php:1226 classes/emr-plugin.php:1291
+#: classes/uihelper.php:966
+msgid "Replace media"
+msgstr "Sustituir medios"
+
+#: build/shortpixel/replacer2/src/Classes/Setup.php:224
+msgid "Fail Safe :: Source Location returned empty string. Not replacing content"
+msgstr "A prueba de fallos :: La ubicación de origen ha devuelto una cadena vacía. No se reemplazará el contenido"
+
+#: classes/emr-plugin.php:1145
+msgid "Thumbnails were not generated"
+msgstr "Las miniaturas no se han generado"
+
+#. Description of the plugin
+#: enable-media-replace.php
+msgid "Enable replacing media files by uploading a new file in the \"Edit Media\" section of the WordPress Media Library."
+msgstr "Permite el reemplazo de archivos de medios subiendo un nuevo archivo en la sección «Editar medios» de la biblioteca de medios de WordPress."
+
+#: views/screen.php:143
+msgid "The replacement file type does not seem to be allowed by WordPress. This can lead to unexpected issues"
+msgstr "El tipo de archivo de reemplazo no parece estar permitido por WordPress. Esto podría llevar a problemas inesperados"
+
+#: views/screen.php:218
+msgid "Replace the file, use the new file name, and update all links"
+msgstr "Reemplaza el archivo, usa el nuevo nombre de archivo y actualiza todos los enlaces."
+
+#: views/screen.php:223
+msgid "Please note that if you upload a new image, only the embeds/links of the original size image will be replaced in your posts."
+msgstr "Por favor, ten en cuenta que si subes una nueva imagen, solo se reemplazarán los enlaces/incrustados de la imagen en su tamaño original en tus entradas."
+
+#: views/screen.php:136
+msgid "%s exceeds the maximum upload size for this site."
+msgstr "%s supera el tamaño máximo de subida permitido para este sitio."

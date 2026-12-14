@@ -1,0 +1,681 @@
+/* ==========================================================================
+   Block theme layer
+   Maps core block markup (header/footer parts, seeded Home sections, Query
+   Loop cards, Navigation) onto the component styles above, so the block
+   theme looks like the classic one. Block gap is off in theme.json; every
+   spacing below is deliberate.
+   ========================================================================== */
+
+/* Template parts ----------------------------------------------------- */
+.wp-site-blocks > .tp-header {
+  margin: 0;
+}
+
+.tp-header .tp-header__inner {
+  flex-wrap: nowrap;
+}
+
+.tp-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-inline-start: auto;
+}
+
+.tp-brand .wp-block-site-logo {
+  flex: none;
+  line-height: 0;
+}
+
+.tp-brand .wp-block-site-logo img {
+  width: auto;
+  max-width: 140px;
+  height: auto;
+  max-height: 50px;
+}
+
+.tp-brand .wp-block-site-title {
+  margin: 0;
+  font-family: var(--tp-font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.tp-brand .wp-block-site-title a,
+.tp-brand .wp-block-site-logo a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tp-brand__text {
+  gap: 0.2rem;
+}
+
+.tp-brand .wp-block-site-tagline {
+  margin: 0;
+}
+
+@media (max-width: 599px) {
+  .tp-brand .wp-block-site-logo img {
+    max-width: 120px;
+    max-height: 38px;
+  }
+
+  .tp-brand .wp-block-site-tagline {
+    display: none;
+  }
+}
+
+/* Primary Navigation: desktop menu, overlay on small screens. */
+.tp-nav--primary {
+  flex: 1;
+  justify-content: center;
+  font-family: var(--tp-font);
+}
+
+.tp-nav--primary .wp-block-navigation__container {
+  gap: 0.25rem 1.5rem;
+}
+
+.tp-nav--primary .wp-block-navigation-item__content {
+  padding-block: 0.5rem;
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tp-nav--primary .wp-block-navigation-item__content:hover,
+.tp-nav--primary .current-menu-item > .wp-block-navigation-item__content,
+.tp-nav--primary [aria-current] {
+  color: var(--tp-accent-ink);
+}
+
+.tp-header--overlay:not(.is-scrolled) .tp-nav--primary .wp-block-navigation-item__content:hover {
+  color: var(--tp-gold-light);
+}
+
+.tp-nav--primary .wp-block-navigation__submenu-container {
+  min-width: 14rem;
+  padding: 0.5rem;
+  border: 1px solid var(--tp-line) !important;
+  border-radius: var(--tp-radius);
+  background: var(--tp-surface) !important;
+  color: var(--tp-ink) !important;
+  box-shadow: var(--tp-shadow);
+}
+
+.tp-nav--primary .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--tp-radius-sm);
+}
+
+.tp-nav--primary .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover {
+  background: var(--tp-sand-soft);
+  color: var(--tp-night);
+}
+
+.tp-nav--primary .wp-block-navigation__responsive-container.is-menu-open {
+  padding: calc(var(--tp-admin-bar) + 1.25rem) var(--tp-gutter) 2rem;
+  background: var(--tp-paper) !important;
+  color: var(--tp-ink) !important;
+  font-size: var(--tp-fs-lg);
+}
+
+.tp-nav--primary .wp-block-navigation__responsive-container-open,
+.tp-nav--primary .wp-block-navigation__responsive-container-close {
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  color: inherit;
+}
+
+@media (max-width: 599px) {
+  .tp-nav--primary {
+    flex: 0 0 auto;
+    order: 3;
+  }
+
+  .tp-header__book-wrap {
+    display: none;
+  }
+}
+
+/* Footer Navigation and language. */
+.tp-footer .wp-block-navigation {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.tp-footer .tp-nav .wp-block-navigation__container {
+  gap: 0.25rem;
+}
+
+.tp-footer .tp-nav .wp-block-navigation-item__content {
+  display: inline-block;
+  padding-block: 0.3rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tp-footer .tp-nav .wp-block-navigation-item__content:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.tp-footer .tp-nav--footer_legal .wp-block-navigation__container {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.tp-footer__title {
+  margin: 0 0 0.75rem;
+}
+
+.tp-footer__lang {
+  margin-top: 1.75rem;
+}
+
+.tp-footer__about {
+  margin-top: 1rem;
+}
+
+.tp-footer__brand > * + * {
+  margin-top: 1.25rem;
+}
+
+.tp-footer__social.wp-block-social-links {
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.tp-footer__social .wp-social-link {
+  background: rgb(255 255 255 / 0.08) !important;
+  color: #fff !important;
+}
+
+.tp-footer__social .wp-social-link:hover {
+  background: var(--tp-accent) !important;
+  transform: none;
+}
+
+.tp-footer__copy {
+  margin: 0;
+}
+
+/* Buttons ------------------------------------------------------------ */
+.wp-block-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.wp-block-button__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.875rem 1.25rem;
+  border: 1.5px solid var(--tp-accent);
+  border-radius: 8px;
+  background: var(--tp-accent);
+  color: var(--tp-on-accent);
+  font-family: var(--tp-font);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color var(--tp-transition), color var(--tp-transition), border-color var(--tp-transition), transform var(--tp-transition), box-shadow var(--tp-transition);
+}
+
+.wp-block-button__link:hover {
+  background: var(--tp-accent-hover);
+  border-color: var(--tp-accent-hover);
+  color: var(--tp-on-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--tp-shadow);
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link {
+  border: 1.5px solid var(--tp-ink);
+  background: transparent;
+  color: var(--tp-ink);
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link:hover {
+  background: var(--tp-ink);
+  color: #fff;
+}
+
+.wp-block-button.is-style-tp-dark > .wp-block-button__link {
+  border-color: var(--tp-night);
+  background: var(--tp-night);
+  color: #fff;
+}
+
+.wp-block-button.is-style-tp-dark > .wp-block-button__link:hover {
+  background: var(--tp-night-soft);
+}
+
+.wp-block-button.is-style-tp-light > .wp-block-button__link {
+  border: 1.5px solid rgb(255 255 255 / 0.6);
+  background: transparent;
+  color: #fff;
+}
+
+.wp-block-button.is-style-tp-light > .wp-block-button__link:hover {
+  border-color: #fff;
+  background: rgb(255 255 255 / 0.12);
+  box-shadow: none;
+}
+
+.wp-block-button.is-style-tp-text > .wp-block-button__link {
+  min-height: 2.75rem;
+  padding-inline: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--tp-night);
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--tp-gold);
+  text-decoration-thickness: 2px;
+  text-transform: none;
+  text-underline-offset: 0.35em;
+}
+
+.wp-block-button.is-style-tp-text > .wp-block-button__link:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.tp-hero__actions .wp-block-button__link,
+.tp-final__actions .wp-block-button__link {
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+}
+
+.tp-header__book .wp-block-button__link {
+  min-height: 2.375rem;
+  padding: 0.5rem 1.125rem;
+  font-size: 0.75rem;
+}
+
+.tp-cta-card__actions {
+  flex-direction: column;
+  margin-top: 1.25rem;
+}
+
+.tp-cta-card__actions .wp-block-button,
+.tp-cta-card__actions .wp-block-button__link {
+  width: 100%;
+}
+
+/* Section structure -------------------------------------------------- */
+.tp-section-head__text > * + * {
+  margin-top: 0.75rem;
+}
+
+.tp-section-head__aside .wp-block-buttons {
+  margin: 0;
+}
+
+.tp-section-head__title {
+  margin: 0;
+}
+
+.tp-tour-explorer > * + *,
+.tp-note + .tp-tour-explorer {
+  margin-top: 1.5rem;
+}
+
+.tp-note > p + p {
+  margin-top: 0.75rem;
+}
+
+/* Hero */
+.tp-hero.alignfull {
+  margin-inline: 0;
+  max-width: none;
+}
+
+.tp-hero__title em {
+  display: block;
+  color: var(--tp-gold);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.tp-hero__actions {
+  margin-top: 2rem;
+}
+
+.tp-hero__alt {
+  margin-top: 1rem;
+}
+
+/* Trust strip (divs instead of list items) */
+.tp-trust__item .tp-trust__icon {
+  flex: none;
+}
+
+.tp-trust__text {
+  margin: 0;
+}
+
+.tp-trust__text strong {
+  display: block;
+}
+
+/* Why (icon or metric, heading, text) */
+.tp-why__item > * + * {
+  margin-top: 0.75rem;
+}
+
+.tp-why__item .tp-why__icon,
+.tp-why__item .tp-why__metric {
+  margin-bottom: 1.25rem;
+}
+
+.tp-why__item .tp-why__icon {
+  display: grid;
+}
+
+/* Story metrics (groups instead of dt/dd) */
+.tp-story__body > * + * {
+  margin-top: 1.25rem;
+}
+
+.tp-story__media.wp-block-image {
+  margin: 0;
+}
+
+.tp-story__media.wp-block-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tp-story__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--tp-gold);
+}
+
+.tp-story__stat > * {
+  margin: 0;
+}
+
+.tp-story__stat-value,
+.tp-story__stat .tp-tour-count {
+  order: -1;
+  color: var(--tp-accent);
+  font-family: var(--tp-font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tp-story__stat-label {
+  color: var(--tp-muted);
+  font-size: 0.8125rem;
+}
+
+/* Comparison table */
+.wp-block-table.is-style-tp-compare {
+  overflow-x: auto;
+  margin: 0;
+  border-radius: var(--tp-radius);
+  background: var(--tp-surface);
+  box-shadow: var(--tp-shadow-sm);
+}
+
+.wp-block-table.is-style-tp-compare table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: var(--tp-fs-sm);
+}
+
+.wp-block-table.is-style-tp-compare :is(th, td) {
+  padding: 0.9rem 1.1rem;
+  border: 0;
+  border-bottom: 1px solid var(--tp-line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.wp-block-table.is-style-tp-compare thead {
+  border: 0;
+}
+
+.wp-block-table.is-style-tp-compare thead th {
+  background: var(--tp-night);
+  color: #fff;
+  font-weight: 600;
+}
+
+.wp-block-table.is-style-tp-compare tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.wp-block-table.is-style-tp-compare figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Gallery */
+.tp-home-gallery.wp-block-gallery {
+  gap: 0.75rem;
+}
+
+.tp-home-gallery.wp-block-gallery img {
+  border-radius: var(--tp-radius);
+}
+
+/* FAQ split */
+.tp-split__aside > * + * {
+  margin-top: 1.25rem;
+}
+
+.tp-split__media.wp-block-image {
+  margin-block: 1.5rem 0;
+}
+
+/* Final CTA */
+.tp-final__inner > * + * {
+  margin-top: 1rem;
+}
+
+.tp-final__actions {
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* Post cards from Query Loop ---------------------------------------- */
+.wp-block-post-template.tp-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tp-post-card {
+  position: relative;
+}
+
+.tp-post-card__media.wp-block-post-featured-image {
+  margin: 0;
+}
+
+.tp-post-card__media.wp-block-post-featured-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tp-post-card__meta {
+  gap: 0.5rem 0.75rem;
+}
+
+.tp-post-card__meta > * {
+  margin: 0;
+}
+
+.tp-post-card__cat a {
+  position: relative;
+  z-index: 2;
+}
+
+.tp-post-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tp-post-card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.tp-post-card__title a:focus-visible {
+  outline: none;
+}
+
+.tp-post-card:has(.tp-post-card__title a:focus-visible) {
+  outline: 2px solid var(--tp-focus);
+  outline-offset: 3px;
+}
+
+.tp-post-card__body > * + * {
+  margin-top: 0.5rem;
+}
+
+.tp-post-card__excerpt .wp-block-post-excerpt__excerpt {
+  margin: 0;
+}
+
+.tp-post-query .wp-block-query-no-results,
+.tp-pagination {
+  margin-top: 2.5rem;
+}
+
+.tp-pagination .page-numbers {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.tp-pagination .page-numbers.current {
+  background: var(--tp-night);
+  color: #fff;
+}
+
+/* Page furniture ------------------------------------------------------ */
+.tp-page-header .tp-container > * + * {
+  margin-top: 0.75rem;
+}
+
+.tp-page-header__title.wp-block-post-title,
+.tp-page-header__title.wp-block-query-title {
+  margin: 0;
+}
+
+.tp-article__layout.wp-block-columns {
+  gap: clamp(2rem, 4vw, 4rem);
+  margin-block: 0;
+}
+
+.tp-article__layout .wp-block-column {
+  min-width: 0;
+}
+
+.tp-tags.wp-block-post-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.tp-tags.wp-block-post-terms .wp-block-post-terms__separator {
+  display: none;
+}
+
+.tp-cta-card > * + * {
+  margin-top: 0.75rem;
+}
+
+.tp-empty > * + * {
+  margin-top: 0.5rem;
+}
+
+.tp-empty .wp-block-buttons {
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.tp-notfound .tp-container > * + * {
+  margin-top: 1rem;
+}
+
+.tp-notfound__actions {
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.tp-search .wp-block-search__inside-wrapper {
+  max-width: 32rem;
+}
+
+.tp-notfound .tp-search .wp-block-search__inside-wrapper {
+  margin-inline: auto;
+}
+
+.tp-icon-block {
+  display: inline-grid;
+  place-items: center;
+}
+
+/* Editor only ----------------------------------------------------------- */
+.editor-styles-wrapper .tpm-hero-editor {
+  position: relative;
+  min-height: 28rem;
+}
+
+.editor-styles-wrapper .tpm-hero-editor__picker {
+  position: absolute;
+  inset: auto 1rem 1rem auto;
+  z-index: 3;
+}
+
+.editor-styles-wrapper .tpm-section-editor {
+  outline: 1px dashed var(--tp-line-strong);
+  outline-offset: -1px;
+}
+
+/* Story metric groups sit inside .tp-story__stats, whose classic div rule
+   reverses the column; the block markup already lists value first. */
+.tp-story__stats .tp-story__stat {
+  flex-direction: column;
+}
+
+/* Full-width homepage sections stay full width in the page editor. */
+.editor-styles-wrapper .is-root-container > :is(.tp-section, .tp-trust, .tp-story, .tp-final, .tp-hero, .wp-block-tpm-hero, .wp-block-tpm-section, .tp-notfound) {
+  max-width: none !important;
+  margin-inline: 0 !important;
+}

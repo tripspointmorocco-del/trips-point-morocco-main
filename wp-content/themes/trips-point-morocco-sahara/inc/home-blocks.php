@@ -1,0 +1,136 @@
+<?php
+/**
+ * Restore the TPM blocks used by existing homepage patterns.
+ *
+ * @package TripsPoint
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+function tpm9_register_home_blocks() {
+    $script = 'tpm9-home-blocks-editor';
+    wp_register_script( $script, get_theme_file_uri( 'assets/js/home-blocks-editor.js' ), array(
+        'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-i18n', 'wp-server-side-render',
+    ), tpm9_asset_version( 'assets/js/home-blocks-editor.js' ), true );
+
+    $definitions = array(
+        'hero' => array( __( 'Homepage hero', 'mde' ), array(
+            'ids'         => array( 'type' => 'array', 'items' => array( 'type' => 'integer' ), 'default' => array() ),
+            'autoplay'    => array( 'type' => 'boolean', 'default' => true ),
+            'interval'    => array( 'type' => 'integer', 'default' => 6500 ),
+            'scrollLabel' => array( 'type' => 'string', 'default' => 'Scroll' ),
+            'finder'      => array( 'type' => 'boolean', 'default' => false ),
+            'align'       => array( 'type' => 'string' ),
+        ) ),
+        'icon' => array( __( 'Trips Point icon', 'mde' ), array(
+            'name'      => array( 'type' => 'string', 'default' => 'sun' ),
+            'size'      => array( 'type' => 'integer', 'default' => 20 ),
+            'className' => array( 'type' => 'string' ),
+        ) ),
+        'rating-summary' => array( __( 'Rating summary', 'mde' ), array(
+            'format'        => array( 'type' => 'string', 'enum' => array( 'badge', 'trust' ), 'default' => 'badge' ),
+            'fallbackTitle' => array( 'type' => 'string', 'default' => '' ),
+            'fallbackText'  => array( 'type' => 'string', 'default' => '' ),
+        ) ),
+        'tour-explorer' => array( __( 'Tour explorer', 'mde' ), array(
+            'perTab' => array( 'type' => 'integer', 'default' => 3 ),
+        ) ),
+        'tour-count' => array( __( 'Tour count', 'mde' ), array(
+            'className' => array( 'type' => 'string' ),
+        ) ),
+        'section' => array( __( 'Conditional section', 'mde' ), array(
+            'requires' => array( 'type' => 'string', 'enum' => array( 'reviews', 'faq', 'posts' ), 'default' => 'posts' ),
+        ) ),
+        'tour-reviews' => array( __( 'Tour reviews', 'mde' ), array(
+            'count' => array( 'type' => 'integer', 'default' => 3 ),
+        ) ),
+        'faq' => array( __( 'Tour FAQs', 'mde' ), array(
+            'count' => array( 'type' => 'integer', 'default' => 7 ),
+        ) ),
+    );
+
+    $editor = array();
+    foreach ( $definitions as $slug => list( $title, $attributes ) ) {
+        $name = 'tpm/' . $slug;
+        if ( WP_Block_Type_Registry::get_instance()->is_registered( $name ) ) {
+            continue;
+        }
+        $settings = array(
+            'api_version' => 3,
+            'title'       => $title,
+            'category'    => 'theme',
+            'attributes'  => $attributes,
+            'supports'    => array( 'html' => false ),
+        );
+        if ( 'hero' === $slug ) {
+            $settings['supports']['align'] = array( 'wide', 'full' );
+        }
+        register_block_type( $name, $settings + array(
+            'editor_script'   => $script,
+            'render_callback' => static function ( $attrs, $content ) use ( $slug ) {
+                return tpm9_render_home_block( $slug, $attrs, $content );
+            },
+        ) );
+        $editor[ $name ] = $settings;
+    }
+
+    wp_add_inline_script( $script, 'window.TPM9HomeBlocks = ' . wp_json_encode( array(
+        'blocks' => $editor,
+        'icons'  => array_keys( tpm9_icon_paths() ),
+    ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
+
+    register_block_style( 'core/button', array( 'name' => 'tp-light', 'label' => __( 'Light outline', 'mde' ) ) );
+    register_block_style( 'core/button', array( 'name' => 'tp-text', 'label' => __( 'Text link', 'mde' ) ) );
+}
+add_action( 'init', 'tpm9_register_home_blocks', 50 );
+
+function tpm9_render_home_block( $slug, $attrs, $content ) {
+    switch ( $slug ) {
+        case 'icon':
+            return tpm9_icon( $attrs['name'], min( 128, max( 1, $attrs['size'] ) ), $attrs['className'] ?? '' );
+        case 'tour-count':
+            $count = post_type_exists( 'mde_tour' ) ? (int) wp_count_posts( 'mde_tour' )->publish : 0;
+            return sprintf( '<span class="%s">%s</span>', esc_attr( $attrs['className'] ?? '' ), esc_html( number_format_i18n( $count ) ) );
+        case 'rating-summary':
+            $rating = tpm9_site_rating();
+            if ( 'trust' !== $attrs['format'] ) {
+                return tpm9_rating_html( (float) $rating['average'], (int) $rating['count'] );
+            }
+            $title = $attrs['fallbackTitle'];
+            $text  = $attrs['fallbackText'];
+            if ( $rating['count'] ) {
+                $title = sprintf( /* translators: %s: average rating. */ __( '%s out of 5', 'mde' ), number_format_i18n( $rating['average'], 1 ) );
+                $text  = sprintf( /* translators: %s: number of reviews. */ _n( 'From %s traveller review', 'From %s traveller reviews', $rating['count'], 'mde' ), number_format_i18n( $rating['count'] ) );
+            }
+            return '<span><strong>' . esc_html( $title ) . '</strong>' . esc_html( $text ) . '</span>';
+        case 'section':
+            if ( 'reviews' === $attrs['requires'] ) {
+                $count = tpm9_site_rating()['count'];
+            } else {
+                $type  = 'faq' === $attrs['requires'] ? 'mde_faq' : 'post';
+                $count = post_type_exists( $type ) ? wp_count_posts( $type )->publish : 0;
+            }
+            return $count ? $content : '';
+        case 'hero':
+            $part = 'hero';
+            $args = array( 'block' => $attrs + array( 'content' => $content ) );
+            break;
+        case 'tour-explorer':
+            $part = 'tours';
+            $args = array( 'inner_only' => true, 'count' => $attrs['perTab'] );
+            break;
+        case 'tour-reviews':
+        case 'faq':
+            $part = 'faq' === $slug ? 'faq' : 'reviews';
+            $args = array( 'inner_only' => true, 'count' => $attrs['count'] );
+            break;
+        default:
+            return '';
+    }
+
+    ob_start();
+    get_template_part( 'template-parts/home/' . $part, null, $args );
+    return (string) ob_get_clean();
+}

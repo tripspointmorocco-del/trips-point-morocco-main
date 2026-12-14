@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Block editor: match front-end typography so content previews truthfully.
+   WordPress scopes these rules to .editor-styles-wrapper automatically.
+   ========================================================================== */
+
+body {
+  color: var(--tp-ink);
+  font-family: var(--tp-font);
+  font-size: var(--tp-fs-base);
+  line-height: 1.7;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--tp-heading);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--tp-font-display);
+}
+
+h1,
+h2 {
+  font-weight: 500;
+}
+
+h1 {
+  font-size: var(--tp-fs-3xl);
+}
+
+h2 {
+  font-size: var(--tp-fs-xl);
+}
+
+h3 {
+  font-size: var(--tp-fs-lg);
+}
+
+a {
+  color: var(--tp-night);
+  text-decoration-color: var(--tp-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+blockquote {
+  padding-left: 1.25em;
+  border-left: 3px solid var(--tp-accent);
+  color: var(--tp-night);
+  font-size: var(--tp-fs-lg);
+}
+
+li::marker {
+  color: var(--tp-accent-ink);
+}
+
+.wp-block-button__link {
+  border-radius: var(--tp-radius-sm);
+  background: var(--tp-accent);
+  color: var(--tp-on-accent);
+  font-weight: 650;
+}

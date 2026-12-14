@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Motion: page transitions, hero entrance, card reveal
+   Everything here is skipped under prefers-reduced-motion.
+   ========================================================================== */
+
+@keyframes tp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes tp-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes tp-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+@keyframes tp-settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cross-document view transitions between pages (Chromium, Safari 18.2+). */
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+  }
+
+  ::view-transition-group(tp-tour-grid) {
+    animation-duration: 320ms;
+    animation-timing-function: var(--tp-ease);
+  }
+
+  /* Hero: one orchestrated entrance on load. */
+  .tp-hero__slide.is-active:first-child .tp-hero__img {
+    animation: tp-settle 2.4s var(--tp-ease) both;
+  }
+
+  .tp-hero__content > * {
+    animation: tp-rise 0.9s var(--tp-ease) both;
+  }
+
+  .tp-hero__content > :nth-child(2) {
+    animation-delay: 90ms;
+  }
+
+  .tp-hero__content > :nth-child(3) {
+    animation-delay: 180ms;
+  }
+
+  .tp-hero__content > :nth-child(4) {
+    animation-delay: 270ms;
+  }
+
+  .tp-hero__content > :nth-child(5) {
+    animation-delay: 360ms;
+  }
+
+  .tp-hero__content > :nth-child(n + 6) {
+    animation-delay: 440ms;
+  }
+
+  /* Card groups reveal, staggered (classes set by app.js). */
+  .js [data-reveal-group].is-pending > * {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .js [data-reveal-group].is-revealed > * {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.6s var(--tp-ease) calc(var(--tp-i, 0) * 70ms),
+      transform 0.7s var(--tp-ease) calc(var(--tp-i, 0) * 70ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

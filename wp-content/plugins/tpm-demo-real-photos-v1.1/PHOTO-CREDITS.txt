@@ -1,0 +1,28 @@
+TPM Demo Content — Real Photos
+
+The demo importer downloads real photographs from Wikimedia Commons and stores the same attribution in WordPress attachment metadata/captions.
+
+1. Camel in Erg Chebbi — ThartmannWiki / Thomas Hartmann — CC BY-SA 4.0
+   https://commons.wikimedia.org/wiki/File:Camel_in_Erg_Chebbi.jpg
+   https://creativecommons.org/licenses/by-sa/4.0/
+2. Morocco desert camp — Isabeldianamadrid — CC BY-SA 4.0
+   https://commons.wikimedia.org/wiki/File:Morocco_desert_camp.jpg
+   https://creativecommons.org/licenses/by-sa/4.0/
+3. Ait Ben Haddou — Travisbickle86 — CC BY-SA 3.0
+   https://commons.wikimedia.org/wiki/File:AitBenHaddou.jpg
+   https://creativecommons.org/licenses/by-sa/3.0/
+4. Maroc Sahara caravane — Bachmont — CC BY 2.0
+   https://commons.wikimedia.org/wiki/File:Maroc_Sahara_caravane.jpg
+   https://creativecommons.org/licenses/by/2.0/
+5. Sahara Erg Chebbi — Silas Stock — CC BY-SA 3.0
+   https://commons.wikimedia.org/wiki/File:Sahara_Erg_Chebbi.JPG
+   https://creativecommons.org/licenses/by-sa/3.0/
+6. Morocco, Atlas Mountain — Dupont66 — CC BY 4.0
+   https://commons.wikimedia.org/wiki/File:Morocco,_Atlas_Mountain.jpg
+   https://creativecommons.org/licenses/by/4.0/
+7. Essaouira's port — Haythem El Bougrini — CC BY-SA 4.0
+   https://commons.wikimedia.org/wiki/File:Essaouira%27s_port.jpg
+   https://creativecommons.org/licenses/by-sa/4.0/
+8. Ouzoud Falls Morocco — Yoobaby — CC BY-SA 4.0
+   https://commons.wikimedia.org/wiki/File:Ouzoud_Falls_Morocco.jpg
+   https://creativecommons.org/licenses/by-sa/4.0/

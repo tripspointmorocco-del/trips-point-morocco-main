@@ -1,0 +1,41 @@
+{
+  "media": {
+    "hero": ["hero.webp", "Aït Ben Haddou ksar near Ouarzazate"],
+    "dunes": ["dunes.webp", "Sand dunes in the Moroccan Sahara"],
+    "atlas": ["atlas.webp", "Landscape in Morocco’s Atlas Mountains"],
+    "logo": ["logo.png", "Trips Point Morocco"]
+  },
+  "pages": {
+    "home": ["Home", "", ""],
+    "destinations": ["Destinations", "<p>Explore desert routes and day trips by destination.</p>", "page-templates/destinations.php"],
+    "about": ["About Us", "<p>Trips Point Morocco plans desert journeys, mountain day trips and private itineraries from Morocco.</p><p>Tell us what you would like to see and how much time you have. Our team can help you compare routes and plan the details.</p>", ""],
+    "contact": ["Contact", "<p>Send your travel dates, group size and the places you would like to visit.</p>[tpm_contact_form]", ""],
+    "plan-your-trip": ["Plan Your Trip", "<p>Tell us which cities you’re arriving in and leaving from, what you’d like to see, and how much time you have.</p>[tpm_contact_form]", ""],
+    "travel-guide": ["Travel Guide", "", "page-blog.php"],
+    "faq": ["Frequently Asked Questions", "<h2>Can I request a private trip?</h2><p>Yes. Send us your dates and group size so we can suggest a route.</p><h2>How do I confirm pickup?</h2><p>Ask the team to confirm the meeting point before departure.</p>", ""],
+    "terms-and-conditions": ["Terms and Conditions", "<p>Check your itinerary and ask the team to confirm the price, payment schedule and cancellation terms in writing before you make a reservation.</p>", ""]
+  },
+  "destinations": {
+    "merzouga": ["Merzouga", "Erg Chebbi dunes, desert camps and sunrise walks.", "dunes"],
+    "atlas-mountains": ["Atlas Mountains", "High mountain roads, villages and walking routes.", "atlas"],
+    "ouarzazate": ["Ouarzazate", "Kasbahs and routes through the foothills of the High Atlas.", "hero"],
+    "zagora": ["Zagora", "Routes through the Drâa Valley toward the Sahara.", "dunes"]
+  },
+  "tours": [
+    {"slug":"merzouga-desert-sample","title":"3-Day Merzouga Desert Journey","route":"Marrakech → Merzouga","destination":"merzouga","type":"Desert Tours","duration":"3 days / 2 nights","days":"3 days","price":"195","style":"Private","photo":"dunes","gallery":["dunes","hero","atlas"],"featured":"1","badge":"Private tour","excerpt":"Cross the High Atlas and spend a night near the dunes of Erg Chebbi.","itinerary":"Across the High Atlas | Drive toward southern Morocco with stops along the route. | Day 1\nInto the dunes | Continue to Merzouga and spend the evening near Erg Chebbi. | Day 2\nReturn journey | Travel back to Marrakech. | Day 3"},
+    {"slug":"ait-ben-haddou-sample","title":"Aït Ben Haddou & Ouarzazate Day Trip","route":"Marrakech → Ouarzazate","destination":"ouarzazate","type":"Day Trips","duration":"1 day","days":"1 day","price":"39","style":"Small group","photo":"hero","gallery":["hero","atlas"],"featured":"1","badge":"Day trip","excerpt":"Visit the earthen ksar of Aït Ben Haddou on a day trip over the Atlas.","itinerary":"Marrakech departure | Cross the High Atlas by road. | Morning\nVisit Aït Ben Haddou | Explore the ksar before the drive back. | Afternoon"},
+    {"slug":"atlas-mountains-sample","title":"Atlas Mountains & Imlil Day Experience","route":"Marrakech → Imlil","destination":"atlas-mountains","type":"Day Trips","duration":"1 day","days":"1 day","price":"45","style":"Small group","photo":"atlas","gallery":["atlas"],"featured":"1","badge":"Mountain day","excerpt":"Explore the villages and valley trails around Imlil in the High Atlas.","itinerary":"Imlil | Meet your guide and walk the valley at an agreed pace. | Morning\nReturn | Head back toward Marrakech after a break. | Afternoon"},
+    {"slug":"zagora-desert-sample","title":"2-Day Zagora Desert Escape","route":"Marrakech → Zagora","destination":"zagora","type":"Desert Tours","duration":"2 days / 1 night","days":"2 days","price":"99","style":"Shared","photo":"dunes","gallery":["dunes","hero"],"featured":"0","badge":"","excerpt":"Follow the Drâa Valley south for a short desert overnight.","itinerary":"Drâa Valley | Travel through the valley toward Zagora. | Day 1\nBack to Marrakech | Retrace the route over the Atlas. | Day 2"},
+    {"slug":"shared-sahara-sample","title":"Shared Sahara Journey from Marrakech","route":"Marrakech → Merzouga","destination":"merzouga","type":"Desert Tours","duration":"3 days / 2 nights","days":"3 days","price":"95","style":"Shared","photo":"dunes","gallery":["dunes","atlas"],"featured":"0","badge":"","excerpt":"A shared route from Marrakech through the Atlas to Erg Chebbi.","itinerary":"Departure | Head south through the High Atlas. | Day 1\nSahara | Continue to Merzouga. | Day 2\nReturn | Depart for Marrakech. | Day 3"},
+    {"slug":"atlas-private-sample","title":"Private High Atlas Day Trip","route":"Marrakech → High Atlas","destination":"atlas-mountains","type":"Day Trips","duration":"1 day","days":"1 day","price":"60","style":"Private","photo":"atlas","gallery":["atlas"],"featured":"0","badge":"","excerpt":"Visit mountain villages on a private route from Marrakech.","itinerary":"Mountain villages | Confirm the route with your driver and visit the valley. | Day trip"}
+  ],
+  "posts": [
+    ["booking-a-morocco-day-trip","What to Check Before Booking a Morocco Day Trip","<p>Ask where you will be collected, what is included, how long the drive takes and how much time you will have at each stop.</p><h2>Confirm the details</h2><p>Request the pickup point and cancellation terms in writing.</p>","hero"],
+    ["which-sahara-route","Choosing a Sahara Route from Marrakech","<p>Start with the number of nights you have available. Longer routes allow more time in the dunes and more stops between Marrakech and the Sahara.</p>","dunes"],
+    ["atlas-day-trip-guide","Planning a Day in the High Atlas","<p>Bring water, footwear for uneven paths and a layer for cooler mountain air. Ask your guide about the walking route and elevation.</p>","atlas"]
+  ],
+  "faqs": [
+    ["can-i-request-a-private-tour","Can I request a private tour?","<p>Yes. Send your dates, group size and preferred route through the inquiry form.</p>"],
+    ["how-do-i-confirm-pickup","How do I confirm my pickup point?","<p>Include your accommodation or preferred meeting point when you contact us. The team will confirm the arrangement.</p>"]
+  ]
+}

@@ -1,0 +1,3772 @@
+# Copyright (C) 2024 Hostinger
+# This file is distributed under the GPL-2.0+.
+msgid ""
+msgstr ""
+"Project-Id-Version: Hostinger AI 2.0.13\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hostinger-ai-"
+"assistant\n"
+"Last-Translator: \n"
+"Language-Team: Hebrew\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2024-08-19T12:02:35+00:00\n"
+"PO-Revision-Date: 2026-12-04 09:30+0000\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Domain: hostinger-ai-assistant\n"
+"Language: he_IL\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Loco-Version: 2.8.8; wp-7.1.5; php-8.2.35"
+
+#. translators: %1$s: Widget or Container, %2$s: element id
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/BaseElementorTool.php:163
+#, fuzzy, php-format
+msgid "%1$s with ID '%2$s' not found"
+msgstr "%1$s עם המזהה '%2$s' לא נמצא"
+
+#. translators: {count} is the number of abilities.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:210
+#, fuzzy
+msgid "1 ability"
+msgstr "1 יכולת"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:142
+#, fuzzy
+msgid "1 day"
+msgstr "יום אחד"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:144
+#, fuzzy
+msgid "30 days"
+msgstr "30 ימים"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:143
+#, fuzzy
+msgid "7 days"
+msgstr "7 ימים"
+
+#. translators: %d: maximum number of products per call
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsBulkDeleteTool.php:95
+#, fuzzy, php-format
+msgid "A bulk delete accepts at most %d products per call."
+msgstr "מחיקה המונית מאפשרת למחוק לכל היותר %d מוצרים בכל קריאה."
+
+#. translators: %d: maximum number of posts per call
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BulkUpdateSeo.php:97
+#, fuzzy, php-format
+msgid ""
+"A bulk update accepts at most %d posts per call. Split the work into smaller "
+"batches."
+msgstr ""
+"עדכון המוני מקבל לכל היותר %d פוסטים בכל קריאה. יש לחלק את העבודה למנות "
+"קטנות יותר."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:159
+#, fuzzy
+msgid "A few things to try"
+msgstr "כמה דברים שכדאי לנסות"
+
+#: includes-psr4/Mcp/Abilities/AbilityCatalog.php:130
+#, fuzzy
+msgid "A tool name is required."
+msgstr "יש להזין שם לכלי."
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaUploadTools.php:85
+#, fuzzy
+msgid "A url is required."
+msgstr "יש להזין כתובת URL."
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:216
+#, fuzzy
+msgid "A valid comment ID is required."
+msgstr "יש להזין מזהה תגובה תקף."
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BaseSeoTool.php:90
+#, fuzzy
+msgid "A valid post ID is required."
+msgstr "יש להזין מזהה פוסט תקף."
+
+#. translators: {name} is a plugin or theme name.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:218
+#, fuzzy
+msgid "Abilities registered by {name}."
+msgstr "יכולות שנרשמו על ידי {name}."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:141
+#, fuzzy
+msgid "Access expires after"
+msgstr "תוקף הגישה יפוג לאחר"
+
+#: includes-psr4/Settings/AbilityAreas.php:209
+#, fuzzy
+msgid "Accounts and roles, including email addresses and creating admins."
+msgstr "חשבונות ותפקידים, כולל כתובות דוא\"ל והוספת מנהלים."
+
+#: includes/class-hostinger-ai-assistant-errors.php:14
+msgid "Action Failed. Try again or contact support. Apologies."
+msgstr "הפעולה נכשלה. נסו שוב או פנו לתמיכה. סליחה."
+
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:163
+msgid "Activate Plugin"
+msgstr "הפעלת תוסף"
+
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:163
+msgid "Activate Theme"
+msgstr "הפעלת ערכת נושא"
+
+#: admin/class-hostinger-ai-assistant-translations.php:60
+msgid "Active"
+msgstr "פעיל"
+
+#: admin/class-hostinger-ai-assistant-translations.php:128
+msgid "Add a new page to my WordPress website"
+msgstr "הוספת דף חדש לאתר ה-WordPress שלי"
+
+#: admin/class-hostinger-ai-assistant-translations.php:148
+msgid "Add a new post to my WordPress website"
+msgstr "הוספת פוסט חדש לאתר ה-WordPress שלי"
+
+#: admin/class-hostinger-ai-assistant-translations.php:172
+msgid "Add a new product to your WooCommerce store"
+msgstr "הוספת מוצר חדש לחנות WooCommerce שלכם"
+
+#: admin/class-hostinger-ai-assistant-translations.php:171
+msgid "Add a product"
+msgstr "הוספת מוצר"
+
+#: admin/class-hostinger-ai-assistant-translations.php:176
+msgid "Add a product category"
+msgstr "הוספת קטגוריית מוצרים"
+
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:444
+msgid "Add an image inside my content"
+msgstr "הוספת תמונה בתוך התוכן שלי"
+
+#: admin/class-hostinger-ai-assistant-translations.php:75
+msgid "Add and manage WooCommerce products"
+msgstr "הוספה וניהול של מוצרי WooCommerce"
+
+#: admin/class-hostinger-ai-assistant-translations.php:146
+msgid "Add blog post"
+msgstr "הוספת פוסט בבלוג"
+
+#: admin/class-hostinger-ai-assistant-translations.php:85
+msgid "Add Comment"
+msgstr "הוספת תגובה"
+
+#. translators: {client} is the name of an AI app, e.g. Cursor.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:190
+#, fuzzy
+msgid "Add it to {client}"
+msgstr "הוסף את זה ל-{client}"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:165
+#, fuzzy
+msgid ""
+"Add WooCommerce products, update prices, and edit descriptions straight from "
+"chat. Catalog work, minus the busywork."
+msgstr ""
+"הוסף מוצרי WooCommerce, עדכן מחירים וערוך תיאורים ישירות מתוך הצ'אט. ניהול "
+"קטלוג, בלי העבודה השחורה."
+
+#: admin/class-hostinger-ai-assistant-translations.php:126
+msgid "Add WordPress page"
+msgstr "הוספת דף WordPress"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:155
+#, fuzzy
+msgid "Add your site to Antigravity's MCP servers in a few steps."
+msgstr "הוסף את האתר שלך לשרתי ה-MCP של Antigravity בכמה שלבים פשוטים."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:197
+#, fuzzy
+msgid "Add your site to Claude Code with one terminal command."
+msgstr "הוסף את האתר שלך ל-Claude Code באמצעות פקודה אחת במסוף."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:221
+#, fuzzy
+msgid "Admin panel and my website"
+msgstr "לוח הבקרה והאתר שלי"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:223
+#, fuzzy
+msgid "Admin panel only"
+msgstr "לוח הבקרה בלבד"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:308
+msgid "Advanced users willing to test and exclude items"
+msgstr "משתמשים מתקדמים המעוניינים לבדוק ולהחריג פריטים"
+
+#: admin/class-hostinger-ai-assistant-translations.php:99
+msgid "After clearing history you won't be able to access previous chats."
+msgstr "לאחר מחיקת ההיסטוריה לא תוכלו לגשת לצ'אטים קודמים."
+
+#: admin/class-hostinger-ai-assistant-translations.php:104
+msgid ""
+"After starting new chat, you will be able to access previous chats from the "
+"history."
+msgstr "לאחר שתתחילו צ'אט חדש, תוכלו לגשת לצ'אטים קודמים מההיסטוריה."
+
+#: admin/class-hostinger-ai-assistant-translations.php:53
+#, fuzzy
+msgid "Agent"
+msgstr "סוכן"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:82
+#, fuzzy
+msgid ""
+"Agent handles content, updates, and site management – just describe what you "
+"need."
+msgstr "הסוכן מטפל בתוכן, בעדכונים ובניהול האתר – פשוט תאר לנו מה אתה צריך."
+
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/index.js:10
+msgid "AI Content Creator"
+msgstr "יוצר תוכן AI"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:14
+#, fuzzy
+msgid "AI Content Writer"
+msgstr "כותב תוכן מבוסס בינה מלאכותית"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:27
+#, fuzzy
+msgid "AI Content Writer is retiring on December 31"
+msgstr "\"AI Content Writer\" יפסיק את פעילותו ב-31 בדצמבר"
+
+#: admin/class-hostinger-ai-assistant-translations.php:52
+msgid "AI may produce inaccurate information"
+msgstr "AI עלול להנפיק מידע לא מדויק"
+
+#: admin/class-hostinger-ai-assistant-admin.php:137
+#: includes-psr4/AiSuite/AiSuitePage.php:28
+#: includes-psr4/AiSuite/AiSuitePage.php:29
+#, fuzzy
+msgid "AI Suite"
+msgstr "חבילת ה-AI"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:16
+#, fuzzy
+msgid "AI Suite navigation"
+msgstr "ניווט ב-AI Suite"
+
+#: admin/class-hostinger-ai-assistant-translations.php:34
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:62
+msgid "AI-generated image"
+msgstr "תמונה שנוצרה באמצעות AI"
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/Providers/AioseoProvider.php:42
+#, fuzzy
+msgid "All in One SEO"
+msgstr "SEO הכל-באחד"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:212
+msgid "All LiteSpeed caches have been purged successfully."
+msgstr "כל מטמוני LiteSpeed נוקו בהצלחה."
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:244
+msgid "All websites, new users, simple websites, or cache-oriented development"
+msgstr "כל האתרים, משתמשים חדשים, אתרים פשוטים, או פיתוח ממוקד מטמון"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:222
+#, fuzzy
+msgid ""
+"Also shows on your website when you're logged in. Your visitors never see it."
+msgstr "מופיע גם באתר שלך כשאתה מחובר. המבקרים באתר לעולם לא רואים אותו."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:213
+#, fuzzy
+msgid "Always on"
+msgstr "תמיד פועל"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/MoveElement.php:66
+#, fuzzy
+msgid ""
+"An element cannot be moved into itself or next to one of its own children."
+msgstr "לא ניתן להעביר אלמנט לתוך עצמו או לצדו של אחד מצאצאיו."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:80
+#: includes/class-hostinger-ai-assistant-errors.php:17
+msgid "An unexpected error occurred. Please try again or contact support."
+msgstr "אירעה שגיאה בלתי צפויה. נסו שוב או פנו לתמיכה."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:168
+#, fuzzy
+msgid "And plenty more – see the full list of abilities"
+msgstr "ועוד הרבה יותר – ראו את הרשימה המלאה של היכולות"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:177
+#, fuzzy
+msgid ""
+"Any AI tool that supports MCP. VS Code, Cursor, Antigravity, Claude Desktop, "
+"Claude Code, Codex, and Devin Desktop have setup steps above – for other "
+"tools, use the MCP server URL and an access token."
+msgstr ""
+"כל כלי בינה מלאכותית התומך ב-MCP. עבור VS Code, Cursor, Antigravity, Claude "
+"Desktop, Claude Code, Codex ו-Devin Desktop מפורטים שלבי ההתקנה לעיל – עבור "
+"כלים אחרים, יש להשתמש בכתובת ה-URL של שרת ה-MCP ובאסימון גישה."
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:114
+msgid "Apply LiteSpeed Cache Preset"
+msgstr "החילו ערכת הגדרות LiteSpeed Cache"
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:147
+#, fuzzy
+msgid "Approve Comment"
+msgstr "אשר את התגובה"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:76
+#, fuzzy
+#| msgid ""
+#| "Are you sure you want to replace your existing content with a new one ?"
+msgid "Are you sure you want to replace your existing content with a new one?"
+msgstr "האם אתם בטוחים שברצונכם להחליף את התוכן הקיים שלכם בתוכן החדש?"
+
+#. translators: {name} is a plugin or theme name.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:219
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:220
+#, fuzzy
+msgid "Ask AI button"
+msgstr "כפתור \"שאל את ה-AI\""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:111
+#, fuzzy
+msgid ""
+"Ask Hostinger Agent to run your plugin and theme updates – it handles them "
+"safely so nothing breaks."
+msgstr ""
+"בקשו מנציג Hostinger לבצע את עדכוני התוספים והערכות העיצוב שלכם – הוא מטפל "
+"בהם בבטחה, כך ששום דבר לא יפסיק לעבוד."
+
+#. translators: {client} is the name of an AI app, e.g. VS Code.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:129
+#, fuzzy
+msgid "Ask {client} to connect to your site"
+msgstr "בקש מ-{client} להתחבר לאתר שלך"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/AssignGlobalColor.php:14
+msgid "Assign Elementor Global Color"
+msgstr "הקצאת צבע גלובלי ל-Elementor"
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:243
+msgid "Assign Menu To Location"
+msgstr "הקצאת תפריט למיקום"
+
+#: includes-psr4/Mcp/Abilities/Tools/TemplatePartsTools.php:139
+msgid "Assign Navigation To Template Part"
+msgstr "הקצאת ניווט לחלק התבנית"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:288
+msgid "Asynchronous CSS Loading with Critical CSS"
+msgstr "טעינת CSS אסינכרונית עם CSS קריטי"
+
+#. translators: %s: PHP version
+#: admin/class-hostinger-ai-assistant-notices.php:22
+#: hostinger-ai-assistant.php:145
+msgid "Attention:"
+msgstr "שימו לב:"
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/AuditSeo.php:33
+#, fuzzy
+msgid "Audit SEO Metadata"
+msgstr "ביקורת על מטא-נתוני SEO"
+
+#: admin/class-hostinger-ai-assistant-translations.php:83
+msgid "Bad response"
+msgstr "תגובה גרועה"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:45
+msgid "Balances depth and readability, engaging audiences and driving leads."
+msgstr "מאזן בין עומק לזרימת הטקסט, מושך קהל ומניע לידים."
+
+#: includes-psr4/Mcp/Abilities/Tools/WooCouponsTools.php:112
+msgid "Batch Update WooCommerce Coupons"
+msgstr "עדכון קופונים ב-WooCommerce בפעולה אחת"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:242
+msgid "Browser Cache"
+msgstr "מטמון הדפדפן"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:106
+#, fuzzy
+msgid "Build and edit your pages by chatting"
+msgstr "צרו וערכו את הדפים שלכם באמצעות צ'אט"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:166
+#, fuzzy
+msgid "Build on your site's real context"
+msgstr "הסתמך על ההקשר האמיתי של האתר שלך"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsBulkDeleteTool.php:28
+#, fuzzy
+msgid "Bulk Delete WooCommerce Products"
+msgstr "מחיקה המונית של מוצרי WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BulkUpdateSeo.php:29
+#, fuzzy
+msgid "Bulk Update SEO Metadata"
+msgstr "עדכון המוני של מטא-נתוני SEO"
+
+#: includes-psr4/Settings/AbilityAreas.php:221
+#, fuzzy
+msgid "Caching and speed tools."
+msgstr "כלי מטמון ומהירות."
+
+#: admin/class-hostinger-ai-assistant-translations.php:100
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:79
+msgid "Cancel"
+msgstr "ביטול"
+
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:389
+msgid "Cannot delete an active plugin."
+msgstr "לא ניתן למחוק תוסף פעיל."
+
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:378
+msgid "Cannot delete the active parent theme."
+msgstr "לא ניתן למחוק את ערכת העיצוב הראשית הפעילה."
+
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:370
+msgid "Cannot delete the active theme."
+msgstr "לא ניתן למחוק את העיצוב הפעיל."
+
+#: admin/class-hostinger-ai-assistant-translations.php:58
+#, fuzzy
+#| msgid "Cannot restart the chat when Kodee is responding"
+msgid "Cannot restart the chat when Hostinger Agent is responding"
+msgstr "לא ניתן להפעיל מחדש את הצ'אט כאשר Kodee מגיב"
+
+#: admin/class-hostinger-ai-assistant-translations.php:47
+msgid "Cannot restart the chat when talking with the agent"
+msgstr "לא ניתן להפעיל מחדש את הצ'אט בעת שיחה עם הנציג"
+
+#: admin/class-hostinger-ai-assistant-translations.php:59
+#, fuzzy
+#| msgid "Cannot start a new chat when Kodee is responding"
+msgid "Cannot start a new chat when Hostinger Agent is responding"
+msgstr "לא ניתן להתחיל צ'אט חדש כאשר Kodee מגיב"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:114
+#, fuzzy
+msgid "Change any setting by asking"
+msgstr "ניתן לשנות כל הגדרה על ידי בקשה"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:96
+#, fuzzy
+msgid "Change site title"
+msgstr "שינוי כותרת האתר"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:73
+msgid "characters"
+msgstr "תווים"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:95
+#, fuzzy
+msgid "Check for plugin and theme updates and install them safely."
+msgstr "בדקו אם יש עדכונים לתוספים ולערכות עיצוב והתקינו אותם בבטחה."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:89
+#, fuzzy
+msgid "Check my PHP version and help me update it safely."
+msgstr "בדוק את גרסת ה-PHP שלי ועזור לי לעדכן אותה בבטחה."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:113
+#, fuzzy
+msgid ""
+"Check my website for available plugin and theme updates and help me install "
+"them safely."
+msgstr ""
+"בדוק באתר שלי אם יש עדכונים זמינים לתוספים ולערכות עיצוב, ועזור לי להתקין "
+"אותם בבטחה."
+
+#. translators: {client} is the name of an AI app, e.g. Cursor.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:186
+#, fuzzy
+msgid "Choose how long {client} can access your site."
+msgstr "בחר למשך כמה זמן {client} יוכל לגשת לאתר שלך."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:41
+msgid "Choose the length of generated content"
+msgstr "בחרו את אורך התוכן שנוצר"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:32
+msgid "Choose the type of content that will be generated"
+msgstr "בחרו את סוג התוכן שייווצר"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:124
+#, fuzzy
+msgid "Choose your AI tool"
+msgstr "בחר את כלי ה-AI שלך"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:34
+msgid "Choose your desired emotional impact on readers"
+msgstr "בחרו את ההשפעה הרגשית הרצויה על הקוראים"
+
+#. translators: {client} is the name of an AI app family, e.g. Claude.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:184
+#, fuzzy
+msgid "Choose your {client} app"
+msgstr "בחר את אפליקציית {הלקוח} שלך"
+
+#: admin/class-hostinger-ai-assistant-translations.php:98
+#: admin/class-hostinger-ai-assistant-translations.php:101
+msgid "Clear chat"
+msgstr "נקה צ'אט"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:77
+#, fuzzy
+#| msgid ""
+#| "Clicking <b>Generate new content</b> will permanently delete your "
+#| "existing content and generate a new one on your recent inputs."
+msgid ""
+"Clicking Generate new content will permanently delete your existing content "
+"and generate a new one on your recent inputs."
+msgstr ""
+"לחיצה על <b>יצירת תוכן חדש</b> ימחק לצמיתות את התוכן הקיים שלכם וייצור תוכן "
+"חדש בקלט האחרון שלכם"
+
+#: admin/class-hostinger-ai-assistant-translations.php:49
+#: admin/class-hostinger-ai-assistant-translations.php:111
+#: admin/class-hostinger-ai-assistant-translations.php:122
+msgid "Close"
+msgstr "סגור"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:21
+#, fuzzy
+msgid "Close menu"
+msgstr "סגור תפריט"
+
+#. translators: %s: comment id
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:227
+#, fuzzy, php-format
+#| msgid "Widget with ID '%s' not found"
+msgid "Comment with ID '%s' not found"
+msgstr "לא נמצא ווידג'ט עם ID '%s'"
+
+#: includes-psr4/Nudges/WooCommerceSetupNudge.php:63
+msgid "Complete WooCommerce setup"
+msgstr "השלמת הגדרת WooCommerce"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:13
+#, fuzzy
+msgid "Connect"
+msgstr "התחבר"
+
+#: includes-psr4/Nudges/DomainNudge.php:59
+msgid "Connect my domain"
+msgstr "חיבור הדומיין שלי"
+
+#: includes-psr4/Nudges/SearchConsoleNudge.php:76
+#, fuzzy
+msgid "Connect Search Console"
+msgstr "חבר את Search Console"
+
+#: includes-psr4/Nudges/ReachSetupNudge.php:63
+#, fuzzy
+msgid "Connect site to Reach"
+msgstr "חבר את האתר ל-Reach"
+
+#. translators: {site} is the website address. Keep the line breaks.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:130
+#, fuzzy
+msgid ""
+"Connect to my WordPress website {site} on Hostinger.\n"
+"Use the Hostinger Connector to connect to it and check that you can reach "
+"the site.\n"
+"When you're connected, ask me what I'd like to change on my website."
+msgstr ""
+"התחבר לאתר הוורדפרס שלי {site} ב-Hostinger.\n"
+"השתמש במחבר Hostinger כדי להתחבר אליו ובדוק שאתה מצליח לגשת לאתר.\n"
+"כאשר אתה מחובר, שאל אותי מה הייתי רוצה לשנות באתר שלי."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:123
+#, fuzzy
+msgid "Connect your AI tools to your site"
+msgstr "חבר את כלי ה-AI שלך לאתר שלך"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:156
+#, fuzzy
+msgid "Connect your site to Claude Desktop in a few steps."
+msgstr "חבר את האתר שלך ל-Claude Desktop בכמה שלבים פשוטים."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:157
+#, fuzzy
+msgid "Connect your site to Codex in a few steps."
+msgstr "חבר את האתר שלך ל-Codex בכמה שלבים פשוטים."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:158
+#, fuzzy
+msgid "Connect your site to Devin Desktop in a few steps."
+msgstr "חבר את האתר שלך ל-Devin Desktop בכמה שלבים פשוטים."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:201
+#, fuzzy
+msgid "Connected AI tools"
+msgstr "כלי בינה מלאכותית מחוברים"
+
+#: includes-psr4/Settings/AbilityAreas.php:188
+#, fuzzy
+msgid "Content"
+msgstr "תוכן"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:40
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:77
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:427
+msgid "Content length"
+msgstr "אורך תוכן"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:49
+msgid "Content main idea"
+msgstr "רעיון מרכזי של התוכן"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:31
+msgid "Content Type"
+msgstr "סוג התוכן"
+
+#: admin/class-hostinger-ai-assistant-translations.php:79
+msgid "Conversation was closed"
+msgstr "השיחה נסגרה"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ConvertPage.php:14
+#, fuzzy
+msgid "Convert Page to Elementor"
+msgstr "המרת דף ל-Elementor"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:151
+#, fuzzy
+msgid "Copied"
+msgstr "הועתק"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:150
+#, fuzzy
+msgid "Copy"
+msgstr "העתק"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:147
+#, fuzzy
+msgid "Copy access token"
+msgstr "העתק את אסימון הגישה"
+
+#. translators: {client} is the name of an AI app, e.g. VS Code.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:133
+#, fuzzy
+msgid "Copy command"
+msgstr "פקודת העתקה"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:145
+#, fuzzy
+msgid "Copy MCP server URL"
+msgstr "העתק את כתובת ה-URL של שרת MCP"
+
+#. translators: {site} is the website address. Keep the line breaks.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:131
+#, fuzzy
+msgid "Copy prompt"
+msgstr "העתק את ההנחיה"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:188
+#, fuzzy
+msgid "Copy the command"
+msgstr "העתק את הפקודה"
+
+#. translators: {client} is the name of an AI app, e.g. Cursor.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:187
+#, fuzzy
+msgid "Copy the configuration"
+msgstr "העתק את קובץ התצורה"
+
+#. translators: %s is the download error message
+#: includes-psr4/Mcp/Abilities/Tools/MediaUploadTools.php:97
+#, fuzzy, php-format
+msgid "Could not download the file: %s"
+msgstr "לא ניתן להוריד את הקובץ: %s"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/BaseElementorTool.php:64
+msgid "Could not parse Elementor data: "
+msgstr "לא ניתן לנתח את נתוני Elementor:"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:152
+#, fuzzy
+msgid "Couldn't copy"
+msgstr "לא הצלחתי להעתיק"
+
+#. translators: {date} is the date the access token expires.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:149
+#, fuzzy
+msgid "Couldn't generate an access token. Please try again."
+msgstr "לא ניתן היה ליצור אסימון גישה. אנא נסה שוב."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:229
+#, fuzzy
+msgid "Couldn't load your settings. Please refresh the page."
+msgstr "לא ניתן היה לטעון את ההגדרות שלך. אנא רענן את הדף."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:228
+#, fuzzy
+msgid "Couldn't save your settings. Please try again."
+msgstr "לא ניתן לשמור את ההגדרות שלך. אנא נסה שוב."
+
+#: admin/class-hostinger-ai-assistant-translations.php:177
+msgid "Create a new product category in WooCommerce"
+msgstr "יצירת קטגוריית מוצרים חדשה ב-WooCommerce"
+
+#: admin/class-hostinger-ai-assistant-translations.php:178
+msgid "Create a new WooCommerce product category for my store"
+msgstr "יצירת קטגוריית מוצרים חדשה ב-WooCommerce עבור החנות שלי"
+
+#: admin/class-hostinger-ai-assistant-translations.php:173
+msgid "Create a new WooCommerce product for my store"
+msgstr "יצירת מוצר WooCommerce חדש לחנות שלי"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:86
+#, fuzzy
+msgid "Create a post"
+msgstr "צור פוסט"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:189
+#, fuzzy
+msgid "Create a token first – your ready-to-use setup appears here."
+msgstr "הקימו תחילה אסימון – כאן תופיע ההגדרה שלכם, מוכנה לשימוש."
+
+#: admin/class-hostinger-ai-assistant-translations.php:187
+msgid "Create a WooCommerce sales report for a chosen period"
+msgstr "יצירת דוח מכירות WooCommerce לתקופה נבחרת"
+
+#. translators: {client} is the name of an AI app family, e.g. Claude.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:185
+#, fuzzy
+msgid "Create an access token"
+msgstr "יצירת אסימון גישה"
+
+#: admin/class-hostinger-ai-assistant-translations.php:72
+msgid "Create and edit pages or posts"
+msgstr "צרו ועכו דפים או פוסטים"
+
+#: admin/class-hostinger-ai-assistant-translations.php:127
+msgid "Create and publish a new page on your WordPress site"
+msgstr "יצירה ופרסום דף חדש באתר WordPress שלכם"
+
+#: admin/class-hostinger-ai-assistant-translations.php:147
+msgid "Create and publish a new post on your WordPress site"
+msgstr "יצירה ופרסום פוסט חדש באתר WordPress שלכם"
+
+#: includes-psr4/Mcp/Abilities/Tools/CategoriesTools.php:39
+msgid "Create Category"
+msgstr "יצירת קטגוריה"
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:58
+#, fuzzy
+msgid "Create Comment"
+msgstr "הוסף תגובה"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:59
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:457
+msgid "Create content"
+msgstr "צור תוכן"
+
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:178
+msgid "Create Custom Post Type Post"
+msgstr "יצירת פוסט מסוג פוסט מותאם אישית"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/CreateContainer.php:14
+msgid "Create Elementor Container"
+msgstr "צרו קונטיינר של Elementor"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/CreatePage.php:14
+#, fuzzy
+msgid "Create Elementor Page"
+msgstr "יצירת דף ב-Elementor"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/CreateWidget.php:16
+#, fuzzy
+msgid "Create Elementor Widget"
+msgstr "יצירת ווידג'ט של Elementor"
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:42
+msgid "Create Menu"
+msgstr "יצירת תפריט"
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:121
+msgid "Create Menu Item"
+msgstr "יצירת פריט תפריט"
+
+#: includes-psr4/Mcp/Abilities/Tools/NavigationTools.php:45
+msgid "Create Navigation"
+msgstr "יצירת תפריט ניווט"
+
+#: includes-psr4/Mcp/Abilities/Tools/PagesTools.php:43
+msgid "Create Page"
+msgstr "יצירת דף"
+
+#: includes-psr4/Mcp/Abilities/Tools/PostsTools.php:43
+msgid "Create Post"
+msgstr "יצירת פוסט"
+
+#: admin/class-hostinger-ai-assistant-translations.php:33
+msgid "Create Post with AI"
+msgstr "צרו פוסט באמצעות AI"
+
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:24
+msgid "Create product with AI"
+msgstr "צרו מוצר באמצעות AI"
+
+#: includes-psr4/Mcp/Abilities/Tools/TagsTools.php:39
+msgid "Create Tag"
+msgstr "יצירת תגית"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:194
+#, fuzzy
+msgid ""
+"Create the file if it doesn't exist, paste the configuration and save. Then "
+"check that the server is turned on in Cursor Settings → MCP."
+msgstr ""
+"הקימו את הקובץ אם הוא אינו קיים, הדביקו את קובץ התצורה ושמרו. לאחר מכן, ודאו "
+"שהשרת מופעל תחת 'הגדרות הסמן' → MCP."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:199
+#, fuzzy
+msgid ""
+"Create the file if it doesn't exist, paste the configuration, save, and "
+"restart Codex."
+msgstr ""
+"הקימו את הקובץ אם הוא אינו קיים, הדביקו את קובץ התצורה, שמרו והפעילו מחדש את "
+"Codex."
+
+#: includes-psr4/Mcp/Abilities/Tools/UsersTools.php:58
+msgid "Create User"
+msgstr "יצירת משתמש"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooCouponsTools.php:64
+msgid "Create WooCommerce Coupon"
+msgstr "יצירת קופון ב-WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:67
+msgid "Create WooCommerce Order"
+msgstr "יצירת הזמנה ב-WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:86
+msgid "Create WooCommerce Product"
+msgstr "יצירת מוצר WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:282
+msgid "Create WooCommerce Product Brand"
+msgstr "יצירת מותג מוצר WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:146
+msgid "Create WooCommerce Product Category"
+msgstr "יצירת קטגוריית מוצרים ב-WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:214
+msgid "Create WooCommerce Product Tag"
+msgstr "יצירת תגית מוצר WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:287
+msgid "CSS & JS Combine"
+msgstr "שילוב CSS ו-JS"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:268
+msgid "CSS, JS and HTML Minification"
+msgstr "מיניפיקציה של CSS, JS ו-HTML"
+
+#: includes-psr4/Mcp/McpServer.php:54
+msgid "Custom MCP Server for Hostinger AI Assistant."
+msgstr "שרת MCP מותאם אישית עבור Hostinger AI Assistant."
+
+#: includes-psr4/Nudges/ResourceLimitNudge.php:65
+#, fuzzy
+msgid "database storage"
+msgstr "אחסון מסדי נתונים"
+
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:208
+msgid "Deactivate Plugin"
+msgstr "השבתת תוסף"
+
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:208
+msgid "Deactivate Theme"
+msgstr "השבתת ערכת הנושא"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:240
+msgid "Default Cache"
+msgstr "מטמון ברירת מחדל"
+
+#: includes-psr4/Mcp/Abilities/Tools/CategoriesTools.php:65
+msgid "Delete Category"
+msgstr "מחיקת קטגוריה"
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:112
+#, fuzzy
+msgid "Delete Comment"
+msgstr "מחק תגובה"
+
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:290
+msgid "Delete Custom Post Type Post"
+msgstr "מחיקת פוסט מסוג פוסט מותאם אישית"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/DeleteElement.php:16
+#, fuzzy
+msgid "Delete Elementor Element"
+msgstr "מחיקת אלמנט ב-Elementor"
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:54
+msgid "Delete Media"
+msgstr "מחיקת מדיה"
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:68
+msgid "Delete Menu"
+msgstr "מחיקת תפריט"
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:147
+msgid "Delete Menu Item"
+msgstr "מחיקת פריט תפריט"
+
+#: includes-psr4/Mcp/Abilities/Tools/NavigationTools.php:71
+msgid "Delete Navigation"
+msgstr "מחיקת ניווט"
+
+#: includes-psr4/Mcp/Abilities/Tools/PagesTools.php:70
+msgid "Delete Page"
+msgstr "מחיקת דף"
+
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:119
+msgid "Delete Plugin"
+msgstr "מחיקת תוסף"
+
+#: includes-psr4/Mcp/Abilities/Tools/PostsTools.php:70
+msgid "Delete Post"
+msgstr "מחיקת פוסט"
+
+#: includes-psr4/Mcp/Abilities/Tools/RevisionsTools.php:69
+msgid "Delete Revision"
+msgstr "מחיקת גרסה"
+
+#: includes-psr4/Mcp/Abilities/Tools/TagsTools.php:65
+msgid "Delete Tag"
+msgstr "מחיקת תגית"
+
+#: includes-psr4/Mcp/Abilities/Tools/TemplatePartsTools.php:67
+msgid "Delete Template Part"
+msgstr "מחיקת חלק מהתבנית"
+
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:119
+msgid "Delete Theme"
+msgstr "מחיקת ערכת נושא"
+
+#: includes-psr4/Mcp/Abilities/Tools/UsersTools.php:90
+msgid "Delete User"
+msgstr "מחיקת משתמש"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooCouponsTools.php:91
+msgid "Delete WooCommerce Coupon"
+msgstr "מחיקת קופון WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:94
+msgid "Delete WooCommerce Order"
+msgstr "מחיקת הזמנה ב-WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:113
+msgid "Delete WooCommerce Product"
+msgstr "מחיקת המוצר של WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:308
+msgid "Delete WooCommerce Product Brand"
+msgstr "מחיקת מותג המוצר של WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:172
+msgid "Delete WooCommerce Product Category"
+msgstr "מחיקת קטגוריית המוצרים של WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:240
+msgid "Delete WooCommerce Product Tag"
+msgstr "מחיקת תגית המוצר של WooCommerce"
+
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:70
+msgid "Describe your product in short"
+msgstr "תארו את המוצר שלכם בקצרה"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:71
+msgid "Description"
+msgstr "תיאור"
+
+#: includes/class-hostinger-ai-assistant-errors.php:23
+msgid "Description is empty. Please provide a valid description."
+msgstr "התיאור ריק. בבקשה תספקו תיאור תקף."
+
+#: includes-psr4/Settings/AbilityAreas.php:196
+#, fuzzy
+msgid "Design and navigation"
+msgstr "עיצוב וניווט"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateContainer.php:118
+#, fuzzy
+msgid ""
+"direction, align_items and justify_content apply to flex containers; set "
+"layout to flex to use them"
+msgstr ""
+"המאפיינים direction, align_items ו-justify_content חלים על מכולות flex; יש "
+"להגדיר את ה-layout כ-flex כדי להשתמש בהם"
+
+#: includes-psr4/Mcp/Abilities/Tools/Discovery/DiscoverAbilitiesTool.php:19
+#, fuzzy
+msgid "Discover Tools"
+msgstr "גלה כלים"
+
+#: includes-psr4/Nudges/ResourceLimitNudge.php:63
+#, fuzzy
+msgid "disk space"
+msgstr "שטח דיסק"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:271
+msgid "DNS Prefetch for static files"
+msgstr "טעינה מראש של DNS עבור קבצים סטטיים"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:178
+#, fuzzy
+msgid "Do I need a Hostinger hosting plan for this?"
+msgstr "האם אני צריך תוכנית אחסון של Hostinger לשם כך?"
+
+#: includes/class-hostinger-ai-assistant-surveys.php:24
+msgid "Do you have any comments/suggestions to improve our AI tools?"
+msgstr "האם יש לכם הערות/הצעות לשיפור כלי ה-AI שלנו?"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:104
+#, fuzzy
+msgid "Draft a post"
+msgstr "לכתוב פוסט"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:161
+#, fuzzy
+msgid ""
+"Draft posts, edit pages, and publish without opening wp-admin. Your AI tool "
+"works right where you code."
+msgstr ""
+"כתבו טיוטות לפוסטים, ערכו דפים ופרסמו מבלי לפתוח את wp-admin. כלי ה-AI שלכם "
+"פועל בדיוק במקום שבו אתם כותבים קוד."
+
+#: admin/class-hostinger-ai-assistant-translations.php:54
+msgid "Drop files here"
+msgstr ""
+"שחררו קבצים כאן\n"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:92
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:108
+#, fuzzy
+msgid "Edit a page"
+msgstr "ערוך דף"
+
+#: admin/class-hostinger-ai-assistant-translations.php:167
+msgid "Edit a WordPress post category by ID"
+msgstr "עריכת קטגוריית פוסטים ב-WordPress לפי ID"
+
+#: admin/class-hostinger-ai-assistant-translations.php:162
+msgid "Edit a WordPress post tag (e.g., rename or update it)"
+msgstr "עריכת תגית פוסט של WordPress (למשל, שינוי השם או עדכון שלה)"
+
+#: admin/class-hostinger-ai-assistant-translations.php:132
+msgid "Edit an existing WordPress page by its ID"
+msgstr "עריכת דף WordPress קיים לפי ID שלו"
+
+#: admin/class-hostinger-ai-assistant-translations.php:152
+msgid "Edit an existing WordPress post by its ID"
+msgstr "עריכת פוסט WordPress קיים לפי ID שלו"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:74
+msgid "Edit as a draft"
+msgstr "עריכה כטיוטה"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/EditContainer.php:17
+msgid "Edit Elementor Container Styles"
+msgstr "עריכת סגנונות הקונטיינר ב-Elementor"
+
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:367
+msgid "Edit prompt"
+msgstr "עריכת פרומפט"
+
+#. translators: %1$s: element id, %2$s: actual element type, %3$s: expected element type
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/BaseElementorTool.php:171
+#, fuzzy, php-format
+msgid "Element '%1$s' is a %2$s, not a %3$s"
+msgstr "האלמנט '%1$s' הוא %2$s, ולא %3$s"
+
+#. translators: %1$s: sibling element id, %2$s: container id
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ElementTree.php:88
+#, fuzzy, php-format
+msgid ""
+"Element '%1$s' is not directly inside '%2$s'; omit parent_id to use the "
+"sibling's container."
+msgstr ""
+"האלמנט '%1$s' אינו נמצא ישירות בתוך '%2$s'; השמט את parent_id כדי להשתמש "
+"במכל של האלמנט המקביל."
+
+#. translators: %s: widget type
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateWidgetImage.php:82
+#, fuzzy, php-format
+msgid "Element is a '%s', not an image widget"
+msgstr "האלמנט הוא '%s', ולא יישומון תמונה"
+
+#. translators: %s: widget type
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateWidgetLink.php:85
+#, fuzzy, php-format
+msgid "Element is a '%s'; links can only be updated on button widgets"
+msgstr "האלמנט הוא '%s'; ניתן לעדכן קישורים רק באמצעות יישומוני כפתור"
+
+#. translators: %s: element id
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ElementTree.php:152
+#, fuzzy, php-format
+msgid "Element with ID '%s' not found"
+msgstr "לא נמצא אלמנט עם מזהה '%s'"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/CreatePage.php:73
+#, fuzzy
+msgid "Elementor could not create the page"
+msgstr "Elementor לא הצליח ליצור את הדף"
+
+#. translators: %s: Elementor widget type
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/CreateWidget.php:71
+#, fuzzy, php-format
+msgid "Elementor has no '%s' widget on this site"
+msgstr "ב-Elementor אין ווידג'ט '%s' באתר זה"
+
+#. translators: %s: post type
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ConvertPage.php:61
+#, fuzzy, php-format
+msgid "Elementor is not enabled for the post type %s"
+msgstr "Elementor אינו מופעל עבור סוג הפוסט %s"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/CreatePage.php:60
+#, fuzzy
+msgid "Elementor is not loaded, so the page cannot be created"
+msgstr "Elementor לא נטען, ולכן לא ניתן ליצור את הדף"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ConvertPage.php:68
+#, fuzzy
+msgid "Elementor is not loaded, so the post cannot be converted"
+msgstr "Elementor לא נטען, ולכן לא ניתן להמיר את הפוסט"
+
+#: includes-psr4/Settings/AbilityAreas.php:197
+#, fuzzy
+msgid "Elementor pages, menus and template parts."
+msgstr "דפי Elementor, תפריטים וחלקי תבניות."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:90
+#, fuzzy
+msgid "Enable auto-updates"
+msgstr "הפעל עדכונים אוטומטיים"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:91
+#, fuzzy
+msgid "Enable automatic updates for my plugins and themes."
+msgstr "הפעל עדכונים אוטומטיים לתוספים ולערכות העיצוב שלי."
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:309
+msgid ""
+"Enables the maximum level of optimizations for improved page speed scores. "
+"Extensive testing required."
+msgstr ""
+"הפעלת רמת אופטימיזציה מקסימלית לשיפור ציוני מהירות הדף. נדרשות בדיקות מקיפות."
+
+#: admin/class-hostinger-ai-assistant-translations.php:30
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:51
+msgid "Enter at least 10 characters"
+msgstr "הכניסו לפחות 10 תווים"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:256
+msgid "Enthusiastic beginners"
+msgstr "מתחילים נלהבים"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:103
+#, fuzzy
+msgid ""
+"Everything Content Writer did, Hostinger Agent does in conversation – drafts,"
+" rewrites, SEO titles included."
+msgstr ""
+"כל מה ש-Content Writer עשה, Hostinger Agent עושה במסגרת השיחה – טיוטות, "
+"עריכות, כולל כותרות SEO."
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:286
+msgid "Everything in Advanced"
+msgstr "הכל ב-Advanced"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:301
+msgid "Everything in Aggressive"
+msgstr "הכל ב-Aggressive"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:266
+msgid "Everything in Basic"
+msgstr "הכל ב-Basic"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:252
+msgid "Everything in Essentials"
+msgstr "הכל ב-Essentials"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:28
+#, fuzzy
+msgid ""
+"Everything it did – drafts, rewrites, SEO titles – now happens in an Agent "
+"chat. Your existing content stays untouched."
+msgstr ""
+"כל מה שהוא עשה – טיוטות, עריכות, כותרות SEO – מתבצע כעת בצ'אט של Agent. "
+"התוכן הקיים שלך נשאר ללא שינוי."
+
+#: admin/class-hostinger-ai-assistant-translations.php:29
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:56
+msgid "Example: website development, WordPress tutorial, ..."
+msgstr "לדוגמא: פיתוח אתרים, מדריך WordPress, ..."
+
+#: admin/class-hostinger-ai-assistant-translations.php:92
+msgid "Excellent"
+msgstr "מצויין"
+
+#: includes-psr4/Mcp/Abilities/Tools/Discovery/ExecuteAbilityTool.php:20
+#, fuzzy
+msgid "Execute Tool"
+msgstr "כלי ביצוע"
+
+#. translators: {date} is the date the access token expires.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:148
+#, fuzzy
+msgid ""
+"Expires on {date}. It won't be shown again after you leave this page – it's "
+"already in the configuration below."
+msgstr ""
+"תוקף ההודעה יפוג ב-{date}. היא לא תופיע שוב לאחר שתעזוב את הדף הזה – היא כבר "
+"מופיעה בהגדרות שלהלן."
+
+#: includes/content/class-hostinger-ai-assistant-content-filters.php:92
+msgid "External Featured Image"
+msgstr "תמונה חיצונית מובחרת"
+
+#: admin/class-hostinger-ai-assistant-translations.php:36
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:64
+msgid "External featured image"
+msgstr "תמונה נבחרת חיצונית"
+
+#. translators: %s: Preset name
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:368
+#, php-format
+msgid "Failed to apply preset: %s"
+msgstr "החלת הגדרה מוגדרת מראש נכשלה: %s"
+
+#. translators: %s: plugin file path.
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:418
+#, php-format
+msgid "Failed to delete plugin \"%s\"."
+msgstr "לא ניתן למחוק את התוסף \"%s\"."
+
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:528
+msgid "Failed to delete post"
+msgstr "מחיקת הפוסט נכשלה"
+
+#. translators: %s: theme stylesheet directory name.
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:405
+#, php-format
+msgid "Failed to delete theme \"%s\"."
+msgstr "לא ניתן למחוק את ערכת הנושא \"%s\"."
+
+#. translators: %s: Error message
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:218
+#, php-format
+msgid "Failed to flush cache: %s"
+msgstr "ניקוי המטמון נכשל: %s"
+
+#. translators: %s: Setting name
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:188
+#, php-format
+msgid "Failed to get settings: %s"
+msgstr "שליפת ההגדרות נכשלה: %s"
+
+#. translators: %s: plugin slug.
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:347
+#, php-format
+msgid "Failed to install plugin \"%s\"."
+msgstr "לא ניתן להתקין את התוסף \"%s\"."
+
+#. translators: %s: theme slug.
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:349
+#, php-format
+msgid "Failed to install theme \"%s\"."
+msgstr "לא ניתן להתקין את ערכת הנושא \"%s\"."
+
+#. translators: %s: plugin slug.
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:368
+#, php-format
+msgid "Failed to locate installed plugin \"%s\"."
+msgstr "לא ניתן לאתר את התוסף המותקן \"%s\"."
+
+#. translators: %s: plugin file path.
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:539
+#, php-format
+msgid "Failed to update plugin \"%s\"."
+msgstr "לא ניתן לעדכן את התוסף \"%s\"."
+
+#. translators: %s: theme stylesheet directory name.
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:524
+#, php-format
+msgid "Failed to update theme \"%s\"."
+msgstr "לא ניתן לעדכן את ערכת הנושא \"%s\"."
+
+#. translators: %s: theme slug name.
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:547
+#, php-format
+msgid "Fallback theme \"%s\" not found."
+msgstr "לא נמצא ערכת נושא חלופית \"%s\"."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:169
+#, fuzzy
+msgid "FAQ"
+msgstr "שאלות נפוצות"
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaUploadTools.php:105
+#, fuzzy
+msgid "File exceeds the maximum allowed size."
+msgstr "הקובץ חורג מהגודל המרבי המותר."
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:225
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:234
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:242
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:255
+msgid "File not found"
+msgstr "הקובץ לא נמצא"
+
+#. translators: %s is the file name
+#: includes-psr4/Mcp/Abilities/Tools/MediaUploadTools.php:175
+#, fuzzy, php-format
+msgid "File type of %s is not allowed on this site."
+msgstr "סוג הקובץ %s אינו מותר באתר זה."
+
+#: includes-psr4/Nudges/ResourceLimitNudge.php:64
+#, fuzzy
+msgid "files (inodes)"
+msgstr "קבצים (אינודים)"
+
+#: admin/class-hostinger-ai-assistant-translations.php:157
+msgid "Find and filter posts with pagination options"
+msgstr "חיפוש וסינון פוסטים עם אפשרויות חלוקה לעמודים"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/FindWidgets.php:16
+msgid "Find Elementor Widgets"
+msgstr "חיפוש ווידג'טים של Elementor"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:56
+msgid "Flush LiteSpeed Cache"
+msgstr "ניקוי LiteSpeed Cache"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:269
+msgid "Font Display Optimization"
+msgstr "אופטימיזציה של תצוגת פונטים"
+
+#: admin/class-hostinger-ai-assistant-translations.php:24
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:36
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:89
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:135
+msgid "Formal"
+msgstr "רשמי"
+
+#: admin/class-hostinger-ai-assistant-translations.php:26
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:38
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:91
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:143
+msgid "Friendly"
+msgstr "חברותי"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:78
+msgid "Generate new content"
+msgstr "יצירת תוכן חדש"
+
+#: admin/class-hostinger-ai-assistant-translations.php:186
+msgid "Generate sales report"
+msgstr "הפקת דוח מכירות"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:146
+#, fuzzy
+msgid "Generate token"
+msgstr "יצירת אסימון"
+
+#: admin/class-hostinger-ai-assistant-translations.php:188
+msgid "Generate WooCommerce sales report for my store"
+msgstr "הפק דוח מכירות של WooCommerce עבור החנות שלי"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:181
+#, fuzzy
+msgid ""
+"Generating a new token doesn't affect the ones you already use – each keeps "
+"working until its access period ends. Update your AI tool with the new token "
+"before the old one expires."
+msgstr ""
+"יצירת אסימון חדש אינה משפיעה על האסימונים שבהם אתה כבר משתמש – כל אחד מהם "
+"ימשיך לפעול עד שתקופת הגישה שלו תסתיים. עדכן את כלי ה-AI שלך עם האסימון החדש "
+"לפני שתוקף האסימון הישן יפוג."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:60
+msgid "Generating content..."
+msgstr "יוצר תוכן..."
+
+#: admin/class-hostinger-ai-assistant-translations.php:181
+msgid "Get a list of orders"
+msgstr "שליפת רשימת הזמנות"
+
+#: includes-psr4/Mcp/Abilities/Tools/CategoriesTools.php:28
+msgid "Get Category"
+msgstr "שליפת קטגוריה"
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:44
+#, fuzzy
+msgid "Get Comment"
+msgstr "קבל תגובה"
+
+#: includes-psr4/Mcp/Abilities/Tools/UsersTools.php:127
+msgid "Get Current User"
+msgstr "שליפת המשתמש הנוכחי"
+
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:138
+msgid "Get Custom Post Type Post"
+msgstr "שליפת פוסט מסוג פוסט מותאם אישית"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/GetActiveKit.php:14
+msgid "Get Elementor Active Kit"
+msgstr "קבלו את הערכה הפעילה של Elementor"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/GetKitById.php:14
+msgid "Get Elementor Kit by ID"
+msgstr "קבלו את ערכת Elementor לפי ID"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/GetPageStructure.php:14
+msgid "Get Elementor Page Structure"
+msgstr "קבלת מבנה הדף של Elementor"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/GetWidgetById.php:14
+msgid "Get Elementor Widget by ID"
+msgstr "קבלו את ווידג'ט Elementor לפי ID"
+
+#: includes-psr4/Mcp/Abilities/Tools/SettingsTools.php:19
+msgid "Get General Settings"
+msgstr "שליפת הגדרות כלליות"
+
+#: includes-psr4/Mcp/Abilities/Tools/HostingerPluginTools.php:26
+msgid "Get Hostinger Plugin Settings"
+msgstr "שליפת הגדרות של Hostinger Plugin"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:28
+msgid "Get LiteSpeed Cache Settings"
+msgstr "שליפת ההגדרות של LiteSpeed Cache"
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:30
+msgid "Get Media"
+msgstr "שליפת מדיה"
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:140
+msgid "Get Media File"
+msgstr "שליפת קובץ מדיה"
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:31
+msgid "Get Menu"
+msgstr "קבלו תפריט"
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:109
+msgid "Get Menu Item"
+msgstr "קבלו פריט תפריט"
+
+#: includes-psr4/Mcp/Abilities/Tools/NavigationTools.php:34
+msgid "Get Navigation"
+msgstr "קבלו ניווט"
+
+#: includes-psr4/Mcp/Abilities/Tools/PagesTools.php:31
+msgid "Get Page"
+msgstr "שליפת דף"
+
+#: includes-psr4/Mcp/Abilities/Tools/PostsTools.php:31
+msgid "Get Post"
+msgstr "שליפת פוסט"
+
+#: includes-psr4/Mcp/Abilities/Tools/RevisionsTools.php:45
+msgid "Get Revision"
+msgstr "קבלו גרסה"
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/GetSeo.php:16
+#, fuzzy
+msgid "Get SEO Metadata"
+msgstr "קבל מטא-נתונים לקידום אתרים (SEO)"
+
+#: includes-psr4/Mcp/Abilities/Tools/SiteInfoTools.php:15
+msgid "Get Site Info"
+msgstr "שליפת מידע על האתר"
+
+#: includes-psr4/Mcp/Abilities/Tools/TagsTools.php:28
+msgid "Get Tag"
+msgstr "שליפת תגית"
+
+#: includes-psr4/Mcp/Abilities/Tools/TemplatePartsTools.php:41
+msgid "Get Template Part"
+msgstr "קבלו חלק מהתבנית"
+
+#: includes-psr4/Mcp/Abilities/Tools/Discovery/GetAbilityInfoTool.php:20
+#, fuzzy
+msgid "Get Tool Info"
+msgstr "קבל מידע על הכלי"
+
+#: includes-psr4/Mcp/Abilities/Tools/UsersTools.php:44
+msgid "Get User"
+msgstr "שליפת משתמש"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooCouponsTools.php:51
+msgid "Get WooCommerce Coupon"
+msgstr "קבלו קופון WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:114
+msgid "Get WooCommerce Coupons Report"
+msgstr "שליפת דוח קופונים של WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:120
+msgid "Get WooCommerce Customers Report"
+msgstr "שליפת דוח לקוחות של WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:55
+msgid "Get WooCommerce Order"
+msgstr "קבל הזמנה מ-WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:126
+msgid "Get WooCommerce Orders Report"
+msgstr "שליפת דוח הזמנות של WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:73
+msgid "Get WooCommerce Product"
+msgstr "שליפת מוצר WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:132
+msgid "Get WooCommerce Products Report"
+msgstr "שליפת דוח מוצרי WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:138
+msgid "Get WooCommerce Reviews Report"
+msgstr "שליפת דוח ביקורות WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:144
+msgid "Get WooCommerce Sales Report"
+msgstr "שליפת דוח מכירות WooCommerce"
+
+#: admin/class-hostinger-ai-assistant-translations.php:136
+msgid "Get WordPress site information"
+msgstr "שליפת מידע על אתר WordPress"
+
+#. translators: %s: global color id
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/AssignGlobalColor.php:93
+#, php-format
+msgid "Global color with ID '%s' not found in active kit"
+msgstr "צבע גלובלי עם ID '%s' לא נמצא בערכה הפעילה"
+
+#: admin/class-hostinger-ai-assistant-translations.php:82
+msgid "Good response"
+msgstr "תגובה טובה"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:272
+msgid "Gravatar Cache"
+msgstr "מטמון של Gravatar"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:267
+msgid "Guest Mode and Guest Optimization"
+msgstr "מצב אורח ואופטימיזציה לאורחים"
+
+#. translators: 1: resource name (e.g. disk space), 2: usage percentage.
+#: includes-psr4/Nudges/ResourceLimitNudge.php:125
+#, fuzzy, php-format
+msgid ""
+"Heads-up — your website is using %2$d%% of its %1$s on your current hosting "
+"plan. Upgrade your plan to avoid running out and keep everything running "
+"smoothly."
+msgstr ""
+"שימו לב — האתר שלכם מנצל %2$d%% מ-%1$s במסגרת תוכנית האחסון הנוכחית שלכם. "
+"שדרגו את התוכנית שלכם כדי למנוע מצב של מיצוי המשאבים ולהבטיח שהכל ימשיך "
+"לפעול בצורה חלקה."
+
+#: admin/class-hostinger-ai-assistant-translations.php:64
+msgid "Hello 👋"
+msgstr "שלום 👋"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:87
+#, fuzzy
+msgid "Help me create a new blog post for my website."
+msgstr "עזור לי לכתוב פוסט חדש לבלוג באתר שלי."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:105
+#, fuzzy
+msgid "Help me draft a new blog post for my website."
+msgstr "עזור לי לכתוב טיוטה לפוסט חדש בבלוג באתר שלי."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:93
+#, fuzzy
+msgid "Help me edit a page on my website."
+msgstr "עזור לי לערוך דף באתר שלי."
+
+#: includes-psr4/Nudges/ReachSetupNudge.php:51
+#, fuzzy
+msgid ""
+"Hey! It looks like your Reach setup isn't complete yet. Finishing it will "
+"let you start collecting contacts for your newsletter. It only takes a few "
+"minutes!"
+msgstr ""
+"היי! נראה שההגדרה שלך ב-Reach עדיין לא הושלמה. השלמתה תאפשר לך להתחיל לאסוף "
+"אנשי קשר לניוזלטר שלך. זה לוקח רק כמה דקות!"
+
+#: includes-psr4/Nudges/WooCommerceSetupNudge.php:51
+msgid ""
+"Hey! It looks like your WooCommerce store isn't fully set up yet. Complete "
+"the remaining steps to make sure your store is ready to sell."
+msgstr ""
+"היי! נראה שהחנות שלכם ב-WooCommerce עדיין לא הוגדרה במלואה. השלימו את השלבים "
+"הנותרים כדי לוודא שהחנות שלכם מוכנה למכירה."
+
+#. translators: %s: domain expiration date.
+#: includes-psr4/Nudges/DomainRenewalNudge.php:75
+#, php-format
+msgid ""
+"Hey! Just a heads-up — your domain is expiring on %s. Renew it now to keep "
+"your website running without interruption."
+msgstr ""
+"היי! רק כדי שתדעו — תוקף הדומיין שלכם יפוג בתאריך %s. חדשו אותו עכשיו כדי "
+"שהאתר שלכם ימשיך לפעול ללא הפרעה."
+
+#. translators: %s: hosting plan expiration date.
+#: includes-psr4/Nudges/RenewalNudge.php:80
+#, php-format
+msgid ""
+"Hey! Just a heads-up — your hosting plan is expiring on %s. Renew it now to "
+"keep your website running without interruption."
+msgstr ""
+"היי! רק כדי שתדעו — תוכנית האחסון שלכם מסתיימת ב-%s. חדשו אותה עכשיו כדי "
+"שהאתר שלכם ימשיך לפעול ללא הפרעה."
+
+#: includes-psr4/Nudges/DomainNudge.php:47
+msgid ""
+"Hey! Your site is still running on a temporary domain. Connecting a custom "
+"domain makes your site look more professional and helps visitors find you. "
+"It only takes a few minutes!"
+msgstr ""
+"היי! האתר שלכם עדיין פועל תחת דומיין זמני. חיבור דומיין מותאם אישית מעניק "
+"לאתר שלכם מראה מקצועי יותר ומסייע למבקרים למצוא אתכם. זה לוקח רק כמה דקות!"
+
+#: includes-psr4/Nudges/SearchConsoleNudge.php:64
+#, fuzzy
+msgid ""
+"Hey! Your site isn't connected to Google Search Console yet. Connecting it "
+"helps you get found on Google and see how visitors reach your site. It only "
+"takes a few minutes!"
+msgstr ""
+"היי! האתר שלך עדיין לא מחובר ל-Google Search Console. חיבור האתר יסייע לך "
+"להופיע בתוצאות החיפוש של גוגל ולראות כיצד המבקרים מגיעים לאתר שלך. זה לוקח "
+"רק כמה דקות!"
+
+#: admin/class-hostinger-ai-assistant-translations.php:68
+msgid "Hey,"
+msgstr "היי,"
+
+#: admin/class-hostinger-ai-assistant-translations.php:42
+#, fuzzy
+#| msgid ""
+#| "Hi, I'm Kodee, your personal AI assistant. You can ask me any questions "
+#| "you have regarding WordPress. I'm still learning, so sometimes can make "
+#| "mistakes. What questions do you have?"
+msgid ""
+"Hi, I'm Hostinger Agent, your personal AI assistant. You can ask me any "
+"questions you have regarding WordPress. I'm still learning, so sometimes can "
+"make mistakes. What questions do you have?"
+msgstr ""
+"היי, אני Kodee, עוזר ה-AI האישי שלכם. אתם יכולים לשאול אותי כל שאלה שיש לכם "
+"לגבי WordPress. אני עדיין לומד, אז לפעמים יכול לעשות טעויות. אילו שאלות יש "
+"לכם?"
+
+#. translators: {count} is the number of abilities.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:212
+#, fuzzy
+msgid "Hide abilities"
+msgstr "הסתר יכולות"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:226
+#, fuzzy
+msgid "Hides the Ask AI button in your admin panel and on your website."
+msgstr "מסתיר את כפתור \"שאל את ה-AI\" בלוח הבקרה ובאתר שלך."
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:241
+msgid "Higher TTL"
+msgstr "TTL גבוה יותר"
+
+#: admin/class-hostinger-ai-assistant-translations.php:50
+msgid "History"
+msgstr "היסטוריה"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:12
+#, fuzzy
+msgid "Home"
+msgstr "דף הבית"
+
+#. Author of the plugin
+#: hostinger-ai-assistant.php
+msgid "Hostinger"
+msgstr "Hostinger"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:24
+#, fuzzy
+msgid "Hostinger Academy"
+msgstr "אקדמיית Hostinger"
+
+#: admin/class-hostinger-ai-assistant-translations.php:43
+#, fuzzy
+msgid "Hostinger Agent"
+msgstr "נציג Hostinger"
+
+#: admin/class-hostinger-ai-assistant-translations.php:119
+#, fuzzy
+msgid "Hostinger Agent needs a secure connection"
+msgstr "נציג Hostinger זקוק לחיבור מאובטח"
+
+#: admin/class-hostinger-ai-assistant-translations.php:55
+#, fuzzy
+#| msgid "Kodee only supports JPEG, JPG, PNG, GIF, HEIC, and DNG files"
+msgid "Hostinger Agent only supports JPEG, JPG, PNG, GIF, HEIC, and DNG files"
+msgstr "Kodee תומך רק בקבצי JPEG, JPG, PNG, GIF, HEIC ו-DNG"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:119
+#, fuzzy
+msgid ""
+"Hostinger Agent tunes your caching and performance settings with a single "
+"request."
+msgstr "נציג Hostinger מתאים את הגדרות המטמון והביצועים שלכם בבקשה אחת."
+
+#. Plugin Name of the plugin
+#: hostinger-ai-assistant.php
+msgid "Hostinger AI"
+msgstr "Hostinger AI"
+
+#: includes-psr4/Mcp/Abilities/AbilitiesRegistry.php:128
+msgid "Hostinger AI Abilities"
+msgstr "יכולות של Hostinger AI"
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/Providers/HostingerProvider.php:27
+#, fuzzy
+msgid "Hostinger AI Assistant"
+msgstr "עוזר ה-AI של Hostinger"
+
+#: includes-psr4/Mcp/Abilities/AbilitiesRegistry.php:136
+#, fuzzy
+msgid "Hostinger AI MCP Discovery"
+msgstr "Hostinger AI MCP Discovery"
+
+#. Description of the plugin
+#: hostinger-ai-assistant.php
+msgid "Hostinger AI plugin for WordPress."
+msgstr "Hostinger AI Plugin עבור WordPress."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:22
+#, fuzzy
+msgid "Hostinger AI Suite"
+msgstr "חבילת ה-AI של Hostinger"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:17
+#, fuzzy
+msgid "Hostinger dashboard"
+msgstr "לוח הבקרה של Hostinger"
+
+#: includes-psr4/Mcp/Abilities/Tools/HostingerPluginTools.php:122
+#: includes-psr4/Mcp/Abilities/Tools/HostingerPluginTools.php:137
+msgid "Hostinger plugin settings option not defined"
+msgstr "אפשרות הגדרות Hostinger Plugin לא מוגדרת"
+
+#: admin/class-hostinger-ai-assistant-translations.php:65
+msgid "How can I help you today?"
+msgstr "במה אוכל לעזור לך היום?"
+
+#: admin/class-hostinger-ai-assistant-translations.php:69
+msgid "How can I help you?"
+msgstr "במה אני יכול לעזור לך?"
+
+#: admin/class-hostinger-ai-assistant-translations.php:90
+msgid "How can we improve your experience?"
+msgstr "כיצד נוכל לשפר את חוויית השימוש שלכם?"
+
+#: includes/class-hostinger-ai-assistant-surveys.php:23
+#, fuzzy
+#| msgid ""
+#| "How would you rate your experience using our AI Assistant plugin for "
+#| "content generation? (Scale 1-10)"
+msgid ""
+"How would you rate your experience using our AI Assistant plugin for content "
+"generation?"
+msgstr ""
+"כיצד הייתם מדרגים את החוויה שלכם באמצעות תוסף AI Assistant שלנו ליצירת תוכן? "
+"(קנה מידה 1-10)"
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: hostinger-ai-assistant.php
+msgid "https://hostinger.com"
+msgstr "https://hostinger.com"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:117
+#, fuzzy
+msgid "I want to change a setting on my website. What can you update for me?"
+msgstr "אני רוצה לשנות הגדרה באתר שלי. מה תוכלו לעדכן עבורי?"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:109
+#, fuzzy
+msgid "I want to edit a page on my website. Which pages can you help me with?"
+msgstr "אני רוצה לערוך דף באתר שלי. באילו דפים תוכלו לעזור לי?"
+
+#: admin/class-hostinger-ai-assistant-translations.php:116
+msgid ""
+"I'm sorry, I didn't understand your question. Could you please rephrase it "
+"or ask something different?"
+msgstr ""
+"אני מצטער, לא הבנתי את שאלתכם. אתם יכולים בבקשה לנסח אותה מחדש או לשאול משהו "
+"אחר?"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:55
+msgid ""
+"If you skip this part, AI will automatically generate keyword suggestions "
+"after you generate the content"
+msgstr ""
+"אם תדלגו על החלק הזה, AI ייצור באופן אוטומטי הצעות למילות מפתח לאחר יצירת "
+"התוכן"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:253
+msgid "Image Optimization"
+msgstr "אופטימיזציית תמונה"
+
+#: includes/content/class-hostinger-ai-assistant-content-filters.php:111
+msgid "Image URL:"
+msgstr "URL תמונה:"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:195
+#, fuzzy
+msgid ""
+"In Antigravity, open the agent panel menu → MCP Servers → Manage MCP Servers "
+"→ View raw config. Paste the configuration and save."
+msgstr ""
+"ב-Antigravity, פתחו את תפריט לוח הסוכנים → שרתים MCP → ניהול שרתים MCP → "
+"הצגת תצורה גולמית. הדביקו את התצורה ושמרו."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:196
+#, fuzzy
+msgid ""
+"In Claude Desktop, open Settings → Developer → Edit Config. Paste the "
+"configuration, save, and restart Claude. Requires Node.js."
+msgstr ""
+"ב-Claude Desktop, פתחו את 'הגדרות' → 'מפתחים' → 'ערוך תצורה'. הדביקו את קובץ "
+"התצורה, שמרו והפעילו מחדש את Claude. נדרש Node.js."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:137
+#, fuzzy
+msgid ""
+"In Claude, open Settings → Connectors, find Hostinger and connect it with "
+"your Hostinger account."
+msgstr ""
+"ב-Claude, פתח את 'הגדרות' → 'מחברים', אתר את Hostinger וחבר אותו לחשבון "
+"Hostinger שלך."
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:278
+msgid "Includes many optimizations known to improve page speed scores."
+msgstr "כולל אופטימיזציות רבות הידועות כמשפרות את ציוני מהירות העמוד."
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:293
+msgid ""
+"Includes many optimizations known to improve page speed scores. Testing "
+"recommended."
+msgstr ""
+"כולל אופטימיזציות רבות הידועות כמשפרות את ציוני מהירות העמוד. מומלץ לבצע "
+"בדיקה."
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:257
+msgid ""
+"Includes optimizations known to improve site score in page speed measurement "
+"tools."
+msgstr "כולל אופטימיזציות הידועות כמשפרות את ציון האתר בכלי מדידת מהירות הדף."
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:306
+msgid "Inline CSS added to Combine"
+msgstr "CSS פנימי נוסף ל-Combine"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:305
+msgid "Inline JS added to Combine"
+msgstr "JS פנימי נוסף ל-Combine"
+
+#: admin/class-hostinger-ai-assistant-translations.php:37
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:65
+msgid "Insert this image inside content"
+msgstr "הוסיפו את התמונה הזאת לתוך התוכן"
+
+#. translators: {client} is the name of an AI app, e.g. VS Code.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:128
+#, fuzzy
+msgid "Install Hostinger Connector in {client}"
+msgstr "התקן את Hostinger Connector ב-{client}"
+
+#. translators: {client} is the name of an AI app, e.g. VS Code.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:125
+#, fuzzy
+msgid "Install in {client}"
+msgstr "התקן ב-{client}"
+
+#. translators: {client} is the name of an AI app, e.g. VS Code.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:127
+#, fuzzy
+msgid "Install in {client} with an access token"
+msgstr "התקן ב-{client} באמצעות אסימון גישה"
+
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:73
+msgid "Install Plugin"
+msgstr "התקנת תוסף"
+
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:73
+msgid "Install Theme"
+msgstr "התקנת ערכת נושא"
+
+#: includes-psr4/Settings/AbilityAreas.php:201
+#, fuzzy
+msgid "Install, activate and update plugins and themes."
+msgstr "התקן, הפעל ועדכן תוספים וערכות עיצוב."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:163
+#, fuzzy
+msgid ""
+"Install, update, or troubleshoot plugins and themes through your AI agent. "
+"No dashboard clicking."
+msgstr ""
+"התקן, עדכן או פתור בעיות בתוספים ובערכות עיצוב באמצעות הסוכן ה-AI שלך. ללא "
+"צורך בלחיצות על לוח הבקרה."
+
+#: includes-psr4/Mcp/Rest/JwtAuth.php:150
+msgid "Invalid API key"
+msgstr "מפתח API לא חוקי"
+
+#: includes-psr4/Mcp/Abilities/Tools/RevisionsTools.php:170
+msgid "Invalid base API, parent, or revision ID."
+msgstr "בסיס API, הורה או ID לא תקינים."
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:220
+msgid "Invalid media ID"
+msgstr "ID של מדיה לא חוקי"
+
+#. translators: %s is a comma-separated list of menu locations
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:209
+#, fuzzy, php-format
+msgid "Invalid menu location. Available locations: %s"
+msgstr "מיקום תפריט לא חוקי. מיקומים זמינים: %s"
+
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:350
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:395
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:419
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:457
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:508
+msgid "Invalid post type"
+msgstr "סוג פוסט לא חוקי"
+
+#. translators: %s: Allowed preset name
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:343
+#, php-format
+msgid "Invalid preset. Allowed presets: %s"
+msgstr "הגדרה לא חוקית. הגדרות מוגדרות מראש שמותרות: %s"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:170
+#, fuzzy
+msgid "Is it safe to connect an AI tool to my site?"
+msgstr "האם זה בטוח לחבר כלי בינה מלאכותית לאתר שלי?"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:173
+#, fuzzy
+msgid ""
+"It can use the same abilities as Hostinger Agent – reading and editing posts,"
+" pages, media, menus, and settings, and managing plugins and themes – with "
+"the permissions of the administrator who created the token."
+msgstr ""
+"הוא יכול להשתמש באותן יכולות כמו Hostinger Agent – קריאה ועריכה של פוסטים, "
+"דפים, מדיה, תפריטים והגדרות, וכן ניהול תוספים וערכות עיצוב – בהתאם להרשאות "
+"של המנהל שיצר את האסימון."
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/DeleteElement.php:125
+#, fuzzy
+msgid ""
+"Its children include widgets, which can't sit on the page root: delete "
+"without preserve_children, or move the widgets into another container first."
+msgstr ""
+"בין הרכיבים המשניים שלו נכללים ווידג'טים, שאינם יכולים להיות ממוקמים בשורש "
+"הדף: יש למחוק אותם ללא use_preserve_children, או להעביר את הווידג'טים תחילה "
+"למכל אחר."
+
+#: admin/class-hostinger-ai-assistant-translations.php:70
+#, fuzzy
+#| msgid "I’m Kodee – your AI WordPress assistant. I can help you:"
+msgid "I’m Hostinger Agent – your AI WordPress assistant. I can help you:"
+msgstr "אני Kodee – עוזר ה-AI שלכם ל-WordPress. אני יכול לעזור לכם:"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:270
+msgid "JS Defer for both external and inline JS"
+msgstr "JS Defer עבור JS חיצוני ו-JS פנימי"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:304
+msgid "JS Delayed"
+msgstr "JS הושהה"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:110
+#, fuzzy
+msgid "Keep your site updated and secure"
+msgstr "הקפידו שהאתר שלכם יהיה מעודכן ומאובטח"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:66
+msgid "Keywords"
+msgstr "מילות מפתח"
+
+#. translators: %s: kit id
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/BaseElementorTool.php:436
+#, php-format
+msgid "Kit with ID %s not found"
+msgstr "ערכה עם ID %s לא נמצאה"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:26
+#, fuzzy
+msgid "Knowledge base"
+msgstr "מאגר הידע"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:290
+msgid "Lazy Load for Iframes"
+msgstr "Lazy Load עבור iframes"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:302
+msgid "Lazy Load for Images"
+msgstr "Lazy Load עבור תמונות"
+
+#: admin/class-hostinger-ai-assistant-translations.php:121
+#, fuzzy
+msgid "Learn how to set up SSL"
+msgstr "למדו כיצד להגדיר SSL"
+
+#: admin/class-hostinger-ai-assistant-translations.php:45
+#: admin/class-hostinger-ai-assistant-translations.php:86
+msgid "Leave feedback"
+msgstr "השאירו משוב"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:50
+msgid ""
+"Let us know more about your content idea. For example: Article about how to "
+"use WordPress to dive into website development including tutorials how to "
+"use it in a simple way..."
+msgstr ""
+"ספרו לנו עוד על רעיון התוכן שלכם. לדוגמה: מאמר על איך להשתמש ב-WordPress כדי "
+"לצלול לתוך פיתוח אתרים, כולל מדריכים איך להשתמש בו באופן פשוט..."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:52
+#, fuzzy
+msgid ""
+"Let us know more about your post idea. Share more details for better results"
+msgstr ""
+"ספר לנו עוד על הרעיון שלך לפוסט. שתף אותנו בפרטים נוספים כדי להשיג תוצאות "
+"טובות יותר"
+
+#: admin/class-hostinger-ai-assistant-translations.php:31
+msgid ""
+"Let us now more about your post idea. Share more details for better results"
+msgstr ""
+"תנו לנו עוד מידע על הרעיון שלכם לפוסט. שתפו פרטים נוספים לקבלת תוצאות טובות "
+"יותר"
+
+#: includes-psr4/Mcp/Abilities/Tools/CategoriesTools.php:17
+msgid "List Categories"
+msgstr "הצגת קטגוריות"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ListPages.php:14
+msgid "List Elementor Pages"
+msgstr "רשימת דפי Elementor"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ListTemplates.php:14
+msgid "List Elementor Templates"
+msgstr "רשימת תבניות Elementor"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:86
+msgid "List LiteSpeed Cache Presets"
+msgstr "הצגת הגדרות מוגדרות מראש של LiteSpeed Cache"
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:19
+msgid "List Media"
+msgstr "הצגת מדיה"
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:98
+msgid "List Menu Items"
+msgstr "רשימת פריטי התפריט"
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:168
+msgid "List Menu Locations"
+msgstr "רשימת מיקומי התפריטים"
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:20
+msgid "List Menus"
+msgstr "רשימת תפריטים"
+
+#: includes-psr4/Mcp/Abilities/Tools/NavigationTools.php:23
+msgid "List Navigations"
+msgstr "רשימת ניווטים"
+
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:27
+#, fuzzy
+msgid "List Plugins"
+msgstr "רשימת תוספים"
+
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:36
+msgid "List Post Types"
+msgstr "הצגת סוגי פוסטים"
+
+#: includes-psr4/Mcp/Abilities/Tools/RevisionsTools.php:20
+msgid "List Revisions"
+msgstr "רשימת גרסאות"
+
+#: includes-psr4/Mcp/Abilities/Tools/TagsTools.php:17
+msgid "List Tags"
+msgstr "הצגת תגיות"
+
+#: includes-psr4/Mcp/Abilities/Tools/TemplatePartsTools.php:30
+msgid "List Template Parts"
+msgstr "רשימת חלקי התבנית"
+
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:27
+#, fuzzy
+msgid "List Themes"
+msgstr "רשימת נושאים"
+
+#: admin/class-hostinger-ai-assistant-translations.php:141
+msgid "List users with their roles"
+msgstr "הצגת משתמשים עם התפקידים שלהם"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:270
+msgid "List WooCommerce Product Brands"
+msgstr "הצגת מותגי מוצרים של WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:134
+msgid "List WooCommerce Product Categories"
+msgstr "הצגת קטגוריות המוצרים של WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:202
+msgid "List WooCommerce Product Tags"
+msgstr "הצגת תגיות מוצרים של WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:154
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:198
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:228
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:322
+msgid "LiteSpeed Cache plugin is not active"
+msgstr "התוסף LiteSpeed Cache אינו פעיל"
+
+#. translators: %s: Preset name
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:360
+#, php-format
+msgid ""
+"LiteSpeed Cache preset \"%s\" has been applied successfully. A backup of "
+"your previous settings was created automatically."
+msgstr ""
+"ההגדרה \"%s\" של LiteSpeed Cache הוחלה בהצלחה. גיבוי של ההגדרות הקודמות שלכם "
+"נוצר באופן אוטומטי."
+
+#: includes-psr4/Chatbot/Auth/AuthErrors.php:20
+#, fuzzy
+msgid "Log in with your Hostinger account to use the assistant."
+msgstr "התחבר באמצעות חשבון Hostinger שלך כדי להשתמש בעוזר."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:46
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:81
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:124
+msgid "Long"
+msgstr "ארוך"
+
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:394
+msgid "Main topic"
+msgstr "נושא מרכזי"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:120
+#, fuzzy
+msgid "Make my site faster"
+msgstr "הפוך את האתר שלי למהיר יותר"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:99
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:121
+#, fuzzy
+msgid ""
+"Make my website faster by optimizing its caching and performance settings."
+msgstr ""
+"הפוך את האתר שלי למהיר יותר באמצעות אופטימיזציה של הגדרות המטמון והביצועים "
+"שלו."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:162
+#, fuzzy
+msgid "Manage plugins and themes by asking"
+msgstr "נהל תוספים וערכות עיצוב באמצעות בקשות"
+
+#: includes-psr4/Nudges/ResourceLimitNudge.php:145
+#, fuzzy
+msgid "Manage resources"
+msgstr "ניהול משאבים"
+
+#: admin/class-hostinger-ai-assistant-translations.php:73
+msgid "Manage users and permissions"
+msgstr "ניהול משתמשים והרשאות"
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:157
+#, fuzzy
+msgid "Mark Comment As Spam"
+msgstr "סמן את התגובה כספאם"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:175
+#, fuzzy
+msgid ""
+"MCP (Model Context Protocol) is an open standard that lets AI tools connect "
+"to apps and services. Your site runs an MCP server, so any tool that "
+"supports MCP can work with it."
+msgstr ""
+"MCP (Model Context Protocol) הוא תקן פתוח המאפשר לכלי בינה מלאכותית להתחבר "
+"לאפליקציות ולשירותים. באתר שלך פועל שרת MCP, ולכן כל כלי התומך ב-MCP יכול "
+"לעבוד איתו."
+
+#: includes-psr4/Settings/AbilityAreas.php:192
+#, fuzzy
+msgid "Media library"
+msgstr "ספריית מדיה"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:44
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:80
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:120
+msgid "Medium"
+msgstr "בינוני"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:102
+#, fuzzy
+msgid "Meet your new content writer"
+msgstr "הכירו את כותב התוכן החדש שלכם"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:19
+#, fuzzy
+msgid "Menu"
+msgstr "תפריט"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:69
+msgid "Meta description"
+msgstr "תיאור מטא"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:70
+msgid ""
+"Meta descriptions offer concise page summaries in search results, aiding "
+"user understanding before clicking."
+msgstr ""
+"תיאורי מטא מציעים סיכומי דפים תמציתיים בתוצאות החיפוש, וככה מסייעים להבנת "
+"המשתמש לפני הלחיצה."
+
+#. translators: %s is a route parameter name
+#: includes-psr4/Mcp/Abilities/Tools/RestEndpointTool.php:281
+#, php-format
+msgid "Missing required route parameter: %s"
+msgstr "חסר פרמטר נדרש של המסלול: %s"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:254
+msgid "Mobile Cache"
+msgstr "מטמון עבור מובייל"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:277
+msgid "Most websites"
+msgstr "רוב האתרים"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/MoveElement.php:16
+#, fuzzy
+msgid "Move Elementor Element"
+msgstr "הזזת אלמנט ב-Elementor"
+
+#: includes-psr4/Mcp/Abilities/Tools/TemplatePartsTools.php:96
+#, fuzzy
+msgid "Navigation not found."
+msgstr "לא נמצא ניווט."
+
+#: admin/class-hostinger-ai-assistant-translations.php:23
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:35
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:88
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:131
+msgid "Neutral"
+msgstr "ניטרלי"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:215
+#, fuzzy
+msgid "New"
+msgstr "חדש"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/AssignGlobalColor.php:138
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/GetActiveKit.php:65
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateGlobalStyles.php:116
+msgid "No active Elementor kit found"
+msgstr "לא נמצא ערכת Elementor פעילה"
+
+#: includes-psr4/Cli/JwtCommand.php:98
+msgid ""
+"No administrator found to issue a token for. Pass --user=<id|login|email>."
+msgstr ""
+"לא נמצא מנהל מערכת שיכול להנפיק טוקן. יש להעביר את הפרמטר --"
+"user=<id|login|email>."
+
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:569
+msgid "No fallback theme available to switch to."
+msgstr "אין ערכת נושא חלופית שאפשר לעבור אליה."
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateContainer.php:70
+#, fuzzy
+msgid "No layout settings were provided to update"
+msgstr "לא נמסרו הגדרות פריסה לעדכון"
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BaseSeoTool.php:100
+#, fuzzy
+msgid "No post found with that ID."
+msgstr "לא נמצא פוסט עם המזהה הזה."
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/EditContainer.php:84
+#, fuzzy
+msgid "No style settings were provided to update"
+msgstr "לא נמסרו הגדרות סגנון לעדכון"
+
+#. translators: %s: requested tool name
+#: includes-psr4/Mcp/Abilities/AbilityCatalog.php:137
+#, fuzzy, php-format
+msgid "No tool named \"%s\" is available on this server."
+msgstr "בשרת זה אין כלי בשם \"%s\"."
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateWidgetStyles.php:121
+#, fuzzy
+msgid ""
+"None of the given styles could be applied; check the style names and value "
+"formats"
+msgstr ""
+"לא ניתן היה להחיל אף אחד מהסגנונות שצוינו; בדוק את שמות הסגנונות ואת פורמטי "
+"הערכים"
+
+#. translators: %s: comma-separated list of field names
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BaseSeoTool.php:167
+#, fuzzy, php-format
+msgid ""
+"None of the provided values could be used: %s. Check that URLs are absolute "
+"and use http or https, and that robots directives are true, false or "
+"\"default\"."
+msgstr ""
+"לא ניתן היה להשתמש באף אחד מהערכים שסופקו: %s. ודא שכתובות ה-URL הן מוחלטות "
+"ומשתמשות ב-http או ב-https, ושפקודות ה-robots הן true, false או \"default\"."
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BulkUpdateSeo.php:187
+#: includes-psr4/Mcp/Abilities/Tools/Seo/UpdateSeo.php:79
+#, fuzzy
+msgid ""
+"None of the requested fields could be stored by any active SEO provider."
+msgstr "אף אחד מהשדות המבוקשים לא יכול היה להישמר על ידי אף ספק SEO פעיל."
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateGlobalStyles.php:299
+#, fuzzy
+msgid "None of the requested global style updates were applied."
+msgstr "אף אחד מהעדכונים המבוקשים בסגנון הגלובלי לא יושם."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:217
+#, fuzzy
+msgid "None of your plugins add abilities for AI tools yet."
+msgstr "אף אחד מהתוספים שלכם עדיין לא מוסיף יכולות לכלי בינה מלאכותית."
+
+#. translators: %s: comma-separated Elementor element types
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/BaseElementorTool.php:94
+#, fuzzy, php-format
+msgid ""
+"Not saved: Elementor cannot load these element types, and saving would "
+"remove them from the page: %s. Check that the plugins providing them are "
+"active."
+msgstr ""
+"לא נשמר: Elementor אינו יכול לטעון סוגי אלמנטים אלה, ושמירת הדף תסיר אותם "
+"מהדף: %s. ודא שהתוספים המספקים אותם פעילים."
+
+#: includes-psr4/Mcp/Abilities/Tools/RevisionsTools.php:201
+msgid "Nothing was updated"
+msgstr "לא בוצע שום עדכון"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:225
+#, fuzzy
+msgid "Off"
+msgstr "כבוי"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:154
+#, fuzzy
+msgid "One-click install straight into Cursor."
+msgstr "התקנה בלחיצה אחת ישירות לתוך Cursor."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:153
+#, fuzzy
+msgid "One-click install straight into VS Code."
+msgstr "התקנה בלחיצה אחת ישירות ל-VS Code."
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaUploadTools.php:122
+#, fuzzy
+msgid "Only http and https URLs are supported."
+msgstr "נתמכים רק כתובות URL בפורמט http ו-https."
+
+#. translators: {client} is the name of an AI app, e.g. VS Code.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:132
+#, fuzzy
+msgid "Open in {client}"
+msgstr "פתח ב-{client}"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:20
+#, fuzzy
+msgid "Open menu"
+msgstr "פתח תפריט"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:193
+#, fuzzy
+msgid ""
+"Open the Command Palette, run “MCP: Open User Configuration”, paste the "
+"configuration and save. The server starts automatically."
+msgstr ""
+"פתח את לוח הפקודות, הפעל את הפקודה “MCP: Open User Configuration”, הדבק את "
+"קובץ התצורה ושמור. השרת יופעל באופן אוטומטי."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:200
+#, fuzzy
+msgid ""
+"Open the MCP settings in Devin Desktop, paste the configuration into its "
+"config file and save."
+msgstr ""
+"פתח את הגדרות ה-MCP ב-Devin Desktop, הדבק את התצורה בקובץ התצורה שלו ושמור."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:136
+#, fuzzy
+msgid ""
+"Opens Antigravity with the Hostinger Connector extension ready to install. "
+"Sign in with your Hostinger account when asked."
+msgstr ""
+"פתח את Antigravity כשהתוסף Hostinger Connector מוכן להתקנה. התחבר באמצעות "
+"חשבון Hostinger שלך כשתתבקש."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:135
+#, fuzzy
+msgid ""
+"Opens Cursor with Hostinger Connector ready to install. Sign in with your "
+"Hostinger account when asked."
+msgstr ""
+"נפתח חלון \"Cursor\" עם \"Hostinger Connector\" מוכן להתקנה. התחבר לחשבון "
+"Hostinger שלך כשתתבקש."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:140
+#, fuzzy
+msgid ""
+"Opens Devin Desktop with the Hostinger Connector extension ready to install. "
+"Sign in with your Hostinger account when asked."
+msgstr ""
+"פותח את Devin Desktop עם תוסף Hostinger Connector מוכן להתקנה. התחבר לחשבון "
+"Hostinger שלך כשתתבקש."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:139
+#, fuzzy
+msgid ""
+"Opens the Hostinger plugin for Codex in your browser. Add it and sign in "
+"with your Hostinger account."
+msgstr ""
+"פותח את התוסף של Hostinger עבור Codex בדפדפן שלך. הוסף אותו והתחבר באמצעות "
+"חשבון Hostinger שלך."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:134
+#, fuzzy
+msgid ""
+"Opens VS Code with the Hostinger Connector extension ready to install. Sign "
+"in with your Hostinger account when asked."
+msgstr ""
+"פותח את VS Code כשהתוסף Hostinger Connector מוכן להתקנה. התחבר לחשבון "
+"Hostinger שלך כשתתבקש לעשות זאת."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:58
+msgid "Optional"
+msgstr "אופציונלי"
+
+#: includes-psr4/Settings/AbilityAreas.php:224
+#, fuzzy
+msgid "Other"
+msgstr "אחר"
+
+#: includes-psr4/Settings/AbilityAreas.php:225
+#, fuzzy
+msgid "Other abilities from this plugin."
+msgstr "יכולות נוספות של תוסף זה."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:138
+#, fuzzy
+msgid ""
+"Paste this in the Claude Code chat and press Enter to add the Hostinger "
+"plugin."
+msgstr ""
+"הדבק את הטקסט הזה בצ'אט של Claude Code ולחץ על Enter כדי להוסיף את התוסף של "
+"Hostinger."
+
+#: includes-psr4/Settings/AbilityAreas.php:220
+#, fuzzy
+msgid "Performance"
+msgstr "ביצועים"
+
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:407
+msgid "Personalize your content"
+msgstr "התאימו את התוכן שלכם אישית"
+
+#. translators: %s: plugin slug.
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:325
+#, php-format
+msgid "Plugin \"%s\" is already installed."
+msgstr "התוסף \"%s\" כבר מותקן."
+
+#. translators: %s: plugin file path.
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:400
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:437
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:471
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:501
+#, php-format
+msgid "Plugin \"%s\" not found."
+msgstr "התוסף \"%s\" לא נמצא."
+
+#: includes-psr4/Settings/AbilityAreas.php:200
+#, fuzzy
+msgid "Plugins and themes"
+msgstr "תוספים וערכות עיצוב"
+
+#: includes-psr4/Mcp/Abilities/Resources/PluginsInfoResource.php:16
+msgid "Plugins Information"
+msgstr "מידע על תוספים"
+
+#: admin/class-hostinger-ai-assistant-translations.php:91
+msgid "Poor"
+msgstr "גרוע"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ElementTree.php:55
+#, fuzzy
+msgid "Position before/after needs sibling_id."
+msgstr "המיקום לפני/אחרי דורש את ה-sibling_id."
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ElementTree.php:59
+#, fuzzy
+msgid "Position index needs index."
+msgstr "מדד המיקום זקוק למדד."
+
+#. translators: %1$s: kit id, %2$s template type
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/BaseElementorTool.php:446
+#, php-format
+msgid "Post %1$s is not an Elementor kit (template type: %2$s)"
+msgstr "פוסט %1$s אינו ערכת Elementor (סוג תבנית: %2$s)"
+
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:405
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:467
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:518
+msgid "Post not found"
+msgstr "הפוסט לא נמצא"
+
+#. translators: %d: post id
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/BaseElementorTool.php:198
+#, fuzzy, php-format
+#| msgid "Widget with ID %s not found"
+msgid "Post with ID %d not found"
+msgstr "לא נמצא ווידג'ט עם ID %s"
+
+#: includes-psr4/Settings/AbilityAreas.php:189
+#, fuzzy
+msgid "Posts, pages, categories, tags, comments and revisions."
+msgstr "פוסטים, דפים, קטגוריות, תגיות, תגובות וגרסאות."
+
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:38
+msgid "Powered by"
+msgstr "מופעל על ידי"
+
+#. translators: {client} is the name of an AI app, e.g. VS Code.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:126
+#, fuzzy
+msgid "Prefer an access token? Set up the MCP server manually"
+msgstr "מעדיפים אסימון גישה? הגדירו את שרת ה-MCP באופן ידני"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:330
+msgid "Preset parameter is required"
+msgstr "נדרש פרמטר של הגדרה"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:57
+msgid "Press Enter key to finalize a keyword"
+msgstr "הקישו Enter כדי לבחור מילת מפתח"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsBulkDeleteTool.php:134
+#, fuzzy
+msgid "Product ID must be a positive integer."
+msgstr "מזהה המוצר חייב להיות מספר שלם חיובי."
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BulkUpdateSeo.php:87
+#, fuzzy
+msgid "Provide at least one post to update."
+msgstr "יש להזין לפחות פוסט אחד לעדכון."
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsBulkDeleteTool.php:83
+#, fuzzy
+msgid "Provide at least one product ID to delete."
+msgstr "ציין לפחות מזהה מוצר אחד למחיקה."
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BaseSeoTool.php:158
+#, fuzzy
+msgid "Provide at least one SEO field to update."
+msgstr "יש לספק לפחות שדה SEO אחד לעדכון."
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateGlobalStyles.php:107
+msgid "Provide colors and/or typography updates to apply."
+msgstr "יש לספק עדכונים בנוגע לצבעים ו/או לטיפוגרפיה שיש ליישם."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:75
+msgid "Publish"
+msgstr "פרסמו"
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/Providers/RankMathProvider.php:28
+#, fuzzy
+msgid "Rank Math SEO"
+msgstr "Rank Math SEO"
+
+#: admin/class-hostinger-ai-assistant-translations.php:84
+msgid "Rate your conversation"
+msgstr "דרגו את השיחה שלכם"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:275
+msgid "Remove Noscript Tags"
+msgstr "הסרת תגי Noscript"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:273
+msgid "Remove Query Strings from Static Files"
+msgstr "הסרת מחרוזות שאילתה מקבצים סטטיים"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:274
+msgid "Remove WordPress Emoji"
+msgstr "הסרת אמוג'י של WordPress"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:289
+msgid "Removed Unused CSS for Users"
+msgstr "הוסר CSS שאינו בשימוש עבור המשתמשים"
+
+#: includes-psr4/Nudges/DomainRenewalNudge.php:86
+msgid "Renew my domain"
+msgstr "חדש את הדומיין שלי"
+
+#: includes-psr4/Nudges/RenewalNudge.php:99
+msgid "Renew my plan"
+msgstr "חידוש התוכנית שלי"
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:251
+msgid "Requested size not found"
+msgstr "הגודל המבוקש לא נמצא"
+
+#: admin/class-hostinger-ai-assistant-translations.php:46
+msgid "Restart chatbot"
+msgstr "התחילו מחדש את הצ'אטבוט"
+
+#: includes-psr4/Mcp/Abilities/Tools/RevisionsTools.php:108
+msgid "Restore Revision"
+msgstr "שחזור גרסה"
+
+#: admin/class-hostinger-ai-assistant-translations.php:182
+msgid "Retrieve a list of WooCommerce orders with filters"
+msgstr "שליפת רשימה של הזמנות WooCommerce עם מסננים"
+
+#: admin/class-hostinger-ai-assistant-translations.php:138
+msgid "Retrieve detailed information about my WordPress site"
+msgstr "שליפת מידע מפורט אודות אתר WordPress שלי"
+
+#. translators: %s: revision id
+#: includes-psr4/Mcp/Abilities/Tools/RevisionsTools.php:186
+#, php-format
+msgid "Revision with ID '%s' not found"
+msgstr "לא נמצאה גרסה עם ID '%s'"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:198
+#, fuzzy
+msgid ""
+"Run it from any folder – the server is added for your user, so it works in "
+"every project. Type /mcp in Claude Code to check the connection."
+msgstr ""
+"הפעל את התוכנה מכל תיקייה – השרת נוסף עבור המשתמש שלך, ולכן הוא פועל בכל "
+"פרויקט. הקלד /mcp ב-Claude Code כדי לבדוק את החיבור."
+
+#. translators: {client} is the name of an AI app, e.g. Cursor.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:191
+#, fuzzy
+msgid "Run it in your terminal"
+msgstr "הפעל את זה במסוף שלך"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:112
+#, fuzzy
+msgid "Run my updates"
+msgstr "הפעל את העדכונים שלי"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:94
+#, fuzzy
+msgid "Run plugin updates"
+msgstr "הפעל עדכוני תוספים"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:164
+#, fuzzy
+msgid "Run your store with prompts"
+msgstr "נהל את החנות שלך באמצעות הנחיות"
+
+#: admin/class-hostinger-ai-assistant-translations.php:142
+msgid "Search and filter WordPress users with pagination"
+msgstr "חיפוש וסינון משתמשי WordPress עם חלוקה לעמודים"
+
+#: admin/class-hostinger-ai-assistant-translations.php:156
+msgid "Search blog posts"
+msgstr "חיפוש פוסטים בבלוג"
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:20
+#, fuzzy
+msgid "Search Comments"
+msgstr "חיפוש בתגובות"
+
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:77
+msgid "Search Custom Post Types Posts"
+msgstr "חיפוש פוסטים מסוג פוסט מותאם אישית"
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:79
+msgid "Search Media"
+msgstr "חיפוש מדיה"
+
+#: includes-psr4/Mcp/Abilities/Tools/PagesTools.php:20
+msgid "Search Pages"
+msgstr "חיפוש דפים"
+
+#: includes-psr4/Mcp/Abilities/Tools/PostsTools.php:20
+msgid "Search Posts"
+msgstr "חיפוש פוסטים"
+
+#: admin/class-hostinger-ai-assistant-translations.php:158
+msgid "Search posts on my WordPress website"
+msgstr "חיפוש פוסטים באתר WordPress שלי"
+
+#: includes-psr4/Mcp/Abilities/Tools/UsersTools.php:17
+msgid "Search Users"
+msgstr "חיפוש משתמשים"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooCouponsTools.php:40
+msgid "Search WooCommerce Coupons"
+msgstr "חיפוש קופונים ל-WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:44
+msgid "Search WooCommerce Orders"
+msgstr "חיפוש הזמנות WooCommerce"
+
+#: admin/class-hostinger-ai-assistant-translations.php:183
+msgid "Search WooCommerce orders for my store"
+msgstr "חיפוש הזמנות WooCommerce עבור החנות שלי"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:62
+msgid "Search WooCommerce Products"
+msgstr "חיפוש מוצרי WooCommerce"
+
+#: admin/class-hostinger-ai-assistant-translations.php:143
+msgid "Search WordPress users on my website"
+msgstr "חפש משתמשי WordPress באתר שלי"
+
+#: admin/class-hostinger-ai-assistant-translations.php:56
+msgid "Selected file type is not supported"
+msgstr "סוג הקובץ הנבחר אינו נתמך"
+
+#: admin/class-hostinger-ai-assistant-translations.php:94
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:84
+msgid "Send"
+msgstr "שלח"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:214
+#, fuzzy
+msgid "Sensitive"
+msgstr "רגיש"
+
+#: includes-psr4/Settings/AbilityAreas.php:216
+#, fuzzy
+msgid "SEO"
+msgstr "SEO"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:67
+msgid ""
+"SEO keywords improve web content visibility on search engines like Google by "
+"being relevant and naturally placed"
+msgstr ""
+"מילות מפתח של SEO משפרות את הופעת תוכן האינטרנט במנועי חיפוש כמו Google על "
+"ידי היותן רלוונטיות וממוקמות באופן טבעי"
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BaseSeoTool.php:108
+#, fuzzy
+msgid ""
+"SEO metadata cannot be set on a revision or an auto-draft, because that row "
+"is never rendered."
+msgstr ""
+"לא ניתן להגדיר מטא-נתוני SEO בגרסה או בטיוטה אוטומטית, מכיוון ששורה זו לעולם "
+"אינה מוצגת."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:15
+#, fuzzy
+msgid "Settings"
+msgstr "הגדרות"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:227
+#, fuzzy
+msgid "Settings saved"
+msgstr "ההגדרות נשמרו"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:122
+#, fuzzy
+msgid "Setup"
+msgstr "הגדרה"
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BaseSeoTool.php:198
+#, fuzzy
+msgid ""
+"Several SEO plugins are active on this site. Values are read from the "
+"primary provider, but All in One SEO takes precedence in the rendered page "
+"when it is active, so the reported values may not be the ones visitors see. "
+"Consider keeping a single SEO plugin."
+msgstr ""
+"באתר זה פועלים מספר תוספים לקידום אתרים (SEO). הערכים נקראים מהספק הראשי, אך "
+"התוסף All in One SEO מקבל קדימות בדף המוצג כאשר הוא פעיל, ולכן ייתכן שהערכים "
+"המוצגים אינם אלה שהמבקרים רואים. מומלץ לשקול להשאיר תוסף SEO אחד בלבד."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:42
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:79
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:116
+msgid "Short"
+msgstr "קצר"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:85
+#, fuzzy
+msgid "Show other suggestions"
+msgstr "הצג הצעות נוספות"
+
+#. translators: {count} is the number of abilities.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:211
+#, fuzzy
+msgid "Show {count} abilities"
+msgstr "הצג {count} יכולות"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:224
+#, fuzzy
+msgid "Shows only in your WordPress admin panel."
+msgstr "מוצג רק בלוח הבקרה של וורדפרס."
+
+#. translators: %s: element id
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ElementTree.php:66
+#, fuzzy, php-format
+msgid "Sibling element with ID '%s' not found"
+msgstr "לא נמצא אלמנט אח עם המזהה '%s'"
+
+#: includes-psr4/Mcp/Abilities/Resources/SiteInfoResource.php:16
+msgid "Site Information"
+msgstr "מידע על האתר"
+
+#: includes-psr4/Settings/AbilityAreas.php:184
+#, fuzzy
+msgid "Site information"
+msgstr "מידע על האתר"
+
+#: includes-psr4/Settings/AbilityAreas.php:185
+#, fuzzy
+msgid ""
+"Site name, URL and what's installed. Tools need this to recognize your site."
+msgstr ""
+"שם האתר, כתובת ה-URL ומה מותקן בו. הכלים זקוקים למידע זה כדי לזהות את האתר "
+"שלך."
+
+#: includes-psr4/Mcp/Abilities/Resources/SiteSettingsResource.php:16
+msgid "Site Settings"
+msgstr "הגדרות האתר"
+
+#: includes-psr4/Settings/AbilityAreas.php:212
+#, fuzzy
+msgid "Site settings"
+msgstr "הגדרות האתר"
+
+#: includes-psr4/Settings/AbilityAreas.php:213
+#, fuzzy
+msgid "Site title, timezone and general configuration."
+msgstr "כותרת האתר, אזור הזמן והגדרות כלליות."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:115
+#, fuzzy
+msgid ""
+"Site title, timezone, maintenance mode – just say what you want changed and "
+"Hostinger Agent finds the right switch. No digging through menus."
+msgstr ""
+"כותרת האתר, אזור הזמן, מצב תחזוקה – פשוט תגיד מה אתה רוצה לשנות, ונציג "
+"Hostinger ימצא את האפשרות המתאימה. בלי להתעסק בתפריטים."
+
+#: admin/class-hostinger-ai-assistant-translations.php:114
+msgid "Sorry, the AI Chatbot is currently unavailable. Please try again later."
+msgstr "מצטערים, ה-AI צ'אט בוט אינו זמין כרגע. נסו שוב מאוחר יותר."
+
+#: admin/class-hostinger-ai-assistant-translations.php:115
+msgid "Sorry, the AI Chatbot request timed out. Please try again later."
+msgstr "מצטערים, בקשת צ'אט ה-AI חרגה מזמן ההמתנה. אנא נסו שוב מאוחר יותר."
+
+#: includes-psr4/AiSuite/AiSuitePage.php:52
+#, fuzzy
+msgid "Sorry, you are not allowed to access this page."
+msgstr "מצטערים, אין לך הרשאה לגשת לדף זה."
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:229
+#, fuzzy
+msgid "Sorry, you are not allowed to read this media item."
+msgstr "מצטערים, אין לך הרשאה לקרוא את הקובץ הזה."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:98
+#, fuzzy
+msgid "Speed up my site"
+msgstr "להאיץ את האתר שלי"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:118
+#, fuzzy
+msgid "Speed up your site in one ask"
+msgstr "הפוך את האתר שלך למהיר יותר בלחיצה אחת"
+
+#: admin/class-hostinger-ai-assistant-translations.php:48
+#: admin/class-hostinger-ai-assistant-translations.php:103
+#: admin/class-hostinger-ai-assistant-translations.php:105
+msgid "Start new chat"
+msgstr "התחילו צ'אט חדש"
+
+#: includes-psr4/Settings/AbilityAreas.php:204
+#, fuzzy
+msgid "Store"
+msgstr "חנות"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:101
+#, fuzzy
+msgid "Suggest better SEO titles for my latest posts."
+msgstr "הציעו כותרות SEO טובות יותר לפוסטים האחרונים שלי."
+
+#: admin/class-hostinger-ai-assistant-translations.php:74
+msgid "Summarize your store or site performance"
+msgstr "סכמו את ביצועי החנות או האתר שלכם"
+
+#: admin/class-hostinger-ai-assistant-translations.php:110
+#, fuzzy
+#| msgid ""
+#| "Talking to Kodee is in the works, we'll keep you posted once it's out!"
+msgid ""
+"Talking to Hostinger Agent is in the works, we'll keep you posted once it's "
+"out!"
+msgstr ""
+"אנחנו עובדים על היכולת לשוחח עם Kodee – נעדכן אתכם כשתהיה זמינה!\n"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateGlobalStyles.php:185
+msgid "Target global color not found in the active kit"
+msgstr "צבע היעד הגלובלי לא נמצא בערכה הפעילה"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateGlobalStyles.php:246
+msgid "Target typography preset not found in the active kit"
+msgstr "לא נמצאה הגדרת טיפוגרפיה ייעודית בערכה הפעילה"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:107
+#, fuzzy
+msgid ""
+"Tell Hostinger Agent what to change and it updates your pages, text, and "
+"images – no page builder needed."
+msgstr ""
+"תגיד לנציג של Hostinger מה לשנות, והוא יעדכן את הדפים, הטקסט והתמונות שלך – "
+"ללא צורך בבונה דפים."
+
+#: admin/class-hostinger-ai-assistant-translations.php:95
+msgid "Thank you for your feedback"
+msgstr "תודה על המשוב שלכם"
+
+#: admin/class-hostinger-ai-assistant-translations.php:88
+msgid "Thanks for letting us know"
+msgstr "תודה ששיתפתם איתנו"
+
+#: admin/class-hostinger-ai-assistant-translations.php:87
+msgid ""
+"Thanks for letting us know. Click the button below if you want to leave "
+"additional feedback."
+msgstr "תודה ששיתפתם איתנו. לחצו על הכפתור למטה אם ברצונכם להשאיר משוב נוסף."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:183
+#, fuzzy
+msgid ""
+"That depends on your AI tool. Most tools ask for your approval before "
+"running an action that changes your site – check your tool's settings to "
+"choose how much it can do on its own."
+msgstr ""
+"זה תלוי בכלי ה-AI שבו אתה משתמש. רוב הכלים מבקשים את אישורך לפני ביצוע פעולה "
+"שמשנה את האתר שלך – בדוק את הגדרות הכלי כדי לקבוע עד כמה הוא יכול לפעול "
+"באופן עצמאי."
+
+#. translators: %s is a tool name
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:197
+#, fuzzy, php-format
+msgid ""
+"The active theme has no classic menu locations. For block themes, use %s to "
+"set the navigation of a header or footer template part."
+msgstr ""
+"לערכת העיצוב הפעילה אין מיקומים קלאסיים לתפריט. בערכות עיצוב מבוססות בלוקים, "
+"השתמש ב-%s כדי להגדיר את הניווט בחלק התבנית של הכותרת העליונה או הכותרת "
+"התחתונה."
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:243
+#, fuzzy
+msgid "The comment is not marked as spam, so its status was left unchanged."
+msgstr "התגובה לא סומנה כספאם, ולכן מצבה נותר ללא שינוי."
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:253
+#, fuzzy
+msgid "The comment moderation status was not changed."
+msgstr "סטטוס הפיקוח על התגובות לא השתנה."
+
+#. translators: %s: PHP version
+#: hostinger-ai-assistant.php:145
+#, php-format
+msgid "The Hostinger AI plugin requires minimum PHP version of <b>%s</b>. "
+msgstr "Hostinger AI Plugin דורש גרסת PHP מינימלית של <b>%s</b>."
+
+#: includes-psr4/Chatbot/Auth/AuthErrors.php:48
+#, fuzzy
+msgid "The login service could not be reached. Try again in a moment."
+msgstr "לא ניתן היה להתחבר לשירות הכניסה. נסה שוב בעוד רגע."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:179
+#, fuzzy
+msgid ""
+"The MCP server is part of the Hostinger AI plugin, so it works on any site "
+"where the plugin is installed and active."
+msgstr ""
+"שרת ה-MCP הוא חלק מתוסף ה-AI של Hostinger, ולכן הוא פועל בכל אתר שבו התוסף "
+"מותקן ופעיל."
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaUploadTools.php:185
+#, fuzzy
+msgid "The provided post_id does not exist."
+msgstr "ה-post_id שסופק אינו קיים."
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaUploadTools.php:127
+#, fuzzy
+msgid "The provided url is not a valid, publicly reachable URL."
+msgstr "כתובת ה-URL שסופקה אינה כתובת תקפה הנגישה לציבור."
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaUploadTools.php:131
+#, fuzzy
+msgid "The provided url resolves to a private or reserved address."
+msgstr "כתובת ה-URL שסופקה מובילה לכתובת פרטית או שמורה."
+
+#. translators: %s: CSS unit of the stored gap
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateContainer.php:140
+#, fuzzy, php-format
+msgid ""
+"The stored gap is in %s and new gaps are in px; pass both row_gap and "
+"column_gap, or gap"
+msgstr ""
+"הרווח השמור הוא ב-%s והרווחים החדשים הם ב-px; יש להעביר גם את row_gap וגם את "
+"column_gap, או את gap"
+
+#: includes-psr4/Mcp/Abilities/Tools/TemplatePartsTools.php:115
+#, fuzzy
+msgid "The template part does not contain a Navigation block."
+msgstr "חלק התבנית אינו מכיל בלוק ניווט."
+
+#. translators: %s: target tool name
+#: includes-psr4/Mcp/Abilities/Tools/Discovery/ExecuteAbilityTool.php:74
+#, fuzzy, php-format
+msgid "The tool \"%s\" does not accept parameters."
+msgstr "הכלי \"%s\" אינו מקבל פרמטרים."
+
+#. translators: %s: ability name
+#: includes-psr4/Settings/AbilityAccess.php:65
+#: includes-psr4/Settings/McpServerAccessGuard.php:147
+#, fuzzy, php-format
+msgid "The tool \"%s\" is turned off in the Hostinger AI settings."
+msgstr "הכלי \"%s\" מושבת בהגדרות ה-AI של Hostinger."
+
+#. translators: %s: theme slug.
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:328
+#, php-format
+msgid "Theme \"%s\" is already installed."
+msgstr "הערכת הנושא \"%s\" כבר מותקנת."
+
+#. translators: %s: theme stylesheet directory name.
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:456
+#, php-format
+msgid "Theme \"%s\" is not the active theme."
+msgstr "ערכת הנושא \"%s\" אינה ערכת הנושא הפעילה."
+
+#. translators: %s: theme stylesheet directory name.
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:387
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:423
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:486
+#, php-format
+msgid "Theme \"%s\" not found."
+msgstr "ערכת הנושא \"%s\" לא נמצאה."
+
+#: includes-psr4/Mcp/Abilities/Resources/ThemeInfoResource.php:16
+msgid "Theme Information"
+msgstr "מידע על ערכת הנושא"
+
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:248
+msgid "There was an error with your request. Please try again."
+msgstr "אירעה שגיאה בבקשה שלכם. אנא נסו שוב."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:68
+msgid ""
+"These keywords can help your article and website rank higher in search "
+"engines. You can input up to 5 keywords."
+msgstr ""
+"מילות מפתח אלו יכולות לעזור למאמר ולאתר שלכם לדרג גבוה יותר במנועי החיפוש. "
+"אתם יכולים להכניס עד ל- 5 מילות מפתח."
+
+#: admin/class-hostinger-ai-assistant-translations.php:61
+msgid "Thinking"
+msgstr "חושב"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/DeleteElement.php:82
+msgid ""
+"This deletion will remove a complex subtree. Set confirm=true to proceed or "
+"enable preserve_children to keep children."
+msgstr ""
+"מחיקה זו תסיר עץ משנה מורכב. הגדירו confirm=true כדי להמשיך, או הפעילו את "
+"preserve_children כדי לשמור על הילדים."
+
+#: includes-psr4/Chatbot/Auth/AuthErrors.php:28
+#, fuzzy
+msgid "This login was not started by your account. Start the login again."
+msgstr "תהליך הכניסה הזה לא התחיל מהחשבון שלך. התחל את תהליך הכניסה מחדש."
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ConvertPage.php:56
+#, fuzzy
+msgid ""
+"This post is already built with Elementor; edit it with the Elementor tools"
+msgstr ""
+"פוסט זה כבר נבנה באמצעות Elementor; ערוך אותו באמצעות הכלים של Elementor"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/BaseElementorTool.php:48
+#, fuzzy
+msgid ""
+"This post is not built with Elementor; convert it first with hostinger-"
+"ai/elementor-pages-convert"
+msgstr ""
+"פוסט זה לא נבנה באמצעות Elementor; יש להמיר אותו תחילה באמצעות hostinger-"
+"ai/elementor-pages-convert"
+
+#: includes-psr4/Chatbot/Auth/AuthErrors.php:36
+#, fuzzy
+msgid "This site is still being set up. Wait a few minutes and try again."
+msgstr "האתר הזה עדיין נמצא בתהליך הקמה. אנא המתן מספר דקות ונסה שוב."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:61
+msgid "This will only take a moment"
+msgstr "זה ייקח רק רגע"
+
+#: includes-psr4/Settings/AbilityAreas.php:217
+#, fuzzy
+msgid "Titles, meta descriptions and SEO audits."
+msgstr "כותרות, תיאורי מטא ובדיקות SEO."
+
+#: admin/class-hostinger-ai-assistant-notices.php:22
+msgid ""
+"To unlock the exclusive features of <b>Hostinger AI</b>, you must possess a "
+"unique API token, which is exclusively provided to Hostinger clients"
+msgstr ""
+"כדי לקבל התכונות הבלעדיות של <b>Hostinger AI</b>, עליכם להחזיק באסימון API "
+"ייחודי אשר מסופק באופן בלעדי ללקוחות Hostinger"
+
+#: includes-psr4/Cli/JwtCommand.php:131
+msgid "Token expiration (--expires-in) must be an integer number of seconds."
+msgstr "תוקף הטוקן (--expires-in) חייב להיות מספר שלם המציין את מספר השניות."
+
+#. translators: 1: minimum expiration in seconds, 2: maximum expiration in seconds
+#: includes-psr4/Cli/JwtCommand.php:141 includes-psr4/Mcp/Rest/JwtAuth.php:68
+#, php-format
+msgid "Token expiration must be between %1$d and %2$d seconds."
+msgstr "תוקף הטוקן חייב להיות בין %1$d ל-%2$d שניות."
+
+#. translators: 1: minimum expiration time in seconds, 2: maximum expiration time in seconds
+#: includes-psr4/Mcp/Rest/JwtAuth.php:36
+#, fuzzy, php-format
+#| msgid "Token expiration time in seconds (3600-86400)"
+msgid "Token expiration time in seconds (%1$d-%2$d)"
+msgstr "זמן תפוגת הטוקן בשניות (3600-86400)"
+
+#: includes-psr4/Mcp/Rest/JwtAuth.php:83
+msgid "Token ID is required."
+msgstr "נדרש ID של הטוקן."
+
+#: includes-psr4/Mcp/Rest/JwtAuth.php:114
+msgid "Token is invalid, expired, or has been revoked."
+msgstr "הטוקן אינו חוקי, תוקפו פג או שהוא בוטל."
+
+#: includes-psr4/Mcp/Rest/JwtAuth.php:120
+msgid "Token is malformed: missing user_id."
+msgstr "הטוקן פגום: חסר user_id."
+
+#: includes-psr4/Mcp/Rest/JwtAuth.php:91
+msgid "Token not found in registry."
+msgstr "טוקן לא נמצא ברישום."
+
+#: includes-psr4/Mcp/Rest/JwtAuth.php:101
+msgid "Token revoked successfully."
+msgstr "הטוקן בוטל בהצלחה."
+
+#. translators: %s: error message from JWT library
+#: includes-psr4/Mcp/Rest/JwtAuth.php:137
+#, php-format
+msgid "Token validation failed: %s"
+msgstr "אימות הטוקן נכשל: %s"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:33
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:86
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:416
+msgid "Tone of voice"
+msgstr "טון הדיבור"
+
+#: admin/class-hostinger-ai-assistant-translations.php:21
+msgid "tones selected"
+msgstr "הטונים שנבחרו"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:204
+#, fuzzy
+msgid ""
+"Tool access is off. Connected tools can't see or use anything on this site. "
+"Your area settings below are saved and will apply again when you turn access "
+"back on."
+msgstr ""
+"הגישה לכלי העבודה מושבתת. כלי העבודה המחוברים אינם יכולים לראות או להשתמש "
+"בשום דבר באתר זה. הגדרות האזור שלך המופיעות להלן נשמרו ויחולו שוב כשתפעיל "
+"מחדש את הגישה."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:203
+#, fuzzy
+msgid ""
+"Tool access is on. Connected tools can use the areas you've enabled below."
+msgstr ""
+"הגישה לכלי העבודה מופעלת. כלי העבודה המחוברים יכולים להשתמש באזורים שהפעלתם "
+"להלן."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:216
+#, fuzzy
+msgid "Tools from other plugins"
+msgstr "כלים מתוספים אחרים"
+
+#: admin/class-hostinger-ai-assistant-translations.php:25
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:37
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:90
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:139
+msgid "Trustworthy"
+msgstr "אמין"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:230
+#, fuzzy
+msgid "Try again"
+msgstr "נסה שוב"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:29
+#, fuzzy
+msgid "Try it in Agent"
+msgstr "נסה את זה ב-Agent"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:205
+#, fuzzy
+msgid "Turn access off"
+msgstr "השבת את הגישה"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:206
+#, fuzzy
+msgid "Turn access on"
+msgstr "הפעל את הגישה"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:83
+#, fuzzy
+msgid "Type what you’re looking for or ask a question"
+msgstr "הקלד את מה שאתה מחפש או שאל שאלה"
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:152
+#, fuzzy
+msgid "Unapprove Comment"
+msgstr "ביטול אישור תגובה"
+
+#: includes/class-hostinger-ai-assistant-errors.php:36
+msgid "Unknown error code."
+msgstr "קוד שגיאה לא ידוע."
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:162
+#, fuzzy
+msgid "Unmark Comment As Spam"
+msgstr "ביטול סימון התגובה כספאם"
+
+#: admin/class-hostinger-ai-assistant-translations.php:168
+msgid "Update a post category on my WordPress website"
+msgstr "עדכון קטגוריית פוסטים באתר WordPress שלי"
+
+#: admin/class-hostinger-ai-assistant-translations.php:163
+msgid "Update a post tag on my WordPress website"
+msgstr "עדכון תגית פוסט באתר WordPress שלי"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:116
+#, fuzzy
+msgid "Update a setting"
+msgstr "עדכון הגדרה"
+
+#: admin/class-hostinger-ai-assistant-translations.php:133
+msgid "Update an existing page on my WordPress website"
+msgstr "עדכון דף קיים באתר WordPress שלי"
+
+#: admin/class-hostinger-ai-assistant-translations.php:153
+msgid "Update an existing post on my WordPress site"
+msgstr "עדכון פוסט קיים באתר WordPress שלי"
+
+#: admin/class-hostinger-ai-assistant-translations.php:151
+msgid "Update blog post"
+msgstr "עדכון פוסט בבלוג"
+
+#: includes-psr4/Mcp/Abilities/Tools/CategoriesTools.php:52
+msgid "Update Category"
+msgstr "עדכון קטגוריה"
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:87
+#, fuzzy
+msgid "Update Comment"
+msgstr "עדכון תגובה"
+
+#: includes-psr4/Mcp/Abilities/Tools/UsersTools.php:142
+msgid "Update Current User"
+msgstr "עדכון המשתמש הנוכחי"
+
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:232
+msgid "Update Custom Post Type Post"
+msgstr "עדכון פוסט מסוג פוסט מותאם אישית"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateContainer.php:22
+msgid "Update Elementor Container"
+msgstr "עדכון קונטיינר Elementor"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateGlobalStyles.php:14
+msgid "Update Elementor Global Styles"
+msgstr "עדכון הסגנונות הגלובליים של Elementor"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateWidgetContent.php:20
+msgid "Update Elementor Widget Content"
+msgstr "עדכון תוכן ווידג'ט Elementor"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateWidgetImage.php:14
+msgid "Update Elementor Widget Image"
+msgstr "עדכון תמונת ווידג'ט Elementor"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateWidgetLink.php:14
+msgid "Update Elementor Widget Link"
+msgstr "עדכון קישור ווידג'ט Elementor"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateWidgetStyles.php:18
+msgid "Update Elementor Widget Styles"
+msgstr "עדכון סגנונות ווידג'טים של Elementor"
+
+#: includes-psr4/Mcp/Abilities/Tools/SettingsTools.php:30
+msgid "Update General Settings"
+msgstr "עדכון הגדרות כלליות"
+
+#: includes-psr4/Mcp/Abilities/Tools/HostingerPluginTools.php:55
+msgid "Update Hostinger Plugin Settings"
+msgstr "עדכון הגדרות Hostinger Plugin"
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:41
+msgid "Update Media"
+msgstr "עדכון מדיה"
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:55
+msgid "Update Menu"
+msgstr "עדכון תפריט"
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:134
+msgid "Update Menu Item"
+msgstr "עדכון פריט בתפריט"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:97
+#, fuzzy
+msgid "Update my website’s title."
+msgstr "לעדכן את הכותרת של האתר שלי."
+
+#: includes-psr4/Mcp/Abilities/Tools/NavigationTools.php:58
+msgid "Update Navigation"
+msgstr "עדכון ניווט"
+
+#: includes-psr4/Mcp/Abilities/Tools/PagesTools.php:57
+msgid "Update Page"
+msgstr "עדכון דף"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:88
+#, fuzzy
+msgid "Update PHP safely"
+msgstr "עדכון PHP בצורה בטוחה"
+
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:253
+msgid "Update Plugin"
+msgstr "עדכון תוסף"
+
+#: includes-psr4/Mcp/Abilities/Tools/PostsTools.php:57
+msgid "Update Post"
+msgstr "עדכון פוסט"
+
+#: admin/class-hostinger-ai-assistant-translations.php:166
+msgid "Update post category"
+msgstr "עדכון קטגוריית פוסט"
+
+#: admin/class-hostinger-ai-assistant-translations.php:161
+msgid "Update post tag"
+msgstr "עדכון תגית פוסט"
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/UpdateSeo.php:26
+#, fuzzy
+msgid "Update SEO Metadata"
+msgstr "עדכון מטא-נתוני SEO"
+
+#: includes-psr4/Mcp/Abilities/Tools/TagsTools.php:52
+msgid "Update Tag"
+msgstr "עדכון תגית"
+
+#: includes-psr4/Mcp/Abilities/Tools/TemplatePartsTools.php:53
+msgid "Update Template Part"
+msgstr "עדכון חלק התבנית"
+
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:258
+msgid "Update Theme"
+msgstr "עדכון ערכת נושא"
+
+#: includes-psr4/Mcp/Abilities/Tools/UsersTools.php:74
+msgid "Update User"
+msgstr "עדכון משתמש"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooCouponsTools.php:78
+msgid "Update WooCommerce Coupon"
+msgstr "עדכון קופון WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:81
+msgid "Update WooCommerce Order"
+msgstr "עדכון הזמנה ב-WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:100
+msgid "Update WooCommerce Product"
+msgstr "עדכון מוצר WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:295
+msgid "Update WooCommerce Product Brand"
+msgstr "עדכון מותג מוצר WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:159
+msgid "Update WooCommerce Product Category"
+msgstr "עדכון קטגוריית מוצר ב-WooCommerce"
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:227
+msgid "Update WooCommerce Product Tag"
+msgstr "עדכון תגית מוצר ב-WooCommerce"
+
+#: admin/class-hostinger-ai-assistant-translations.php:131
+msgid "Update WordPress page"
+msgstr "עדכון דף WordPress"
+
+#: includes-psr4/Nudges/ResourceLimitNudge.php:137
+#, fuzzy
+msgid "Upgrade"
+msgstr "שדרוג"
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaUploadTools.php:21
+#, fuzzy
+msgid "Upload Media From URL"
+msgstr "העלאת מדיה מכתובת URL"
+
+#: includes-psr4/Settings/AbilityAreas.php:193
+#, fuzzy
+msgid "Upload, browse and organize images and files."
+msgstr "העלה, דפדף וארגן תמונות וקבצים."
+
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:373
+msgid "Use this content"
+msgstr "נא להשתמש בתוכן זה"
+
+#: admin/class-hostinger-ai-assistant-translations.php:35
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:63
+msgid "Use this image as:"
+msgstr "השתמשו בתמונה זו כ:"
+
+#. translators: %d: WordPress user ID
+#: includes-psr4/Cli/JwtCommand.php:106
+#, php-format
+msgid "User %d lacks the manage_options capability required to issue a token."
+msgstr "למשתמש %d אין את ההרשאה manage_options הנדרשת להנפקת טוקן."
+
+#: includes-psr4/Mcp/Rest/JwtAuth.php:127
+msgid "User associated with token no longer exists."
+msgstr "המשתמש המשויך לטוקן כבר לא קיים."
+
+#: includes-psr4/Settings/AbilityAreas.php:208
+#, fuzzy
+msgid "Users"
+msgstr "משתמשים"
+
+#: includes-psr4/Mcp/Abilities/Resources/UsersInfoResource.php:16
+msgid "Users Information"
+msgstr "מידע על המשתמשים"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:192
+#, fuzzy
+msgid ""
+"Using another MCP tool? Connect it with this server URL and your access "
+"token."
+msgstr ""
+"האם אתה משתמש בכלי MCP אחר? חבר אותו באמצעות כתובת ה-URL של השרת הזה ואסימון "
+"הגישה שלך."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:43
+msgid "Usually used for video, infographics, or product descriptions"
+msgstr "משמש בדרך כלל עבור סרטוני וידאו, אינפוגרפיקה או תיאורי מוצרים"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:47
+msgid "Usually used to make high-ranked articles that will generate more leads"
+msgstr "משמש בדרך כלל ליצירת מאמרים בעלי דירוג גבוה שייצרו יותר לידים"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:23
+#, fuzzy
+msgid "Version"
+msgstr "גרסה"
+
+#: admin/class-hostinger-ai-assistant-translations.php:137
+msgid ""
+"View site details like name, URL, description, admin email, plugins, themes, "
+"and users"
+msgstr ""
+"צפייה בפרטי אתר כגון שם, כתובת URL, תיאור, אימייל של אדמין, תוספים, ערכות "
+"נושא ומשתמשים"
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:303
+msgid "Viewport Image Generation"
+msgstr "יצירת תמונת viewport"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:18
+#, fuzzy
+#| msgid "Edit site"
+msgid "Visit site"
+msgstr "ערוך אתר"
+
+#: admin/class-hostinger-ai-assistant-translations.php:109
+msgid "Voice feature is coming soon"
+msgstr "פיצ'ר קול מגיע בקרוב"
+
+#: includes/class-hostinger-ai-assistant-errors.php:20
+msgid ""
+"We apologize for the inconvenience. The AI content generation process "
+"encountered a server error. Please try again later."
+msgstr ""
+"אנחנו מתנצלים על אי הנוחות. תהליך יצירת התוכן של AI נתקל בשגיאת שרת. בבקשה "
+"נסו שוב מאוחר יותר."
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:292
+msgid "Websites willing to test and tune settings"
+msgstr "אתרים המעוניינים לבדוק ולכוון הגדרות"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:54
+msgid "What are the focus keywords of your content?"
+msgstr "מהן המילות מפתח של התוכן שלכם?"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:207
+#, fuzzy
+msgid "What connected tools can access"
+msgstr "לאילו כלים מחוברים יש גישה"
+
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:390
+msgid "What content do you want AI to create today?"
+msgstr "איזה תוכן הייתם רוצים שה-AI ייצור היום?"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:30
+msgid "What do you want to make today?"
+msgstr "מה אתם רוצים להכין היום?"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:172
+#, fuzzy
+msgid "What exactly can a connected AI tool access?"
+msgstr "לאילו נתונים בדיוק יכול כלי בינה מלאכותית מחובר לגשת?"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:180
+#, fuzzy
+msgid "What happens if I regenerate or delete a token?"
+msgstr "מה קורה אם אני מחדש או מוחק אסימון?"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:174
+#, fuzzy
+msgid "What is MCP?"
+msgstr "מהו MCP?"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:48
+msgid "What is your content about?"
+msgstr "על מה התוכן שלכם?"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:176
+#, fuzzy
+msgid "Which AI tools work with this?"
+msgstr "אילו כלים מבוססי בינה מלאכותית תומכים בזה?"
+
+#. translators: %s: widget type
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateWidgetContent.php:98
+#, php-format
+msgid "Widget type '%s' does not support content updates"
+msgstr "סוג הווידג'ט '%s' אינו תומך בעדכוני תוכן"
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ElementTree.php:74
+#, fuzzy
+msgid ""
+"Widgets must go inside a container: pass parent_id, or a sibling_id with "
+"position before/after."
+msgstr ""
+"ווידג'טים חייבים להיות בתוך מיכל: יש להעביר את ה-parent_id, או את ה-"
+"sibling_id עם המיקום לפני/אחרי."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:182
+#, fuzzy
+msgid "Will connected tools make changes without asking me?"
+msgstr "האם המכשירים המחוברים יבצעו שינויים בלי לשאול אותי?"
+
+#: admin/class-hostinger-ai-assistant-translations.php:27
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:39
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:92
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:147
+msgid "Witty"
+msgstr "שנון"
+
+#: includes-psr4/Settings/AbilityAreas.php:205
+#, fuzzy
+msgid "WooCommerce products, orders and coupons."
+msgstr "מוצרים, הזמנות וקופונים ב-WooCommerce."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:72
+msgid "words"
+msgstr "מילים"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:25
+#, fuzzy
+msgid "WP tutorials"
+msgstr "מדריכים ל-WP"
+
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:154
+msgid "Write a motivational post about..."
+msgstr "כתוב פוסט מעורר השראה על..."
+
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:153
+msgid "Write a recommendation list of..."
+msgstr "כתוב רשימת המלצות של..."
+
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:152
+msgid "Write a step-by-step tutorial about..."
+msgstr "כתוב מדריך מפורט שלב אחר שלב בנושא..."
+
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:157
+msgid "Write a summary of..."
+msgstr "כתוב תקציר של..."
+
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:156
+#: gutenberg-block/src/edit.js:395
+msgid "Write an article about ..."
+msgstr "כתוב מאמר על..."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:160
+#, fuzzy
+msgid "Write and publish from your editor"
+msgstr "כתוב ופרסם ישירות מהעורך שלך"
+
+#: gutenberg-block/dist/index.js:1 gutenberg-block/src/edit.js:155
+msgid "Write promotional content about..."
+msgstr "כתוב תוכן שיווקי בנושא..."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:100
+#, fuzzy
+msgid "Write SEO titles"
+msgstr "כתוב כותרות SEO"
+
+#: admin/class-hostinger-ai-assistant-translations.php:93
+msgid "Write your feedback (optional)"
+msgstr "כתבו את המשוב שלכם (אופציונלי)"
+
+#: admin/class-hostinger-ai-assistant-translations.php:51
+msgid "Write your question"
+msgstr "רשמו את השאלה שלכם"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:171
+#, fuzzy
+msgid ""
+"Yes. The token works only for this site, connections are encrypted when your "
+"site uses HTTPS, and the token stops working when its access period ends."
+msgstr ""
+"כן. האסימון תקף רק לאתר זה, החיבורים מוצפנים כאשר האתר שלך משתמש ב-HTTPS, "
+"והאסימון מפסיק לפעול עם תום תקופת הגישה שלו."
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/Providers/YoastProvider.php:27
+#, fuzzy
+msgid "Yoast SEO"
+msgstr "Yoast SEO"
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BulkUpdateSeo.php:150
+#, fuzzy
+msgid "You are not allowed to edit this post."
+msgstr "אינך רשאי לערוך את ההודעה הזו."
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:235
+#, fuzzy
+msgid "You are not allowed to moderate this comment."
+msgstr "אינך רשאי לנהל את התגובה הזו."
+
+#. translators: %s: PHP version
+#: hostinger-ai-assistant.php:149
+#, php-format
+msgid "You are running <b>%s</b> PHP version."
+msgstr "אתם מריצים PHP גרסת <b>%s</b>."
+
+#: admin/class-hostinger-ai-assistant-translations.php:57
+msgid "You can only upload up to 6 files"
+msgstr "ניתן להעלות עד 6 קבצים בלבד"
+
+#: admin/class-hostinger-ai-assistant-translations.php:89
+msgid "You rated your conversation"
+msgstr "דירגתם את השיחה שלכם"
+
+#: admin/class-hostinger-ai-assistant-translations.php:32
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:53
+msgid "You're good to go, but you can share more details for better results"
+msgstr ""
+"אתם מוכנים לצאת לדרך, אבל בשביל תוצאות טובות יותר אתם יכולים לשתף פרטים "
+"נוספים "
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:81
+#, fuzzy
+msgid "Your AI Suite, one ask away"
+msgstr "חבילת ה-AI שלכם, במרחק בקשה אחת בלבד"
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:167
+#, fuzzy
+msgid ""
+"Your AI tool sees your actual content, structure, and settings – so it "
+"answers about your site, not a generic one."
+msgstr ""
+"כלי ה-AI שלך רואה את התוכן, המבנה וההגדרות הספציפיים שלך – ולכן הוא מספק "
+"תשובות לגבי האתר שלך, ולא לגבי אתר כללי כלשהו."
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:202
+#, fuzzy
+msgid ""
+"Your site runs an MCP server that tools like Cursor and Claude Code can plug "
+"into."
+msgstr ""
+"באתר שלך פועל שרת MCP שאליו יכולים להתחבר כלים כמו Cursor ו-Claude Code."
+
+#: admin/class-hostinger-ai-assistant-translations.php:120
+#, fuzzy
+msgid ""
+"Your website uses HTTP. Hostinger Agent works only with websites that use a "
+"secure HTTPS connection. Set up an SSL certificate and switch your website "
+"to HTTPS to start using Hostinger Agent."
+msgstr ""
+"האתר שלך משתמש ב-HTTP. Hostinger Agent פועל רק עם אתרים המשתמשים בחיבור "
+"HTTPS מאובטח. הגדר תעודת SSL והעבר את האתר שלך ל-HTTPS כדי להתחיל להשתמש ב-"
+"Hostinger Agent."
+
+#. translators: {areasOn}, {areasTotal}, {abilitiesOn} and {abilitiesTotal} are numbers.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:208
+#, fuzzy
+msgid ""
+"{areasOn} of {areasTotal} areas on, {abilitiesOn} of {abilitiesTotal} "
+"abilities"
+msgstr ""
+"{areasOn} מתוך {areasTotal} תחומי פעילות, {abilitiesOn} מתוך {abilitiesTotal}"
+" כישורים"
+
+#. translators: {count} is the number of abilities.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:209
+#, fuzzy
+msgid "{count} abilities"
+msgstr "{count} יכולות"

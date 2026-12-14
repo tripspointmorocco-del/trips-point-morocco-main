@@ -1,0 +1,67 @@
+.wp-block-group.is-style-article-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--block-gap);
+  margin-block: var(--section-gap);
+}
+
+.wp-block-group.is-style-article-section > * {
+  margin-block: 0;
+}
+
+.wp-block-group.is-style-article-callout {
+  padding: var(--block-gap);
+  border: 1px solid var(--tp-line);
+  border-radius: var(--tp-radius);
+  background: var(--tp-sand-soft);
+}
+
+.wp-block-group.is-style-article-callout > :first-child {
+  margin-block-start: 0;
+}
+
+.wp-block-group.is-style-article-callout > :last-child {
+  margin-block-end: 0;
+}
+
+.wp-block-table.is-style-scrollable-table,
+.tp-article__content .wp-block-table,
+.tp-article__table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.wp-block-table.is-style-scrollable-table table {
+  table-layout: auto;
+}
+
+.wp-block-table.is-style-scrollable-table :is(th, td) {
+  min-inline-size: 8rem;
+}
+
+.wp-block-details.is-style-travel-faq {
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--tp-line);
+  border-radius: var(--tp-radius);
+  background: var(--tp-sand-soft);
+}
+
+.wp-block-details.is-style-travel-faq > summary {
+  align-content: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.wp-block-details.is-style-travel-faq > :last-child:not(summary) {
+  margin-block-end: 0;
+}
+
+.tp-prose .tp-table-scroll-hint {
+  margin-block-end: 0.5rem;
+  color: var(--tp-muted);
+  font-size: var(--tp-fs-sm);
+}
+
+.tp-prose .tp-table-scroll-hint + figure {
+  margin-block-start: 0;
+}

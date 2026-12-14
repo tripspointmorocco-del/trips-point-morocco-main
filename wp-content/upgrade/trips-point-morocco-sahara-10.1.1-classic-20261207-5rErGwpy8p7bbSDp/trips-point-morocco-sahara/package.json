@@ -1,0 +1,16 @@
+{
+  "name": "trips-point-morocco-sahara",
+  "version": "10.1.1",
+  "private": true,
+  "description": "Trips Point Morocco WordPress theme",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "watch": "node tools/build.mjs --watch",
+    "lint:php": "node tools/lint-php.mjs",
+    "check:js": "node --check assets/js/app.js && node --check assets/js/tour.js && node --check assets/js/gallery-editor.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

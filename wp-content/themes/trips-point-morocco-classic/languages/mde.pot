@@ -1,0 +1,1090 @@
+# Translation template for the Trips Point Morocco — Sahara theme.
+# Text domain: mde
+msgid ""
+msgstr ""
+"Project-Id-Version: Trips Point Morocco — Sahara 9.5.15\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-02 10:48+0000\n"
+"X-Generator: scripts/build-pot.mjs\n"
+
+#: comments.php:21
+msgid "%1$d of %2$d reviews"
+msgstr ""
+
+#: single.php:10
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/template-tags.php:719
+msgid "%d out of 5"
+msgstr ""
+
+#: comments.php:15
+msgid "%d review"
+msgid_plural "%d reviews"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:20
+msgid "%d star"
+msgstr ""
+
+#: front-page.php:111
+msgid "%d tour"
+msgid_plural "%d tours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: single-mde_tour.php:97
+msgid "1 adult"
+msgstr ""
+
+#: footer.php:33
+#: header.php:21
+#: inc/template-filters.php:201
+msgid "About Us"
+msgstr ""
+
+#: inc/customizer.php:28
+msgid "Accent title"
+msgstr ""
+
+#: front-page.php:162
+msgid "Add a tour"
+msgstr ""
+
+#: front-page.php:317
+msgid "Add FAQ items"
+msgstr ""
+
+#: template-parts/blog-landing.php:79
+msgid "Add WordPress posts and they will appear here automatically."
+msgstr ""
+
+#: single-mde_tour.php:93
+msgid "Add your accommodation or agreed meeting point"
+msgstr ""
+
+#: header.php:17
+msgid "Agafay Desert"
+msgstr ""
+
+#: single-mde_tour.php:92
+msgid "Age 18+"
+msgstr ""
+
+#: single-mde_tour.php:92
+msgid "Age 3–17"
+msgstr ""
+
+#: footer.php:29
+msgid "All Day Trips"
+msgstr ""
+
+#: footer.php:25
+msgid "All Desert Tours"
+msgstr ""
+
+#: archive-mde_tour.php:19
+msgid "All destinations"
+msgstr ""
+
+#: template-parts/blog-landing.php:22
+msgid "All guides"
+msgstr ""
+
+#: archive-mde_tour.php:20
+msgid "All tour types"
+msgstr ""
+
+#: comments.php:38
+msgid "Apply"
+msgstr ""
+
+#: front-page.php:48
+msgid "approved review"
+msgid_plural "approved reviews"
+msgstr[0] ""
+msgstr[1] ""
+
+#: front-page.php:297
+msgid "Approved tour reviews will appear here automatically. No testimonials are fabricated by the theme."
+msgstr ""
+
+#: front-page.php:77
+msgid "approved traveller reviews"
+msgstr ""
+
+#: single.php:12
+msgid "Ask on WhatsApp"
+msgstr ""
+
+#: single-mde_tour.php:78
+msgid "Ask us anything on WhatsApp"
+msgstr ""
+
+#: inc/customizer.php:127
+msgid "At a glance — kicker"
+msgstr ""
+
+#: inc/customizer.php:129
+msgid "At a glance — text"
+msgstr ""
+
+#: footer.php:30
+#: header.php:16
+msgid "Atlas Mountains"
+msgstr ""
+
+#: inc/customizer.php:47
+msgid "Autoplay hero slider"
+msgstr ""
+
+#: functions.php:291
+msgid "Available"
+msgstr ""
+
+#: footer.php:53
+msgid "Back to top"
+msgstr ""
+
+#: inc/customizer.php:81
+msgid "Blog page introduction"
+msgstr ""
+
+#: inc/customizer.php:79
+msgid "Blog page kicker"
+msgstr ""
+
+#: inc/customizer.php:80
+msgid "Blog page title"
+msgstr ""
+
+#: single-mde_tour.php:102
+msgid "Book on WhatsApp"
+msgstr ""
+
+#: inc/customizer.php:7
+msgid "Brand & Design"
+msgstr ""
+
+#: single-mde_tour.php:39
+msgid "Breadcrumb"
+msgstr ""
+
+#: front-page.php:350
+msgid "Browse all desert tours"
+msgstr ""
+
+#: template-parts/blog-landing.php:82
+msgid "Browse tours"
+msgstr ""
+
+#: single-mde_tour.php:55
+msgid "Cancellation"
+msgstr ""
+
+#: inc/customizer.php:22
+msgid "Card corner radius (px)"
+msgstr ""
+
+#: front-page.php:35
+msgid "carousel"
+msgstr ""
+
+#: functions.php:150
+msgid "Change language, current: %s"
+msgstr ""
+
+#: footer.php:57
+msgid "Chat with us now!"
+msgstr ""
+
+#: single-mde_tour.php:100
+msgid "Check availability & continue"
+msgstr ""
+
+#: functions.php:290
+msgid "Checking availability…"
+msgstr ""
+
+#: front-page.php:78
+msgid "Clear contact with the local team"
+msgstr ""
+
+#: archive-mde_tour.php:25
+msgid "Clear filters"
+msgstr ""
+
+#: single-mde_tour.php:117
+msgid "Close gallery"
+msgstr ""
+
+#: header.php:86
+msgid "Close menu"
+msgstr ""
+
+#: functions.php:257
+msgid "Close submenu"
+msgstr ""
+
+#: functions.php:301
+msgid "Collapse all"
+msgstr ""
+
+#: single.php:12
+msgid "Compare tours, check durations and contact the local team before you book."
+msgstr ""
+
+#: inc/customizer.php:148
+msgid "Comparison rows — Feature|Column 1|Column 2|Column 3, one row per line"
+msgstr ""
+
+#: single-mde_tour.php:95
+msgid "Confirm availability first"
+msgstr ""
+
+#: header.php:22
+#: inc/template-filters.php:202
+msgid "Contact"
+msgstr ""
+
+#: inc/customizer.php:226
+msgid "Contact & Booking"
+msgstr ""
+
+#: footer.php:34
+msgid "Contact Us"
+msgstr ""
+
+#: single-mde_tour.php:106
+msgid "Contact us on WhatsApp"
+msgstr ""
+
+#: single-mde_tour.php:95
+msgid "Continue to secure checkout"
+msgstr ""
+
+#: inc/template-tags.php:288
+msgid "Could not record your vote."
+msgstr ""
+
+#: functions.php:297
+msgid "Coupon applied."
+msgstr ""
+
+#: inc/template-filters.php:220
+msgid "Create a page"
+msgstr ""
+
+#: inc/template-filters.php:219
+msgid "Create them (or change the Customizer CTA links) so visitors never hit a 404."
+msgstr ""
+
+#: functions.php:292
+msgid "Creating your booking…"
+msgstr ""
+
+#: inc/customizer.php:10
+msgid "Dark Atlas / text background"
+msgstr ""
+
+#: functions.php:410
+#: single-mde_tour.php:64
+msgid "Day %d"
+msgstr ""
+
+#: header.php:13
+msgid "Day Trips"
+msgstr ""
+
+#: front-page.php:208
+msgid "Desert comparison"
+msgstr ""
+
+#: header.php:8
+msgid "Desert Tours"
+msgstr ""
+
+#: front-page.php:100
+msgid "Destinations"
+msgstr ""
+
+#: front-page.php:76
+msgid "Direct local planning and support"
+msgstr ""
+
+#: front-page.php:77
+msgid "Direct local support"
+msgstr ""
+
+#: front-page.php:78
+msgid "Direct Planning"
+msgstr ""
+
+#: single-mde_tour.php:97
+msgid "Discount"
+msgstr ""
+
+#: front-page.php:272
+msgid "Discover our story"
+msgstr ""
+
+#: single-mde_tour.php:55
+msgid "Duration"
+msgstr ""
+
+#: functions.php:296
+msgid "Enter a coupon code first."
+msgstr ""
+
+#: footer.php:31
+#: header.php:15
+msgid "Essaouira"
+msgstr ""
+
+#: functions.php:300
+#: single-mde_tour.php:64
+msgid "Expand all"
+msgstr ""
+
+#: template-parts/blog-landing.php:82
+msgid "Explore available tours or ask the local team to shape a route around your dates and travel style."
+msgstr ""
+
+#: archive-mde_tour.php:6
+msgid "Explore Morocco"
+msgstr ""
+
+#: single.php:12
+msgid "Explore tours"
+msgstr ""
+
+#: inc/customizer.php:26
+msgid "Eyebrow"
+msgstr ""
+
+#: front-page.php:317
+msgid "FAQ entries created by MDE Tour Manager will be displayed here."
+msgstr ""
+
+#: inc/customizer.php:76
+msgid "FAQ intro"
+msgstr ""
+
+#: inc/customizer.php:159
+msgid "FAQ side image (optional)"
+msgstr ""
+
+#: inc/customizer.php:62
+msgid "FAQ title"
+msgstr ""
+
+#: single-mde_tour.php:87
+msgid "Fast confirmation when available"
+msgstr ""
+
+#: front-page.php:79
+msgid "Fast Replies"
+msgstr ""
+
+#: front-page.php:192
+msgid "Feature"
+msgstr ""
+
+#: front-page.php:35
+msgid "Featured photos"
+msgstr ""
+
+#: archive-mde_tour.php:6
+msgid "Filter by destination, travel style and budget, then open a tour to check dates and book."
+msgstr ""
+
+#: inc/customizer.php:108
+msgid "Final CTA button label"
+msgstr ""
+
+#: inc/customizer.php:113
+msgid "Final CTA button URL"
+msgstr ""
+
+#: inc/customizer.php:108
+msgid "Final CTA text"
+msgstr ""
+
+#: inc/customizer.php:108
+msgid "Final CTA title"
+msgstr ""
+
+#: functions.php:178
+msgid "Footer — Company"
+msgstr ""
+
+#: functions.php:178
+msgid "Footer — Experiences"
+msgstr ""
+
+#: functions.php:178
+msgid "Footer — Legal"
+msgstr ""
+
+#: functions.php:178
+msgid "Footer — Tours"
+msgstr ""
+
+#: inc/customizer.php:242
+msgid "Footer & Social"
+msgstr ""
+
+#: inc/template-tags.php:604
+msgid "From"
+msgstr ""
+
+#: inc/template-tags.php:589
+#: single-mde_tour.php:112
+msgid "From %s"
+msgstr ""
+
+#: inc/customizer.php:162
+msgid "Global Labels & Tour Page Text"
+msgstr ""
+
+#: single-mde_tour.php:55
+msgid "Group size"
+msgstr ""
+
+#: single-mde_tour.php:74
+msgid "Have a question?"
+msgstr ""
+
+#: inc/customizer.php:44
+msgid "Hero slider photo %d"
+msgstr ""
+
+#: comments.php:34
+msgid "Highest rated"
+msgstr ""
+
+#: single-mde_tour.php:39
+#: single.php:10
+msgid "Home"
+msgstr ""
+
+#: inc/customizer.php:24
+msgid "Homepage Hero"
+msgstr ""
+
+#: inc/customizer.php:55
+msgid "Homepage Sections"
+msgstr ""
+
+#: single-mde_tour.php:60
+msgid "Info"
+msgstr ""
+
+#: inc/template-tags.php:595
+msgid "Instant confirmation"
+msgstr ""
+
+#: functions.php:298
+msgid "Invalid coupon."
+msgstr ""
+
+#: single-mde_tour.php:106
+msgid "JavaScript is required for live availability."
+msgstr ""
+
+#: front-page.php:161
+msgid "Keep MDE Tour Manager active, then add or publish tours from Tours → Add New. The theme will populate this grid automatically."
+msgstr ""
+
+#: single.php:13
+msgid "Keep planning"
+msgstr ""
+
+#: functions.php:149
+#: functions.php:155
+msgid "Language"
+msgstr ""
+
+#: template-parts/blog-landing.php:47
+msgid "Latest stories"
+msgstr ""
+
+#: inc/customizer.php:40
+msgid "Legacy hero image (fallback)"
+msgstr ""
+
+#: inc/template-tags.php:597
+msgid "Likely to sell out"
+msgstr ""
+
+#: functions.php:299
+msgid "Link copied"
+msgstr ""
+
+#: front-page.php:77
+msgid "Local operator"
+msgstr ""
+
+#: comments.php:35
+msgid "Lowest rated"
+msgstr ""
+
+#: inc/customizer.php:14
+msgid "Main text color"
+msgstr ""
+
+#: inc/customizer.php:27
+msgid "Main title"
+msgstr ""
+
+#: header.php:11
+msgid "Marrakech to Merzouga"
+msgstr ""
+
+#: functions.php:198
+msgid "MDE Tour Manager"
+msgstr ""
+
+#: inc/template-tags.php:368
+msgid "Meeting point map"
+msgstr ""
+
+#: archive-mde_tour.php:21
+msgid "Min price"
+msgstr ""
+
+#: header.php:88
+msgid "Mobile menu"
+msgstr ""
+
+#: single.php:13
+msgid "More Morocco travel guides"
+msgstr ""
+
+#: inc/template-tags.php:571
+msgid "Morocco Tour"
+msgstr ""
+
+#: archive.php:9
+#: single.php:10
+#: single.php:13
+#: template-parts/blog-landing.php:31
+#: template-parts/blog-landing.php:39
+#: template-parts/blog-landing.php:51
+msgid "Morocco Travel"
+msgstr ""
+
+#: archive.php:8
+msgid "Morocco Travel Guides"
+msgstr ""
+
+#: template-parts/blog-landing.php:47
+msgid "Morocco travel inspiration"
+msgstr ""
+
+#: front-page.php:76
+msgid "Morocco-based team"
+msgstr ""
+
+#: comments.php:33
+msgid "Most recent"
+msgstr ""
+
+#: inc/customizer.php:15
+msgid "Muted text color"
+msgstr ""
+
+#: archive-mde_tour.php:22
+msgid "Newest"
+msgstr ""
+
+#: front-page.php:59
+#: functions.php:261
+msgid "Next slide"
+msgstr ""
+
+#: archive.php:9
+msgid "No articles found."
+msgstr ""
+
+#: comments.php:46
+msgid "No customer reviews yet."
+msgstr ""
+
+#: archive-mde_tour.php:28
+msgid "No tours found."
+msgstr ""
+
+#: comments.php:36
+msgid "Oldest first"
+msgstr ""
+
+#: functions.php:294
+msgid "Online booking is not active. Please contact us on WhatsApp."
+msgstr ""
+
+#: single-mde_tour.php:103
+msgid "Online booking is temporarily unavailable. Send your dates on WhatsApp and we will confirm availability."
+msgstr ""
+
+#: inc/template-tags.php:369
+msgid "Open in OpenStreetMap"
+msgstr ""
+
+#: header.php:76
+msgid "Open menu"
+msgstr ""
+
+#: functions.php:256
+#: header.php:31
+msgid "Open submenu"
+msgstr ""
+
+#: header.php:14
+msgid "Ouzoud Waterfalls"
+msgstr ""
+
+#: front-page.php:58
+#: functions.php:258
+msgid "Pause slideshow"
+msgstr ""
+
+#: inc/template-tags.php:607
+msgid "per person"
+msgstr ""
+
+#: single-mde_tour.php:117
+msgid "Photo gallery"
+msgstr ""
+
+#: front-page.php:102
+msgid "Pick a region and see the desert routes, day trips and treks available there."
+msgstr ""
+
+#: single-mde_tour.php:93
+msgid "Pickup location"
+msgstr ""
+
+#: single.php:12
+msgid "Plan your trip"
+msgstr ""
+
+#: inc/template-filters.php:204
+msgid "Plan Your Trip"
+msgstr ""
+
+#: functions.php:259
+msgid "Play slideshow"
+msgstr ""
+
+#: functions.php:295
+msgid "Please complete all required fields."
+msgstr ""
+
+#: single-mde_tour.php:86
+msgid "Popular"
+msgstr ""
+
+#: front-page.php:57
+#: functions.php:260
+msgid "Previous slide"
+msgstr ""
+
+#: archive-mde_tour.php:22
+msgid "Price: high to low"
+msgstr ""
+
+#: archive-mde_tour.php:22
+msgid "Price: low to high"
+msgstr ""
+
+#: inc/customizer.php:9
+msgid "Primary / terracotta CTA"
+msgstr ""
+
+#: inc/customizer.php:30
+msgid "Primary button label"
+msgstr ""
+
+#: inc/customizer.php:50
+msgid "Primary button URL"
+msgstr ""
+
+#: header.php:56
+msgid "Primary menu"
+msgstr ""
+
+#: functions.php:178
+msgid "Primary Menu"
+msgstr ""
+
+#: header.php:9
+msgid "Private Desert Tours"
+msgstr ""
+
+#: footer.php:26
+msgid "Private Sahara Tours"
+msgstr ""
+
+#: archive.php:9
+#: template-parts/blog-landing.php:51
+msgid "Read"
+msgstr ""
+
+#: template-parts/blog-landing.php:34
+msgid "Read the guide"
+msgstr ""
+
+#: template-parts/blog-landing.php:82
+msgid "Ready to travel?"
+msgstr ""
+
+#: archive-mde_tour.php:22
+msgid "Recommended"
+msgstr ""
+
+#: inc/template-tags.php:596
+msgid "Reserve now, pay later"
+msgstr ""
+
+#: single-mde_tour.php:87
+msgid "Reserve now, payment options at checkout"
+msgstr ""
+
+#: front-page.php:297
+msgid "Review section preview"
+msgstr ""
+
+#: inc/template-tags.php:612
+#: single-mde_tour.php:44
+#: single-mde_tour.php:82
+msgid "reviews"
+msgstr ""
+
+#: inc/customizer.php:75
+msgid "Reviews intro"
+msgstr ""
+
+#: inc/customizer.php:73
+msgid "Reviews kicker"
+msgstr ""
+
+#: inc/customizer.php:74
+msgid "Reviews title"
+msgstr ""
+
+#: template-parts/blog-landing.php:47
+msgid "Routes, desert planning, local culture and practical advice for building a better Morocco itinerary."
+msgstr ""
+
+#: inc/customizer.php:12
+msgid "Saffron / gold accent"
+msgstr ""
+
+#: inc/customizer.php:11
+msgid "Sand background"
+msgstr ""
+
+#: inc/customizer.php:32
+msgid "Scroll down label"
+msgstr ""
+
+#: inc/customizer.php:31
+msgid "Secondary button label"
+msgstr ""
+
+#: inc/customizer.php:50
+msgid "Secondary button URL"
+msgstr ""
+
+#: single-mde_tour.php:51
+msgid "See all photos"
+msgstr ""
+
+#: single-mde_tour.php:77
+msgid "See all questions"
+msgstr ""
+
+#: header.php:10
+msgid "Shared Desert Tours"
+msgstr ""
+
+#: footer.php:27
+msgid "Shared Group Desert Tours"
+msgstr ""
+
+#: inc/customizer.php:125
+msgid "Show “At a glance” box"
+msgstr ""
+
+#: inc/customizer.php:119
+msgid "Show %s section"
+msgstr ""
+
+#: inc/customizer.php:132
+msgid "Show desert comparison table"
+msgstr ""
+
+#: archive-mde_tour.php:23
+msgid "Show tours"
+msgstr ""
+
+#: header.php:50
+msgid "Skip to content"
+msgstr ""
+
+#: functions.php:262
+msgid "Slide %1$d of %2$d"
+msgstr ""
+
+#: inc/customizer.php:49
+msgid "Slider interval (milliseconds)"
+msgstr ""
+
+#: inc/template-filters.php:217
+msgid "some pages linked from the theme do not exist yet:"
+msgstr ""
+
+#: functions.php:293
+msgid "Something went wrong. Please try again or contact us on WhatsApp."
+msgstr ""
+
+#: comments.php:31
+msgid "Sort reviews"
+msgstr ""
+
+#: front-page.php:350
+#: template-parts/blog-landing.php:82
+msgid "Speak to a local expert"
+msgstr ""
+
+#: inc/customizer.php:263
+msgid "Sticky mobile CTA bar"
+msgstr ""
+
+#: inc/customizer.php:101
+msgid "Story image"
+msgstr ""
+
+#: inc/customizer.php:156
+msgid "Story stat %d — label"
+msgstr ""
+
+#: inc/customizer.php:154
+msgid "Story stat %d — value"
+msgstr ""
+
+#: inc/customizer.php:61
+msgid "Story text"
+msgstr ""
+
+#: inc/customizer.php:60
+msgid "Story title"
+msgstr ""
+
+#: comments.php:50
+msgid "Submit review"
+msgstr ""
+
+#: inc/customizer.php:29
+msgid "Subtitle"
+msgstr ""
+
+#: functions.php:264
+msgid "Thanks for your feedback"
+msgstr ""
+
+#: archive-mde_tour.php:22
+msgid "Top rated"
+msgstr ""
+
+#: single-mde_tour.php:54
+msgid "Tour facts"
+msgstr ""
+
+#: single-mde_tour.php:48
+msgid "Tour gallery"
+msgstr ""
+
+#: single-mde_tour.php:60
+msgid "Tour sections"
+msgstr ""
+
+#: single-mde_tour.php:39
+msgid "Tours"
+msgstr ""
+
+#: archive-mde_tour.php:6
+msgid "Tours & Experiences"
+msgstr ""
+
+#: front-page.php:160
+msgid "Tours are ready to be added."
+msgstr ""
+
+#: inc/customizer.php:59
+msgid "Tours intro"
+msgstr ""
+
+#: inc/customizer.php:57
+msgid "Tours kicker"
+msgstr ""
+
+#: inc/customizer.php:58
+msgid "Tours title"
+msgstr ""
+
+#: functions.php:202
+msgid "TPM Tours & Booking V3"
+msgstr ""
+
+#: single-mde_tour.php:55
+msgid "Transport"
+msgstr ""
+
+#: footer.php:35
+#: front-page.php:338
+#: header.php:20
+#: inc/template-filters.php:203
+#: single.php:10
+msgid "Travel Guide"
+msgstr ""
+
+#: template-parts/blog-landing.php:22
+msgid "Travel guide categories"
+msgstr ""
+
+#: inc/customizer.php:78
+msgid "Travel guide intro"
+msgstr ""
+
+#: inc/customizer.php:77
+msgid "Travel guide kicker"
+msgstr ""
+
+#: inc/customizer.php:63
+msgid "Travel guide title"
+msgstr ""
+
+#: template-parts/blog-landing.php:79
+msgid "Travel guides are coming soon."
+msgstr ""
+
+#: single-mde_tour.php:75
+msgid "Travellers ask us this"
+msgstr ""
+
+#: header.php:19
+msgid "Trekking"
+msgstr ""
+
+#: inc/customizer.php:5
+msgid "Trips Point — Design & Content"
+msgstr ""
+
+#: inc/template-filters.php:216
+msgid "Trips Point Morocco — Sahara:"
+msgstr ""
+
+#: functions.php:226
+msgid "Trips Point Morocco — Sahara: activate the companion plugins to enable all tour and booking features. Missing: %s. The theme keeps rendering its fallback states until they are active."
+msgstr ""
+
+#: inc/customizer.php:106
+msgid "Trust item %d — text"
+msgstr ""
+
+#: inc/customizer.php:104
+msgid "Trust item %d — title"
+msgstr ""
+
+#: archive-mde_tour.php:28
+msgid "Try removing one of the filters."
+msgstr ""
+
+#: template-parts/blog-landing.php:82
+msgid "Turn inspiration into a Morocco itinerary."
+msgstr ""
+
+#: single.php:12
+msgid "Turn this guide into a real itinerary."
+msgstr ""
+
+#: single-mde_tour.php:92
+msgid "Under 3"
+msgstr ""
+
+#: inc/template-tags.php:719
+msgid "Verified booking"
+msgstr ""
+
+#: inc/template-tags.php:374
+msgid "View meeting point on the map"
+msgstr ""
+
+#: single-mde_tour.php:112
+msgid "View tour"
+msgstr ""
+
+#: functions.php:265
+#: inc/template-tags.php:299
+msgid "Voting is unavailable right now."
+msgstr ""
+
+#: inc/customizer.php:13
+msgid "Warm cream background"
+msgstr ""
+
+#: inc/template-tags.php:720
+msgid "Was this helpful?"
+msgstr ""
+
+#: footer.php:56
+msgid "WhatsApp"
+msgstr ""
+
+#: front-page.php:79
+msgid "WhatsApp and email support"
+msgstr ""
+
+#: front-page.php:101
+msgid "Where will you go?"
+msgstr ""
+
+#: inc/customizer.php:152
+msgid "Why item %d — metric / symbol"
+msgstr ""
+
+#: inc/customizer.php:97
+msgid "Why item %d — text"
+msgstr ""
+
+#: inc/customizer.php:95
+msgid "Why item %d — title"
+msgstr ""
+
+#: inc/customizer.php:71
+msgid "Why section kicker"
+msgstr ""
+
+#: inc/customizer.php:72
+msgid "Why section title"
+msgstr ""
+
+#: front-page.php:72
+msgid "Why travel with us"
+msgstr ""
+
+#: comments.php:50
+msgid "Write a review"
+msgstr ""
+
+#: single-mde_tour.php:105
+msgid "You will review the booking before final payment."
+msgstr ""

@@ -1,0 +1,758 @@
+/* ==========================================================================
+   Header, primary navigation, language switcher, mobile drawer
+   ========================================================================== */
+
+.tp-header {
+  position: sticky;
+  top: var(--tp-admin-bar);
+  z-index: 50;
+  background: color-mix(in srgb, var(--tp-paper) 94%, transparent);
+  color: var(--tp-night);
+  border-bottom: 1px solid var(--tp-line);
+  backdrop-filter: saturate(1.4) blur(14px);
+  view-transition-name: tp-header;
+  transition: background-color var(--tp-base), border-color var(--tp-base), color var(--tp-base), box-shadow var(--tp-base);
+}
+
+/* Homepage: transparent over the hero until the page scrolls. */
+.tp-header--overlay {
+  position: fixed;
+  inset-inline: 0;
+  background: transparent;
+  border-bottom-color: transparent;
+  color: #fff;
+  backdrop-filter: none;
+}
+
+.tp-header--overlay.is-scrolled {
+  background: color-mix(in srgb, var(--tp-paper) 94%, transparent);
+  border-bottom-color: var(--tp-line);
+  color: var(--tp-night);
+  backdrop-filter: saturate(1.4) blur(14px);
+}
+
+.tp-header.is-scrolled {
+  box-shadow: 0 8px 24px -18px rgb(23 35 64 / 0.4);
+}
+
+.tp-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: var(--tp-header-h);
+  transition: min-height var(--tp-base) var(--tp-ease);
+}
+
+.tp-header.is-scrolled .tp-header__inner {
+  min-height: calc(var(--tp-header-h) - 12px);
+}
+
+/* Brand -------------------------------------------------------------- */
+.tp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: inherit;
+  font-size: 1.125rem;
+  font-weight: 800;
+  font-stretch: var(--tp-wide);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-decoration: none;
+  /* May shrink so a long title never pushes the menu button off screen. */
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.tp-brand__logo {
+  flex: none;
+  width: auto;
+  height: auto;
+  max-height: 48px;
+  max-width: 200px;
+}
+
+/* Beside the title, the logo works as a mark: keep it compact. */
+.tp-brand__logo:has(+ :is(.tp-brand__name, .tp-brand__text)) {
+  max-height: 50px;
+  max-width: 140px;
+}
+
+.tp-brand__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tp-brand__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.tp-brand__tagline {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-family: var(--tp-font);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+@media (max-width: 599px) {
+  .tp-brand__logo,
+  .tp-brand__logo:has(+ :is(.tp-brand__name, .tp-brand__text)) {
+    max-height: 38px;
+    max-width: 120px;
+  }
+
+  /* A long title wraps to two lines before it is cut short. */
+  .tp-brand__name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 1rem;
+    white-space: normal;
+  }
+}
+
+.tp-brand__mark {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: var(--tp-accent);
+  color: var(--tp-on-accent);
+}
+
+.tp-brand--light {
+  color: #fff;
+}
+
+/* Desktop menu ------------------------------------------------------- */
+.tp-header__nav {
+  display: none;
+  flex: 1;
+  min-width: 0;
+}
+
+@media (min-width: 1100px) {
+  .tp-header__nav {
+    display: block;
+  }
+}
+
+.tp-menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tp-menu--desktop {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.tp-menu--desktop > .menu-item {
+  position: relative;
+}
+
+.tp-menu--desktop > .menu-item > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--tp-radius-sm);
+  color: inherit;
+  font-size: 0.9875rem;
+  font-weight: 560;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--tp-fast);
+}
+
+.tp-menu--desktop > .menu-item-has-children > a::after {
+  content: "";
+  width: 0.45em;
+  height: 0.45em;
+  margin: -0.2em 0 0 0.3em;
+  border-right: 1.75px solid currentColor;
+  border-bottom: 1.75px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.7;
+  transition: transform var(--tp-base) var(--tp-ease);
+}
+
+/* Hover is a soft pill; the underline is kept for the current page only, so
+   the two never read as the same thing. */
+.tp-menu--desktop > .menu-item > a:hover,
+.tp-menu--desktop > .menu-item-has-children:is(:hover, :focus-within):not(.is-dismissed) > a {
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+
+.tp-menu--desktop > .menu-item-has-children:is(:hover, :focus-within):not(.is-dismissed) > a::after {
+  transform: translateY(0.2em) rotate(-135deg);
+}
+
+.tp-menu--desktop > .menu-item > a[aria-current],
+.tp-menu--desktop > .current-menu-item > a,
+.tp-menu--desktop > .current-menu-ancestor > a {
+  text-decoration: underline;
+  text-decoration-color: var(--tp-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+}
+
+.tp-menu--desktop .sub-menu {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  z-index: 10;
+  min-width: 15rem;
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--tp-line);
+  border-radius: var(--tp-radius);
+  background: var(--tp-paper);
+  box-shadow: var(--tp-shadow-lg);
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity var(--tp-fast), transform var(--tp-base) var(--tp-ease), visibility var(--tp-fast);
+}
+
+/* Bridge the gap so the pointer can travel into the panel. */
+.tp-menu--desktop .sub-menu::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem 0 auto;
+  height: 0.5rem;
+}
+
+.tp-menu--desktop > .menu-item-has-children:is(:hover, :focus-within):not(.is-dismissed) > .sub-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.tp-menu--desktop .sub-menu a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--tp-radius-sm);
+  color: var(--tp-night);
+  font-size: var(--tp-fs-sm);
+  font-weight: 540;
+  text-decoration: none;
+  transition: background-color var(--tp-fast), padding var(--tp-base) var(--tp-ease);
+}
+
+/* Saffron tick slides in on hover and marks the current sub-page. */
+.tp-menu--desktop .sub-menu a::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.5rem;
+  width: 3px;
+  height: 0;
+  border-radius: 3px;
+  background: var(--tp-accent);
+  transform: translateY(-50%);
+  transition: height var(--tp-base) var(--tp-ease);
+}
+
+.tp-menu--desktop .sub-menu a:hover,
+.tp-menu--desktop .sub-menu a:focus-visible,
+.tp-menu--desktop .sub-menu .current-menu-item > a {
+  padding-left: 1.125rem;
+  background: var(--tp-sand-soft);
+}
+
+.tp-menu--desktop .sub-menu a:hover::before,
+.tp-menu--desktop .sub-menu a:focus-visible::before,
+.tp-menu--desktop .sub-menu .current-menu-item > a::before {
+  height: 1.125rem;
+}
+
+.tp-menu--desktop .sub-menu .current-menu-item > a {
+  font-weight: 680;
+}
+
+/* Actions ------------------------------------------------------------ */
+.tp-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.tp-header__book {
+  display: none;
+}
+
+@media (min-width: 560px) {
+  .tp-header__book {
+    display: inline-flex;
+  }
+}
+
+.tp-header__toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+}
+
+.tp-header__toggle:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+@media (min-width: 1100px) {
+  .tp-header__toggle {
+    display: none;
+  }
+}
+
+/* Language switcher (header disclosure) ------------------------------ */
+.tp-lang {
+  position: relative;
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .tp-lang {
+    display: block;
+  }
+}
+
+.tp-lang__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--tp-radius-sm);
+  font-size: var(--tp-fs-sm);
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+}
+
+.tp-lang__button::-webkit-details-marker {
+  display: none;
+}
+
+.tp-lang__button:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.tp-lang__chevron {
+  transition: transform var(--tp-fast);
+}
+
+.tp-lang[open] .tp-lang__chevron {
+  transform: rotate(180deg);
+}
+
+.tp-lang__menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 12rem;
+  padding: 0.5rem;
+  border: 1px solid var(--tp-line);
+  border-radius: var(--tp-radius);
+  background: var(--tp-paper);
+  box-shadow: var(--tp-shadow-lg);
+  animation: tp-pop var(--tp-base) var(--tp-ease);
+}
+
+.tp-lang__menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tp-lang__menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--tp-radius-sm);
+  color: var(--tp-night);
+  font-size: var(--tp-fs-sm);
+  text-decoration: none;
+}
+
+.tp-lang__menu a {
+  min-height: 2.75rem;
+}
+
+.tp-lang__menu a:hover,
+.tp-lang__menu a:focus-visible {
+  background: var(--tp-sand-soft);
+}
+
+.tp-lang__menu .tp-icon--check {
+  color: var(--tp-accent-ink);
+}
+
+.tp-lang__menu a[aria-current] {
+  font-weight: 650;
+}
+
+/* Inline language list (drawer, footer) ------------------------------ */
+.tp-lang-list ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tp-lang-list a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.75rem;
+  height: 2.5rem;
+  padding-inline: 0.625rem;
+  border: 1.5px solid var(--tp-line-strong);
+  border-radius: var(--tp-radius-sm);
+  color: inherit;
+  font-size: var(--tp-fs-sm);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.tp-lang-list a[aria-current] {
+  border-color: currentColor;
+  background: currentColor;
+}
+
+.tp-lang-list a[aria-current] span[aria-hidden] {
+  color: var(--tp-paper);
+}
+
+.tp-lang-list--footer a {
+  border-color: rgb(255 255 255 / 0.28);
+}
+
+.tp-lang-list--footer a[aria-current] span[aria-hidden] {
+  color: var(--tp-night);
+}
+
+/* Mobile drawer ------------------------------------------------------ */
+.tp-drawer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tp-night);
+  /* Never scrollable: opening focuses the close button while the panel is
+     still off-screen, and a scrollable dialog would jump to show it,
+     starting the slide part-way in. */
+  overflow: hidden;
+  overflow: clip;
+}
+
+.tp-drawer::backdrop {
+  background: rgb(15 22 42 / 0.55);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity var(--tp-base) var(--tp-ease);
+}
+
+.tp-drawer[open] {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.tp-drawer__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(26rem, 100%);
+  height: 100%;
+  background: var(--tp-paper);
+  box-shadow: var(--tp-shadow-lg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateX(100%);
+  transition: transform var(--tp-base) var(--tp-ease);
+}
+
+.tp-drawer.is-entered .tp-drawer__panel {
+  transform: none;
+}
+
+.tp-drawer.is-entered::backdrop {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-drawer__panel,
+  .tp-drawer::backdrop {
+    transition: none;
+  }
+}
+
+.tp-drawer__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--tp-header-h);
+  padding: 0 1rem 0 1.5rem;
+  border-bottom: 1px solid var(--tp-line);
+  background: var(--tp-paper);
+}
+
+.tp-drawer__head .tp-icon-btn {
+  border: 1px solid var(--tp-line);
+}
+
+.tp-drawer__label {
+  margin: 0 0 0.625rem;
+  color: var(--tp-muted);
+  font-size: var(--tp-fs-xs);
+  font-weight: 650;
+}
+
+/* Menu */
+.tp-drawer__nav {
+  flex: 1 0 auto;
+  padding: 1rem 1.5rem 1.5rem;
+}
+
+.tp-menu--drawer .menu-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.tp-menu--drawer > .menu-item + .menu-item {
+  border-top: 1px solid var(--tp-line);
+}
+
+.tp-menu--drawer a {
+  position: relative;
+  flex: 1;
+  display: block;
+  padding: 0.75rem 0;
+  color: var(--tp-night);
+  text-decoration: none;
+}
+
+.tp-menu--drawer > .menu-item > a {
+  font-size: 1.0625rem;
+  font-weight: 680;
+  font-stretch: var(--tp-wide);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+/* Current page: a saffron bar in the gutter, text in the readable accent. */
+.tp-menu--drawer .current-menu-item > a,
+.tp-menu--drawer .current-menu-ancestor > a,
+.tp-menu--drawer a[aria-current] {
+  color: var(--tp-accent-ink);
+}
+
+.tp-menu--drawer > .menu-item > a[aria-current]::before,
+.tp-menu--drawer > .current-menu-item > a::before,
+.tp-menu--drawer > .current-menu-ancestor > a::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -1.5rem;
+  width: 4px;
+  height: 1.25rem;
+  border-radius: 0 4px 4px 0;
+  background: var(--tp-accent);
+  transform: translateY(-50%);
+}
+
+.tp-submenu-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--tp-line);
+  border-radius: var(--tp-radius-sm);
+  background: var(--tp-paper);
+  color: var(--tp-night);
+  transition: background-color var(--tp-fast), border-color var(--tp-fast);
+}
+
+.tp-submenu-toggle:hover,
+.menu-item.is-open > .tp-submenu-toggle {
+  border-color: transparent;
+  background: var(--tp-sand-soft);
+}
+
+.tp-submenu-toggle svg {
+  transition: transform var(--tp-base) var(--tp-ease);
+}
+
+.menu-item.is-open > .tp-submenu-toggle svg {
+  transform: rotate(180deg);
+}
+
+.tp-menu--drawer .sub-menu {
+  display: none;
+  flex-basis: 100%;
+  margin: 0 0 1rem;
+  padding: 0.375rem;
+  border-radius: var(--tp-radius);
+  background: var(--tp-sand-soft);
+  list-style: none;
+}
+
+.tp-menu--drawer .menu-item.is-open > .sub-menu {
+  display: block;
+  animation: tp-pop var(--tp-base) var(--tp-ease);
+}
+
+.tp-menu--drawer .sub-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--tp-radius-sm);
+  font-size: 0.9375rem;
+  font-weight: 540;
+}
+
+.tp-menu--drawer .sub-menu a::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-top: 1.75px solid currentColor;
+  border-right: 1.75px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.45;
+}
+
+.tp-menu--drawer .sub-menu a:hover,
+.tp-menu--drawer .sub-menu .current-menu-item > a {
+  background: var(--tp-paper);
+}
+
+/* Contact */
+.tp-drawer__contact {
+  padding: 0 1.5rem 1.5rem;
+}
+
+.tp-drawer__contact ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tp-drawer__contact a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  color: var(--tp-night);
+  font-size: var(--tp-fs-sm);
+  font-weight: 560;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.tp-drawer__contact a:hover span:last-child {
+  text-decoration: underline;
+  text-decoration-color: var(--tp-accent);
+  text-underline-offset: 0.25em;
+}
+
+.tp-drawer__contact-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: var(--tp-sand-soft);
+  color: var(--tp-accent-ink);
+}
+
+/* Footer: language + booking */
+.tp-drawer__foot {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem calc(1.25rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--tp-line);
+  background: var(--tp-sand-soft);
+}
+
+/* Segmented language control */
+.tp-drawer__lang .tp-lang-list ul {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: calc(var(--tp-radius-sm) + 0.25rem);
+  background: var(--tp-paper);
+  box-shadow: inset 0 0 0 1px var(--tp-line);
+}
+
+.tp-drawer__lang .tp-lang-list a {
+  width: 100%;
+  border: 0;
+}
+
+.tp-drawer__lang .tp-lang-list a:not([aria-current]):hover {
+  background: var(--tp-sand-soft);
+}
+
+.tp-drawer__lang .tp-lang-list a[aria-current] {
+  background: var(--tp-night);
+}
+
+/* Opening the panel: items arrive one after another. */
+@media (prefers-reduced-motion: no-preference) {
+  .tp-drawer[open] .tp-menu--drawer > .menu-item,
+  .tp-drawer[open] .tp-drawer__contact {
+    animation: tp-rise 0.45s var(--tp-ease) both;
+  }
+
+  .tp-drawer[open] .tp-menu--drawer > .menu-item:nth-child(2) { animation-delay: 40ms; }
+  .tp-drawer[open] .tp-menu--drawer > .menu-item:nth-child(3) { animation-delay: 80ms; }
+  .tp-drawer[open] .tp-menu--drawer > .menu-item:nth-child(4) { animation-delay: 120ms; }
+  .tp-drawer[open] .tp-menu--drawer > .menu-item:nth-child(5) { animation-delay: 160ms; }
+  .tp-drawer[open] .tp-menu--drawer > .menu-item:nth-child(6) { animation-delay: 200ms; }
+  .tp-drawer[open] .tp-menu--drawer > .menu-item:nth-child(n + 7),
+  .tp-drawer[open] .tp-drawer__contact { animation-delay: 240ms; }
+}

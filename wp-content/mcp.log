@@ -1,0 +1,12 @@
+Hostinger Tools MCP: Event sent: wordpress.website.mcp.opt_in_toggled -- Array
+(
+    [event] => wordpress.website.mcp.opt_in_toggled
+    [value] => 1
+)
+
+Hostinger Tools MCP: Event sent: wordpress.website.mcp.opt_in_toggled -- Array
+(
+    [event] => wordpress.website.mcp.opt_in_toggled
+    [value] => 
+)
+

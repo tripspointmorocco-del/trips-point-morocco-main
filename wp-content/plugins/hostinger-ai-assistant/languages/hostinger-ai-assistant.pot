@@ -1,0 +1,3125 @@
+# Copyright (C) 2026 Hostinger
+# This file is distributed under the GPL-2.0+.
+msgid ""
+msgstr ""
+"Project-Id-Version: Hostinger AI 3.1.13\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hostinger-ai-assistant\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-04T09:22:47+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: hostinger-ai-assistant\n"
+
+#. Plugin Name of the plugin
+#: hostinger-ai-assistant.php
+msgid "Hostinger AI"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: hostinger-ai-assistant.php
+msgid "https://hostinger.com"
+msgstr ""
+
+#. Description of the plugin
+#: hostinger-ai-assistant.php
+msgid "Hostinger AI plugin for WordPress."
+msgstr ""
+
+#. Author of the plugin
+#: hostinger-ai-assistant.php
+msgid "Hostinger"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-admin.php:137
+#: includes-psr4/AiSuite/AiSuitePage.php:28
+#: includes-psr4/AiSuite/AiSuitePage.php:29
+msgid "AI Suite"
+msgstr ""
+
+#. translators: %s: PHP version
+#: admin/class-hostinger-ai-assistant-notices.php:22
+#: hostinger-ai-assistant.php:145
+msgid "Attention:"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-notices.php:22
+msgid "To unlock the exclusive features of <b>Hostinger AI</b>, you must possess a unique API token, which is exclusively provided to Hostinger clients"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:21
+msgid "tones selected"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:23
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:35
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:88
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:131
+msgid "Neutral"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:24
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:36
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:89
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:135
+msgid "Formal"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:25
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:37
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:90
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:139
+msgid "Trustworthy"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:26
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:38
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:91
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:143
+msgid "Friendly"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:27
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:39
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:92
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:147
+msgid "Witty"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:29
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:56
+msgid "Example: website development, WordPress tutorial, ..."
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:30
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:51
+msgid "Enter at least 10 characters"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:31
+msgid "Let us now more about your post idea. Share more details for better results"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:32
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:53
+msgid "You're good to go, but you can share more details for better results"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:33
+msgid "Create Post with AI"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:34
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:62
+msgid "AI-generated image"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:35
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:63
+msgid "Use this image as:"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:36
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:64
+msgid "External featured image"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:37
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:65
+msgid "Insert this image inside content"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:42
+msgid "Hi, I'm Hostinger Agent, your personal AI assistant. You can ask me any questions you have regarding WordPress. I'm still learning, so sometimes can make mistakes. What questions do you have?"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:43
+msgid "Hostinger Agent"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:45
+#: admin/class-hostinger-ai-assistant-translations.php:86
+msgid "Leave feedback"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:46
+msgid "Restart chatbot"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:47
+msgid "Cannot restart the chat when talking with the agent"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:48
+#: admin/class-hostinger-ai-assistant-translations.php:103
+#: admin/class-hostinger-ai-assistant-translations.php:105
+msgid "Start new chat"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:49
+#: admin/class-hostinger-ai-assistant-translations.php:111
+#: admin/class-hostinger-ai-assistant-translations.php:122
+msgid "Close"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:50
+msgid "History"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:51
+msgid "Write your question"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:52
+msgid "AI may produce inaccurate information"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:53
+msgid "Agent"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:54
+msgid "Drop files here"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:55
+msgid "Hostinger Agent only supports JPEG, JPG, PNG, GIF, HEIC, and DNG files"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:56
+msgid "Selected file type is not supported"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:57
+msgid "You can only upload up to 6 files"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:58
+msgid "Cannot restart the chat when Hostinger Agent is responding"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:59
+msgid "Cannot start a new chat when Hostinger Agent is responding"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:60
+msgid "Active"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:61
+msgid "Thinking"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:64
+msgid "Hello 👋"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:65
+msgid "How can I help you today?"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:68
+msgid "Hey,"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:69
+msgid "How can I help you?"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:70
+msgid "I’m Hostinger Agent – your AI WordPress assistant. I can help you:"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:72
+msgid "Create and edit pages or posts"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:73
+msgid "Manage users and permissions"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:74
+msgid "Summarize your store or site performance"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:75
+msgid "Add and manage WooCommerce products"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:79
+msgid "Conversation was closed"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:82
+msgid "Good response"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:83
+msgid "Bad response"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:84
+msgid "Rate your conversation"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:85
+msgid "Add Comment"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:87
+msgid "Thanks for letting us know. Click the button below if you want to leave additional feedback."
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:88
+msgid "Thanks for letting us know"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:89
+msgid "You rated your conversation"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:90
+msgid "How can we improve your experience?"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:91
+msgid "Poor"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:92
+msgid "Excellent"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:93
+msgid "Write your feedback (optional)"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:94
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:84
+msgid "Send"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:95
+msgid "Thank you for your feedback"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:98
+#: admin/class-hostinger-ai-assistant-translations.php:101
+msgid "Clear chat"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:99
+msgid "After clearing history you won't be able to access previous chats."
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:100
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:79
+msgid "Cancel"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:104
+msgid "After starting new chat, you will be able to access previous chats from the history."
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:109
+msgid "Voice feature is coming soon"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:110
+msgid "Talking to Hostinger Agent is in the works, we'll keep you posted once it's out!"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:114
+msgid "Sorry, the AI Chatbot is currently unavailable. Please try again later."
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:115
+msgid "Sorry, the AI Chatbot request timed out. Please try again later."
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:116
+msgid "I'm sorry, I didn't understand your question. Could you please rephrase it or ask something different?"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:119
+msgid "Hostinger Agent needs a secure connection"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:120
+msgid "Your website uses HTTP. Hostinger Agent works only with websites that use a secure HTTPS connection. Set up an SSL certificate and switch your website to HTTPS to start using Hostinger Agent."
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:121
+msgid "Learn how to set up SSL"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:126
+msgid "Add WordPress page"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:127
+msgid "Create and publish a new page on your WordPress site"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:128
+msgid "Add a new page to my WordPress website"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:131
+msgid "Update WordPress page"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:132
+msgid "Edit an existing WordPress page by its ID"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:133
+msgid "Update an existing page on my WordPress website"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:136
+msgid "Get WordPress site information"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:137
+msgid "View site details like name, URL, description, admin email, plugins, themes, and users"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:138
+msgid "Retrieve detailed information about my WordPress site"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:141
+msgid "List users with their roles"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:142
+msgid "Search and filter WordPress users with pagination"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:143
+msgid "Search WordPress users on my website"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:146
+msgid "Add blog post"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:147
+msgid "Create and publish a new post on your WordPress site"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:148
+msgid "Add a new post to my WordPress website"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:151
+msgid "Update blog post"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:152
+msgid "Edit an existing WordPress post by its ID"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:153
+msgid "Update an existing post on my WordPress site"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:156
+msgid "Search blog posts"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:157
+msgid "Find and filter posts with pagination options"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:158
+msgid "Search posts on my WordPress website"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:161
+msgid "Update post tag"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:162
+msgid "Edit a WordPress post tag (e.g., rename or update it)"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:163
+msgid "Update a post tag on my WordPress website"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:166
+msgid "Update post category"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:167
+msgid "Edit a WordPress post category by ID"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:168
+msgid "Update a post category on my WordPress website"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:171
+msgid "Add a product"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:172
+msgid "Add a new product to your WooCommerce store"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:173
+msgid "Create a new WooCommerce product for my store"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:176
+msgid "Add a product category"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:177
+msgid "Create a new product category in WooCommerce"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:178
+msgid "Create a new WooCommerce product category for my store"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:181
+msgid "Get a list of orders"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:182
+msgid "Retrieve a list of WooCommerce orders with filters"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:183
+msgid "Search WooCommerce orders for my store"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:186
+msgid "Generate sales report"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:187
+msgid "Create a WooCommerce sales report for a chosen period"
+msgstr ""
+
+#: admin/class-hostinger-ai-assistant-translations.php:188
+msgid "Generate WooCommerce sales report for my store"
+msgstr ""
+
+#. translators: %s: PHP version
+#: hostinger-ai-assistant.php:145
+#, php-format
+msgid "The Hostinger AI plugin requires minimum PHP version of <b>%s</b>. "
+msgstr ""
+
+#. translators: %s: PHP version
+#: hostinger-ai-assistant.php:149
+#, php-format
+msgid "You are running <b>%s</b> PHP version."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuitePage.php:52
+msgid "Sorry, you are not allowed to access this page."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:12
+msgid "Home"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:13
+msgid "Connect"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:14
+msgid "AI Content Writer"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:15
+msgid "Settings"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:16
+msgid "AI Suite navigation"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:17
+msgid "Hostinger dashboard"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:18
+msgid "Visit site"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:19
+msgid "Menu"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:20
+msgid "Open menu"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:21
+msgid "Close menu"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:22
+msgid "Hostinger AI Suite"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:23
+msgid "Version"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:24
+msgid "Hostinger Academy"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:25
+msgid "WP tutorials"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:26
+msgid "Knowledge base"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:27
+msgid "AI Content Writer is retiring on December 31"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:28
+msgid "Everything it did – drafts, rewrites, SEO titles – now happens in an Agent chat. Your existing content stays untouched."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:29
+msgid "Try it in Agent"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:30
+msgid "What do you want to make today?"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:31
+msgid "Content Type"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:32
+msgid "Choose the type of content that will be generated"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:33
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:86
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:416
+msgid "Tone of voice"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:34
+msgid "Choose your desired emotional impact on readers"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:40
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:77
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:427
+msgid "Content length"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:41
+msgid "Choose the length of generated content"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:42
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:79
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:116
+msgid "Short"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:43
+msgid "Usually used for video, infographics, or product descriptions"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:44
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:80
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:120
+msgid "Medium"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:45
+msgid "Balances depth and readability, engaging audiences and driving leads."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:46
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:81
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:124
+msgid "Long"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:47
+msgid "Usually used to make high-ranked articles that will generate more leads"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:48
+msgid "What is your content about?"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:49
+msgid "Content main idea"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:50
+msgid "Let us know more about your content idea. For example: Article about how to use WordPress to dive into website development including tutorials how to use it in a simple way..."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:52
+msgid "Let us know more about your post idea. Share more details for better results"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:54
+msgid "What are the focus keywords of your content?"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:55
+msgid "If you skip this part, AI will automatically generate keyword suggestions after you generate the content"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:57
+msgid "Press Enter key to finalize a keyword"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:58
+msgid "Optional"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:59
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:457
+msgid "Create content"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:60
+msgid "Generating content..."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:61
+msgid "This will only take a moment"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:66
+msgid "Keywords"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:67
+msgid "SEO keywords improve web content visibility on search engines like Google by being relevant and naturally placed"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:68
+msgid "These keywords can help your article and website rank higher in search engines. You can input up to 5 keywords."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:69
+msgid "Meta description"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:70
+msgid "Meta descriptions offer concise page summaries in search results, aiding user understanding before clicking."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:71
+msgid "Description"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:72
+msgid "words"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:73
+msgid "characters"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:74
+msgid "Edit as a draft"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:75
+msgid "Publish"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:76
+msgid "Are you sure you want to replace your existing content with a new one?"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:77
+msgid "Clicking Generate new content will permanently delete your existing content and generate a new one on your recent inputs."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:78
+msgid "Generate new content"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:80
+#: includes/class-hostinger-ai-assistant-errors.php:17
+msgid "An unexpected error occurred. Please try again or contact support."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:81
+msgid "Your AI Suite, one ask away"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:82
+msgid "Agent handles content, updates, and site management – just describe what you need."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:83
+msgid "Type what you’re looking for or ask a question"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:85
+msgid "Show other suggestions"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:86
+msgid "Create a post"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:87
+msgid "Help me create a new blog post for my website."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:88
+msgid "Update PHP safely"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:89
+msgid "Check my PHP version and help me update it safely."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:90
+msgid "Enable auto-updates"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:91
+msgid "Enable automatic updates for my plugins and themes."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:92
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:108
+msgid "Edit a page"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:93
+msgid "Help me edit a page on my website."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:94
+msgid "Run plugin updates"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:95
+msgid "Check for plugin and theme updates and install them safely."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:96
+msgid "Change site title"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:97
+msgid "Update my website’s title."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:98
+msgid "Speed up my site"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:99
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:121
+msgid "Make my website faster by optimizing its caching and performance settings."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:100
+msgid "Write SEO titles"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:101
+msgid "Suggest better SEO titles for my latest posts."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:102
+msgid "Meet your new content writer"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:103
+msgid "Everything Content Writer did, Hostinger Agent does in conversation – drafts, rewrites, SEO titles included."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:104
+msgid "Draft a post"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:105
+msgid "Help me draft a new blog post for my website."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:106
+msgid "Build and edit your pages by chatting"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:107
+msgid "Tell Hostinger Agent what to change and it updates your pages, text, and images – no page builder needed."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:109
+msgid "I want to edit a page on my website. Which pages can you help me with?"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:110
+msgid "Keep your site updated and secure"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:111
+msgid "Ask Hostinger Agent to run your plugin and theme updates – it handles them safely so nothing breaks."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:112
+msgid "Run my updates"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:113
+msgid "Check my website for available plugin and theme updates and help me install them safely."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:114
+msgid "Change any setting by asking"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:115
+msgid "Site title, timezone, maintenance mode – just say what you want changed and Hostinger Agent finds the right switch. No digging through menus."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:116
+msgid "Update a setting"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:117
+msgid "I want to change a setting on my website. What can you update for me?"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:118
+msgid "Speed up your site in one ask"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:119
+msgid "Hostinger Agent tunes your caching and performance settings with a single request."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:120
+msgid "Make my site faster"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:122
+msgid "Setup"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:123
+msgid "Connect your AI tools to your site"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:124
+msgid "Choose your AI tool"
+msgstr ""
+
+#. translators: {client} is the name of an AI app, e.g. VS Code.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:125
+msgid "Install in {client}"
+msgstr ""
+
+#. translators: {client} is the name of an AI app, e.g. VS Code.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:126
+msgid "Prefer an access token? Set up the MCP server manually"
+msgstr ""
+
+#. translators: {client} is the name of an AI app, e.g. VS Code.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:127
+msgid "Install in {client} with an access token"
+msgstr ""
+
+#. translators: {client} is the name of an AI app, e.g. VS Code.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:128
+msgid "Install Hostinger Connector in {client}"
+msgstr ""
+
+#. translators: {client} is the name of an AI app, e.g. VS Code.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:129
+msgid "Ask {client} to connect to your site"
+msgstr ""
+
+#. translators: {site} is the website address. Keep the line breaks.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:130
+msgid ""
+"Connect to my WordPress website {site} on Hostinger.\n"
+"Use the Hostinger Connector to connect to it and check that you can reach the site.\n"
+"When you're connected, ask me what I'd like to change on my website."
+msgstr ""
+
+#. translators: {site} is the website address. Keep the line breaks.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:131
+msgid "Copy prompt"
+msgstr ""
+
+#. translators: {client} is the name of an AI app, e.g. VS Code.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:132
+msgid "Open in {client}"
+msgstr ""
+
+#. translators: {client} is the name of an AI app, e.g. VS Code.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:133
+msgid "Copy command"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:134
+msgid "Opens VS Code with the Hostinger Connector extension ready to install. Sign in with your Hostinger account when asked."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:135
+msgid "Opens Cursor with Hostinger Connector ready to install. Sign in with your Hostinger account when asked."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:136
+msgid "Opens Antigravity with the Hostinger Connector extension ready to install. Sign in with your Hostinger account when asked."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:137
+msgid "In Claude, open Settings → Connectors, find Hostinger and connect it with your Hostinger account."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:138
+msgid "Paste this in the Claude Code chat and press Enter to add the Hostinger plugin."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:139
+msgid "Opens the Hostinger plugin for Codex in your browser. Add it and sign in with your Hostinger account."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:140
+msgid "Opens Devin Desktop with the Hostinger Connector extension ready to install. Sign in with your Hostinger account when asked."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:141
+msgid "Access expires after"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:142
+msgid "1 day"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:143
+msgid "7 days"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:144
+msgid "30 days"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:145
+msgid "Copy MCP server URL"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:146
+msgid "Generate token"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:147
+msgid "Copy access token"
+msgstr ""
+
+#. translators: {date} is the date the access token expires.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:148
+msgid "Expires on {date}. It won't be shown again after you leave this page – it's already in the configuration below."
+msgstr ""
+
+#. translators: {date} is the date the access token expires.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:149
+msgid "Couldn't generate an access token. Please try again."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:150
+msgid "Copy"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:151
+msgid "Copied"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:152
+msgid "Couldn't copy"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:153
+msgid "One-click install straight into VS Code."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:154
+msgid "One-click install straight into Cursor."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:155
+msgid "Add your site to Antigravity's MCP servers in a few steps."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:156
+msgid "Connect your site to Claude Desktop in a few steps."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:157
+msgid "Connect your site to Codex in a few steps."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:158
+msgid "Connect your site to Devin Desktop in a few steps."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:159
+msgid "A few things to try"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:160
+msgid "Write and publish from your editor"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:161
+msgid "Draft posts, edit pages, and publish without opening wp-admin. Your AI tool works right where you code."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:162
+msgid "Manage plugins and themes by asking"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:163
+msgid "Install, update, or troubleshoot plugins and themes through your AI agent. No dashboard clicking."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:164
+msgid "Run your store with prompts"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:165
+msgid "Add WooCommerce products, update prices, and edit descriptions straight from chat. Catalog work, minus the busywork."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:166
+msgid "Build on your site's real context"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:167
+msgid "Your AI tool sees your actual content, structure, and settings – so it answers about your site, not a generic one."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:168
+msgid "And plenty more – see the full list of abilities"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:169
+msgid "FAQ"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:170
+msgid "Is it safe to connect an AI tool to my site?"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:171
+msgid "Yes. The token works only for this site, connections are encrypted when your site uses HTTPS, and the token stops working when its access period ends."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:172
+msgid "What exactly can a connected AI tool access?"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:173
+msgid "It can use the same abilities as Hostinger Agent – reading and editing posts, pages, media, menus, and settings, and managing plugins and themes – with the permissions of the administrator who created the token."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:174
+msgid "What is MCP?"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:175
+msgid "MCP (Model Context Protocol) is an open standard that lets AI tools connect to apps and services. Your site runs an MCP server, so any tool that supports MCP can work with it."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:176
+msgid "Which AI tools work with this?"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:177
+msgid "Any AI tool that supports MCP. VS Code, Cursor, Antigravity, Claude Desktop, Claude Code, Codex, and Devin Desktop have setup steps above – for other tools, use the MCP server URL and an access token."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:178
+msgid "Do I need a Hostinger hosting plan for this?"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:179
+msgid "The MCP server is part of the Hostinger AI plugin, so it works on any site where the plugin is installed and active."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:180
+msgid "What happens if I regenerate or delete a token?"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:181
+msgid "Generating a new token doesn't affect the ones you already use – each keeps working until its access period ends. Update your AI tool with the new token before the old one expires."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:182
+msgid "Will connected tools make changes without asking me?"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:183
+msgid "That depends on your AI tool. Most tools ask for your approval before running an action that changes your site – check your tool's settings to choose how much it can do on its own."
+msgstr ""
+
+#. translators: {client} is the name of an AI app family, e.g. Claude.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:184
+msgid "Choose your {client} app"
+msgstr ""
+
+#. translators: {client} is the name of an AI app family, e.g. Claude.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:185
+msgid "Create an access token"
+msgstr ""
+
+#. translators: {client} is the name of an AI app, e.g. Cursor.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:186
+msgid "Choose how long {client} can access your site."
+msgstr ""
+
+#. translators: {client} is the name of an AI app, e.g. Cursor.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:187
+msgid "Copy the configuration"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:188
+msgid "Copy the command"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:189
+msgid "Create a token first – your ready-to-use setup appears here."
+msgstr ""
+
+#. translators: {client} is the name of an AI app, e.g. Cursor.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:190
+msgid "Add it to {client}"
+msgstr ""
+
+#. translators: {client} is the name of an AI app, e.g. Cursor.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:191
+msgid "Run it in your terminal"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:192
+msgid "Using another MCP tool? Connect it with this server URL and your access token."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:193
+msgid "Open the Command Palette, run “MCP: Open User Configuration”, paste the configuration and save. The server starts automatically."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:194
+msgid "Create the file if it doesn't exist, paste the configuration and save. Then check that the server is turned on in Cursor Settings → MCP."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:195
+msgid "In Antigravity, open the agent panel menu → MCP Servers → Manage MCP Servers → View raw config. Paste the configuration and save."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:196
+msgid "In Claude Desktop, open Settings → Developer → Edit Config. Paste the configuration, save, and restart Claude. Requires Node.js."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:197
+msgid "Add your site to Claude Code with one terminal command."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:198
+msgid "Run it from any folder – the server is added for your user, so it works in every project. Type /mcp in Claude Code to check the connection."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:199
+msgid "Create the file if it doesn't exist, paste the configuration, save, and restart Codex."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:200
+msgid "Open the MCP settings in Devin Desktop, paste the configuration into its config file and save."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:201
+msgid "Connected AI tools"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:202
+msgid "Your site runs an MCP server that tools like Cursor and Claude Code can plug into."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:203
+msgid "Tool access is on. Connected tools can use the areas you've enabled below."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:204
+msgid "Tool access is off. Connected tools can't see or use anything on this site. Your area settings below are saved and will apply again when you turn access back on."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:205
+msgid "Turn access off"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:206
+msgid "Turn access on"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:207
+msgid "What connected tools can access"
+msgstr ""
+
+#. translators: {areasOn}, {areasTotal}, {abilitiesOn} and {abilitiesTotal} are numbers.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:208
+msgid "{areasOn} of {areasTotal} areas on, {abilitiesOn} of {abilitiesTotal} abilities"
+msgstr ""
+
+#. translators: {count} is the number of abilities.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:209
+msgid "{count} abilities"
+msgstr ""
+
+#. translators: {count} is the number of abilities.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:210
+msgid "1 ability"
+msgstr ""
+
+#. translators: {count} is the number of abilities.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:211
+msgid "Show {count} abilities"
+msgstr ""
+
+#. translators: {count} is the number of abilities.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:212
+msgid "Hide abilities"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:213
+msgid "Always on"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:214
+msgid "Sensitive"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:215
+msgid "New"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:216
+msgid "Tools from other plugins"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:217
+msgid "None of your plugins add abilities for AI tools yet."
+msgstr ""
+
+#. translators: {name} is a plugin or theme name.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:218
+msgid "Abilities registered by {name}."
+msgstr ""
+
+#. translators: {name} is a plugin or theme name.
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:219
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:220
+msgid "Ask AI button"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:221
+msgid "Admin panel and my website"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:222
+msgid "Also shows on your website when you're logged in. Your visitors never see it."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:223
+msgid "Admin panel only"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:224
+msgid "Shows only in your WordPress admin panel."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:225
+msgid "Off"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:226
+msgid "Hides the Ask AI button in your admin panel and on your website."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:227
+msgid "Settings saved"
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:228
+msgid "Couldn't save your settings. Please try again."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:229
+msgid "Couldn't load your settings. Please refresh the page."
+msgstr ""
+
+#: includes-psr4/AiSuite/AiSuiteTranslations.php:230
+msgid "Try again"
+msgstr ""
+
+#: includes-psr4/Chatbot/Auth/AuthErrors.php:20
+msgid "Log in with your Hostinger account to use the assistant."
+msgstr ""
+
+#: includes-psr4/Chatbot/Auth/AuthErrors.php:28
+msgid "This login was not started by your account. Start the login again."
+msgstr ""
+
+#: includes-psr4/Chatbot/Auth/AuthErrors.php:36
+msgid "This site is still being set up. Wait a few minutes and try again."
+msgstr ""
+
+#: includes-psr4/Chatbot/Auth/AuthErrors.php:48
+msgid "The login service could not be reached. Try again in a moment."
+msgstr ""
+
+#: includes-psr4/Cli/JwtCommand.php:98
+msgid "No administrator found to issue a token for. Pass --user=<id|login|email>."
+msgstr ""
+
+#. translators: %d: WordPress user ID
+#: includes-psr4/Cli/JwtCommand.php:106
+#, php-format
+msgid "User %d lacks the manage_options capability required to issue a token."
+msgstr ""
+
+#: includes-psr4/Cli/JwtCommand.php:131
+msgid "Token expiration (--expires-in) must be an integer number of seconds."
+msgstr ""
+
+#. translators: 1: minimum expiration in seconds, 2: maximum expiration in seconds
+#: includes-psr4/Cli/JwtCommand.php:141
+#: includes-psr4/Mcp/Rest/JwtAuth.php:68
+#, php-format
+msgid "Token expiration must be between %1$d and %2$d seconds."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/AbilitiesRegistry.php:128
+msgid "Hostinger AI Abilities"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/AbilitiesRegistry.php:136
+msgid "Hostinger AI MCP Discovery"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/AbilityCatalog.php:130
+msgid "A tool name is required."
+msgstr ""
+
+#. translators: %s: requested tool name
+#: includes-psr4/Mcp/Abilities/AbilityCatalog.php:137
+#, php-format
+msgid "No tool named \"%s\" is available on this server."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Resources/PluginsInfoResource.php:16
+msgid "Plugins Information"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Resources/SiteInfoResource.php:16
+msgid "Site Information"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Resources/SiteSettingsResource.php:16
+msgid "Site Settings"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Resources/ThemeInfoResource.php:16
+msgid "Theme Information"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Resources/UsersInfoResource.php:16
+msgid "Users Information"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CategoriesTools.php:17
+msgid "List Categories"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CategoriesTools.php:28
+msgid "Get Category"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CategoriesTools.php:39
+msgid "Create Category"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CategoriesTools.php:52
+msgid "Update Category"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CategoriesTools.php:65
+msgid "Delete Category"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:20
+msgid "Search Comments"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:44
+msgid "Get Comment"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:58
+msgid "Create Comment"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:87
+msgid "Update Comment"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:112
+msgid "Delete Comment"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:147
+msgid "Approve Comment"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:152
+msgid "Unapprove Comment"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:157
+msgid "Mark Comment As Spam"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:162
+msgid "Unmark Comment As Spam"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:216
+msgid "A valid comment ID is required."
+msgstr ""
+
+#. translators: %s: comment id
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:227
+#, php-format
+msgid "Comment with ID '%s' not found"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:235
+msgid "You are not allowed to moderate this comment."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:243
+msgid "The comment is not marked as spam, so its status was left unchanged."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CommentsTools.php:253
+msgid "The comment moderation status was not changed."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:36
+msgid "List Post Types"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:77
+msgid "Search Custom Post Types Posts"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:138
+msgid "Get Custom Post Type Post"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:178
+msgid "Create Custom Post Type Post"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:232
+msgid "Update Custom Post Type Post"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:290
+msgid "Delete Custom Post Type Post"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:350
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:395
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:419
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:457
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:508
+msgid "Invalid post type"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:405
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:467
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:518
+msgid "Post not found"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/CustomPostTypesTools.php:528
+msgid "Failed to delete post"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Discovery/DiscoverAbilitiesTool.php:19
+msgid "Discover Tools"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Discovery/ExecuteAbilityTool.php:20
+msgid "Execute Tool"
+msgstr ""
+
+#. translators: %s: target tool name
+#: includes-psr4/Mcp/Abilities/Tools/Discovery/ExecuteAbilityTool.php:74
+#, php-format
+msgid "The tool \"%s\" does not accept parameters."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Discovery/GetAbilityInfoTool.php:20
+msgid "Get Tool Info"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/AssignGlobalColor.php:14
+msgid "Assign Elementor Global Color"
+msgstr ""
+
+#. translators: %s: global color id
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/AssignGlobalColor.php:93
+#, php-format
+msgid "Global color with ID '%s' not found in active kit"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/AssignGlobalColor.php:138
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/GetActiveKit.php:65
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateGlobalStyles.php:116
+msgid "No active Elementor kit found"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/BaseElementorTool.php:48
+msgid "This post is not built with Elementor; convert it first with hostinger-ai/elementor-pages-convert"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/BaseElementorTool.php:64
+msgid "Could not parse Elementor data: "
+msgstr ""
+
+#. translators: %s: comma-separated Elementor element types
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/BaseElementorTool.php:94
+#, php-format
+msgid "Not saved: Elementor cannot load these element types, and saving would remove them from the page: %s. Check that the plugins providing them are active."
+msgstr ""
+
+#. translators: %1$s: Widget or Container, %2$s: element id
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/BaseElementorTool.php:163
+#, php-format
+msgid "%1$s with ID '%2$s' not found"
+msgstr ""
+
+#. translators: %1$s: element id, %2$s: actual element type, %3$s: expected element type
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/BaseElementorTool.php:171
+#, php-format
+msgid "Element '%1$s' is a %2$s, not a %3$s"
+msgstr ""
+
+#. translators: %d: post id
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/BaseElementorTool.php:198
+#, php-format
+msgid "Post with ID %d not found"
+msgstr ""
+
+#. translators: %s: kit id
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/BaseElementorTool.php:436
+#, php-format
+msgid "Kit with ID %s not found"
+msgstr ""
+
+#. translators: %1$s: kit id, %2$s template type
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/BaseElementorTool.php:446
+#, php-format
+msgid "Post %1$s is not an Elementor kit (template type: %2$s)"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ConvertPage.php:14
+msgid "Convert Page to Elementor"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ConvertPage.php:56
+msgid "This post is already built with Elementor; edit it with the Elementor tools"
+msgstr ""
+
+#. translators: %s: post type
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ConvertPage.php:61
+#, php-format
+msgid "Elementor is not enabled for the post type %s"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ConvertPage.php:68
+msgid "Elementor is not loaded, so the post cannot be converted"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/CreateContainer.php:14
+msgid "Create Elementor Container"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/CreatePage.php:14
+msgid "Create Elementor Page"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/CreatePage.php:60
+msgid "Elementor is not loaded, so the page cannot be created"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/CreatePage.php:73
+msgid "Elementor could not create the page"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/CreateWidget.php:16
+msgid "Create Elementor Widget"
+msgstr ""
+
+#. translators: %s: Elementor widget type
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/CreateWidget.php:71
+#, php-format
+msgid "Elementor has no '%s' widget on this site"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/DeleteElement.php:16
+msgid "Delete Elementor Element"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/DeleteElement.php:82
+msgid "This deletion will remove a complex subtree. Set confirm=true to proceed or enable preserve_children to keep children."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/DeleteElement.php:125
+msgid "Its children include widgets, which can't sit on the page root: delete without preserve_children, or move the widgets into another container first."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/EditContainer.php:17
+msgid "Edit Elementor Container Styles"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/EditContainer.php:84
+msgid "No style settings were provided to update"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ElementTree.php:55
+msgid "Position before/after needs sibling_id."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ElementTree.php:59
+msgid "Position index needs index."
+msgstr ""
+
+#. translators: %s: element id
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ElementTree.php:66
+#, php-format
+msgid "Sibling element with ID '%s' not found"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ElementTree.php:74
+msgid "Widgets must go inside a container: pass parent_id, or a sibling_id with position before/after."
+msgstr ""
+
+#. translators: %1$s: sibling element id, %2$s: container id
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ElementTree.php:88
+#, php-format
+msgid "Element '%1$s' is not directly inside '%2$s'; omit parent_id to use the sibling's container."
+msgstr ""
+
+#. translators: %s: element id
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ElementTree.php:152
+#, php-format
+msgid "Element with ID '%s' not found"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/FindWidgets.php:16
+msgid "Find Elementor Widgets"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/GetActiveKit.php:14
+msgid "Get Elementor Active Kit"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/GetKitById.php:14
+msgid "Get Elementor Kit by ID"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/GetPageStructure.php:14
+msgid "Get Elementor Page Structure"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/GetWidgetById.php:14
+msgid "Get Elementor Widget by ID"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ListPages.php:14
+msgid "List Elementor Pages"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/ListTemplates.php:14
+msgid "List Elementor Templates"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/MoveElement.php:16
+msgid "Move Elementor Element"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/MoveElement.php:66
+msgid "An element cannot be moved into itself or next to one of its own children."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateContainer.php:22
+msgid "Update Elementor Container"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateContainer.php:70
+msgid "No layout settings were provided to update"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateContainer.php:118
+msgid "direction, align_items and justify_content apply to flex containers; set layout to flex to use them"
+msgstr ""
+
+#. translators: %s: CSS unit of the stored gap
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateContainer.php:140
+#, php-format
+msgid "The stored gap is in %s and new gaps are in px; pass both row_gap and column_gap, or gap"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateGlobalStyles.php:14
+msgid "Update Elementor Global Styles"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateGlobalStyles.php:107
+msgid "Provide colors and/or typography updates to apply."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateGlobalStyles.php:185
+msgid "Target global color not found in the active kit"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateGlobalStyles.php:246
+msgid "Target typography preset not found in the active kit"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateGlobalStyles.php:299
+msgid "None of the requested global style updates were applied."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateWidgetContent.php:20
+msgid "Update Elementor Widget Content"
+msgstr ""
+
+#. translators: %s: widget type
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateWidgetContent.php:98
+#, php-format
+msgid "Widget type '%s' does not support content updates"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateWidgetImage.php:14
+msgid "Update Elementor Widget Image"
+msgstr ""
+
+#. translators: %s: widget type
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateWidgetImage.php:82
+#, php-format
+msgid "Element is a '%s', not an image widget"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateWidgetLink.php:14
+msgid "Update Elementor Widget Link"
+msgstr ""
+
+#. translators: %s: widget type
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateWidgetLink.php:85
+#, php-format
+msgid "Element is a '%s'; links can only be updated on button widgets"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateWidgetStyles.php:18
+msgid "Update Elementor Widget Styles"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Elementor/UpdateWidgetStyles.php:121
+msgid "None of the given styles could be applied; check the style names and value formats"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/HostingerPluginTools.php:26
+msgid "Get Hostinger Plugin Settings"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/HostingerPluginTools.php:55
+msgid "Update Hostinger Plugin Settings"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/HostingerPluginTools.php:122
+#: includes-psr4/Mcp/Abilities/Tools/HostingerPluginTools.php:137
+msgid "Hostinger plugin settings option not defined"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:28
+msgid "Get LiteSpeed Cache Settings"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:56
+msgid "Flush LiteSpeed Cache"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:86
+msgid "List LiteSpeed Cache Presets"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:114
+msgid "Apply LiteSpeed Cache Preset"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:154
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:198
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:228
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:322
+msgid "LiteSpeed Cache plugin is not active"
+msgstr ""
+
+#. translators: %s: Setting name
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:188
+#, php-format
+msgid "Failed to get settings: %s"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:212
+msgid "All LiteSpeed caches have been purged successfully."
+msgstr ""
+
+#. translators: %s: Error message
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:218
+#, php-format
+msgid "Failed to flush cache: %s"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:240
+msgid "Default Cache"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:241
+msgid "Higher TTL"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:242
+msgid "Browser Cache"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:244
+msgid "All websites, new users, simple websites, or cache-oriented development"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:252
+msgid "Everything in Essentials"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:253
+msgid "Image Optimization"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:254
+msgid "Mobile Cache"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:256
+msgid "Enthusiastic beginners"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:257
+msgid "Includes optimizations known to improve site score in page speed measurement tools."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:266
+msgid "Everything in Basic"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:267
+msgid "Guest Mode and Guest Optimization"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:268
+msgid "CSS, JS and HTML Minification"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:269
+msgid "Font Display Optimization"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:270
+msgid "JS Defer for both external and inline JS"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:271
+msgid "DNS Prefetch for static files"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:272
+msgid "Gravatar Cache"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:273
+msgid "Remove Query Strings from Static Files"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:274
+msgid "Remove WordPress Emoji"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:275
+msgid "Remove Noscript Tags"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:277
+msgid "Most websites"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:278
+msgid "Includes many optimizations known to improve page speed scores."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:286
+msgid "Everything in Advanced"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:287
+msgid "CSS & JS Combine"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:288
+msgid "Asynchronous CSS Loading with Critical CSS"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:289
+msgid "Removed Unused CSS for Users"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:290
+msgid "Lazy Load for Iframes"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:292
+msgid "Websites willing to test and tune settings"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:293
+msgid "Includes many optimizations known to improve page speed scores. Testing recommended."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:301
+msgid "Everything in Aggressive"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:302
+msgid "Lazy Load for Images"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:303
+msgid "Viewport Image Generation"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:304
+msgid "JS Delayed"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:305
+msgid "Inline JS added to Combine"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:306
+msgid "Inline CSS added to Combine"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:308
+msgid "Advanced users willing to test and exclude items"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:309
+msgid "Enables the maximum level of optimizations for improved page speed scores. Extensive testing required."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:330
+msgid "Preset parameter is required"
+msgstr ""
+
+#. translators: %s: Allowed preset name
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:343
+#, php-format
+msgid "Invalid preset. Allowed presets: %s"
+msgstr ""
+
+#. translators: %s: Preset name
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:360
+#, php-format
+msgid "LiteSpeed Cache preset \"%s\" has been applied successfully. A backup of your previous settings was created automatically."
+msgstr ""
+
+#. translators: %s: Preset name
+#: includes-psr4/Mcp/Abilities/Tools/LiteSpeedCacheTools.php:368
+#, php-format
+msgid "Failed to apply preset: %s"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:19
+msgid "List Media"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:30
+msgid "Get Media"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:41
+msgid "Update Media"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:54
+msgid "Delete Media"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:79
+msgid "Search Media"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:140
+msgid "Get Media File"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:220
+msgid "Invalid media ID"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:225
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:234
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:242
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:255
+msgid "File not found"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:229
+msgid "Sorry, you are not allowed to read this media item."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaTools.php:251
+msgid "Requested size not found"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaUploadTools.php:21
+msgid "Upload Media From URL"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaUploadTools.php:85
+msgid "A url is required."
+msgstr ""
+
+#. translators: %s is the download error message
+#: includes-psr4/Mcp/Abilities/Tools/MediaUploadTools.php:97
+#, php-format
+msgid "Could not download the file: %s"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaUploadTools.php:105
+msgid "File exceeds the maximum allowed size."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaUploadTools.php:122
+msgid "Only http and https URLs are supported."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaUploadTools.php:127
+msgid "The provided url is not a valid, publicly reachable URL."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaUploadTools.php:131
+msgid "The provided url resolves to a private or reserved address."
+msgstr ""
+
+#. translators: %s is the file name
+#: includes-psr4/Mcp/Abilities/Tools/MediaUploadTools.php:175
+#, php-format
+msgid "File type of %s is not allowed on this site."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MediaUploadTools.php:185
+msgid "The provided post_id does not exist."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:20
+msgid "List Menus"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:31
+msgid "Get Menu"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:42
+msgid "Create Menu"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:55
+msgid "Update Menu"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:68
+msgid "Delete Menu"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:98
+msgid "List Menu Items"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:109
+msgid "Get Menu Item"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:121
+msgid "Create Menu Item"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:134
+msgid "Update Menu Item"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:147
+msgid "Delete Menu Item"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:168
+msgid "List Menu Locations"
+msgstr ""
+
+#. translators: %s is a tool name
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:197
+#, php-format
+msgid "The active theme has no classic menu locations. For block themes, use %s to set the navigation of a header or footer template part."
+msgstr ""
+
+#. translators: %s is a comma-separated list of menu locations
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:209
+#, php-format
+msgid "Invalid menu location. Available locations: %s"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/MenusTools.php:243
+msgid "Assign Menu To Location"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/NavigationTools.php:23
+msgid "List Navigations"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/NavigationTools.php:34
+msgid "Get Navigation"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/NavigationTools.php:45
+msgid "Create Navigation"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/NavigationTools.php:58
+msgid "Update Navigation"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/NavigationTools.php:71
+msgid "Delete Navigation"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/PagesTools.php:20
+msgid "Search Pages"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/PagesTools.php:31
+msgid "Get Page"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/PagesTools.php:43
+msgid "Create Page"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/PagesTools.php:57
+msgid "Update Page"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/PagesTools.php:70
+msgid "Delete Page"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:27
+msgid "List Plugins"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:73
+msgid "Install Plugin"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:119
+msgid "Delete Plugin"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:163
+msgid "Activate Plugin"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:208
+msgid "Deactivate Plugin"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:253
+msgid "Update Plugin"
+msgstr ""
+
+#. translators: %s: plugin slug.
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:325
+#, php-format
+msgid "Plugin \"%s\" is already installed."
+msgstr ""
+
+#. translators: %s: plugin slug.
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:347
+#, php-format
+msgid "Failed to install plugin \"%s\"."
+msgstr ""
+
+#. translators: %s: plugin slug.
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:368
+#, php-format
+msgid "Failed to locate installed plugin \"%s\"."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:389
+msgid "Cannot delete an active plugin."
+msgstr ""
+
+#. translators: %s: plugin file path.
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:400
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:437
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:471
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:501
+#, php-format
+msgid "Plugin \"%s\" not found."
+msgstr ""
+
+#. translators: %s: plugin file path.
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:418
+#, php-format
+msgid "Failed to delete plugin \"%s\"."
+msgstr ""
+
+#. translators: %s: plugin file path.
+#: includes-psr4/Mcp/Abilities/Tools/PluginTools.php:539
+#, php-format
+msgid "Failed to update plugin \"%s\"."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/PostsTools.php:20
+msgid "Search Posts"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/PostsTools.php:31
+msgid "Get Post"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/PostsTools.php:43
+msgid "Create Post"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/PostsTools.php:57
+msgid "Update Post"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/PostsTools.php:70
+msgid "Delete Post"
+msgstr ""
+
+#. translators: %s is a route parameter name
+#: includes-psr4/Mcp/Abilities/Tools/RestEndpointTool.php:281
+#, php-format
+msgid "Missing required route parameter: %s"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/RevisionsTools.php:20
+msgid "List Revisions"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/RevisionsTools.php:45
+msgid "Get Revision"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/RevisionsTools.php:69
+msgid "Delete Revision"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/RevisionsTools.php:108
+msgid "Restore Revision"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/RevisionsTools.php:170
+msgid "Invalid base API, parent, or revision ID."
+msgstr ""
+
+#. translators: %s: revision id
+#: includes-psr4/Mcp/Abilities/Tools/RevisionsTools.php:186
+#, php-format
+msgid "Revision with ID '%s' not found"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/RevisionsTools.php:201
+msgid "Nothing was updated"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/AuditSeo.php:33
+msgid "Audit SEO Metadata"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BaseSeoTool.php:90
+msgid "A valid post ID is required."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BaseSeoTool.php:100
+msgid "No post found with that ID."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BaseSeoTool.php:108
+msgid "SEO metadata cannot be set on a revision or an auto-draft, because that row is never rendered."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BaseSeoTool.php:158
+msgid "Provide at least one SEO field to update."
+msgstr ""
+
+#. translators: %s: comma-separated list of field names
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BaseSeoTool.php:167
+#, php-format
+msgid "None of the provided values could be used: %s. Check that URLs are absolute and use http or https, and that robots directives are true, false or \"default\"."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BaseSeoTool.php:198
+msgid "Several SEO plugins are active on this site. Values are read from the primary provider, but All in One SEO takes precedence in the rendered page when it is active, so the reported values may not be the ones visitors see. Consider keeping a single SEO plugin."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BulkUpdateSeo.php:29
+msgid "Bulk Update SEO Metadata"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BulkUpdateSeo.php:87
+msgid "Provide at least one post to update."
+msgstr ""
+
+#. translators: %d: maximum number of posts per call
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BulkUpdateSeo.php:97
+#, php-format
+msgid "A bulk update accepts at most %d posts per call. Split the work into smaller batches."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BulkUpdateSeo.php:150
+msgid "You are not allowed to edit this post."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/BulkUpdateSeo.php:187
+#: includes-psr4/Mcp/Abilities/Tools/Seo/UpdateSeo.php:79
+msgid "None of the requested fields could be stored by any active SEO provider."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/GetSeo.php:16
+msgid "Get SEO Metadata"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/Providers/AioseoProvider.php:42
+msgid "All in One SEO"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/Providers/HostingerProvider.php:27
+msgid "Hostinger AI Assistant"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/Providers/RankMathProvider.php:28
+msgid "Rank Math SEO"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/Providers/YoastProvider.php:27
+msgid "Yoast SEO"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/Seo/UpdateSeo.php:26
+msgid "Update SEO Metadata"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/SettingsTools.php:19
+msgid "Get General Settings"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/SettingsTools.php:30
+msgid "Update General Settings"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/SiteInfoTools.php:15
+msgid "Get Site Info"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/TagsTools.php:17
+msgid "List Tags"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/TagsTools.php:28
+msgid "Get Tag"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/TagsTools.php:39
+msgid "Create Tag"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/TagsTools.php:52
+msgid "Update Tag"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/TagsTools.php:65
+msgid "Delete Tag"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/TemplatePartsTools.php:30
+msgid "List Template Parts"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/TemplatePartsTools.php:41
+msgid "Get Template Part"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/TemplatePartsTools.php:53
+msgid "Update Template Part"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/TemplatePartsTools.php:67
+msgid "Delete Template Part"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/TemplatePartsTools.php:96
+msgid "Navigation not found."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/TemplatePartsTools.php:115
+msgid "The template part does not contain a Navigation block."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/TemplatePartsTools.php:139
+msgid "Assign Navigation To Template Part"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:27
+msgid "List Themes"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:73
+msgid "Install Theme"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:119
+msgid "Delete Theme"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:163
+msgid "Activate Theme"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:208
+msgid "Deactivate Theme"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:258
+msgid "Update Theme"
+msgstr ""
+
+#. translators: %s: theme slug.
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:328
+#, php-format
+msgid "Theme \"%s\" is already installed."
+msgstr ""
+
+#. translators: %s: theme slug.
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:349
+#, php-format
+msgid "Failed to install theme \"%s\"."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:370
+msgid "Cannot delete the active theme."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:378
+msgid "Cannot delete the active parent theme."
+msgstr ""
+
+#. translators: %s: theme stylesheet directory name.
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:387
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:423
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:486
+#, php-format
+msgid "Theme \"%s\" not found."
+msgstr ""
+
+#. translators: %s: theme stylesheet directory name.
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:405
+#, php-format
+msgid "Failed to delete theme \"%s\"."
+msgstr ""
+
+#. translators: %s: theme stylesheet directory name.
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:456
+#, php-format
+msgid "Theme \"%s\" is not the active theme."
+msgstr ""
+
+#. translators: %s: theme stylesheet directory name.
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:524
+#, php-format
+msgid "Failed to update theme \"%s\"."
+msgstr ""
+
+#. translators: %s: theme slug name.
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:547
+#, php-format
+msgid "Fallback theme \"%s\" not found."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/ThemeTools.php:569
+msgid "No fallback theme available to switch to."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/UsersTools.php:17
+msgid "Search Users"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/UsersTools.php:44
+msgid "Get User"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/UsersTools.php:58
+msgid "Create User"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/UsersTools.php:74
+msgid "Update User"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/UsersTools.php:90
+msgid "Delete User"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/UsersTools.php:127
+msgid "Get Current User"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/UsersTools.php:142
+msgid "Update Current User"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooCouponsTools.php:40
+msgid "Search WooCommerce Coupons"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooCouponsTools.php:51
+msgid "Get WooCommerce Coupon"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooCouponsTools.php:64
+msgid "Create WooCommerce Coupon"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooCouponsTools.php:78
+msgid "Update WooCommerce Coupon"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooCouponsTools.php:91
+msgid "Delete WooCommerce Coupon"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooCouponsTools.php:112
+msgid "Batch Update WooCommerce Coupons"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:44
+msgid "Search WooCommerce Orders"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:55
+msgid "Get WooCommerce Order"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:67
+msgid "Create WooCommerce Order"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:81
+msgid "Update WooCommerce Order"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:94
+msgid "Delete WooCommerce Order"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:114
+msgid "Get WooCommerce Coupons Report"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:120
+msgid "Get WooCommerce Customers Report"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:126
+msgid "Get WooCommerce Orders Report"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:132
+msgid "Get WooCommerce Products Report"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:138
+msgid "Get WooCommerce Reviews Report"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooOrdersTools.php:144
+msgid "Get WooCommerce Sales Report"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsBulkDeleteTool.php:28
+msgid "Bulk Delete WooCommerce Products"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsBulkDeleteTool.php:83
+msgid "Provide at least one product ID to delete."
+msgstr ""
+
+#. translators: %d: maximum number of products per call
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsBulkDeleteTool.php:95
+#, php-format
+msgid "A bulk delete accepts at most %d products per call."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsBulkDeleteTool.php:134
+msgid "Product ID must be a positive integer."
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:62
+msgid "Search WooCommerce Products"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:73
+msgid "Get WooCommerce Product"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:86
+msgid "Create WooCommerce Product"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:100
+msgid "Update WooCommerce Product"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:113
+msgid "Delete WooCommerce Product"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:134
+msgid "List WooCommerce Product Categories"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:146
+msgid "Create WooCommerce Product Category"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:159
+msgid "Update WooCommerce Product Category"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:172
+msgid "Delete WooCommerce Product Category"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:202
+msgid "List WooCommerce Product Tags"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:214
+msgid "Create WooCommerce Product Tag"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:227
+msgid "Update WooCommerce Product Tag"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:240
+msgid "Delete WooCommerce Product Tag"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:270
+msgid "List WooCommerce Product Brands"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:282
+msgid "Create WooCommerce Product Brand"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:295
+msgid "Update WooCommerce Product Brand"
+msgstr ""
+
+#: includes-psr4/Mcp/Abilities/Tools/WooProductsTools.php:308
+msgid "Delete WooCommerce Product Brand"
+msgstr ""
+
+#: includes-psr4/Mcp/McpServer.php:54
+msgid "Custom MCP Server for Hostinger AI Assistant."
+msgstr ""
+
+#. translators: 1: minimum expiration time in seconds, 2: maximum expiration time in seconds
+#: includes-psr4/Mcp/Rest/JwtAuth.php:36
+#, php-format
+msgid "Token expiration time in seconds (%1$d-%2$d)"
+msgstr ""
+
+#: includes-psr4/Mcp/Rest/JwtAuth.php:83
+msgid "Token ID is required."
+msgstr ""
+
+#: includes-psr4/Mcp/Rest/JwtAuth.php:91
+msgid "Token not found in registry."
+msgstr ""
+
+#: includes-psr4/Mcp/Rest/JwtAuth.php:101
+msgid "Token revoked successfully."
+msgstr ""
+
+#: includes-psr4/Mcp/Rest/JwtAuth.php:114
+msgid "Token is invalid, expired, or has been revoked."
+msgstr ""
+
+#: includes-psr4/Mcp/Rest/JwtAuth.php:120
+msgid "Token is malformed: missing user_id."
+msgstr ""
+
+#: includes-psr4/Mcp/Rest/JwtAuth.php:127
+msgid "User associated with token no longer exists."
+msgstr ""
+
+#. translators: %s: error message from JWT library
+#: includes-psr4/Mcp/Rest/JwtAuth.php:137
+#, php-format
+msgid "Token validation failed: %s"
+msgstr ""
+
+#: includes-psr4/Mcp/Rest/JwtAuth.php:150
+msgid "Invalid API key"
+msgstr ""
+
+#: includes-psr4/Nudges/DomainNudge.php:47
+msgid "Hey! Your site is still running on a temporary domain. Connecting a custom domain makes your site look more professional and helps visitors find you. It only takes a few minutes!"
+msgstr ""
+
+#: includes-psr4/Nudges/DomainNudge.php:59
+msgid "Connect my domain"
+msgstr ""
+
+#. translators: %s: domain expiration date.
+#: includes-psr4/Nudges/DomainRenewalNudge.php:75
+#, php-format
+msgid "Hey! Just a heads-up — your domain is expiring on %s. Renew it now to keep your website running without interruption."
+msgstr ""
+
+#: includes-psr4/Nudges/DomainRenewalNudge.php:86
+msgid "Renew my domain"
+msgstr ""
+
+#: includes-psr4/Nudges/ReachSetupNudge.php:51
+msgid "Hey! It looks like your Reach setup isn't complete yet. Finishing it will let you start collecting contacts for your newsletter. It only takes a few minutes!"
+msgstr ""
+
+#: includes-psr4/Nudges/ReachSetupNudge.php:63
+msgid "Connect site to Reach"
+msgstr ""
+
+#. translators: %s: hosting plan expiration date.
+#: includes-psr4/Nudges/RenewalNudge.php:80
+#, php-format
+msgid "Hey! Just a heads-up — your hosting plan is expiring on %s. Renew it now to keep your website running without interruption."
+msgstr ""
+
+#: includes-psr4/Nudges/RenewalNudge.php:99
+msgid "Renew my plan"
+msgstr ""
+
+#: includes-psr4/Nudges/ResourceLimitNudge.php:63
+msgid "disk space"
+msgstr ""
+
+#: includes-psr4/Nudges/ResourceLimitNudge.php:64
+msgid "files (inodes)"
+msgstr ""
+
+#: includes-psr4/Nudges/ResourceLimitNudge.php:65
+msgid "database storage"
+msgstr ""
+
+#. translators: 1: resource name (e.g. disk space), 2: usage percentage.
+#: includes-psr4/Nudges/ResourceLimitNudge.php:125
+#, php-format
+msgid "Heads-up — your website is using %2$d%% of its %1$s on your current hosting plan. Upgrade your plan to avoid running out and keep everything running smoothly."
+msgstr ""
+
+#: includes-psr4/Nudges/ResourceLimitNudge.php:137
+msgid "Upgrade"
+msgstr ""
+
+#: includes-psr4/Nudges/ResourceLimitNudge.php:145
+msgid "Manage resources"
+msgstr ""
+
+#: includes-psr4/Nudges/SearchConsoleNudge.php:64
+msgid "Hey! Your site isn't connected to Google Search Console yet. Connecting it helps you get found on Google and see how visitors reach your site. It only takes a few minutes!"
+msgstr ""
+
+#: includes-psr4/Nudges/SearchConsoleNudge.php:76
+msgid "Connect Search Console"
+msgstr ""
+
+#: includes-psr4/Nudges/WooCommerceSetupNudge.php:51
+msgid "Hey! It looks like your WooCommerce store isn't fully set up yet. Complete the remaining steps to make sure your store is ready to sell."
+msgstr ""
+
+#: includes-psr4/Nudges/WooCommerceSetupNudge.php:63
+msgid "Complete WooCommerce setup"
+msgstr ""
+
+#. translators: %s: ability name
+#: includes-psr4/Settings/AbilityAccess.php:65
+#: includes-psr4/Settings/McpServerAccessGuard.php:147
+#, php-format
+msgid "The tool \"%s\" is turned off in the Hostinger AI settings."
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:184
+msgid "Site information"
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:185
+msgid "Site name, URL and what's installed. Tools need this to recognize your site."
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:188
+msgid "Content"
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:189
+msgid "Posts, pages, categories, tags, comments and revisions."
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:192
+msgid "Media library"
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:193
+msgid "Upload, browse and organize images and files."
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:196
+msgid "Design and navigation"
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:197
+msgid "Elementor pages, menus and template parts."
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:200
+msgid "Plugins and themes"
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:201
+msgid "Install, activate and update plugins and themes."
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:204
+msgid "Store"
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:205
+msgid "WooCommerce products, orders and coupons."
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:208
+msgid "Users"
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:209
+msgid "Accounts and roles, including email addresses and creating admins."
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:212
+msgid "Site settings"
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:213
+msgid "Site title, timezone and general configuration."
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:216
+msgid "SEO"
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:217
+msgid "Titles, meta descriptions and SEO audits."
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:220
+msgid "Performance"
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:221
+msgid "Caching and speed tools."
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:224
+msgid "Other"
+msgstr ""
+
+#: includes-psr4/Settings/AbilityAreas.php:225
+msgid "Other abilities from this plugin."
+msgstr ""
+
+#: includes/class-hostinger-ai-assistant-errors.php:14
+msgid "Action Failed. Try again or contact support. Apologies."
+msgstr ""
+
+#: includes/class-hostinger-ai-assistant-errors.php:20
+msgid "We apologize for the inconvenience. The AI content generation process encountered a server error. Please try again later."
+msgstr ""
+
+#: includes/class-hostinger-ai-assistant-errors.php:23
+msgid "Description is empty. Please provide a valid description."
+msgstr ""
+
+#: includes/class-hostinger-ai-assistant-errors.php:36
+msgid "Unknown error code."
+msgstr ""
+
+#: includes/class-hostinger-ai-assistant-surveys.php:23
+msgid "How would you rate your experience using our AI Assistant plugin for content generation?"
+msgstr ""
+
+#: includes/class-hostinger-ai-assistant-surveys.php:24
+msgid "Do you have any comments/suggestions to improve our AI tools?"
+msgstr ""
+
+#: includes/content/class-hostinger-ai-assistant-content-filters.php:92
+msgid "External Featured Image"
+msgstr ""
+
+#: includes/content/class-hostinger-ai-assistant-content-filters.php:111
+msgid "Image URL:"
+msgstr ""
+
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:24
+msgid "Create product with AI"
+msgstr ""
+
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:38
+msgid "Powered by"
+msgstr ""
+
+#: includes/woocommerce/class-hostinger-ai-assistant-product-ai-metabox.php:70
+msgid "Describe your product in short"
+msgstr ""
+
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/index.js:10
+msgid "AI Content Creator"
+msgstr ""
+
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:152
+msgid "Write a step-by-step tutorial about..."
+msgstr ""
+
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:153
+msgid "Write a recommendation list of..."
+msgstr ""
+
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:154
+msgid "Write a motivational post about..."
+msgstr ""
+
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:155
+msgid "Write promotional content about..."
+msgstr ""
+
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:156
+#: gutenberg-block/src/edit.js:395
+msgid "Write an article about ..."
+msgstr ""
+
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:157
+msgid "Write a summary of..."
+msgstr ""
+
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:367
+msgid "Edit prompt"
+msgstr ""
+
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:373
+msgid "Use this content"
+msgstr ""
+
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:390
+msgid "What content do you want AI to create today?"
+msgstr ""
+
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:394
+msgid "Main topic"
+msgstr ""
+
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:407
+msgid "Personalize your content"
+msgstr ""
+
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:444
+msgid "Add an image inside my content"
+msgstr ""
+
+#: gutenberg-block/dist/index.js:1
+#: gutenberg-block/src/edit.js:248
+msgid "There was an error with your request. Please try again."
+msgstr ""

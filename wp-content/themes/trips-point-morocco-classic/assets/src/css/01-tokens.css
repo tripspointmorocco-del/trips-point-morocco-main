@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Design tokens
+   Colours marked (customizer) are overridden by tpm9_customize_css() in
+   inc/assets.php; the values here are the defaults and a no-PHP fallback.
+   ========================================================================== */
+
+:root {
+  /* Colour (customizer) */
+  --tp-night: #0f3a44;
+  --tp-accent: #0a717d;
+  --tp-accent-ink: #0a717d;
+  --tp-on-accent: #ffffff;
+  --tp-sand: #eaf2f3;
+  --tp-paper: #fcfbf8;
+  --tp-ink: #3a2413;
+  --tp-muted: #5f6b70;
+  --tp-star: #c99a2e;
+
+  /* Colour (fixed brand accents, from the Trips Point Morocco logo) */
+  --tp-heading: #542201;
+  --tp-teal: #1296ab;
+  --tp-silver: #81969e;
+  --tp-silver-light: #d3dbdf;
+  --tp-gold: #c99a2e;
+  --tp-gold-light: #e3c27a;
+  --tp-gold-ink: #8a6004;
+  --tp-night-deep: color-mix(in srgb, var(--tp-night) 70%, #000);
+  --tp-surface: #ffffff;
+  --tp-cream: var(--tp-paper);
+
+  /* Colour (derived) */
+  --tp-sand-soft: color-mix(in srgb, var(--tp-sand) 42%, var(--tp-paper));
+  --tp-sand-line: var(--tp-silver-light);
+  --tp-line: color-mix(in srgb, var(--tp-ink) 13%, transparent);
+  --tp-line-strong: color-mix(in srgb, var(--tp-ink) 24%, transparent);
+  --tp-night-soft: color-mix(in srgb, var(--tp-night) 86%, #fff);
+  --tp-accent-hover: color-mix(in srgb, var(--tp-accent) 80%, #000);
+  --tp-success: #23704a;
+  --tp-success-bg: #e3f3e9;
+  --tp-danger: #a3321f;
+  --tp-danger-bg: #fbe7e2;
+  --tp-wa: #25d366;
+  --tp-wa-deep: #128c7e;
+  --tp-focus: var(--tp-accent-ink);
+
+  /* Type */
+  --tp-font: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tp-font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --tp-wide: 118%;
+  --tp-semi-wide: 108%;
+  --tp-fs-xs: 0.8125rem;
+  --tp-fs-sm: 0.9375rem;
+  --tp-fs-base: 1.0625rem;
+  --tp-fs-lg: 1.1875rem;
+  --tp-fs-xl: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --tp-fs-2xl: clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem);
+  --tp-fs-3xl: clamp(2.25rem, 1.6rem + 2.9vw, 3.75rem);
+  --tp-fs-hero: clamp(2.75rem, 1.35rem + 6vw, 6.25rem);
+
+  /* Space */
+  --tp-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --tp-max: 1240px;
+  --tp-narrow: 760px;
+  --tp-section: clamp(4rem, 2.8rem + 4.5vw, 7rem);
+  --tp-header-h: 64px;
+  --tp-admin-bar: var(--wp-admin--admin-bar--height, 0px);
+
+  /* Shape and depth (radius: customizer) */
+  --tp-radius: 12px;
+  --tp-radius-sm: calc(var(--tp-radius) * 0.66);
+  --tp-radius-lg: calc(var(--tp-radius) * 1.5);
+  --tp-shadow-sm: 0 2px 12px rgb(15 45 52 / 0.07);
+  --tp-shadow: 0 8px 32px rgb(15 45 52 / 0.12);
+  --tp-shadow-lg: 0 20px 60px rgb(15 45 52 / 0.22);
+
+  /* Motion */
+  --tp-transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --tp-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --tp-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --tp-fast: 160ms;
+  --tp-base: 280ms;
+  --tp-slow: 640ms;
+
+  interpolate-size: allow-keywords;
+}

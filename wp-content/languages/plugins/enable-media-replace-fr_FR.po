@@ -1,0 +1,317 @@
+# Translation of Plugins - Enable Media Replace - Stable (latest release) in French (France)
+# This file is distributed under the same license as the Plugins - Enable Media Replace - Stable (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2025-01-12 11:42:58+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: GlotPress/4.1.0\n"
+"Language: fr\n"
+"Project-Id-Version: Plugins - Enable Media Replace - Stable (latest release)\n"
+
+#: classes/ViewController.php:223
+msgid "Path: %s is not within basedir reported as: %s"
+msgstr "Le chemin d’accès : %s n’est pas dans le répertoire de base signalé comme : %s"
+
+#: views/success.php:59
+msgid "( %s ) or %s click here to continue %s"
+msgstr "( %s ) ou %s cliquez ici pour continuer %s"
+
+#: views/screen.php:230
+msgid "Options"
+msgstr "Options"
+
+#: views/error.php:46
+msgid "You can return to %s previous page %s"
+msgstr "Vous pouvez revenir à %s page précédente %s"
+
+#: classes/ViewController.php:214
+msgid "Error updating WordPress post in the database"
+msgstr "Erreur de mise à jour de la publication WordPress dans la base de données"
+
+#: classes/ViewController.php:211
+msgid "Copying replacement file to destination failed"
+msgstr "Échec de la copie du fichier de remplacement vers la destination"
+
+#: classes/ViewController.php:208
+msgid "Something went wrong while writing the file or directory"
+msgstr "Quelque chose a mal tourné lors de l’écriture du fichier ou du répertoire"
+
+#: classes/ViewController.php:195
+msgid "Updating the WordPress attachment failed"
+msgstr "La mise à jour de la pièce jointe WordPress a échoué"
+
+#: classes/ViewController.php:192
+msgid "The custom time format submitted is invalid"
+msgstr "Le format de temps personnalisé soumis est invalide"
+
+#: classes/ViewController.php:183
+msgid "You don't have permission to upload images. Please refer to your administrator"
+msgstr "Vous n’avez pas la permission de télécharger des images. Veuillez vous référer à votre administrateur"
+
+#: classes/uihelper.php:744
+msgid "Current"
+msgstr "Actuel"
+
+#: classes/uihelper.php:736 classes/uihelper.php:999
+#: views/bulk/part-selection.php:39 views/prepare-remove-background.php:141
+msgid "New"
+msgstr "Nouveau"
+
+#: classes/external/wp-offload.php:137 classes/external/wp-offload.php:147
+msgid "Your S3-Offload plugin version doesn't seem to be compatible. Please upgrade the S3-Offload plugin"
+msgstr "Votre version de l’extension S3-Offload ne semble pas compatible. Veuillez mettre à niveau l’extension S3-Offload"
+
+#: classes/api.php:223
+msgid "No permission for user"
+msgstr "Aucune autorisation pour l’utilisateur"
+
+#: views/success.php:55
+msgid "Try the %sShortPixel Image Optimizer%s plugin!"
+msgstr "Essayez l’extension %sShortPixel Image Optimizer%s !"
+
+#: views/success.php:53
+msgid "Did you know that you can also optimize the images on your website to make them load faster?"
+msgstr "Saviez-vous que vous pouvez également optimiser les images de votre site pour les charger plus rapidement ?"
+
+#: views/success.php:48
+msgid "Your image has been replaced!"
+msgstr "Votre image a été remplacée !"
+
+#: views/error.php:50
+msgid "If you need help, please see the plugin %sdocumentation%s. It contains clear solutions to most of the problems you may encounter when using our plugin."
+msgstr "Si vous avez besoin d’aide, veuillezrconsultez la %sdocumentation%s de l’extension. Il contient des solutions claires à la plupart des problèmes que vous pouvez rencontrer lors de l’utilisation de notre extension."
+
+#: classes/ViewController.php:204
+msgid "The target file already exists in this directory. Please try another name / directory"
+msgstr "Le fichier cible existe déjà dans ce répertoire. Veuillez essayer un autre nom/répertoire"
+
+#: classes/ViewController.php:189
+msgid "The form submitted is missing various fields"
+msgstr "Certains champs du formulaire envoyé sont manquants"
+
+#: classes/ViewController.php:186
+msgid "You don't have permission to edit this image"
+msgstr "Vous n’avez pas le droit de modifier cette image"
+
+#: views/prepare-remove-background.php:186 views/prepare-upscale.php:145
+#: views/screen.php:300
+msgid "Replace"
+msgstr "Remplacer"
+
+#: classes/uihelper.php:744 views/prepare-remove-background.php:185
+#: views/prepare-upscale.php:144
+msgid "Preview"
+msgstr "Prévisualiser"
+
+#: classes/api.php:486
+msgid "Download failed"
+msgstr "Échec du téléchargement"
+
+#: build/shortpixel/notices/src/NoticeModel.php:554
+msgid "Dismiss this notice"
+msgstr "Ignorer cet avertissement"
+
+#: classes/api.php:216
+msgid "No attachment ID given"
+msgstr "Aucun ID de pièce jointe fourni"
+
+#: views/bulk/part-selection.php:41 views/prepare-remove-background.php:150
+msgid "Solid background"
+msgstr "Arrière-plan plein"
+
+#: views/prepare-remove-background.php:134
+msgid "Returns a transparent background if it is a PNG image, or a white one if it is a JPG image."
+msgstr "Retourne un arrière-plan transparent s’il s’agit d’une image PNG, ou blanc s’il s’agit d’une image JPG."
+
+#: classes/emr-plugin.php:473 classes/emr-plugin.php:1233
+#: classes/emr-plugin.php:1296 classes/uihelper.php:946
+#: classes/ViewController/BulkViewController.php:195
+msgid "Remove background"
+msgstr "Retirer l’arrière-plan"
+
+#: classes/api.php:407
+msgid "The background could not be removed in a reasonable amount of time. The file might be too big, or the API could be busy. Please try again later!"
+msgstr "L’arrière-plan n’a pas pu être supprimé dans un délai raisonnable. Le fichier peut être trop volumineux ou l’API peut être occupée. Veuillez réessayer plus tard !"
+
+#: views/prepare-remove-background.php:153
+msgid "If you select this option, the image will have a solid color background and you can choose the color code from the color picker below."
+msgstr "Si vous sélectionnez cette option, l’image aura un arrière-plan de couleur unie et vous pourrez choisir le code de couleur dans le sélecteur de couleurs ci-dessous."
+
+#: views/screen.php:198
+msgid "Note: This option requires you to upload a file of the same type (%s) as the file you want to replace. The attachment name will remain the same (%s) regardless of what the file you upload is called. If a CDN is used, remember to clear the cache for this image!"
+msgstr "Note : Cette option vous oblige à téléverser un fichier du même type (%s) que le fichier que vous souhaitez remplacer. Le nom du fichier joint restera le même (%s) quel que soit le nom du fichier que vous téléversez. Si un CDN est utilisé, n’oubliez pas de vider le cache pour cette image !"
+
+#: views/screen.php:139
+msgid "The replacement file does not have the same file type. This can lead to unexpected issues ( %s )"
+msgstr "Le fichier de remplacement n’est pas du même type. Ceci pourrait causer des problèmes inattendus (%s)"
+
+#: views/screen.php:248
+msgid "Replace the date with the current date %s(%s)%s"
+msgstr "Remplacer la date par la date courante %s(%s)%s"
+
+#: views/screen.php:201
+msgid "If you replace the file with a different filetype, this file might become unreadable and / or cause unexpected issues"
+msgstr "Si vous remplacez le fichier par un type de fichier différent, ce fichier pourrait devenir illisible et/ou provoquer des problèmes inattendus."
+
+#: classes/ViewController/RemoveBackgroundViewController.php:122
+#: classes/ViewController/RemoveBackgroundViewController.php:196
+#: classes/ViewController/RemoveBackgroundViewController.php:205
+#: classes/ViewController/ReplaceViewController.php:84
+msgid "You do not have permission to upload files for this author."
+msgstr "Votre compte n’a pas les droits suffisants pour téléverser des fichiers pour cet auteur/autrice."
+
+#: views/screen.php:264
+msgid "Now"
+msgstr "Maintenant"
+
+#: views/shortpixel-account.php:109
+msgid "Activate"
+msgstr "Activer"
+
+#: views/upsell.php:148
+msgid "In Minutes"
+msgstr "Rapidement"
+
+#: views/upsell.php:90 views/upsell.php:125 views/upsell.php:159
+msgid "ACTIVATE"
+msgstr "ACTIVER"
+
+#: views/upsell.php:147
+msgid "Start Serving %s Optimized, %s Nextgen images %s From a global CDN"
+msgstr "Démarrer le service %s optimisé, %s images Nextgen %s à partir d’un CDN global"
+
+#: views/upsell.php:143
+msgid "ShortPixel Adaptive Images"
+msgstr "ShortPixel Adaptive Images"
+
+#: views/upsell.php:73
+msgid "ShortPixel Image Optimizer"
+msgstr "ShortPixel Image Optimizer"
+
+#: views/upsell.php:86 views/upsell.php:121 views/upsell.php:155
+msgid "INSTALL NOW"
+msgstr "Installer maintenant"
+
+#: views/screen.php:221
+msgid "Note: If you enable this option, the name and type of the file you are uploading will replace the old file. All links pointing to the current file (%s) will be updated to point to the new file name. (If other websites link directly to the file, those links will no longer work. Be careful!)"
+msgstr "Note : Si vous cochez cette option, le nom et le type du fichier que vous vous apprêtez à téléverser remplacera l’ancien fichier. Tous les liens pointant vers le fichier courant (%s) seront mis à jour pour pointer vers le nouveau nom du fichier. (Si un autre site web fait un lien vers ce fichier, il ne fonctionnera plus. Soyez prudent.)"
+
+#: build/shortpixel/notices/src/NoticeModel.php:545
+msgid "Hide Details"
+msgstr "Masquer les détails"
+
+#: build/shortpixel/notices/src/NoticeModel.php:545
+msgid "See Details"
+msgstr "Voir les détails"
+
+#: classes/emr-plugin.php:472 classes/emr-plugin.php:1068
+#: classes/emr-plugin.php:1226 classes/emr-plugin.php:1291
+#: classes/uihelper.php:966
+msgid "Replace media"
+msgstr "Remplacer le média"
+
+#: views/screen.php:194
+msgid "Just replace the file"
+msgstr "Remplacer le fichier seulement"
+
+#: views/screen.php:218
+msgid "Replace the file, use the new file name, and update all links"
+msgstr "Remplacer le fichier, utiliser le nouveau nom de fichier et mettre à jour tous les liens"
+
+#: views/bulk/part-summary.php:70 views/prepare-remove-background.php:187
+#: views/prepare-upscale.php:146 views/screen.php:301
+#: views/shortpixel-account.php:100
+msgid "Cancel"
+msgstr "Annuler"
+
+#. Plugin Name of the plugin
+#: enable-media-replace.php views/error.php:35 views/success.php:42
+msgid "Enable Media Replace"
+msgstr "Enable Media Replace"
+
+#: classes/emr-plugin.php:1346
+msgid "Revised"
+msgstr "Remplacé"
+
+#: views/screen.php:87
+msgid "You do not have permission to upload files."
+msgstr "Vous n’avez pas les droits nécessaires pour téléverser des fichiers."
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: enable-media-replace.php
+msgid "https://shortpixel.com"
+msgstr "https://shortpixel.com"
+
+#. Author of the plugin
+#: enable-media-replace.php
+msgid "ShortPixel"
+msgstr "ShortPixel"
+
+#: build/shortpixel/promo-banner/src/PromoBanner.php:348
+msgid "Dismiss"
+msgstr "Ignorer"
+
+#: views/screen.php:249
+msgid "Keep the date %s(%s)%s"
+msgstr "Conserver la date %s(%s)%s"
+
+#: views/screen.php:246
+msgid "When replacing the media, do you want to:"
+msgstr "Lors du remplacement du document, voulez-vous :"
+
+#: build/shortpixel/log/src/DebugItem.php:111
+msgid "[Data]"
+msgstr "[Données]"
+
+#: classes/emr-plugin.php:1155 views/bulk/part-process.php:64
+#: views/screen.php:266
+msgid "Original"
+msgstr "Original"
+
+#: views/screen.php:143
+msgid "The replacement file type does not seem to be allowed by WordPress. This can lead to unexpected issues"
+msgstr "Le type du fichier de remplacement ne semble pas être autorisé par WordPress. Ceci pourrait entraîner des problèmes inattendus"
+
+#: views/screen.php:135
+msgid "Maximum file size: <strong>%s</strong>"
+msgstr "Taille maximum de fichier : <strong>%s</strong>"
+
+#: views/screen.php:125
+msgid "NOTE: You are about to replace the media file \"%s\". There is no undo. Think about it!"
+msgstr "Note : Vous vous apprêtez à remplacer le fichier « %s ». Il n’est pas possible d’annuler cette action. Pensez-y !"
+
+#. translators: date and time format of the "Revised" line on the
+#. edit-attachment screen, see
+#. https://wordpress.org/documentation/article/customize-date-and-time-format
+#: classes/emr-plugin.php:1343
+msgid "M j, Y @ H:i"
+msgstr "M j, Y @ H:i"
+
+#: classes/emr-plugin.php:1145
+msgid "Thumbnails were not generated"
+msgstr "Les miniatures n'ont pas été générées"
+
+#: build/shortpixel/replacer2/src/Classes/Setup.php:303
+msgid "There was an issue with updating your image URLS: Search and replace have different amount of values. Aborting updating thumbnails"
+msgstr "Il y a eu un problème dans la mise à jour des URL de vos images : la recherche et le remplacement ont des valeurs différentes. Interruption de la mise à jour des miniatures"
+
+#: build/shortpixel/replacer2/src/Classes/Setup.php:224
+msgid "Fail Safe :: Source Location returned empty string. Not replacing content"
+msgstr "Arrêt sécurisé : l’emplacement de la source a retourné une chaîne vide. Contenu non remplacé."
+
+#: build/shortpixel/replacer2/src/Classes/Setup.php:218
+msgid "Fail Safe :: Source Location seems to be a directory."
+msgstr "Arrêt sécurisé : L’emplacement de la source semble être un répertoire."
+
+#. Description of the plugin
+#: enable-media-replace.php
+msgid "Enable replacing media files by uploading a new file in the \"Edit Media\" section of the WordPress Media Library."
+msgstr "Permet de remplacer un fichier média par un nouveau fichier depuis la section «&nbsp;Modifier le média&nbsp;» de la bibliothèque de médias WordPress."
+
+#: views/screen.php:223
+msgid "Please note that if you upload a new image, only the embeds/links of the original size image will be replaced in your posts."
+msgstr "Veuillez noter que si vous téléversez une nouvelle image, seuls les liens / contenus embarqués aux dimensions de l’image originale seront remplacés dans vos publications."

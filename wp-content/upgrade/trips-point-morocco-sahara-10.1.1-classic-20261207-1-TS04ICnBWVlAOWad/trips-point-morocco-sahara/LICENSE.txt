@@ -1,0 +1,31 @@
+Trips Point Morocco — Sahara WordPress Theme
+Copyright (C) 2026 Trips Point Morocco
+
+This theme is free software; you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation; either version 2 of the License, or (at your option) any later
+version.
+
+This theme is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with
+this theme; if not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+--------------------------------------------------------------------------
+Third-party resources
+--------------------------------------------------------------------------
+
+Tailwind CSS (generated utilities in style.css)
+  Copyright Tailwind Labs, Inc.
+  MIT License — https://github.com/tailwindlabs/tailwindcss/blob/main/LICENSE
+
+Hero and tour photography is supplied by the site owner and is licensed
+separately; it is not part of the theme package.
+
+The TripAdvisor name is a trademark of TripAdvisor LLC. It is referenced only
+as a UX benchmark in the internal planning documents and is not used in the
+shipped theme.

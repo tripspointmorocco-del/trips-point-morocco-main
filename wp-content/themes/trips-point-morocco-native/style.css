@@ -1,0 +1,18 @@
+/*
+Theme Name: Trips Point Morocco Native
+Theme URI: https://trips-point-morocco.com/
+Author: Trips Point Morocco
+Description: Tour-operator theme for Morocco desert and mountain trips: a photo hero with a tour finder, tour archive with filters, a conversion-focused tour page with native inquiries, a travel guide, and a Trips Point admin dashboard with native tour fields, site settings, and demo content.
+Version: 1.1.0
+Requires at least: 6.6
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: trips-point-morocco-native
+Tags: custom-colors, custom-logo, custom-menu, editor-style, featured-images, threaded-comments, translation-ready, wide-blocks, block-styles
+*/
+
+/*
+ * This file only carries the theme header. Styles live in assets/src/css
+ * and are built into assets/dist by `node tools/build.mjs`.
+ */

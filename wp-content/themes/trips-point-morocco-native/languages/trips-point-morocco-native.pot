@@ -1,0 +1,2222 @@
+# Translation template for Trips Point Morocco Native.
+msgid ""
+msgstr ""
+"Project-Id-Version: Trips Point Morocco Native 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: comments.php:55
+msgid "%1$d of %2$d reviews"
+msgstr ""
+
+#: template-parts/content/single.php:40
+msgid "%d minute read"
+msgid_plural "%d minute read"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:54
+msgid "%d star"
+msgstr ""
+
+#: comments.php:26
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/home/trust.php:15
+msgid "%s out of 5"
+msgstr ""
+
+#: comments.php:41
+msgid "%s review"
+msgid_plural "%s reviews"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/tour/archive.php:71
+msgid "%s tour"
+msgid_plural "%s tours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/components.php:162
+msgid "(%s review)"
+msgid_plural "(%s reviews)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/admin/website-controls.php:70
+msgid "A required settings field was missing."
+msgstr ""
+
+#: inc/helpers.php:240
+msgid "About Us"
+msgstr ""
+
+#: inc/customizer.php:10
+msgid "Accent (buttons, links, prices)"
+msgstr ""
+
+#: inc/admin/website-controls.php:43
+msgid "Accent heading"
+msgstr ""
+
+#: inc/customizer.php:48
+msgid "Accent title"
+msgstr ""
+
+#: inc/customizer.php:393
+msgid "Accessibility & UI Messages"
+msgstr ""
+
+#: inc/admin/website-controls.php:176
+msgid "Accessibility and interface messages"
+msgstr ""
+
+#: inc/content-model.php:15
+msgid "Add New Tour"
+msgstr ""
+
+#: template-parts/home/tours.php:98
+msgid "Add a tour"
+msgstr ""
+
+#: inc/helpers.php:395
+msgid "Add a tour under Tours → Add New and it will appear here."
+msgstr ""
+
+#: inc/admin/website-controls.php:217
+msgid "Add text, images, and Gallery blocks in the WordPress editor."
+msgstr ""
+
+#: inc/admin/website-controls.php:179
+msgid "Additional CSS"
+msgstr ""
+
+#: inc/admin/website-controls.php:268
+msgid "Administration"
+msgstr ""
+
+#: inc/helpers.php:237
+msgid "Agafay Desert"
+msgstr ""
+
+#: template-parts/tour/archive.php:55
+msgid "All"
+msgstr ""
+
+#: template-parts/home/hero.php:33 template-parts/tour/archive.php:91
+msgid "All destinations"
+msgstr ""
+
+#: template-parts/blog/landing.php:26
+msgid "All guides"
+msgstr ""
+
+#: template-parts/footer/site-footer.php:77
+msgid "All rights reserved."
+msgstr ""
+
+#: template-parts/home/hero.php:39
+msgid "All tour types"
+msgstr ""
+
+#: template-parts/home/blog.php:29
+msgid "All travel guides"
+msgstr ""
+
+#: inc/admin/import.php:16
+msgid "Another setup operation is still running. Reload the page in a minute."
+msgstr ""
+
+#: inc/helpers.php:388
+msgid "Answers to what travellers ask us most."
+msgstr ""
+
+#: inc/customizer.php:622 template-parts/tour/archive.php:99
+msgid "Any duration"
+msgstr ""
+
+#: inc/customizer.php:67
+msgid "Applies to the header, mobile menu and footer."
+msgstr ""
+
+#: comments.php:77
+msgid "Apply"
+msgstr ""
+
+#: inc/customizer.php:623 template-parts/tour/archive.php:122
+msgid "Apply filters"
+msgstr ""
+
+#: inc/customizer.php:623
+msgid "Apply filters button"
+msgstr ""
+
+#: inc/admin/website-controls.php:212
+msgid "Approve, reply to, and moderate comments."
+msgstr ""
+
+#: inc/customizer.php:459
+msgid "Articles per Travel Guide page"
+msgstr ""
+
+#: template-parts/tour/single.php:294
+msgid "Ask a question on WhatsApp"
+msgstr ""
+
+#: inc/inquiries.php:12
+msgid "Ask about this tour"
+msgstr ""
+
+#: inc/helpers.php:379
+msgid "Ask anything on WhatsApp or by email before you commit."
+msgstr ""
+
+#: template-parts/home/tours.php:95
+msgid "Ask for a custom itinerary"
+msgstr ""
+
+#: template-parts/content/single.php:68
+msgid "Ask on WhatsApp"
+msgstr ""
+
+#: template-parts/home/faq.php:39 template-parts/tour/single.php:266
+msgid "Ask us on WhatsApp"
+msgstr ""
+
+#: inc/customizer.php:217
+msgid "At a glance — kicker"
+msgstr ""
+
+#: inc/customizer.php:219
+msgid "At a glance — text"
+msgstr ""
+
+#: inc/helpers.php:236
+msgid "Atlas Mountains"
+msgstr ""
+
+#: inc/customizer.php:71
+msgid "Autoplay hero slider"
+msgstr ""
+
+#: template-parts/content/404.php:23
+msgid "Back to the homepage"
+msgstr ""
+
+#: template-parts/footer/floating-actions.php:21
+msgid "Back to top"
+msgstr ""
+
+#: inc/helpers.php:387
+msgid "Before you book"
+msgstr ""
+
+#: inc/admin/website-controls.php:228
+msgid "Blog"
+msgstr ""
+
+#: inc/admin/website-controls.php:226
+msgid "Blog layout and text"
+msgstr ""
+
+#: inc/customizer.php:139
+msgid "Blog page introduction"
+msgstr ""
+
+#: inc/customizer.php:137
+msgid "Blog page kicker"
+msgstr ""
+
+#: inc/customizer.php:138
+msgid "Blog page title"
+msgstr ""
+
+#: inc/customizer.php:446
+msgid "Blog, Archives & 404"
+msgstr ""
+
+#: inc/admin/website-controls.php:174
+msgid "Blog, archives, and 404"
+msgstr ""
+
+#: inc/customizer.php:29
+msgid "Body font"
+msgstr ""
+
+#: inc/customizer.php:16
+msgid "Body text"
+msgstr ""
+
+#: inc/customizer.php:36
+msgid "Body text size (%)"
+msgstr ""
+
+#: inc/helpers.php:370
+msgid "Book direct with a Morocco-based team"
+msgstr ""
+
+#: template-parts/header/drawer.php:27 template-parts/header/site-header.php:27
+msgid "Book now"
+msgstr ""
+
+#: template-parts/tour/single.php:277
+msgid "Book this tour"
+msgstr ""
+
+#: inc/customizer.php:7
+msgid "Brand & Design"
+msgstr ""
+
+#: inc/components.php:311
+msgid "Breadcrumb"
+msgstr ""
+
+#: template-parts/home/final.php:18
+msgid "Browse all tours"
+msgstr ""
+
+#: template-parts/blog/landing.php:96
+msgid "Browse our tours or ask the team to shape a route around your dates."
+msgstr ""
+
+#: inc/content-model.php:208 inc/helpers.php:360 template-parts/blog/landing.php:98 template-parts/content/404.php:22 template-parts/content/index.php:42
+msgid "Browse tours"
+msgstr ""
+
+#: inc/customizer.php:10
+msgid "Button text switches between dark and white automatically for contrast."
+msgstr ""
+
+#: template-parts/tour/single.php:48
+msgid "Cancellation"
+msgstr ""
+
+#: inc/content-model.php:83
+msgid "Cancellation policy"
+msgstr ""
+
+#: inc/content-model.php:84
+msgid "Card badge"
+msgstr ""
+
+#: inc/admin/website-controls.php:167
+msgid "Change header buttons, language controls, and the fallback menu."
+msgstr ""
+
+#: inc/multilingual.php:216
+msgid "Change language, current: %s"
+msgstr ""
+
+#: inc/admin/website-controls.php:174
+msgid "Change listing text, filters, and the page-not-found message."
+msgstr ""
+
+#: inc/admin/website-controls.php:166
+msgid "Change site colors and the shape of cards and buttons."
+msgstr ""
+
+#: template-parts/footer/floating-actions.php:15
+msgid "Chat with us"
+msgstr ""
+
+#: inc/admin/website-controls.php:260
+msgid "Check WordPress, plugin, and theme updates."
+msgstr ""
+
+#: inc/admin/website-controls.php:291
+msgid "Choose a photo"
+msgstr ""
+
+#: inc/customizer.php:94
+msgid "Choose another published page for this section, or leave this blank to use the assigned Home page."
+msgstr ""
+
+#: inc/admin/website-controls.php:165
+msgid "Choose body and heading fonts and preview text sizes."
+msgstr ""
+
+#: inc/admin/website-controls.php:290
+msgid "Choose gallery images"
+msgstr ""
+
+#: inc/customizer.php:101
+msgid "Choose its photos in Trips Point → Website."
+msgstr ""
+
+#: inc/admin/website-controls.php:235
+msgid "Choose the homepage and posts page and manage search visibility."
+msgstr ""
+
+#: template-parts/tour/archive.php:74 template-parts/tour/archive.php:138
+msgid "Clear filters"
+msgstr ""
+
+#: inc/helpers.php:376 template-parts/home/trust.php:16
+msgid "Clear prices"
+msgstr ""
+
+#: inc/admin/website-controls.php:292
+msgid "Clear selection"
+msgstr ""
+
+#: template-parts/tour/single.php:333
+msgid "Close gallery"
+msgstr ""
+
+#: template-parts/header/drawer.php:19
+msgid "Close menu"
+msgstr ""
+
+#: inc/assets.php:60
+msgid "Close submenu"
+msgstr ""
+
+#: inc/assets.php:81
+msgid "Collapse all"
+msgstr ""
+
+#: inc/admin/website-controls.php:166
+msgid "Colors and corners"
+msgstr ""
+
+#: comments.php:98
+msgid "Comment"
+msgstr ""
+
+#: inc/admin/website-controls.php:212
+msgid "Comments and tour reviews"
+msgstr ""
+
+#: template-parts/home/comparison.php:37
+msgid "Compare"
+msgstr ""
+
+#: template-parts/content/single.php:66
+msgid "Compare tours, check durations and ask our team before you book."
+msgstr ""
+
+#: inc/customizer.php:238
+msgid "Comparison rows — Feature|Column 1|Column 2|Column 3, one row per line"
+msgstr ""
+
+#: inc/customizer.php:178
+msgid "Comparison table — feature column heading"
+msgstr ""
+
+#: inc/helpers.php:241
+msgid "Contact"
+msgstr ""
+
+#: inc/customizer.php:513
+msgid "Contact & Booking"
+msgstr ""
+
+#: inc/admin/website-controls.php:173
+msgid "Contact and booking links"
+msgstr ""
+
+#: template-parts/blog/landing.php:99 template-parts/content/single.php:68 template-parts/tour/single.php:18
+msgid "Contact us"
+msgstr ""
+
+#: inc/admin/website-controls.php:21
+msgid "Content"
+msgstr ""
+
+#: inc/admin/website-controls.php:214
+msgid "Content editors"
+msgstr ""
+
+#: inc/customizer.php:24
+msgid "Corner radius for cards and buttons (px)"
+msgstr ""
+
+#: inc/reviews.php:202
+msgid "Could not record your vote."
+msgstr ""
+
+#: inc/content-model.php:74
+msgid "Currency code (EUR, MAD, USD)"
+msgstr ""
+
+#: inc/customizer.php:11
+msgid "Dark sections (trust bar, “why us”, table headers)"
+msgstr ""
+
+#: inc/seo.php:73 template-parts/tour/single.php:178
+msgid "Day %d"
+msgstr ""
+
+#: inc/helpers.php:233
+msgid "Day Trips"
+msgstr ""
+
+#: template-parts/footer/site-footer.php:24
+msgid "Day trips"
+msgstr ""
+
+#: inc/admin/import.php:12
+msgid "Demo installed. Review sample itineraries and prices before using them publicly."
+msgstr ""
+
+#: inc/helpers.php:229
+msgid "Desert Tours"
+msgstr ""
+
+#: inc/helpers.php:355
+msgid "Desert and mountain tours from Marrakech"
+msgstr ""
+
+#: inc/helpers.php:364
+msgid "Desert routes, day trips and private journeys, each with a clear price and what is included."
+msgstr ""
+
+#: template-parts/footer/site-footer.php:23
+msgid "Desert tours"
+msgstr ""
+
+#: inc/admin/website-controls.php:162
+msgid "Design and layout"
+msgstr ""
+
+#: inc/content-model.php:29 template-parts/tour/archive.php:90
+msgid "Destination"
+msgstr ""
+
+#: inc/helpers.php:391
+msgid "Destination guides and practical advice from our team."
+msgstr ""
+
+#: template-parts/blog/landing.php:38
+msgid "Destination guides, desert planning and practical advice from our team."
+msgstr ""
+
+#: inc/content-model.php:171
+msgid "Destination photo"
+msgstr ""
+
+#: inc/admin/import.php:323 inc/content-model.php:29 template-parts/home/story.php:24
+msgid "Destinations"
+msgstr ""
+
+#: inc/customizer.php:619
+msgid "Destinations heading"
+msgstr ""
+
+#: inc/customizer.php:620
+msgid "Destinations introduction"
+msgstr ""
+
+#: inc/admin/import.php:15
+msgid "Disable the old tour registration on the staging copy before migrating. Keep its data in WordPress."
+msgstr ""
+
+#: inc/admin/website-controls.php:237
+msgid "Discussion settings"
+msgstr ""
+
+#: inc/content-model.php:75
+msgid "Displayed duration"
+msgstr ""
+
+#: inc/admin/website-controls.php:266
+msgid "Download a WordPress content export."
+msgstr ""
+
+#: inc/content-model.php:31 inc/customizer.php:621 template-parts/tour/archive.php:98 template-parts/tour/single.php:45
+msgid "Duration"
+msgstr ""
+
+#: inc/customizer.php:621
+msgid "Duration filter label"
+msgstr ""
+
+#: inc/content-model.php:31
+msgid "Durations"
+msgstr ""
+
+#: inc/helpers.php:378
+msgid "Easy to reach"
+msgstr ""
+
+#: inc/admin/website-controls.php:188
+msgid "Edit Home page"
+msgstr ""
+
+#: inc/content-model.php:16
+msgid "Edit Tour"
+msgstr ""
+
+#: inc/admin/website-controls.php:192
+msgid "Edit blog posts, travel guides, featured images, and galleries."
+msgstr ""
+
+#: inc/admin/website-controls.php:169
+msgid "Edit footer text, social profiles, and floating buttons."
+msgstr ""
+
+#: inc/admin/website-controls.php:193
+msgid "Edit itineraries, galleries, pricing, and tour details."
+msgstr ""
+
+#: inc/admin/website-controls.php:168
+msgid "Edit links and assign the primary and footer menus."
+msgstr ""
+
+#: inc/admin/website-controls.php:191
+msgid "Edit pages such as About and Contact."
+msgstr ""
+
+#: inc/admin/website-controls.php:176
+msgid "Edit screen reader labels, menu labels, and other interface copy."
+msgstr ""
+
+#: inc/admin/website-controls.php:164
+msgid "Edit section copy, images, links, and visibility."
+msgstr ""
+
+#: inc/admin/website-controls.php:175
+msgid "Edit shared text across tour pages and booking forms."
+msgstr ""
+
+#: inc/admin/website-controls.php:226
+msgid "Edit the blog heading, introductory text, and posts per page."
+msgstr ""
+
+#: inc/admin/website-controls.php:188
+msgid "Edit the page body in your chosen WordPress editor."
+msgstr ""
+
+#: comments.php:113 inc/inquiries.php:18
+msgid "Email"
+msgstr ""
+
+#: inc/inquiries.php:26
+msgid "Email is unavailable right now. Please try again or contact us on WhatsApp."
+msgstr ""
+
+#: inc/admin/website-controls.php:136
+msgid "Enter a site name before saving."
+msgstr ""
+
+#: template-parts/content/404.php:17
+msgid "Error 404"
+msgstr ""
+
+#: inc/helpers.php:235
+msgid "Essaouira"
+msgstr ""
+
+#: inc/inquiries.php:16
+msgid "Estimated total"
+msgstr ""
+
+#: inc/helpers.php:377
+msgid "Every tour shows its price per person and exactly what is included."
+msgstr ""
+
+#: inc/content-model.php:90
+msgid "Excluded (one per line)"
+msgstr ""
+
+#: inc/assets.php:80 template-parts/tour/single.php:167
+msgid "Expand all"
+msgstr ""
+
+#: template-parts/tour/archive.php:37
+msgid "Explore Morocco"
+msgstr ""
+
+#: inc/customizer.php:619 template-parts/home/destinations.php:18
+msgid "Explore Morocco by destination"
+msgstr ""
+
+#: template-parts/content/single.php:67
+msgid "Explore tours"
+msgstr ""
+
+#: inc/admin/website-controls.php:266
+msgid "Export content"
+msgstr ""
+
+#: inc/customizer.php:46
+msgid "Eyebrow"
+msgstr ""
+
+#: inc/content-model.php:45 template-parts/tour/single.php:57
+msgid "FAQ"
+msgstr ""
+
+#: inc/customizer.php:134
+msgid "FAQ intro"
+msgstr ""
+
+#: inc/customizer.php:249
+msgid "FAQ side image (optional)"
+msgstr ""
+
+#: inc/customizer.php:120
+msgid "FAQ title"
+msgstr ""
+
+#: inc/customizer.php:142
+msgid "FAQ — WhatsApp link label"
+msgstr ""
+
+#: inc/customizer.php:199
+msgid "FAQ — empty-state text"
+msgstr ""
+
+#: inc/customizer.php:198
+msgid "FAQ — empty-state title"
+msgstr ""
+
+#: inc/customizer.php:141
+msgid "FAQ — text below the questions"
+msgstr ""
+
+#: inc/content-model.php:45
+msgid "FAQs"
+msgstr ""
+
+#: inc/content-model.php:93
+msgid "FAQs (one Question | Answer row per line)"
+msgstr ""
+
+#: inc/customizer.php:386
+msgid "Fallback primary menu — “Label|URL”, one per line"
+msgstr ""
+
+#: inc/content-model.php:85
+msgid "Feature this tour"
+msgstr ""
+
+#: template-parts/home/hero.php:44
+msgid "Featured photos"
+msgstr ""
+
+#: template-parts/tour/archive.php:39
+msgid "Filter by destination, travel style, or duration, then open a tour to send an inquiry."
+msgstr ""
+
+#: template-parts/tour/archive.php:79
+msgid "Filter tours"
+msgstr ""
+
+#: inc/customizer.php:184
+msgid "Final CTA primary button URL (blank = tours archive)"
+msgstr ""
+
+#: inc/customizer.php:172
+msgid "Final CTA primary button label"
+msgstr ""
+
+#: inc/customizer.php:185
+msgid "Final CTA secondary button URL (blank = WhatsApp/contact)"
+msgstr ""
+
+#: inc/customizer.php:173
+msgid "Final CTA secondary button label"
+msgstr ""
+
+#: inc/customizer.php:171
+msgid "Final CTA text"
+msgstr ""
+
+#: inc/customizer.php:170
+msgid "Final CTA title"
+msgstr ""
+
+#: template-parts/home/hero.php:80
+msgid "Find a tour"
+msgstr ""
+
+#: template-parts/home/hero.php:85
+msgid "Find tours"
+msgstr ""
+
+#: inc/customizer.php:529
+msgid "Footer & Social"
+msgstr ""
+
+#: inc/admin/website-controls.php:169
+msgid "Footer and social links"
+msgstr ""
+
+#: inc/customizer.php:551
+msgid "Footer day-trip fallback links — Label|URL, one per line (blank URL = tours archive)"
+msgstr ""
+
+#: inc/setup.php:83
+msgid "Footer extras"
+msgstr ""
+
+#: inc/customizer.php:552
+msgid "Footer info fallback links — Label|URL, one per line (use about, contact, travel-guide or a full URL)"
+msgstr ""
+
+#: inc/customizer.php:550
+msgid "Footer tours fallback links — Label|URL, one per line (blank URL = tours archive)"
+msgstr ""
+
+#: inc/setup.php:33
+msgid "Footer — Company"
+msgstr ""
+
+#: inc/setup.php:32
+msgid "Footer — Experiences"
+msgstr ""
+
+#: inc/setup.php:34
+msgid "Footer — Legal"
+msgstr ""
+
+#: inc/setup.php:31
+msgid "Footer — Tours"
+msgstr ""
+
+#: template-parts/tour/single.php:254
+msgid "Frequently asked questions"
+msgstr ""
+
+#: inc/components.php:224 template-parts/tour/single.php:282 template-parts/tour/single.php:325
+msgid "From"
+msgstr ""
+
+#: template-parts/home/trust.php:15
+msgid "From %s traveller review"
+msgid_plural "From %s traveller reviews"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/inquiries.php:17
+msgid "Full name"
+msgstr ""
+
+#: inc/content-model.php:86
+msgid "Gallery"
+msgstr ""
+
+#: inc/admin/website-controls.php:47
+msgid "Gallery heading"
+msgstr ""
+
+#: inc/admin/website-controls.php:48
+msgid "Gallery image IDs"
+msgstr ""
+
+#: inc/admin/website-controls.php:129
+msgid "Gallery position and visibility"
+msgstr ""
+
+#: inc/admin/website-controls.php:233
+msgid "General settings"
+msgstr ""
+
+#: inc/customizer.php:252
+msgid "Global Labels & Tour Page Text"
+msgstr ""
+
+#: inc/customizer.php:13
+msgid "Gold (stars, small labels, accents)"
+msgstr ""
+
+#: template-parts/tour/single.php:56 template-parts/tour/single.php:221
+msgid "Good to know"
+msgstr ""
+
+#: inc/content-model.php:91
+msgid "Good to know (one per line)"
+msgstr ""
+
+#: inc/content-model.php:78 template-parts/tour/single.php:46
+msgid "Group size"
+msgstr ""
+
+#: inc/inquiries.php:14
+msgid "Guide language"
+msgstr ""
+
+#: inc/content-model.php:80
+msgid "Guide languages (comma-separated)"
+msgstr ""
+
+#: template-parts/tour/single.php:265
+msgid "Have another question?"
+msgstr ""
+
+#: inc/customizer.php:375
+msgid "Header & Fallback Menu"
+msgstr ""
+
+#: inc/admin/website-controls.php:167
+msgid "Header and mobile menu"
+msgstr ""
+
+#: inc/customizer.php:30
+msgid "Heading font"
+msgstr ""
+
+#: inc/customizer.php:15
+msgid "Headings"
+msgstr ""
+
+#: template-parts/footer/site-footer.php:25
+msgid "Help and info"
+msgstr ""
+
+#: inc/components.php:405
+msgid "Helpful"
+msgstr ""
+
+#: inc/admin/website-controls.php:128
+msgid "Hero photos and preview"
+msgstr ""
+
+#: inc/customizer.php:64
+msgid "Hero slider photo %d"
+msgstr ""
+
+#: comments.php:70
+msgid "Highest rated"
+msgstr ""
+
+#: template-parts/tour/single.php:152
+msgid "Highlights"
+msgstr ""
+
+#: inc/content-model.php:87
+msgid "Highlights (one per line)"
+msgstr ""
+
+#: template-parts/content/archive.php:21 template-parts/content/page-header.php:15 template-parts/content/single.php:28 template-parts/tour/archive.php:41 template-parts/tour/single.php:67
+msgid "Home"
+msgstr ""
+
+#: inc/customizer.php:108
+msgid "Homepage FAQs"
+msgstr ""
+
+#: inc/customizer.php:44
+msgid "Homepage Hero"
+msgstr ""
+
+#: inc/customizer.php:80
+msgid "Homepage Layout"
+msgstr ""
+
+#: inc/customizer.php:79
+msgid "Homepage Sections"
+msgstr ""
+
+#: inc/customizer.php:38
+msgid "Homepage hero heading size (%)"
+msgstr ""
+
+#: inc/admin/website-controls.php:123
+msgid "Homepage hero text"
+msgstr ""
+
+#: inc/admin/website-controls.php:163
+msgid "Homepage layout"
+msgstr ""
+
+#: inc/admin/website-controls.php:124
+msgid "Homepage photo gallery"
+msgstr ""
+
+#: inc/customizer.php:107
+msgid "Homepage reviews"
+msgstr ""
+
+#: inc/admin/website-controls.php:164
+msgid "Homepage sections"
+msgstr ""
+
+#: inc/admin/website-controls.php:44
+msgid "Homepage subtitle"
+msgstr ""
+
+#: inc/customizer.php:109
+msgid "Homepage travel guides"
+msgstr ""
+
+#: inc/helpers.php:374
+msgid "Honest reviews"
+msgstr ""
+
+#: inc/admin/import.php:34
+msgid "Import Demo Content"
+msgstr ""
+
+#: inc/admin/import.php:29
+msgid "Import sample site"
+msgstr ""
+
+#: template-parts/tour/single.php:55 template-parts/tour/single.php:197
+msgid "Included"
+msgstr ""
+
+#: inc/content-model.php:89
+msgid "Included (one per line)"
+msgstr ""
+
+#: inc/customizer.php:597
+msgid "Inquiry Forms"
+msgstr ""
+
+#: inc/customizer.php:602
+msgid "Inquiry recipient email"
+msgstr ""
+
+#: template-parts/tour/single.php:54 template-parts/tour/single.php:165
+msgid "Itinerary"
+msgstr ""
+
+#: inc/content-model.php:88
+msgid "Itinerary (one Title | Description | Day label row per line)"
+msgstr ""
+
+#: template-parts/content/single.php:98
+msgid "Keep planning"
+msgstr ""
+
+#: template-parts/home/hero.php:38
+msgid "Kind of trip"
+msgstr ""
+
+#: inc/multilingual.php:186 template-parts/footer/site-footer.php:63 template-parts/header/drawer.php:32
+msgid "Language"
+msgstr ""
+
+#: inc/admin/website-controls.php:244 template-parts/tour/single.php:232
+msgid "Languages"
+msgstr ""
+
+#: comments.php:102
+msgid "Leave a comment"
+msgstr ""
+
+#: inc/customizer.php:603
+msgid "Leave empty to use your contact email or the WordPress administrator email."
+msgstr ""
+
+#: inc/customizer.php:60
+msgid "Legacy hero image (fallback)"
+msgstr ""
+
+#: inc/assets.php:79
+msgid "Link copied"
+msgstr ""
+
+#: inc/helpers.php:372
+msgid "Local team"
+msgstr ""
+
+#: inc/admin/website-controls.php:127
+msgid "Logo and identity preview"
+msgstr ""
+
+#: comments.php:71
+msgid "Lowest rated"
+msgstr ""
+
+#: inc/admin/website-controls.php:42
+msgid "Main heading"
+msgstr ""
+
+#: inc/customizer.php:47
+msgid "Main title"
+msgstr ""
+
+#: inc/admin/website-controls.php:257
+msgid "Manage installed WordPress themes."
+msgstr ""
+
+#: inc/admin/website-controls.php:254
+msgid "Manage installed plugins."
+msgstr ""
+
+#: inc/admin/website-controls.php:209
+msgid "Manage photos, videos, and other uploads."
+msgstr ""
+
+#: inc/admin/website-controls.php:233
+msgid "Manage site identity, the administrator email, and timezone."
+msgstr ""
+
+#: inc/admin/website-controls.php:236
+msgid "Manage the URL structure for the site."
+msgstr ""
+
+#: inc/admin/website-controls.php:251
+msgid "Manage users and their WordPress roles."
+msgstr ""
+
+#: inc/admin/website-controls.php:244
+msgid "Manage your site’s languages in Polylang."
+msgstr ""
+
+#: inc/customizer.php:630
+msgid "Manual language links"
+msgstr ""
+
+#: inc/helpers.php:232
+msgid "Marrakech to Merzouga"
+msgstr ""
+
+#: inc/admin/website-controls.php:209
+msgid "Media Library"
+msgstr ""
+
+#: inc/admin/website-controls.php:238
+msgid "Media settings"
+msgstr ""
+
+#: inc/tours.php:150
+msgid "Meeting point map"
+msgstr ""
+
+#: inc/helpers.php:367
+msgid "Merzouga, Zagora or Erg Chigaga"
+msgstr ""
+
+#: inc/admin/import.php:41
+msgid "Migrate Sahara Content"
+msgstr ""
+
+#: inc/admin/import.php:36
+msgid "Migrate the Sahara site"
+msgstr ""
+
+#: inc/admin/import.php:13
+msgid "Migration finished. Check the Tours list and open a few existing tour URLs."
+msgstr ""
+
+#: template-parts/header/drawer.php:13 template-parts/header/drawer.php:22
+msgid "Mobile menu"
+msgstr ""
+
+#: template-parts/tour/single.php:309
+msgid "More Morocco experiences"
+msgstr ""
+
+#: template-parts/content/single.php:99
+msgid "More Morocco travel guides"
+msgstr ""
+
+#: inc/components.php:253
+msgid "Morocco Travel"
+msgstr ""
+
+#: inc/helpers.php:396
+msgid "Morocco tours, desert journeys and tailor-made travel, planned by a local team."
+msgstr ""
+
+#: template-parts/home/trust.php:14
+msgid "Morocco-based team"
+msgstr ""
+
+#: inc/helpers.php:368
+msgid "Morocco’s three desert regions compared on distance, dunes and crowds."
+msgstr ""
+
+#: comments.php:69
+msgid "Most recent"
+msgstr ""
+
+#: inc/customizer.php:87
+msgid "Move the section names into the order you want, separated by commas. Use the visibility checkboxes to hide sections."
+msgstr ""
+
+#: comments.php:112
+msgid "Name"
+msgstr ""
+
+#: inc/admin/website-controls.php:168
+msgid "Navigation menus"
+msgstr ""
+
+#: comments.php:88
+msgid "Newer reviews"
+msgstr ""
+
+#: template-parts/tour/archive.php:108
+msgid "Newest"
+msgstr ""
+
+#: inc/components.php:354 template-parts/blog/landing.php:70
+msgid "Next page"
+msgstr ""
+
+#: template-parts/tour/single.php:100
+msgid "Next photo"
+msgstr ""
+
+#: inc/assets.php:64 template-parts/home/hero.php:109
+msgid "Next slide"
+msgstr ""
+
+#: template-parts/content/archive.php:37
+msgid "No articles here yet"
+msgstr ""
+
+#: comments.php:92
+msgid "No customer reviews yet."
+msgstr ""
+
+#: inc/helpers.php:371
+msgid "No middlemen between you and the people who run your trip."
+msgstr ""
+
+#: template-parts/tour/archive.php:138
+msgid "No tours match these filters"
+msgstr ""
+
+#: inc/helpers.php:394
+msgid "No tours published yet"
+msgstr ""
+
+#: template-parts/blog/landing.php:84
+msgid "No travel guides yet"
+msgstr ""
+
+#: template-parts/tour/single.php:207
+msgid "Not included"
+msgstr ""
+
+#: template-parts/tour/single.php:244
+msgid "Not suitable for"
+msgstr ""
+
+#: inc/helpers.php:390
+msgid "Notes for travelling in Morocco"
+msgstr ""
+
+#: template-parts/content/index.php:42
+msgid "Nothing found"
+msgstr ""
+
+#: comments.php:87
+msgid "Older reviews"
+msgstr ""
+
+#: comments.php:72
+msgid "Oldest first"
+msgstr ""
+
+#: template-parts/home/trust.php:17
+msgid "On WhatsApp and email"
+msgstr ""
+
+#: inc/customizer.php:631
+msgid "One code | label | URL or page slug per line. Put the main language first. These links are used on sites without a language plugin."
+msgstr ""
+
+#: inc/tours.php:151
+msgid "Open in OpenStreetMap"
+msgstr ""
+
+#: template-parts/header/site-header.php:31
+msgid "Open menu"
+msgstr ""
+
+#: template-parts/tour/single.php:91
+msgid "Open photo gallery"
+msgstr ""
+
+#: inc/assets.php:59
+msgid "Open submenu"
+msgstr ""
+
+#: inc/admin/website-controls.php:222
+msgid "Organize blog posts and travel guides."
+msgstr ""
+
+#: inc/admin/website-controls.php:205
+msgid "Organize tours and manage listing filters."
+msgstr ""
+
+#: inc/helpers.php:380
+msgid "Our story"
+msgstr ""
+
+#: inc/inquiries.php:22
+msgid "Our team will confirm your options by email."
+msgstr ""
+
+#: inc/helpers.php:362
+msgid "Our tours"
+msgstr ""
+
+#: inc/helpers.php:234
+msgid "Ouzoud Waterfalls"
+msgstr ""
+
+#: template-parts/tour/single.php:53 template-parts/tour/single.php:147
+msgid "Overview"
+msgstr ""
+
+#: inc/customizer.php:37
+msgid "Page and section heading size (%)"
+msgstr ""
+
+#: inc/customizer.php:14
+msgid "Page background"
+msgstr ""
+
+#: inc/customizer.php:93
+msgid "Page for the custom content section"
+msgstr ""
+
+#: inc/customizer.php:638
+msgid "Page gutters (%)"
+msgstr ""
+
+#: inc/components.php:368 template-parts/blog/landing.php:73
+msgid "Pagination"
+msgstr ""
+
+#: inc/assets.php:61 template-parts/home/hero.php:108
+msgid "Pause slideshow"
+msgstr ""
+
+#: template-parts/home/trust.php:16
+msgid "Per person, with inclusions listed"
+msgstr ""
+
+#: inc/admin/website-controls.php:236
+msgid "Permalinks"
+msgstr ""
+
+#: inc/inquiries.php:19
+msgid "Phone or WhatsApp (optional)"
+msgstr ""
+
+#: inc/helpers.php:359 template-parts/home/gallery.php:21 template-parts/tour/single.php:332
+msgid "Photo gallery"
+msgstr ""
+
+#: template-parts/tour/single.php:225
+msgid "Pickup and meeting point"
+msgstr ""
+
+#: inc/content-model.php:81
+msgid "Pickup or meeting point"
+msgstr ""
+
+#: inc/helpers.php:361
+msgid "Plan a private trip"
+msgstr ""
+
+#: template-parts/blog/landing.php:37
+msgid "Plan your Morocco trip"
+msgstr ""
+
+#: template-parts/content/single.php:64
+msgid "Plan your trip"
+msgstr ""
+
+#: template-parts/home/trust.php:14
+msgid "Planned and supported locally"
+msgstr ""
+
+#: inc/assets.php:62
+msgid "Play slideshow"
+msgstr ""
+
+#: inc/inquiries.php:24
+msgid "Please check the form and try again."
+msgstr ""
+
+#: inc/inquiries.php:25
+msgid "Please wait a minute before sending another inquiry."
+msgstr ""
+
+#: inc/admin/website-controls.php:254
+msgid "Plugins"
+msgstr ""
+
+#: comments.php:105
+msgid "Post comment"
+msgstr ""
+
+#: inc/inquiries.php:13
+msgid "Preferred tour date"
+msgstr ""
+
+#: inc/admin/website-controls.php:179
+msgid "Preview and publish advanced visual changes."
+msgstr ""
+
+#: inc/components.php:353 template-parts/blog/landing.php:69
+msgid "Previous page"
+msgstr ""
+
+#: template-parts/tour/single.php:99
+msgid "Previous photo"
+msgstr ""
+
+#: inc/content-model.php:73
+msgid "Previous price"
+msgstr ""
+
+#: inc/assets.php:63 template-parts/home/hero.php:107
+msgid "Previous slide"
+msgstr ""
+
+#: inc/components.php:229 template-parts/tour/single.php:22
+msgid "Price on request"
+msgstr ""
+
+#: inc/content-model.php:72
+msgid "Price per person"
+msgstr ""
+
+#: template-parts/tour/archive.php:107
+msgid "Price: high to low"
+msgstr ""
+
+#: template-parts/tour/archive.php:106
+msgid "Price: low to high"
+msgstr ""
+
+#: inc/setup.php:30
+msgid "Primary Menu"
+msgstr ""
+
+#: inc/customizer.php:74
+msgid "Primary button URL"
+msgstr ""
+
+#: inc/customizer.php:50
+msgid "Primary button label"
+msgstr ""
+
+#: template-parts/header/site-header.php:20
+msgid "Primary menu"
+msgstr ""
+
+#: inc/admin/website-controls.php:241
+msgid "Privacy settings"
+msgstr ""
+
+#: inc/helpers.php:230
+msgid "Private Desert Tours"
+msgstr ""
+
+#: template-parts/home/trust.php:15
+msgid "Private trips on request"
+msgstr ""
+
+#: inc/admin/website-controls.php:194
+msgid "Publish and organize frequently asked questions."
+msgstr ""
+
+#: template-parts/blog/landing.php:84
+msgid "Published posts appear here automatically."
+msgstr ""
+
+#: inc/helpers.php:386
+msgid "Questions"
+msgstr ""
+
+#: template-parts/home/trust.php:17
+msgid "Quick answers"
+msgstr ""
+
+#: inc/components.php:156
+msgid "Rated %s out of 5"
+msgstr ""
+
+#: template-parts/home/story.php:50
+msgid "Read our story"
+msgstr ""
+
+#: inc/admin/website-controls.php:235
+msgid "Reading settings"
+msgstr ""
+
+#: inc/customizer.php:636
+msgid "Reading width (px)"
+msgstr ""
+
+#: template-parts/tour/archive.php:104
+msgid "Recommended"
+msgstr ""
+
+#: comments.php:114
+msgid "Remember my name and email on this browser"
+msgstr ""
+
+#: template-parts/tour/archive.php:138
+msgid "Remove a filter to see more tours."
+msgstr ""
+
+#: inc/admin/website-controls.php:163
+msgid "Reorder sections and choose a page to show on the homepage."
+msgstr ""
+
+#: template-parts/content/index.php:15
+msgid "Results for “%s”"
+msgstr ""
+
+#: inc/admin/website-controls.php:263
+msgid "Review WordPress diagnostics and server information."
+msgstr ""
+
+#: template-parts/tour/single.php:58
+msgid "Reviews"
+msgstr ""
+
+#: inc/customizer.php:133
+msgid "Reviews intro"
+msgstr ""
+
+#: inc/customizer.php:131
+msgid "Reviews kicker"
+msgstr ""
+
+#: inc/helpers.php:385
+msgid "Reviews left by travellers on our tour pages."
+msgstr ""
+
+#: inc/helpers.php:375
+msgid "Reviews on this site come from travellers and are never written by us."
+msgstr ""
+
+#: inc/customizer.php:132
+msgid "Reviews title"
+msgstr ""
+
+#: inc/customizer.php:197
+msgid "Reviews — empty-state text"
+msgstr ""
+
+#: inc/customizer.php:196
+msgid "Reviews — empty-state title"
+msgstr ""
+
+#: inc/helpers.php:358
+msgid "Ride a camel into the dunes at sunset and sleep under the Sahara stars, on a trip planned by our team in Morocco."
+msgstr ""
+
+#: inc/content-model.php:76
+msgid "Route or pickup city"
+msgstr ""
+
+#: inc/helpers.php:381
+msgid "Routes with a sense of place"
+msgstr ""
+
+#: inc/admin/import.php:37
+msgid "Run on a backed-up staging copy with the old tour and booking plugins deactivated. Tour records keep their IDs, titles, URLs, custom fields and comments. The tool copies Sahara theme settings and leaves historical bookings in the database."
+msgstr ""
+
+#: inc/helpers.php:363
+msgid "Sahara journeys and Morocco day trips"
+msgstr ""
+
+#: inc/admin/import.php:172
+msgid "Sample itinerary and price for theme preview."
+msgstr ""
+
+#: inc/customizer.php:12
+msgid "Sand (alternate section background)"
+msgstr ""
+
+#: template-parts/tour/single.php:96
+msgid "Save"
+msgstr ""
+
+#: inc/admin/website-controls.php:154
+msgid "Save changes"
+msgstr ""
+
+#: template-parts/home/hero.php:98 template-parts/home/hero.php:100
+msgid "Scroll"
+msgstr ""
+
+#: inc/customizer.php:52
+msgid "Scroll down label"
+msgstr ""
+
+#: searchform.php:16
+msgid "Search"
+msgstr ""
+
+#: searchform.php:14
+msgid "Search for:"
+msgstr ""
+
+#: searchform.php:15
+msgid "Search tours and guides"
+msgstr ""
+
+#: inc/customizer.php:74
+msgid "Secondary button URL"
+msgstr ""
+
+#: inc/customizer.php:51
+msgid "Secondary button label"
+msgstr ""
+
+#: inc/customizer.php:17
+msgid "Secondary text"
+msgstr ""
+
+#: inc/customizer.php:86
+msgid "Section order below the hero"
+msgstr ""
+
+#: inc/customizer.php:637
+msgid "Section spacing (%)"
+msgstr ""
+
+#: template-parts/home/tours.php:24
+msgid "See all %s"
+msgstr ""
+
+#: template-parts/home/tours.php:54
+msgid "See all tours"
+msgstr ""
+
+#: template-parts/content/archive.php:37
+msgid "See all travel guides"
+msgstr ""
+
+#: inc/inquiries.php:21
+msgid "Send inquiry"
+msgstr ""
+
+#: inc/helpers.php:393
+msgid "Send us your dates, group size and what you want to see. We reply with an itinerary before you pay anything."
+msgstr ""
+
+#: inc/admin/website-controls.php:237
+msgid "Set comment and moderation defaults."
+msgstr ""
+
+#: inc/admin/website-controls.php:238
+msgid "Set image sizes and upload organization."
+msgstr ""
+
+#: inc/admin/website-controls.php:234
+msgid "Set publishing defaults for blog posts."
+msgstr ""
+
+#: inc/admin/website-controls.php:172
+msgid "Set the inquiry inbox and edit form labels and status messages."
+msgstr ""
+
+#: inc/admin/website-controls.php:241
+msgid "Set the site’s privacy policy page."
+msgstr ""
+
+#: inc/admin/website-controls.php:23
+msgid "Settings"
+msgstr ""
+
+#: inc/admin/website-controls.php:24
+msgid "Setup & Migration"
+msgstr ""
+
+#: template-parts/tour/single.php:95
+msgid "Share"
+msgstr ""
+
+#: inc/helpers.php:231
+msgid "Shared Desert Tours"
+msgstr ""
+
+#: inc/customizer.php:209
+msgid "Show %s section"
+msgstr ""
+
+#: inc/customizer.php:377
+msgid "Show booking buttons in the header and mobile menu"
+msgstr ""
+
+#: inc/customizer.php:222
+msgid "Show desert comparison table"
+msgstr ""
+
+#: inc/customizer.php:613
+msgid "Show destinations on the homepage"
+msgstr ""
+
+#: inc/customizer.php:448
+msgid "Show filters on the Tours archive"
+msgstr ""
+
+#: inc/customizer.php:379
+msgid "Show language buttons in the mobile menu"
+msgstr ""
+
+#: template-parts/tour/single.php:109
+msgid "Show photo %d"
+msgstr ""
+
+#: inc/customizer.php:612
+msgid "Show the Home page body"
+msgstr ""
+
+#: inc/customizer.php:562
+msgid "Show the back-to-top button"
+msgstr ""
+
+#: inc/customizer.php:378
+msgid "Show the desktop language selector"
+msgstr ""
+
+#: inc/customizer.php:561
+msgid "Show the floating WhatsApp button"
+msgstr ""
+
+#: inc/customizer.php:560
+msgid "Show the footer language selector"
+msgstr ""
+
+#: inc/customizer.php:100
+msgid "Show the homepage photo gallery"
+msgstr ""
+
+#: inc/customizer.php:67
+msgid "Show the site title next to the logo"
+msgstr ""
+
+#: inc/customizer.php:69
+msgid "Show the tour finder instead of the two hero buttons"
+msgstr ""
+
+#: inc/customizer.php:215
+msgid "Show “At a glance” box"
+msgstr ""
+
+#: inc/customizer.php:571 inc/customizer.php:571
+msgid "Site Content"
+msgstr ""
+
+#: inc/admin/website-controls.php:263
+msgid "Site Health"
+msgstr ""
+
+#: inc/admin/website-controls.php:122
+msgid "Site identity"
+msgstr ""
+
+#: inc/admin/website-controls.php:36
+msgid "Site name"
+msgstr ""
+
+#: inc/admin/website-controls.php:181
+msgid "Site text and links"
+msgstr ""
+
+#: header.php:21
+msgid "Skip to content"
+msgstr ""
+
+#: inc/assets.php:65
+msgid "Slide %1$d of %2$d"
+msgstr ""
+
+#: inc/customizer.php:73
+msgid "Slider interval (milliseconds)"
+msgstr ""
+
+#: inc/customizer.php:13
+msgid "Small gold text is darkened automatically when needed so it stays readable."
+msgstr ""
+
+#: template-parts/home/trust.php:15
+msgid "Small groups"
+msgstr ""
+
+#: inc/admin/import.php:14
+msgid "Some items could not be processed. Review the notices below, then retry after correcting the issue."
+msgstr ""
+
+#: template-parts/home/faq.php:39
+msgid "Something else on your mind?"
+msgstr ""
+
+#: template-parts/tour/archive.php:112
+msgid "Sort by"
+msgstr ""
+
+#: comments.php:66
+msgid "Sort reviews"
+msgstr ""
+
+#: inc/content-model.php:82
+msgid "Start time"
+msgstr ""
+
+#: template-parts/home/story.php:24
+msgid "Starting price"
+msgstr ""
+
+#: inc/customizer.php:162
+msgid "Story image"
+msgstr ""
+
+#: inc/customizer.php:246
+msgid "Story stat %d — label"
+msgstr ""
+
+#: inc/customizer.php:244
+msgid "Story stat %d — value (leave empty to hide)"
+msgstr ""
+
+#: inc/customizer.php:119
+msgid "Story text"
+msgstr ""
+
+#: inc/customizer.php:118
+msgid "Story title"
+msgstr ""
+
+#: inc/customizer.php:187
+msgid "Story — link URL (blank = About page)"
+msgstr ""
+
+#: inc/customizer.php:177
+msgid "Story — link label"
+msgstr ""
+
+#: inc/admin/website-controls.php:245
+msgid "String translations"
+msgstr ""
+
+#: inc/customizer.php:49
+msgid "Subtitle"
+msgstr ""
+
+#: inc/content-model.php:92
+msgid "Suitability (one per line)"
+msgstr ""
+
+#: inc/assets.php:118
+msgid "System Sans"
+msgstr ""
+
+#: inc/admin/website-controls.php:37
+msgid "Tagline below the site name"
+msgstr ""
+
+#: template-parts/home/final.php:19
+msgid "Talk to a local expert"
+msgstr ""
+
+#: inc/assets.php:67
+msgid "Thanks for your feedback"
+msgstr ""
+
+#: inc/helpers.php:356
+msgid "The Sahara is calling."
+msgstr ""
+
+#: template-parts/content/404.php:19
+msgid "The address may be mistyped or the page may have moved. Search below or head to our tours."
+msgstr ""
+
+#: inc/admin/import.php:138
+msgid "The packaged demo data could not be read."
+msgstr ""
+
+#: inc/admin/website-controls.php:257
+msgid "Themes"
+msgstr ""
+
+#: template-parts/content/404.php:18
+msgid "This page wandered off into the dunes"
+msgstr ""
+
+#: template-parts/tour/archive.php:105
+msgid "Top rated"
+msgstr ""
+
+#: inc/content-model.php:14
+msgid "Tour"
+msgstr ""
+
+#: inc/admin/website-controls.php:172
+msgid "Tour and contact inquiry forms"
+msgstr ""
+
+#: inc/content-model.php:116
+msgid "Tour details"
+msgstr ""
+
+#: template-parts/tour/single.php:89
+msgid "Tour gallery"
+msgstr ""
+
+#: template-parts/home/story.php:24
+msgid "Tour itineraries"
+msgstr ""
+
+#: inc/admin/website-controls.php:175
+msgid "Tour labels and booking messages"
+msgstr ""
+
+#: template-parts/tour/single.php:138
+msgid "Tour sections"
+msgstr ""
+
+#: inc/admin/import.php:272
+msgid "Tour slug already in use: %s. Give the conflicting new tour another slug and retry."
+msgstr ""
+
+#: inc/content-model.php:30 template-parts/home/tours.php:76 template-parts/tour/archive.php:60
+msgid "Tour type"
+msgstr ""
+
+#: inc/content-model.php:30
+msgid "Tour types"
+msgstr ""
+
+#: inc/content-model.php:13 template-parts/tour/single.php:68
+msgid "Tours"
+msgstr ""
+
+#: template-parts/tour/archive.php:29
+msgid "Tours and experiences"
+msgstr ""
+
+#: inc/customizer.php:117
+msgid "Tours intro"
+msgstr ""
+
+#: inc/customizer.php:115
+msgid "Tours kicker"
+msgstr ""
+
+#: inc/customizer.php:451
+msgid "Tours per archive page"
+msgstr ""
+
+#: inc/customizer.php:106
+msgid "Tours per category on the homepage"
+msgstr ""
+
+#: inc/customizer.php:116
+msgid "Tours title"
+msgstr ""
+
+#: inc/customizer.php:186
+msgid "Tours — custom itinerary link URL (blank = WhatsApp/contact)"
+msgstr ""
+
+#: inc/customizer.php:175
+msgid "Tours — custom itinerary link label"
+msgstr ""
+
+#: inc/customizer.php:176
+msgid "Tours — discover button label (blank uses the category name)"
+msgstr ""
+
+#: inc/customizer.php:195
+msgid "Tours — empty-state button label"
+msgstr ""
+
+#: inc/customizer.php:194
+msgid "Tours — empty-state text"
+msgstr ""
+
+#: inc/customizer.php:193
+msgid "Tours — empty-state title"
+msgstr ""
+
+#: inc/admin/website-controls.php:245
+msgid "Translate shared site text and labels."
+msgstr ""
+
+#: inc/content-model.php:79 template-parts/tour/single.php:47
+msgid "Transport"
+msgstr ""
+
+#: inc/helpers.php:239
+msgid "Travel Guide"
+msgstr ""
+
+#: inc/setup.php:84 template-parts/blog/landing.php:90
+msgid "Travel Guide sidebar"
+msgstr ""
+
+#: inc/helpers.php:389 template-parts/blog/landing.php:36 template-parts/content/archive.php:17 template-parts/content/archive.php:22 template-parts/content/single.php:29
+msgid "Travel guide"
+msgstr ""
+
+#: template-parts/blog/landing.php:25
+msgid "Travel guide categories"
+msgstr ""
+
+#: inc/customizer.php:136
+msgid "Travel guide intro"
+msgstr ""
+
+#: inc/customizer.php:135
+msgid "Travel guide kicker"
+msgstr ""
+
+#: inc/customizer.php:121
+msgid "Travel guide title"
+msgstr ""
+
+#: inc/customizer.php:140
+msgid "Travel guide “all guides” link label"
+msgstr ""
+
+#: inc/content-model.php:77
+msgid "Travel style"
+msgstr ""
+
+#: inc/helpers.php:383 template-parts/tour/single.php:272
+msgid "Traveller reviews"
+msgstr ""
+
+#: inc/inquiries.php:15
+msgid "Travellers"
+msgstr ""
+
+#: inc/helpers.php:238
+msgid "Trekking"
+msgstr ""
+
+#: inc/inquiries.php:20
+msgid "Trip details or questions"
+msgstr ""
+
+#: inc/admin/dashboard.php:14 inc/admin/dashboard.php:15 inc/admin/dashboard.php:39
+msgid "Trips Point"
+msgstr ""
+
+#: inc/admin/dashboard.php:40
+msgid "Trips Point sections"
+msgstr ""
+
+#: inc/customizer.php:5
+msgid "Trips Point — Design & Content"
+msgstr ""
+
+#: inc/customizer.php:174
+msgid "Trust bar heading (screen-reader text)"
+msgstr ""
+
+#: inc/customizer.php:167
+msgid "Trust item %d — text"
+msgstr ""
+
+#: inc/customizer.php:165
+msgid "Trust item %d — title"
+msgstr ""
+
+#: template-parts/content/index.php:42
+msgid "Try a different word, or browse all tours."
+msgstr ""
+
+#: template-parts/blog/landing.php:95
+msgid "Turn inspiration into an itinerary"
+msgstr ""
+
+#: template-parts/content/single.php:65
+msgid "Turn this guide into a real itinerary"
+msgstr ""
+
+#: inc/admin/website-controls.php:165 inc/customizer.php:26
+msgid "Typography"
+msgstr ""
+
+#: inc/customizer.php:622
+msgid "Unfiltered duration label"
+msgstr ""
+
+#: inc/admin/website-controls.php:173
+msgid "Update phone, WhatsApp, email, and the booking button."
+msgstr ""
+
+#: inc/admin/website-controls.php:260
+msgid "Updates"
+msgstr ""
+
+#: inc/customizer.php:452
+msgid "Use 0 to inherit the site default under Settings → Reading."
+msgstr ""
+
+#: inc/admin/import.php:30
+msgid "Use this on a fresh test site. It creates editable sample pages, media, tours, FAQs and travel guides. Existing content and front-page assignments are kept."
+msgstr ""
+
+#: inc/customizer.php:387
+msgid "Used only when no menu is assigned in Appearance → Menus. Prefix dropdown children with “- ”. URL tokens: tours, tours?type=slug, about, contact, travel-guide, /path, or a full URL."
+msgstr ""
+
+#: inc/admin/website-controls.php:251
+msgid "Users"
+msgstr ""
+
+#: inc/components.php:393
+msgid "Verified booking"
+msgstr ""
+
+#: template-parts/tour/single.php:116
+msgid "View %d photo"
+msgid_plural "View all %d photos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/tours.php:156
+msgid "View meeting point on the map"
+msgstr ""
+
+#: inc/assets.php:68 inc/reviews.php:213
+msgid "Voting is unavailable right now."
+msgstr ""
+
+#: inc/helpers.php:382
+msgid "We plan every route ourselves, from the Atlas passes to the last dune before the camp, and work with drivers, guides and camp hosts we know by name."
+msgstr ""
+
+#: inc/admin/website-controls.php:19
+msgid "Website"
+msgstr ""
+
+#: inc/inquiries.php:148
+msgid "Website inquiry: %s"
+msgstr ""
+
+#: inc/admin/website-controls.php:136
+msgid "Website settings saved."
+msgstr ""
+
+#: inc/helpers.php:384
+msgid "What our guests say"
+msgstr ""
+
+#: template-parts/tour/single.php:238
+msgid "What to bring and know"
+msgstr ""
+
+#: template-parts/footer/floating-actions.php:14 template-parts/footer/floating-actions.php:14
+msgid "WhatsApp"
+msgstr ""
+
+#: template-parts/tour/single.php:193
+msgid "What’s included"
+msgstr ""
+
+#: template-parts/home/hero.php:32
+msgid "Where to?"
+msgstr ""
+
+#: inc/helpers.php:366
+msgid "Which desert?"
+msgstr ""
+
+#: inc/helpers.php:369
+msgid "Why book with us"
+msgstr ""
+
+#: inc/customizer.php:242
+msgid "Why item %d — highlight figure (optional, e.g. \"4.9/5\")"
+msgstr ""
+
+#: inc/customizer.php:158
+msgid "Why item %d — text"
+msgstr ""
+
+#: inc/customizer.php:156
+msgid "Why item %d — title"
+msgstr ""
+
+#: inc/customizer.php:129
+msgid "Why section kicker"
+msgstr ""
+
+#: inc/customizer.php:130
+msgid "Why section title"
+msgstr ""
+
+#: template-parts/home/trust.php:21
+msgid "Why travel with us"
+msgstr ""
+
+#: inc/customizer.php:635
+msgid "Wide content width (px)"
+msgstr ""
+
+#: inc/helpers.php:357
+msgid "Will you answer?"
+msgstr ""
+
+#: inc/admin/website-controls.php:247
+msgid "WordPress settings"
+msgstr ""
+
+#: inc/admin/website-controls.php:217
+msgid "Write a blog post"
+msgstr ""
+
+#: template-parts/blog/landing.php:84
+msgid "Write a post"
+msgstr ""
+
+#: inc/admin/website-controls.php:234
+msgid "Writing settings"
+msgstr ""
+
+#: template-parts/home/story.php:24
+msgid "Years of experience"
+msgstr ""
+
+#: inc/admin/website-controls.php:62
+msgid "You do not have permission to edit these settings."
+msgstr ""
+
+#: inc/admin/website-controls.php:56
+msgid "You do not have permission to edit this website."
+msgstr ""
+
+#: inc/admin/import.php:48
+msgid "You do not have permission to run setup."
+msgstr ""
+
+#: template-parts/tour/single.php:310
+msgid "You may also like"
+msgstr ""
+
+#: inc/helpers.php:392
+msgid "Your Morocco trip starts here"
+msgstr ""
+
+#: comments.php:108
+msgid "Your email is never published."
+msgstr ""
+
+#: inc/inquiries.php:23
+msgid "Your inquiry was sent. We’ll reply by email."
+msgstr ""
+
+#: inc/components.php:399
+msgid "Your review is awaiting moderation."
+msgstr ""
+
+#: inc/helpers.php:373
+msgid "Your trip is planned and run from Morocco by the people you talk to."
+msgstr ""
+
+#: template-parts/home/hero.php:44
+msgid "carousel"
+msgstr ""
+
+#: inc/components.php:227 template-parts/tour/single.php:285
+msgid "per person"
+msgstr ""
+

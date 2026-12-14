@@ -1,0 +1,20 @@
+/*
+Theme Name: Trips Point Morocco - Classic
+Theme URI: https://trips-point-morocco.com/
+Author: Trips Point Morocco
+Description: Classic PHP theme for Trips Point Morocco with editable homepage fields, multilingual menus, travel guides and existing tour booking integration.
+Version: 1.0.0
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: mde
+Tags: custom-colors, custom-logo, custom-menu, editor-style, featured-images, threaded-comments, translation-ready
+*/
+
+/*
+ * This file only carries the theme header. Styles live in assets/src/css
+ * and are built into assets/dist by `node tools/build.mjs`.
+ */
+

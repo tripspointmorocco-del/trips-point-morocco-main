@@ -1,0 +1,113 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+/* Self-contained tour template: only WordPress core APIs are required here. */
+if ( ! function_exists('tpm92_meta') ) { function tpm92_meta($id,$key,$default=''){ $v=get_post_meta($id,'_mde_'.$key,true); return ''!==$v?$v:$default; } }
+if ( ! function_exists('tpm92_num') ) { function tpm92_num($v){ $v=preg_replace('/[^0-9,.]/','',(string)$v); if(false!==strpos($v,',')&&false===strpos($v,'.'))$v=str_replace(',','.',$v); return max(0,(float)$v); } }
+if ( ! function_exists('tpm92_money') ) { function tpm92_money($amount,$currency='EUR'){ $n=tpm92_num($amount); $c=strtoupper((string)$currency); $s=array('EUR'=>'€','USD'=>'$','GBP'=>'£','MAD'=>'MAD '); return ($s[$c]??($c.' ')).number_format_i18n($n,0==(float)fmod($n,1)?0:2); } }
+if ( ! function_exists('tpm92_lines') ) { function tpm92_lines($v){ return array_values(array_filter(array_map('trim',preg_split('/\r\n|\r|\n/',(string)$v)))); } }
+if ( ! function_exists('tpm92_gallery') ) { function tpm92_gallery($id){ $ids=array(); if(has_post_thumbnail($id))$ids[]=(int)get_post_thumbnail_id($id); foreach(preg_split('/[,\s]+/',(string)tpm92_meta($id,'gallery_ids')) as $v){$v=absint($v);if($v&&!in_array($v,$ids,true))$ids[]=$v;} return array_slice($ids,0,9); } }
+if ( ! function_exists('tpm92_rating') ) { function tpm92_rating($id){$cs=get_comments(array('post_id'=>$id,'status'=>'approve','type'=>'comment','meta_key'=>'mde_rating','number'=>0));$t=0;$c=0;foreach($cs as $cm){$r=(int)get_comment_meta($cm->comment_ID,'mde_rating',true);if($r>=1&&$r<=5){$t+=$r;$c++;}}return array('average'=>$c?round($t/$c,1):0,'count'=>$c);} }
+if ( ! function_exists('tpm92_whatsapp') ) { function tpm92_whatsapp(){ $n=preg_replace('/\D+/','',(string)get_theme_mod('mde_whatsapp',get_theme_mod('mde_phone',''))); return $n?'https://wa.me/'.$n:(function_exists('tpm9_page_url')?tpm9_page_url('contact'):home_url('/contact/')); } }
+if ( ! function_exists('tpm92_icon') ) { function tpm92_icon($name){
+$icons=array('clock'=>'◷','users'=>'●','car'=>'→','shield'=>'✓','pin'=>'⌖','lang'=>'文','check'=>'✓','x'=>'×','heart'=>'♡','share'=>'↗');
+return '<span class="tpm92-icon-glyph tpm92-icon-'.esc_attr($name).'" aria-hidden="true">'.esc_html($icons[$name]??'•').'</span>'; } }
+
+get_header();
+while ( have_posts() ) : the_post();
+$id=get_the_ID();
+$currency=strtoupper((string)tpm92_meta($id,'currency','EUR'));
+$price=tpm92_num(tpm92_meta($id,'price'));
+$old_price=tpm92_num(tpm92_meta($id,'old_price'));
+$child_price=tpm92_num(tpm92_meta($id,'child_price'));
+$duration=tpm92_meta($id,'duration','3 Days / 2 Nights');
+$route=tpm92_meta($id,'location');
+$style=tpm92_meta($id,'private_shared','Private');
+$badge=tpm92_meta($id,'badge');
+$group_size=tpm92_meta($id,'group_size','Up to 12 guests');
+$transport=tpm92_meta($id,'transport','Air-conditioned vehicle');
+$languages=tpm92_meta($id,'languages','English, French, Arabic');
+$language_options=array_values(array_filter(array_map('trim',preg_split('/[,|]/',(string)$languages))));
+$meeting=tpm92_meta($id,'meeting_point');
+$cancellation=tpm92_meta($id,'cancellation','Free cancellation up to 24 hours before departure');
+$instant='1'===tpm92_meta($id,'instant_confirmation');
+$pay_later='1'===tpm92_meta($id,'reserve_pay_later');
+$sellout='1'===tpm92_meta($id,'likely_sellout');
+$rating=tpm92_rating($id);
+$gallery=tpm92_gallery($id);
+$highlights=tpm92_lines(tpm92_meta($id,'highlights'));
+$itinerary=tpm92_lines(tpm92_meta($id,'itinerary'));
+$included=tpm92_lines(tpm92_meta($id,'included'));
+$excluded=tpm92_lines(tpm92_meta($id,'excluded'));
+$important=tpm92_lines(tpm92_meta($id,'important_info'));
+$not_suitable=tpm92_lines(tpm92_meta($id,'not_suitable'));
+$faq=tpm92_lines(tpm92_meta($id,'faq'));
+$type_terms=get_the_terms($id,'mde_tour_type');$type_name=($type_terms&&!is_wp_error($type_terms))?$type_terms[0]->name:$style;
+$dest_terms=get_the_terms($id,'mde_destination');$dest_name=($dest_terms&&!is_wp_error($dest_terms))?$dest_terms[0]->name:$route;
+?>
+<main id="primary" class="tpm92-tour-page">
+  <article <?php post_class('tpm92-tour'); ?>>
+    <div class="tpm92-breadcrumb"><div class="tpm92-container"><nav aria-label="<?php esc_attr_e('Breadcrumb','mde'); ?>"><a href="<?php echo esc_url(function_exists('tpm9_localized_home_url')?tpm9_localized_home_url():home_url('/')); ?>"><?php esc_html_e('Home','mde'); ?></a><span>›</span><a href="<?php echo esc_url(function_exists('tpm9_tours_archive_url')?tpm9_tours_archive_url():get_post_type_archive_link('mde_tour')); ?>"><?php esc_html_e('Tours','mde'); ?></a><span>›</span><span><?php echo esc_html(wp_trim_words(get_the_title(),7,'')); ?></span></nav><a href="<?php echo esc_url(function_exists('tpm9_tours_archive_url')?tpm9_tours_archive_url():get_post_type_archive_link('mde_tour')); ?>"><?php echo esc_html(get_theme_mod('mde_label_all_tours','All tours')); ?> →</a></div></div>
+
+    <header class="tpm92-head"><div class="tpm92-container">
+      <div class="tpm92-badges"><span><?php echo esc_html($type_name); ?></span><?php if($badge): ?><span class="is-soft"><?php echo esc_html($badge); ?></span><?php endif; ?><?php if($sellout): ?><b><?php echo esc_html(get_theme_mod('mde_label_likely_sellout','Likely to sell out')); ?></b><?php endif; ?></div>
+      <h1><?php the_title(); ?></h1>
+      <div class="tpm92-head-row"><div class="tpm92-rating-row"><?php if($rating['count']): ?><span class="tpm92-stars">★★★★★</span><strong><?php echo esc_html(number_format_i18n($rating['average'],1)); ?></strong><a href="#reviews"><?php echo esc_html(number_format_i18n($rating['count'])); ?> <?php esc_html_e('reviews','mde'); ?></a><?php else: ?><span class="tpm92-new"><?php echo esc_html(get_theme_mod('mde_label_new_activity','New activity')); ?></span><?php endif; ?><?php if($dest_name): ?><i>·</i><span class="tpm92-location"><?php echo tpm92_icon('pin'); ?><?php echo esc_html($dest_name); ?></span><?php endif; ?></div><div class="tpm92-actions"><button type="button" data-tpm92-share><?php echo tpm92_icon('share'); ?><?php echo esc_html(get_theme_mod('mde_label_share','Share')); ?></button><button type="button" data-tpm92-save data-tour="<?php echo esc_attr($id); ?>"><?php echo tpm92_icon('heart'); ?><?php echo esc_html(get_theme_mod('mde_label_save','Save')); ?></button></div></div>
+    </div></header>
+
+    <div class="tpm92-container">
+      <?php if($gallery): ?><section class="tpm92-gallery" aria-label="<?php esc_attr_e('Tour gallery','mde'); ?>">
+        <button type="button" class="tpm92-gallery-main" data-gallery-main><?php echo wp_get_attachment_image($gallery[0],'mde-hero',false,array('loading'=>'eager','fetchpriority'=>'high','decoding'=>'async','alt'=>get_the_title(),'class'=>'tpm92-hero-img')); ?></button>
+        <div class="tpm92-gallery-side"><?php foreach(array_slice($gallery,1,4) as $idx=>$gid): ?><button type="button" class="tpm92-gallery-thumb" data-gallery-index="<?php echo esc_attr($idx+1); ?>"><?php echo wp_get_attachment_image($gid,'mde-card',false,array('loading'=>'lazy','decoding'=>'async')); ?><?php if($idx===3 && count($gallery)>5): ?><span>+<?php echo esc_html(count($gallery)-5); ?></span><?php endif; ?></button><?php endforeach; ?></div>
+        <?php if(count($gallery)>1): ?><button class="tpm92-gallery-all" type="button" data-gallery-open><?php esc_html_e('See all photos','mde'); ?> <b><?php echo esc_html(count($gallery)); ?></b></button><?php endif; ?>
+      </section><?php endif; ?>
+
+      <section class="tpm92-facts" aria-label="<?php esc_attr_e('Tour facts','mde'); ?>">
+        <?php $facts=array(array('clock',__('Duration','mde'),$duration),array('users',__('Group size','mde'),$group_size),array('car',__('Transport','mde'),$transport),array('shield',__('Cancellation','mde'),$cancellation)); foreach($facts as $f): if(!$f[2])continue; ?><div><i><?php echo tpm92_icon($f[0]); ?></i><span><?php echo esc_html($f[1]); ?></span><strong><?php echo esc_html($f[2]); ?></strong></div><?php endforeach; ?>
+      </section>
+
+      <div class="tpm92-layout">
+        <div class="tpm92-content">
+          <nav class="tpm92-tabs" aria-label="<?php esc_attr_e('Tour sections','mde'); ?>"><a href="#overview"><?php echo esc_html(get_theme_mod('mde_label_overview','Overview')); ?></a><?php if($itinerary): ?><a href="#itinerary"><?php echo esc_html(get_theme_mod('mde_label_itinerary','Itinerary')); ?></a><?php endif; ?><a href="#included"><?php echo esc_html(get_theme_mod('mde_label_included','Included')); ?></a><?php if($important||$meeting): ?><a href="#info"><?php esc_html_e('Info','mde'); ?></a><?php endif; ?><a href="#reviews"><?php echo esc_html(get_theme_mod('mde_label_reviews','Reviews')); ?></a></nav>
+
+          <section id="overview" class="tpm92-section"><span class="tpm92-kicker"><?php echo esc_html(get_theme_mod('mde_label_experience','Experience')); ?></span><h2><?php echo esc_html(get_theme_mod('mde_label_overview','Overview')); ?></h2><div class="tpm92-prose"><?php the_content(); ?></div><?php if($highlights): ?><div class="tpm92-highlights"><h3><?php echo esc_html(get_theme_mod('mde_label_highlights','Highlights')); ?></h3><ul><?php foreach($highlights as $h): ?><li><?php echo tpm92_icon('check'); ?><span><?php echo esc_html($h); ?></span></li><?php endforeach; ?></ul></div><?php endif; ?></section>
+
+          <?php if($itinerary): ?><section id="itinerary" class="tpm92-section"><div class="tpm92-section-title"><div><span class="tpm92-kicker"><?php echo esc_html(get_theme_mod('mde_label_day_by_day','Day by day')); ?></span><h2><?php echo esc_html(get_theme_mod('mde_label_itinerary','Itinerary')); ?></h2></div><button type="button" data-itinerary-toggle><?php esc_html_e('Expand all','mde'); ?></button></div><div class="tpm92-itinerary"><?php foreach($itinerary as $i=>$line): $p=array_map('trim',explode('|',$line,3)); ?><details class="tpm92-day" <?php echo 0===$i?'open':''; ?>><summary><b><?php echo esc_html(str_pad((string)($i+1),2,'0',STR_PAD_LEFT)); ?></b><span><strong><?php echo esc_html($p[0]??sprintf(__('Day %d','mde'),$i+1)); ?></strong><?php if(!empty($p[2])):?><small><?php echo esc_html($p[2]); ?></small><?php endif; ?></span><i>+</i></summary><div><?php echo esc_html($p[1]??''); ?></div></details><?php endforeach; ?></div></section><?php endif; ?>
+
+          <section id="included" class="tpm92-section"><span class="tpm92-kicker"><?php echo esc_html(get_theme_mod('mde_label_know_before','Know before booking')); ?></span><h2><?php echo esc_html(get_theme_mod('mde_label_whats_included',"What's included")); ?></h2><div class="tpm92-inclusions"><div><h3><?php echo esc_html(get_theme_mod('mde_label_included','Included')); ?></h3><ul><?php foreach($included as $x): ?><li><?php echo tpm92_icon('check'); ?><span><?php echo esc_html($x); ?></span></li><?php endforeach; ?></ul></div><div><h3><?php echo esc_html(get_theme_mod('mde_label_not_included','Not included')); ?></h3><ul class="is-no"><?php foreach($excluded as $x): ?><li><?php echo tpm92_icon('x'); ?><span><?php echo esc_html($x); ?></span></li><?php endforeach; ?></ul></div></div></section>
+
+          <?php if($important||$not_suitable||$meeting||$languages): ?><section id="info" class="tpm92-section"><span class="tpm92-kicker"><?php echo esc_html(get_theme_mod('mde_label_practical','Practical details')); ?></span><h2><?php echo esc_html(get_theme_mod('mde_label_important','Important information')); ?></h2><div class="tpm92-info-grid"><?php if($meeting): ?><div><i><?php echo tpm92_icon('pin'); ?></i><h3><?php echo esc_html(get_theme_mod('mde_label_pickup_meeting','Pickup & meeting point')); ?></h3><p><?php echo esc_html($meeting); ?></p></div><?php endif; ?><?php if($languages): ?><div><i><?php echo tpm92_icon('lang'); ?></i><h3><?php echo esc_html(get_theme_mod('mde_label_languages','Languages')); ?></h3><p><?php echo esc_html($languages); ?></p></div><?php endif; ?><?php if($important): ?><div><h3><?php echo esc_html(get_theme_mod('mde_label_bring','What to bring / know')); ?></h3><ul><?php foreach($important as $x): ?><li><?php echo esc_html($x); ?></li><?php endforeach; ?></ul></div><?php endif; ?><?php if($not_suitable): ?><div><h3><?php echo esc_html(get_theme_mod('mde_label_not_suitable','Not suitable for')); ?></h3><ul><?php foreach($not_suitable as $x): ?><li><?php echo esc_html($x); ?></li><?php endforeach; ?></ul></div><?php endif; ?></div></section><?php endif; ?>
+
+          <?php if($faq): ?><section class="tpm92-section"><span class="tpm92-kicker"><?php echo esc_html(get_theme_mod('mde_label_questions','Questions')); ?></span><h2><?php echo esc_html(get_theme_mod('mde_label_faq','Frequently asked questions')); ?></h2><div class="tpm92-faq"><?php foreach($faq as $line): $p=array_map('trim',explode('|',$line,2)); ?><details><summary><span><?php echo esc_html($p[0]); ?></span><b>+</b></summary><div><?php echo esc_html($p[1]??''); ?></div></details><?php endforeach; ?></div></section><?php endif; ?>
+
+          <section id="reviews" class="tpm92-section tpm92-reviews"><div class="tpm92-section-title"><div><span class="tpm92-kicker"><?php echo esc_html(get_theme_mod('mde_label_feedback','Traveller feedback')); ?></span><h2><?php echo esc_html(get_theme_mod('mde_label_customer_reviews','Customer reviews')); ?></h2></div><?php if($rating['count']): ?><div class="tpm92-score"><strong><?php echo esc_html(number_format_i18n($rating['average'],1)); ?></strong><span>★★★★★</span><small><?php echo esc_html(number_format_i18n($rating['count'])); ?> <?php esc_html_e('reviews','mde'); ?></small></div><?php endif; ?></div><?php comments_template(); ?></section>
+        </div>
+
+        <aside class="tpm92-booking-col" id="book"><div class="tpm92-booking-card">
+          <div class="tpm92-price-head"><span><?php echo esc_html(get_theme_mod('mde_label_from','From')); ?></span><div><?php if($old_price>$price): ?><del><?php echo esc_html(tpm92_money($old_price,$currency)); ?></del><?php endif; ?><strong><?php echo esc_html(tpm92_money($price,$currency)); ?></strong><small><?php echo esc_html(get_theme_mod('mde_label_per_person','per person')); ?></small></div><?php if($sellout): ?><b><?php esc_html_e('Popular','mde'); ?></b><?php endif; ?></div>
+          <div class="tpm92-trust"><p><?php echo tpm92_icon('check'); ?><span><?php echo esc_html($cancellation); ?></span></p><?php if($pay_later): ?><p><?php echo tpm92_icon('check'); ?><span><?php esc_html_e('Reserve now, payment options at checkout','mde'); ?></span></p><?php endif; ?><?php if($instant): ?><p><?php echo tpm92_icon('check'); ?><span><?php esc_html_e('Fast confirmation when available','mde'); ?></span></p><?php endif; ?></div>
+
+          <form id="tpm92-booking-form" class="tpm92-form" novalidate>
+            <div class="tpm92-form-grid"><label><span><?php echo esc_html(get_theme_mod('mde_label_date','Tour date')); ?> *</span><input type="date" name="date" required data-required></label><?php if($language_options): ?><label><span><?php echo esc_html(get_theme_mod('mde_label_language','Preferred language')); ?></span><select name="language"><?php foreach($language_options as $lang): ?><option value="<?php echo esc_attr($lang); ?>"><?php echo esc_html($lang); ?></option><?php endforeach; ?></select></label><?php endif; ?></div>
+            <div class="tpm92-availability" data-availability aria-live="polite"></div>
+            <div class="tpm92-guests"><h3><?php echo esc_html(get_theme_mod('mde_label_participants','Participants')); ?></h3><?php foreach(array('adults'=>get_theme_mod('mde_label_adults','Adults'),'children'=>get_theme_mod('mde_label_children','Children'),'infants'=>get_theme_mod('mde_label_infants','Infants')) as $k=>$label): ?><div class="tpm92-counter-row"><div><strong><?php echo esc_html($label); ?></strong><small><?php echo 'adults'===$k?esc_html__('Age 18+','mde'):('children'===$k?esc_html__('Age 3–17','mde'):esc_html__('Under 3','mde')); ?></small></div><div class="tpm92-counter"><button type="button" data-counter="<?php echo esc_attr($k); ?>" data-action="dec">−</button><output data-counter-value="<?php echo esc_attr($k); ?>"><?php echo 'adults'===$k?'1':'0'; ?></output><button type="button" data-counter="<?php echo esc_attr($k); ?>" data-action="inc">+</button></div></div><?php endforeach; ?></div>
+            <label class="tpm92-pickup"><input type="checkbox" name="hotel_pickup" value="1" data-pickup-toggle><span><strong><?php echo esc_html(get_theme_mod('mde_label_pickup','Hotel pickup')); ?></strong><small><?php esc_html_e('Add your accommodation or agreed meeting point','mde'); ?></small></span></label><label class="tpm92-pickup-location" data-pickup-extra hidden><span><?php esc_html_e('Pickup location','mde'); ?></span><input type="text" name="pickup_location"></label>
+            <div class="tpm92-contact"><h3><?php echo esc_html(get_theme_mod('mde_label_your_details','Your details')); ?></h3><label><span><?php echo esc_html(get_theme_mod('mde_label_name','Full name')); ?> *</span><input type="text" name="name" autocomplete="name" required data-required></label><label><span><?php echo esc_html(get_theme_mod('mde_label_email','Email')); ?> *</span><input type="email" name="email" autocomplete="email" required data-required></label><label><span><?php echo esc_html(get_theme_mod('mde_label_phone','Phone / WhatsApp')); ?> *</span><input type="tel" name="phone" autocomplete="tel" required data-required></label><label><span><?php echo esc_html(get_theme_mod('mde_label_country','Country')); ?></span><input type="text" name="country" autocomplete="country-name"></label><label class="is-full"><span><?php echo esc_html(get_theme_mod('mde_label_requests','Special requests')); ?></span><textarea name="special_requests" rows="3"></textarea></label></div>
+            <?php if($pay_later): ?><div class="tpm92-payment"><label><input type="radio" name="payment_choice" value="pay_now" checked><span><strong><?php echo esc_html(get_theme_mod('mde_label_pay_online','Pay online')); ?></strong><small><?php esc_html_e('Continue to secure checkout','mde'); ?></small></span></label><label><input type="radio" name="payment_choice" value="pay_later"><span><strong><?php echo esc_html(get_theme_mod('mde_label_request_reservation','Request reservation')); ?></strong><small><?php esc_html_e('Confirm availability first','mde'); ?></small></span></label></div><?php else: ?><input type="hidden" name="payment_choice" value="pay_now"><?php endif; ?>
+            <div class="tpm92-coupon"><input type="text" name="coupon" placeholder="<?php echo esc_attr(get_theme_mod('mde_label_coupon','Coupon code')); ?>"><button type="button" data-coupon-check><?php echo esc_html(get_theme_mod('mde_label_apply','Apply')); ?></button></div>
+            <div class="tpm92-summary"><div><span data-summary-label><?php esc_html_e('1 adult','mde'); ?></span><strong data-summary-subtotal><?php echo esc_html(tpm92_money($price,$currency)); ?></strong></div><div data-discount-row hidden><span><?php esc_html_e('Discount','mde'); ?></span><strong data-summary-discount>—</strong></div><div class="is-total"><span><?php echo esc_html(get_theme_mod('mde_label_total','Estimated total')); ?></span><strong data-summary-total><?php echo esc_html(tpm92_money($price,$currency)); ?></strong></div></div>
+            <input type="hidden" name="tour_id" value="<?php echo esc_attr($id); ?>"><input type="hidden" name="tour_type" value="<?php echo esc_attr($style); ?>"><input type="hidden" name="adults" value="1" data-hidden-counter="adults"><input type="hidden" name="children" value="0" data-hidden-counter="children"><input type="hidden" name="infants" value="0" data-hidden-counter="infants"><input class="tpm92-hp" type="text" name="website" tabindex="-1" autocomplete="off">
+            <button type="submit" class="tpm92-submit"><span data-submit-text><?php echo post_type_exists('tpm_booking')?esc_html__('Check availability & continue','mde'):esc_html__('Booking engine unavailable','mde'); ?></span><i>→</i></button><div class="tpm92-message" data-booking-message aria-live="polite"></div><p class="tpm92-helper"><?php esc_html_e('You will review the booking before final payment.','mde'); ?></p>
+          </form>
+          <a class="tpm92-whatsapp" href="<?php echo esc_url(tpm92_whatsapp()); ?>" target="_blank" rel="noopener"><?php echo esc_html(get_theme_mod('mde_label_ask_whatsapp','Ask a question on WhatsApp')); ?> →</a>
+        </div></aside>
+      </div>
+
+      <?php $related=new WP_Query(array('post_type'=>'mde_tour','post_status'=>'publish','posts_per_page'=>3,'post__not_in'=>array($id),'orderby'=>'rand')); if($related->have_posts()): ?><section class="tpm92-related"><span class="tpm92-kicker"><?php echo esc_html(get_theme_mod('mde_label_related_kicker','More Morocco experiences')); ?></span><h2><?php echo esc_html(get_theme_mod('mde_label_related_title','You may also like')); ?></h2><div class="tpm92-related-grid"><?php while($related->have_posts()):$related->the_post();$rid=get_the_ID();$rp=tpm92_num(tpm92_meta($rid,'price'));?><article><a href="<?php the_permalink(); ?>"><?php if(has_post_thumbnail()):the_post_thumbnail('mde-card',array('loading'=>'lazy','decoding'=>'async'));endif;?><div><small><?php echo esc_html(tpm92_meta($rid,'duration')); ?></small><h3><?php the_title(); ?></h3><p><?php echo esc_html(wp_trim_words(get_the_excerpt(),18)); ?></p><strong><?php echo $rp?esc_html(sprintf(__('From %s','mde'),tpm92_money($rp,strtoupper((string)tpm92_meta($rid,'currency','EUR'))))):esc_html__('View tour','mde'); ?></strong></div></a></article><?php endwhile;wp_reset_postdata(); ?></div></section><?php endif; ?>
+    </div>
+
+    <a class="tpm92-mobile-book" href="#book" aria-label="<?php echo esc_attr(get_theme_mod('mde_label_mobile_book','Check availability')); ?>"><span class="tpm92-mobile-book__price"><small><?php echo esc_html(get_theme_mod('mde_label_from','From')); ?></small><strong><?php echo esc_html(tpm92_money($price,$currency)); ?></strong></span><b class="tpm92-mobile-book__cta"><?php echo esc_html(get_theme_mod('mde_label_mobile_book','Check availability')); ?><i aria-hidden="true">→</i></b></a>
+
+    <?php if(count($gallery)>1): ?><div class="tpm92-lightbox" data-gallery-modal hidden><button type="button" class="tpm92-lightbox-close" data-gallery-close aria-label="<?php esc_attr_e('Close gallery','mde'); ?>">×</button><div class="tpm92-lightbox-inner"><?php foreach($gallery as $gid): echo wp_get_attachment_image($gid,'large',false,array('loading'=>'lazy','decoding'=>'async')); endforeach; ?></div></div><?php endif; ?>
+  </article>
+</main>
+<?php endwhile; get_footer(); ?>

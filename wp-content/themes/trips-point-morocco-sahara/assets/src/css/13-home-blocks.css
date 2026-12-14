@@ -1,0 +1,17 @@
+.wp-block-button.is-style-tp-light > .wp-block-button__link {
+  border: 1px solid var(--tp-line-strong);
+  background: transparent;
+  color: var(--tp-night);
+}
+
+.tp-hero .wp-block-button.is-style-tp-light > .wp-block-button__link {
+  border-color: currentColor;
+  color: var(--tp-on-accent);
+}
+
+.wp-block-button.is-style-tp-text > .wp-block-button__link {
+  padding-inline: 0;
+  background: transparent;
+  color: var(--tp-night);
+  text-decoration: underline;
+}

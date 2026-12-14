@@ -1,0 +1,224 @@
+<?php
+/**
+ * Multilingual helpers: Polylang, TranslatePress and WPML, with no hard dependency.
+ *
+ * @package TripsPoint
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+function tpm9_current_lang() {
+    if ( function_exists( 'pll_current_language' ) ) {
+        $lang = pll_current_language( 'slug' );
+        if ( $lang ) return sanitize_key( $lang );
+    }
+    return sanitize_key( determine_locale() );
+}
+function tpm9_localized_home_url() {
+    if ( function_exists( 'pll_home_url' ) ) {
+        $url = pll_home_url();
+        if ( $url ) return $url;
+    }
+    return home_url( '/' );
+}
+function tpm9_page_url( $path ) {
+    $path = trim( (string) $path, '/' );
+    if ( '' === $path ) return tpm9_localized_home_url();
+    $page = get_page_by_path( $path );
+    if ( $page instanceof WP_Post && 'publish' === $page->post_status ) {
+        if ( function_exists( 'pll_get_post' ) ) {
+            $translated_id = pll_get_post( $page->ID );
+            if ( $translated_id && 'publish' === get_post_status( $translated_id ) ) {
+                return get_permalink( $translated_id );
+            }
+        }
+        return get_permalink( $page );
+    }
+    if ( function_exists( 'pll_home_url' ) ) {
+        return trailingslashit( pll_home_url() ) . user_trailingslashit( $path );
+    }
+    return home_url( '/' . user_trailingslashit( $path ) );
+}
+function tpm9_tours_archive_url() {
+    $url = post_type_exists( 'mde_tour' ) ? get_post_type_archive_link( 'mde_tour' ) : false;
+    if ( $url ) return $url;
+    return tpm9_page_url( 'tours' );
+}
+
+function tpm9_travel_guide_url() {
+    $posts_page = (int) get_option( 'page_for_posts' );
+    if ( $posts_page && function_exists( 'pll_get_post' ) ) {
+        $posts_page = pll_get_post( $posts_page ) ?: $posts_page;
+    }
+    if ( $posts_page && 'publish' === get_post_status( $posts_page ) ) {
+        return get_permalink( $posts_page );
+    }
+
+    foreach ( array( 'travel-guide', 'blogs', 'blog' ) as $guide_path ) {
+        $guide_page = get_page_by_path( $guide_path );
+        if ( $guide_page && 'publish' === $guide_page->post_status ) {
+            return tpm9_page_url( $guide_path );
+        }
+    }
+
+    return tpm9_localized_home_url();
+}
+
+function tpm9_language_items() {
+    $items = array();
+
+    // Polylang: stays on the current translated page whenever a translation exists.
+    if ( function_exists( 'pll_the_languages' ) ) {
+        $langs = pll_the_languages( array( 'raw' => 1, 'hide_if_empty' => 0, 'hide_if_no_translation' => 0 ) );
+        if ( is_array( $langs ) ) {
+            foreach ( $langs as $lang ) {
+                $code = isset( $lang['slug'] ) ? strtolower( (string) $lang['slug'] ) : '';
+                $items[] = array(
+                    'code'    => strtoupper( $code ),
+                    'name'    => isset( $lang['name'] ) ? (string) $lang['name'] : strtoupper( $code ),
+                    'url'     => isset( $lang['url'] ) ? (string) $lang['url'] : '',
+                    'current' => ! empty( $lang['current_lang'] ),
+                );
+            }
+        }
+        return $items;
+    }
+
+    // TranslatePress.
+    if ( function_exists( 'trp_custom_language_switcher' ) && apply_filters( 'trp_allow_tp_to_run', true ) ) {
+        $langs = trp_custom_language_switcher();
+        if ( is_array( $langs ) ) {
+            $current_locale = determine_locale();
+            foreach ( $langs as $lang ) {
+                $raw_code = isset( $lang['short_language_name'] ) ? (string) $lang['short_language_name'] : ( isset( $lang['language_code'] ) ? (string) $lang['language_code'] : '' );
+                $code = strtolower( substr( $raw_code, 0, 2 ) );
+                $items[] = array(
+                    'code'    => strtoupper( $code ),
+                    'name'    => isset( $lang['language_name'] ) ? (string) $lang['language_name'] : strtoupper( $code ),
+                    'url'     => isset( $lang['current_page_url'] ) ? (string) $lang['current_page_url'] : '',
+                    'current' => isset( $lang['language_code'] ) && 0 === stripos( $current_locale, (string) $lang['language_code'] ),
+                );
+            }
+        }
+        return $items;
+    }
+
+    // WPML compatibility without a hard dependency.
+    if ( function_exists( 'icl_get_languages' ) ) {
+        $langs = icl_get_languages( 'skip_missing=0&orderby=code' );
+        if ( is_array( $langs ) ) {
+            foreach ( $langs as $lang ) {
+                $code = isset( $lang['language_code'] ) ? strtolower( (string) $lang['language_code'] ) : '';
+                $items[] = array(
+                    'code'    => strtoupper( $code ),
+                    'name'    => ! empty( $lang['native_name'] ) ? (string) $lang['native_name'] : ( ! empty( $lang['translated_name'] ) ? (string) $lang['translated_name'] : strtoupper( $code ) ),
+                    'url'     => isset( $lang['url'] ) ? (string) $lang['url'] : '',
+                    'current' => ! empty( $lang['active'] ),
+                );
+            }
+        }
+    }
+    return $items;
+}
+
+/**
+ * Language links that lead somewhere: at least two distinct destinations.
+ *
+ * @return array<int, array{code:string,name:string,url:string,current:bool}>
+ */
+function tpm9_language_links() {
+    $items = array();
+    foreach ( tpm9_language_items() as $item ) {
+        $code = strtoupper( substr( (string) ( $item['code'] ?? '' ), 0, 2 ) );
+        $url  = (string) ( $item['url'] ?? '' );
+        if ( '' === $code || '' === $url ) {
+            continue;
+        }
+        $items[] = array(
+            'code'    => $code,
+            'name'    => ! empty( $item['name'] ) ? (string) $item['name'] : $code,
+            'url'     => $url,
+            'current' => ! empty( $item['current'] ),
+        );
+    }
+    if ( count( $items ) < 2 || count( array_unique( wp_list_pluck( $items, 'url' ) ) ) < 2 ) {
+        return array();
+    }
+    return $items;
+}
+
+/**
+ * Language switcher for the header (disclosure menu), drawer and footer (inline list).
+ *
+ * Nothing renders on a single-language install, so there are no dead links.
+ *
+ * @param string $context header | drawer | footer.
+ */
+function tpm9_language_switcher( $context = 'header' ) {
+    $context = in_array( $context, array( 'drawer', 'footer' ), true ) ? $context : 'header';
+    if ( ! get_theme_mod( 'mde_show_' . $context . '_language', true ) ) {
+        return;
+    }
+    $items = tpm9_language_links();
+    if ( ! $items ) {
+        return;
+    }
+    $label = get_theme_mod( 'mde_ui_language', __( 'Language', 'mde' ) );
+
+    if ( 'header' !== $context ) {
+        echo '<nav class="tp-lang-list tp-lang-list--' . esc_attr( $context ) . '" data-no-translation aria-label="' . esc_attr( $label ) . '"><ul>';
+        // The drawer has room to show the language name; the footer shows codes only.
+        $name_class = 'drawer' === $context ? 'tp-lang-list__name' : 'screen-reader-text';
+        foreach ( $items as $item ) {
+            $lc = strtolower( $item['code'] );
+            printf(
+                '<li><a href="%1$s" hreflang="%2$s" lang="%2$s"%3$s><span class="tp-lang-list__code" aria-hidden="true">%4$s</span><span class="%6$s">%5$s</span></a></li>',
+                esc_url( $item['url'] ),
+                esc_attr( $lc ),
+                $item['current'] ? ' aria-current="page"' : '',
+                esc_html( $item['code'] ),
+                esc_html( $item['name'] ),
+                esc_attr( $name_class )
+            );
+        }
+        echo '</ul></nav>';
+        return;
+    }
+
+    $current = $items[0];
+    foreach ( $items as $item ) {
+        if ( $item['current'] ) {
+            $current = $item;
+            break;
+        }
+    }
+    /* translators: %s: current language name. */
+    $button_label = sprintf( tpm9_format_mod( 'mde_ui_change_language', __( 'Change language, current: %s', 'mde' ) ), $current['name'] );
+
+    echo '<details class="tp-lang" data-no-translation data-dismissable>';
+    echo '<summary class="tp-lang__button" aria-label="' . esc_attr( $button_label ) . '">' . tpm9_icon( 'globe', 18 ) . '<span aria-hidden="true">' . esc_html( $current['code'] ) . '</span>' . tpm9_icon( 'chevron', 14, 'tp-lang__chevron' ) . '</summary>';
+    echo '<nav class="tp-lang__menu" aria-label="' . esc_attr( $label ) . '"><ul>';
+    foreach ( $items as $item ) {
+        $lc = strtolower( $item['code'] );
+        printf(
+            '<li><a href="%1$s" hreflang="%2$s" lang="%2$s"%3$s><span>%4$s</span>%5$s</a></li>',
+            esc_url( $item['url'] ),
+            esc_attr( $lc ),
+            $item['current'] ? ' aria-current="page"' : '',
+            esc_html( $item['name'] ),
+            $item['current'] ? tpm9_icon( 'check', 16 ) : ''
+        );
+    }
+    echo '</ul></nav></details>';
+}
+
+/**
+ * Back-compat alias for templates written before 10.0.
+ *
+ * @param string $context header | drawer | footer.
+ */
+function tpm9512_language_button( $context = 'header' ) {
+    tpm9_language_switcher( $context );
+}

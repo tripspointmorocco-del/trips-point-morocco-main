@@ -1,0 +1,48 @@
+.wp-block-tpm-tours-catalog .tpm-catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--tpm-catalog-columns, 3), minmax(0, 1fr));
+    gap: clamp(0.85rem, 2vw, 1.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tpm-catalog-card {
+    overflow: hidden;
+    height: 100%;
+    border: 1px solid var(--tp-border, #d6d0c8);
+    border-radius: var(--tp-radius, 0.75rem);
+}
+
+.tpm-catalog-card__photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.tpm-catalog-card__content {
+    display: grid;
+    gap: 0.55rem;
+    padding: 1rem;
+}
+
+.tpm-catalog-card__content :is(h3, p) {
+    margin: 0;
+}
+
+.tpm-catalog-card__content a {
+    color: inherit;
+}
+
+@media (max-width: 780px) {
+    .wp-block-tpm-tours-catalog .tpm-catalog-grid {
+        grid-template-columns: repeat(min(2, var(--tpm-catalog-columns, 3)), minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .wp-block-tpm-tours-catalog .tpm-catalog-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

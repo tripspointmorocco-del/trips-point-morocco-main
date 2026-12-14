@@ -1,0 +1,62 @@
+.tpmtours-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 16px;
+}
+
+.tpmtours-fields p,
+.tpmtours-row-body > :first-child {
+    margin: 0;
+}
+
+.tpmtours-fields label,
+.tpmtours-label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.tpmtours-rows {
+    display: grid;
+    gap: 8px;
+}
+
+.tpmtours-row {
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+}
+
+.tpmtours-row summary {
+    padding: 12px;
+    background: #f6f7f7;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.tpmtours-row-body {
+    padding: 12px;
+}
+
+.tpmtours-row-body > p + label {
+    margin-top: 12px;
+}
+
+.tpmtours-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tpmtours-gallery img {
+    display: block;
+    width: 84px;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.tpmtours-actions:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}

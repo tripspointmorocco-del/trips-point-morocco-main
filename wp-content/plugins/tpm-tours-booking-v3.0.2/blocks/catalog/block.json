@@ -1,0 +1,27 @@
+{
+    "apiVersion": 3,
+    "name": "tpm-tours/catalog",
+    "version": "3.1.0",
+    "title": "Tour Catalogue",
+    "category": "widgets",
+    "icon": "location-alt",
+    "description": "Display up-to-date tours and day trips from your WordPress catalogue.",
+    "textdomain": "tpm-tours",
+    "usesContext": ["postId"],
+    "attributes": {
+        "limit": { "type": "number", "default": 6 },
+        "columns": { "type": "number", "default": 3 },
+        "tourType": { "type": "number", "default": 0 },
+        "destination": { "type": "number", "default": 0 },
+        "featuredOnly": { "type": "boolean", "default": false },
+        "showExcerpt": { "type": "boolean", "default": true }
+    },
+    "supports": {
+        "align": ["wide", "full"],
+        "color": { "background": true, "text": true },
+        "spacing": { "margin": true, "padding": true },
+        "html": false
+    },
+    "editorScript": "file:./editor.js",
+    "style": "file:./style.css"
+}
