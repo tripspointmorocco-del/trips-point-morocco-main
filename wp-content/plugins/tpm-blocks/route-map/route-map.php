@@ -19,7 +19,7 @@ function sample() {
 }
 
 add_action( 'init', static function () {
-    wp_register_style( STYLE, plugins_url( 'style.css', __FILE__ ), array(), '1.0.0' );
+    wp_register_style( STYLE, plugins_url( 'style.css', __FILE__ ), array(), '1.0.1' );
     register_block_type( __DIR__, array(
         'render_callback' => static fn( $attributes ) => render( $attributes['route'] ?? array() ),
     ) );
@@ -145,7 +145,7 @@ function normalize( $route ) {
         $pattern = plain_text( $day['pattern'] ?? '' );
         $days[] = array(
             'label' => plain_text( $day['label'] ?? '' ) ?: sprintf( __( 'Day %d', 'tpm-blocks' ), count( $days ) + 1 ),
-            'description' => plain_text( $day['description'] ?? '' ),
+            'description' => is_string( $day['description'] ?? null ) ? sanitize_textarea_field( $day['description'] ) : '',
             'color' => sanitize_hex_color( plain_text( $day['color'] ?? '' ) ) ?: '#232019',
             'dash' => DASHES[ $pattern ] ?? '',
             'stops' => $stops,

@@ -143,6 +143,10 @@
     margin: 0 0 .8rem;
 }
 
+.tpm-route-map-day-description {
+    white-space: pre-line;
+}
+
 .tpm-route-map-stops small {
     display: inline-block;
     margin-inline-start: .35em;

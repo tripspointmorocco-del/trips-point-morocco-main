@@ -77,7 +77,7 @@ $paths = route_paths( $map['days'], $points );
                 <dt><?php echo esc_html( $day['label'] ); ?></dt>
                 <dd>
                     <?php if ( $day['description'] ) : ?>
-                        <p><?php echo esc_html( $day['description'] ); ?></p>
+                        <p class="tpm-route-map-day-description"><?php echo esc_html( $day['description'] ); ?></p>
                     <?php endif; ?>
                     <ol>
                         <?php foreach ( $day['stops'] as $stop ) : ?>
