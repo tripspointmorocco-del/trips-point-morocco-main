@@ -42,9 +42,9 @@ function tpm9_redirect_target( $path ) {
         return $map[ $path ];
     }
     if ( preg_match( '~^/([a-z]{2,3})/~', $path, $match ) ) {
-        // Until Settings → Language links is saved, French and Spanish are the known languages.
+        // Until Settings → Language links is saved: French (old site links) and the planned languages.
         $languages = false === get_option( 'tpm_subdomain_links', false )
-            ? array( array( 'code' => 'fr', 'url' => '' ), array( 'code' => 'es', 'url' => '' ) )
+            ? array_merge( array( array( 'code' => 'fr', 'url' => '' ) ), tpm9_default_languages() )
             : tpm9_subdomain_languages();
         foreach ( $languages as $language ) {
             if ( strtolower( $language['code'] ) !== $match[1] ) {

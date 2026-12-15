@@ -67,14 +67,29 @@ function tpm9_travel_guide_url() {
 }
 
 /**
+ * The other languages planned for the site, in switcher order after English. Each one is
+ * offered on Settings → Language links and shows in the switcher once it has a URL.
+ *
+ * @return array<int, array{code:string,label:string,url:string}>
+ */
+function tpm9_default_languages() {
+    return array(
+        array( 'code' => 'es', 'label' => 'Español', 'url' => '' ),
+        array( 'code' => 'it', 'label' => 'Italiano', 'url' => '' ),
+        array( 'code' => 'de', 'label' => 'Deutsch', 'url' => '' ),
+    );
+}
+
+/**
  * Language subdomains saved under Settings → Language links (option `tpm_subdomain_links`,
  * shared with the former Catalog Display plugin so saved links carry over).
  *
  * @return array<int, array{code:string,label:string,url:string}> Rows with a code and label.
  */
 function tpm9_subdomain_languages() {
-    $rows = array();
-    foreach ( (array) get_option( 'tpm_subdomain_links', array() ) as $row ) {
+    $rows  = array();
+    $saved = get_option( 'tpm_subdomain_links', false );
+    foreach ( (array) ( false === $saved ? tpm9_default_languages() : $saved ) as $row ) {
         if ( ! is_array( $row ) || empty( $row['code'] ) || empty( $row['label'] ) ) {
             continue;
         }

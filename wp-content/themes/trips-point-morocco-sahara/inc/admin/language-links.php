@@ -77,12 +77,22 @@ function tpm9_language_links_page() {
         return;
     }
     $rows = array_values( (array) get_option( 'tpm_subdomain_links', array() ) );
+    // Spanish, Italian and German are filled in, so only their address is left to add.
+    $codes = array_map( static function ( $row ) {
+        return strtolower( (string) ( $row['code'] ?? '' ) );
+    }, $rows );
+    foreach ( tpm9_default_languages() as $language ) {
+        if ( ! in_array( $language['code'], $codes, true ) ) {
+            $rows[] = $language;
+        }
+    }
     // Always offer two empty rows for new languages.
     $rows = array_merge( $rows, array_fill( 0, 2, array( 'code' => '', 'label' => '', 'url' => '' ) ) );
     ?>
     <div class="wrap">
         <h1><?php esc_html_e( 'Language links', 'mde' ); ?></h1>
         <p><?php esc_html_e( 'English is this site. Add the other language versions by their subdomain. A language appears in the header, menu and footer once it has a URL.', 'mde' ); ?></p>
+        <p><?php esc_html_e( 'Spanish, Italian and German are ready: paste each address (for example https://es.trips-point-morocco.com/) when that version is online, then Save. Clear a row to remove a language.', 'mde' ); ?></p>
         <form method="post" action="options.php">
             <?php settings_fields( 'tpm_language_options' ); ?>
             <table class="widefat striped" style="max-width:760px">
