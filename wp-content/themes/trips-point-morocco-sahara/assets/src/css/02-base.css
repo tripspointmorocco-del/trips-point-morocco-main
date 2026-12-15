@@ -26,11 +26,7 @@ html.has-modal {
 
 body {
   margin: 0;
-  background: var(--tp-paper);
-  color: var(--tp-ink);
   font-family: var(--tp-font);
-  font-size: var(--tp-fs-base);
-  line-height: 1.6;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -58,7 +54,6 @@ h6 {
   margin: 0;
   color: var(--tp-night);
   font-weight: 760;
-  font-stretch: var(--tp-semi-wide);
   line-height: 1.12;
   letter-spacing: -0.012em;
   text-wrap: balance;
@@ -103,7 +98,6 @@ button:disabled {
 
 ::selection {
   background: color-mix(in srgb, var(--tp-accent) 40%, transparent);
-  color: var(--tp-night);
 }
 
 :focus-visible {
