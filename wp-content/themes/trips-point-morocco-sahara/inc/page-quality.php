@@ -49,7 +49,15 @@ function tpm9_page_placeholder_kind( $post ) {
         return '';
     }
     $id = (int) $post->ID;
-    if ( $id === (int) get_option( 'page_on_front' ) || $id === (int) get_option( 'page_for_posts' ) || tpm9_is_commerce_leftover( $id ) || 'page-blog.php' === get_page_template_slug( $post ) ) {
+    if ( $id === (int) get_option( 'page_on_front' ) || $id === (int) get_option( 'page_for_posts' ) || tpm9_is_commerce_leftover( $id ) ) {
+        return '';
+    }
+    // Pages the theme builds itself: an assigned template, a page-{slug}.php file, or the
+    // guide addresses routed to page-blog.php. Their text comes from the template.
+    $template = (string) get_page_template_slug( $post );
+    if ( ( '' !== $template && 'default' !== $template )
+        || in_array( $post->post_name, array( 'blogs', 'blog', 'travel-guide' ), true )
+        || locate_template( array( 'page-' . $post->post_name . '.php', 'page-' . $id . '.php' ) ) ) {
         return '';
     }
     $content = (string) $post->post_content;
@@ -196,9 +204,9 @@ function tpm9_unready_pages() {
 // Rank Math keeps built sitemaps until content changes: rebuild them once when these
 // rules change, so hidden pages leave the sitemap without the owner saving anything.
 add_action( 'init', static function () {
-    if ( '11.1' === get_option( 'tpm9_sitemap_rules' ) || ! class_exists( '\\RankMath\\Sitemap\\Cache' ) ) {
+    if ( '11.2' === get_option( 'tpm9_sitemap_rules' ) || ! class_exists( '\\RankMath\\Sitemap\\Cache' ) ) {
         return;
     }
     \RankMath\Sitemap\Cache::invalidate_storage();
-    update_option( 'tpm9_sitemap_rules', '11.1', false );
+    update_option( 'tpm9_sitemap_rules', '11.2', false );
 }, 99 );
