@@ -292,18 +292,7 @@ while ( have_posts() ) :
 
                     <aside class="tpm92-booking-col" id="book" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_ui_booking', __( 'Book this tour', 'mde' ) ) ); ?>">
                         <div class="tpm92-booking-card">
-                            <div class="tpm92-price-head">
-                                <p class="tp-price tp-price--lg">
-                                    <?php if ( $price > 0 ) : ?>
-                                        <span class="tp-price__from"><?php echo esc_html( get_theme_mod( 'mde_label_from', __( 'From', 'mde' ) ) ); ?></span>
-                                        <strong class="tp-price__amount"><?php echo esc_html( $price_label ); ?></strong>
-                                        <?php if ( $old_price > $price ) : ?><del class="tp-price__old"><?php echo esc_html( tpm92_money( $old_price, $currency ) ); ?></del><?php endif; ?>
-                                        <span class="tp-price__unit"><?php echo esc_html( get_theme_mod( 'mde_label_per_person', __( 'per person', 'mde' ) ) ); ?></span>
-                                    <?php else : ?>
-                                        <strong class="tp-price__amount tp-price__amount--request"><?php echo esc_html( $price_label ); ?></strong>
-                                    <?php endif; ?>
-                                </p>
-                            </div>
+                            <div class="tpm92-price-head"></div>
 
                             <form id="tpm92-booking-form" class="tpm92-form tp-form" method="post" novalidate>
                                 <div class="tpm92-form-grid<?php echo $lang_options ? '' : ' tpm92-form-grid--single'; ?>">
