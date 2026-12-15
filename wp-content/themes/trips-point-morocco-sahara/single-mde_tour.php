@@ -22,6 +22,11 @@ while ( have_posts() ) :
     $route_stops   = tpm9_tour_route_stops( $planning['stops'] ?? '' );
     $has_route     = count( $route_stops ) >= 2;
     $map_images    = tpm9_tour_map_images( $id );
+    $map_attrs     = tpm9_find_block_attributes( $tour_blocks, 'tpm/route-map' );
+    $itinerary_map = '';
+    if ( ! empty( $map_attrs['inItinerary'] ) && ! post_password_required() && function_exists( 'TripsPoint\\BlockPack\\RouteMap\\render' ) ) {
+        $itinerary_map = \TripsPoint\BlockPack\RouteMap\render( $map_attrs['route'] ?? array() );
+    }
     $booking       = tpm9_booking_available();
     $chat_url      = tpm9_whatsapp_chat_url();
     $contact_url   = $chat_url ?: tpm9_page_url( 'contact' );
@@ -47,7 +52,7 @@ while ( have_posts() ) :
     $highlights    = tpm92_lines( tpm92_meta( $id, 'highlights' ) );
     $itinerary     = tpm92_lines( tpm92_meta( $id, 'itinerary' ) );
     $accommodation = $itinerary ? (array) get_post_meta( $id, '_tpm9_itinerary_accommodation', true ) : array();
-    $has_itinerary = $itinerary || $map_images || $has_route;
+    $has_itinerary = $itinerary || $map_images || $has_route || '' !== $itinerary_map;
     $included      = tpm92_lines( tpm92_meta( $id, 'included' ) );
     $excluded      = tpm92_lines( tpm92_meta( $id, 'excluded' ) );
     $important     = tpm92_lines( tpm92_meta( $id, 'important_info' ) );
@@ -151,15 +156,17 @@ while ( have_posts() ) :
             <?php endif; ?>
 
             <?php if ( $facts ) : ?>
-                <dl class="tpm92-facts">
-                    <?php foreach ( $facts as $fact ) : ?>
-                        <div>
-                            <span class="tpm92-facts__icon"><?php echo tpm9_icon( $fact[0], 22 ); // phpcs:ignore ?></span>
-                            <dt><?php echo esc_html( $fact[1] ); ?></dt>
-                            <dd><?php echo esc_html( $fact[2] ); ?></dd>
-                        </div>
-                    <?php endforeach; ?>
-                </dl>
+                <div class="tpm92-facts-frame">
+                    <dl class="tpm92-facts">
+                        <?php foreach ( $facts as $fact ) : ?>
+                            <div>
+                                <span class="tpm92-facts__icon"><?php echo tpm9_icon( $fact[0], 22 ); // phpcs:ignore ?></span>
+                                <dt><?php echo esc_html( $fact[1] ); ?></dt>
+                                <dd><?php echo esc_html( $fact[2] ); ?></dd>
+                            </div>
+                        <?php endforeach; ?>
+                    </dl>
+                </div>
             <?php endif; ?>
 
             <nav class="tpm92-tabs" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_ui_tour_sections', __( 'Tour sections', 'mde' ) ) ); ?>" data-section-nav>
@@ -175,7 +182,7 @@ while ( have_posts() ) :
                     <div class="tpm92-content">
                         <section id="overview" class="tpm92-section" aria-labelledby="overview-title">
                             <h2 id="overview-title"><?php echo esc_html( get_theme_mod( 'mde_label_overview', __( 'Overview', 'mde' ) ) ); ?></h2>
-                            <div class="tp-prose tpm92-prose"><?php the_content(); ?></div>
+                            <div class="tp-prose tpm92-prose"><?php tpm9_tour_overview( '' !== $itinerary_map ); ?></div>
                             <?php if ( $highlights ) : ?>
                                 <div class="tpm92-highlights">
                                     <h3><?php echo esc_html( get_theme_mod( 'mde_label_highlights', __( 'Highlights', 'mde' ) ) ); ?></h3>
@@ -203,8 +210,8 @@ while ( have_posts() ) :
                                         <button type="button" class="tp-link" data-itinerary-toggle><?php echo esc_html( get_theme_mod( 'mde_label_expand_all', __( 'Expand all', 'mde' ) ) ); ?></button>
                                     <?php endif; ?>
                                 </div>
-                                <?php if ( $has_route || $map_images ) : ?>
-                                    <?php get_template_part( 'template-parts/tour-route', null, array( 'stops' => $route_stops, 'images' => $map_images, 'embedded' => true ) ); ?>
+                                <?php if ( $has_route || $map_images || '' !== $itinerary_map ) : ?>
+                                    <?php get_template_part( 'template-parts/tour-route', null, array( 'stops' => $route_stops, 'images' => $map_images, 'illustrated_map' => $itinerary_map, 'embedded' => true ) ); ?>
                                 <?php endif; ?>
                                 <?php if ( $itinerary ) : ?>
                                     <ol class="tpm92-itinerary">

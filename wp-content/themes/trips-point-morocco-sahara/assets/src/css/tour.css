@@ -283,6 +283,10 @@
 }
 
 /* Facts -------------------------------------------------------------- */
+.tpm92-facts-frame {
+  display: contents;
+}
+
 .tpm92-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -407,6 +411,24 @@
 }
 
 @media (720px <= width < 1200px) {
+  .tpm92-tour-page {
+    --tpm92-frame-width: min(80%, var(--tp-max));
+  }
+
+  /* Size the frame separately from the fact colors and borders set in Additional CSS. */
+  .tpm92-facts-frame {
+    display: block;
+    width: min(100%, var(--tpm92-frame-width, 100%));
+    margin: var(--tpm92-frame-gap, 1.25rem) auto;
+    border-radius: var(--tp-radius-lg);
+    overflow: hidden;
+  }
+
+  .tpm92-facts-frame > .tpm92-facts {
+    width: 100%;
+    margin: 0;
+  }
+
   .tpm92-facts > div {
     padding: 0.75rem 1rem;
   }
@@ -417,7 +439,7 @@
     scroll-padding-inline: 0.375rem;
   }
 
-  .tpm92-tabs li {
+  .tpm92-tour-page .tpm92-tabs li {
     flex: 1 0 auto;
   }
 
@@ -425,6 +447,7 @@
     justify-content: center;
     min-width: 44px;
     padding-inline: clamp(0.625rem, 1.2vw, 1rem);
+    text-align: center;
   }
 }
 
@@ -588,6 +611,11 @@
   border-radius: var(--tp-radius-lg);
   background: var(--tp-paper);
   box-shadow: var(--tp-shadow-sm);
+}
+
+.tpm92-route__card > .tpm-illustrated-route {
+  margin: 0;
+  padding: clamp(0.75rem, 3cqi, 1.5rem);
 }
 
 .tpm92-route__illustration {

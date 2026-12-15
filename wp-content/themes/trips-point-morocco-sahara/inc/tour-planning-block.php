@@ -83,6 +83,24 @@ function tpm9_tour_route_stops( $value ) {
     return $stops;
 }
 
+function tpm9_tour_overview( $map_in_itinerary ) {
+    if ( ! $map_in_itinerary ) {
+        the_content();
+        return;
+    }
+
+    // The single-tour template already renders the map above the itinerary.
+    $skip_map = static function ( $pre_render, $block ) {
+        return 'tpm/route-map' === $block['blockName'] && ! empty( $block['attrs']['inItinerary'] ) ? '' : $pre_render;
+    };
+    add_filter( 'pre_render_block', $skip_map, 10, 2 );
+    try {
+        the_content();
+    } finally {
+        remove_filter( 'pre_render_block', $skip_map, 10 );
+    }
+}
+
 function tpm9_tour_directions_url( $stops ) {
     $coordinates = array_map( static function ( $stop ) {
         return $stop['lat'] . ',' . $stop['lon'];

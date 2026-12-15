@@ -56,7 +56,7 @@
         title: t('Illustrated Route Map'),
         category: 'widgets',
         icon: 'location-alt',
-        attributes: { route: { type: 'object' } },
+        attributes: { route: { type: 'object' }, inItinerary: { type: 'boolean', default: false } },
         supports: { html: false, multiple: false },
         edit({ attributes, setAttributes }) {
             const wrapper = useBlockProps();
@@ -102,6 +102,12 @@
 
             return el('section', wrapper,
                 el('h3', null, t('Illustrated Route Map')),
+                el(ToggleControl, {
+                    label: t('Show in the tour itinerary'),
+                    help: t('On Sahara tour pages, show this map above the day-by-day itinerary.'),
+                    checked: attributes.inItinerary,
+                    onChange: (inItinerary) => setAttributes({ inItinerary }),
+                }),
                 !hasRoute && window.tpmMerzougaRoute && el(Button, {
                     variant: 'secondary',
                     onClick: () => setAttributes({ route: window.tpmMerzougaRoute }),

@@ -66,4 +66,6 @@ if ( is_admin() ) {
     require_once TPM9_THEME_DIR . '/inc/admin/notices.php';
     require_once TPM9_THEME_DIR . '/inc/admin/dashboard.php';
     require_once TPM9_THEME_DIR . '/inc/admin/website-controls.php';
+    require_once TPM9_THEME_DIR . '/inc/admin/tour-content.php';
+    require_once TPM9_THEME_DIR . '/inc/admin/tour-reviews.php';
 }

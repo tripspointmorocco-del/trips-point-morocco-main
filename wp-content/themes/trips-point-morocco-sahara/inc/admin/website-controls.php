@@ -233,6 +233,9 @@ function tpm9_dashboard_content() {
     if ( current_user_can( 'moderate_comments' ) ) {
         $links[] = array( __( 'Comments and tour reviews', 'mde' ), admin_url( 'edit-comments.php' ), __( 'Approve, reply to, and moderate comments.', 'mde' ) );
     }
+    if ( current_user_can( 'edit_others_posts' ) && post_type_exists( 'mde_tour' ) ) {
+        $links[] = array( __( 'Tour content and maps', 'mde' ), tpm9_tour_content_url(), __( 'Apply prepared maps and tour copy, and track real guest reviews.', 'mde' ) );
+    }
     tpm9_dashboard_editor_links( __( 'Content editors', 'mde' ), $links );
     $blog = array();
     if ( current_user_can( get_post_type_object( 'post' )->cap->create_posts ) ) {

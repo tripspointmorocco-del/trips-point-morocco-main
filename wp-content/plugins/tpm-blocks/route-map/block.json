@@ -8,7 +8,8 @@
   "description": "Draw a tour through illustrated mountains, dunes or coast.",
   "textdomain": "tpm-blocks",
   "attributes": {
-    "route": { "type": "object" }
+    "route": { "type": "object" },
+    "inItinerary": { "type": "boolean", "default": false }
   },
   "supports": { "html": false, "multiple": false },
   "editorScript": "file:./editor.js",

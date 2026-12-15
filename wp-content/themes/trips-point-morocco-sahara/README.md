@@ -36,6 +36,13 @@ npm run check:js
 
 No npm install is needed: the tools use Node built-ins only.
 
+## Editing tours
+
+- Open **Trips Point → Tour Content** to apply prepared illustrated maps and the Fes to Marrakech copy to existing tours. Applying content updates the selected records at their current publication status. Existing illustrated-map blocks and map shortcodes are preserved.
+- Open **Tours → Edit** to change the overview, the **Illustrated Route Map** block, and the itinerary, accommodation, facts, and booking fields. The map block’s **Show in the tour itinerary** setting controls its placement.
+- Edit the shared fact and tab labels in **Appearance → Customize → Trips Point — Design & Content → Global Labels & Tour Page Text**.
+- Add authorized guest feedback under **Trips Point → Tour Content** and approve it under **Comments**. The review tally counts published ratings. Open an individual comment to edit its rating or private source reference.
+
 ## Conventions
 
 - Classes use the `tp-` prefix (block__element--modifier). The tour page keeps `tpm92-` classes because `assets/js/tour.js` relies on them.

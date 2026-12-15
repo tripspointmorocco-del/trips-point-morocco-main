@@ -145,3 +145,8 @@ body .tpm-options--footer .tpm-choice b {background:transparent;color:var(--tp-o
 body .tpm-options--footer a.tpm-choice:is(:hover,[aria-current]) {background:var(--tp-on-accent)}
 body .tpm-options--footer a.tpm-choice:is(:hover,[aria-current]) b {color:var(--tp-accent)}
 body .tpm-options--footer .tpm-choice[aria-disabled] {opacity:.8;border-style:dashed}
+
+/* Keep the footer language links within their column on tablet layouts. */
+@media (720px <= width < 1000px) {
+  .tp-footer .tp-footer__lang .tpm-options--footer { flex-wrap: wrap !important; }
+}

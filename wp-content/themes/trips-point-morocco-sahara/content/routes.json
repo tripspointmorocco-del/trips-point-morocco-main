@@ -1,4 +1,20 @@
 {
+  "tourRoutes": {
+    "private-3-day-marrakech-to-merzouga-desert-tour": "merzouga-return",
+    "3-day-merzouga-desert-tour": "merzouga-return",
+    "shared-3-day-sahara-tour-from-marrakech": "merzouga-return",
+    "marrakech-to-fes-desert-tour-via-merzouga": "marrakech-fes",
+    "fes-to-marrakech-desert-tour-via-sahara": "fes-marrakech",
+    "4-day-merzouga-desert-tour": "merzouga-four-day",
+    "2-day-zagora-desert-tour-from-marrakech": "zagora-return",
+    "zagora-2-day-desert-tour": "zagora-ait-return",
+    "ait-ben-haddou-ouarzazate-day-trip": "ouarzazate-return",
+    "ouarzazate-ait-ben-haddou-day-trip": "ouarzazate-return",
+    "essaouira-atlantic-coast-day-trip": "essaouira-return",
+    "essaouira-day-trip": "essaouira-return",
+    "atlas-mountains-imlil-day-experience": "imlil-return",
+    "atlas-mountains-day-trip": "atlas-valleys"
+  },
   "places": {
     "marrakech": "Marrakech",
     "tichka": "Tizi n’Tichka",
