@@ -31,11 +31,14 @@
  *   9. About, Contact and Plan your trip pages get real content ([tpm_enquiry] form).
  *  10. Article photos: demo photos replaced by the matching tour photo.
  *  11. Leftover demo review meta deleted.
+ *  12. SEO title/description for /travel-guide/ and the tours archive in Rank Math
+ *      (what the TPM Archive Metadata plugin filtered); menu links to tour types that
+ *      do not exist are repointed to their "-en" type or reported.
  *
  * Every change is recorded in the option `tpm_stage2b_log` before it is made, so
  * "rollback" restores exactly what was there (newest change first).
  *
- * After "apply": deactivate TPM Catalog Display and TPM92 Mobile Tour Tabs, then empty
+ * After "apply": deactivate TPM Catalog Display, TPM Archive Metadata and TPM92 Mobile Tour Tabs, then empty
  * Appearance → Customize → Additional CSS, and purge the cache.
  *
  * @package TripsPoint
@@ -602,14 +605,28 @@ function tpm2b_link( $label, $url ) {
 	}
 	return $url;
 }
+/**
+ * A ?type= filter naming a tour type that does not exist shows an empty list. When only the
+ * "-en" variant exists (the slugs the site actually uses), point the link there.
+ */
+function tpm2b_fix_type( $url, $where ) {
+	if ( ! preg_match( '~[?&]type=([a-z0-9-]+)~', $url, $m ) || get_term_by( 'slug', $m[1], 'mde_tour_type' ) ) {
+		return $url;
+	}
+	if ( get_term_by( 'slug', $m[1] . '-en', 'mde_tour_type' ) ) {
+		return str_replace( 'type=' . $m[1], 'type=' . $m[1] . '-en', $url );
+	}
+	tpm2b_note( '7 Links', "$where links to tour type '{$m[1]}', which does not exist (the list is empty) — choose an existing type in Appearance → Menus" );
+	return $url;
+}
 foreach ( get_posts( array( 'post_type' => 'nav_menu_item', 'post_status' => 'any', 'posts_per_page' => -1, 'suppress_filters' => true, 'lang' => '' ) ) as $item ) {
 	if ( 'custom' !== get_post_meta( $item->ID, '_menu_item_type', true ) ) {
 		continue;
 	}
 	$url = (string) get_post_meta( $item->ID, '_menu_item_url', true );
-	$new = tpm2b_link( $item->post_title, $url );
+	$new = tpm2b_fix_type( tpm2b_link( $item->post_title, $url ), "Menu link '{$item->post_title}'" );
 	if ( $new !== $url ) {
-		tpm2b_meta( '7 Links', $item->ID, '_menu_item_url', home_url( $new ), "menu link '{$item->post_title}' → $new" );
+		tpm2b_meta( '7 Links', $item->ID, '_menu_item_url', 0 === strpos( $new, '/' ) ? home_url( $new ) : $new, "menu link '{$item->post_title}' → $new" );
 	}
 }
 foreach ( array(
@@ -625,7 +642,7 @@ foreach ( array(
 	foreach ( $lines as &$line ) {
 		$parts = explode( '|', $line, 2 );
 		if ( isset( $parts[1] ) || 'mde_menu_fallback' !== $mod ) {
-			$line = $parts[0] . '|' . tpm2b_link( $parts[0], trim( $parts[1] ?? '' ) );
+			$line = $parts[0] . '|' . tpm2b_fix_type( tpm2b_link( $parts[0], trim( $parts[1] ?? '' ) ), "$mod line '" . trim( $parts[0], ' -' ) . "'" );
 		}
 	}
 	unset( $line );
@@ -696,6 +713,31 @@ foreach ( get_posts( array( 'post_type' => 'mde_tour', 'post_status' => 'any', '
 }
 
 /* ======================================================================
+   12. SEO text (replaces the TPM Archive Metadata plugin)
+   ====================================================================== */
+$tpm2b_guide = get_page_by_path( 'travel-guide' );
+if ( $tpm2b_guide ) {
+	if ( '' === trim( (string) get_post_meta( $tpm2b_guide->ID, 'rank_math_title', true ) ) ) {
+		tpm2b_meta( '12 SEO', $tpm2b_guide->ID, 'rank_math_title', 'Morocco travel guide – Trips Point Morocco', 'Rank Math title of the travel guide page' );
+	}
+	if ( '' === trim( (string) get_post_meta( $tpm2b_guide->ID, 'rank_math_description', true ) ) ) {
+		tpm2b_meta( '12 SEO', $tpm2b_guide->ID, 'rank_math_description', 'Plan your Morocco trip with our Marrakech team’s guides to Sahara routes, the Atlas Mountains, coastal day trips, and when to travel.', 'Rank Math description of the travel guide page' );
+	}
+} else {
+	tpm2b_note( '12 SEO', 'Travel guide page (created above): Rank Math title and description' );
+}
+$tpm2b_titles = get_option( 'rank-math-options-titles', TPM2B_ABSENT );
+if ( is_array( $tpm2b_titles ) ) {
+	$current = trim( (string) ( $tpm2b_titles['pt_mde_tour_archive_description'] ?? '' ) );
+	if ( in_array( $current, array( '', 'Tours Archive - TRIPS POINT MOROCCO' ), true ) ) {
+		$tpm2b_titles['pt_mde_tour_archive_description'] = 'Compare private and shared Sahara desert tours, Atlas Mountains day trips, and coastal excursions from Marrakech and Fes. Explore routes and prices.';
+		tpm2b_option( '12 SEO', 'rank-math-options-titles', $tpm2b_titles, 'Rank Math → Titles & Meta → Tours archive description' );
+	}
+} else {
+	tpm2b_note( '12 SEO', 'Rank Math settings not found: set the Tours archive description in Rank Math → Titles & Meta by hand' );
+}
+
+/* ======================================================================
    Redirects, report
    ====================================================================== */
 $tpm2b_new_redirects = array_diff_key( $tpm2b_new_redirects, $tpm2b_redirects );
@@ -731,4 +773,4 @@ if ( ! $tpm2b_apply ) {
 }
 do_action( 'litespeed_purge_all' );
 WP_CLI::success( sprintf( '%d changes saved (log: option tpm_stage2b_log; undo with "rollback").', $tpm2b_changes ) );
-WP_CLI::log( 'Next: deactivate TPM Catalog Display and TPM92 Mobile Tour Tabs, empty Customizer → Additional CSS, then check /tours/, /travel-guide/, /contact/ and a tour page.' );
+WP_CLI::log( 'Next: deactivate TPM Catalog Display, TPM Archive Metadata and TPM92 Mobile Tour Tabs, empty Customizer → Additional CSS, then check /tours/, /travel-guide/, /contact/ and a tour page.' );
