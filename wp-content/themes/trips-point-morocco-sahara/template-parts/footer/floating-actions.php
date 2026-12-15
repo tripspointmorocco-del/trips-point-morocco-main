@@ -2,7 +2,8 @@
 /**
  * Floating WhatsApp link and back-to-top button.
  *
- * Hidden on single tours, where the sticky booking bar takes their place.
+ * Single tours keep only back-to-top: their booking card has its own WhatsApp link and,
+ * on phones, the sticky booking bar sits where the WhatsApp button would be.
  *
  * @package TripsPoint
  */
@@ -21,7 +22,7 @@ $tpm9_wa_sub   = trim( (string) get_theme_mod( 'mde_whatsapp_subtitle', __( 'Cha
             <span class="screen-reader-text"><?php echo esc_html( get_theme_mod( 'mde_ui_back_top', __( 'Back to top', 'mde' ) ) ); ?></span>
         </button>
     <?php endif; ?>
-    <?php if ( $tpm9_wa && get_theme_mod( 'mde_show_floating_whatsapp', true ) ) : ?>
+    <?php if ( $tpm9_wa && get_theme_mod( 'mde_show_floating_whatsapp', true ) && ! is_singular( 'mde_tour' ) ) : ?>
         <a class="tp-wa-float" href="<?php echo esc_url( $tpm9_wa ); ?>" target="_blank" rel="noopener">
             <span class="tp-wa-float__icon"><?php echo tpm9_icon( 'whatsapp', 26 ); // phpcs:ignore ?></span>
             <span class="tp-wa-float__text"><strong><?php echo esc_html( $tpm9_wa_label ); ?></strong><?php if ( $tpm9_wa_sub ) : ?><small><?php echo esc_html( $tpm9_wa_sub ); ?></small><?php endif; ?></span>

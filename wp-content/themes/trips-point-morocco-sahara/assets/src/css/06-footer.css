@@ -156,3 +156,31 @@
     bottom: calc(5.25rem + env(safe-area-inset-bottom));
   }
 }
+
+/* Back-to-top sits beside the WhatsApp button rather than above it, so the pair
+   needs only one button's height. */
+.tp-floating:has(.tp-wa-float) {
+  flex-direction: row;
+  align-items: center;
+}
+
+/* Nothing fixed may cover the end of the page or a focused element (WCAG 2.4.11).
+   The footer reserves room under its last line and scrolling into view keeps
+   focused elements above the floating buttons and the tour booking bar. */
+html:has(.tp-wa-float) {
+  scroll-padding-bottom: 5.5rem;
+}
+
+body:has(.tp-wa-float) .tp-footer__bottom {
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 999px) {
+  html:has(.tpm92-mobile-book) {
+    scroll-padding-bottom: 9rem;
+  }
+
+  body:has(.tpm92-mobile-book) .tp-footer__bottom {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+}

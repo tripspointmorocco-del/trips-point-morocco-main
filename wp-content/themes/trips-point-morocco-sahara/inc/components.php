@@ -126,7 +126,20 @@ function tpm9_branding( $class = 'tp-brand', $show_tagline = false ) {
     if ( has_custom_logo() ) {
         // When the title is shown beside the logo it already names the link,
         // so the image is decorative; otherwise the image carries the name.
-        echo wp_get_attachment_image( get_theme_mod( 'custom_logo' ), 'medium', false, array( 'class' => 'tp-brand__logo', 'decoding' => 'async', 'alt' => $show_title ? '' : $name ) );
+        $logo = wp_get_attachment_image( get_theme_mod( 'custom_logo' ), 'medium', false, array( 'class' => 'tp-brand__logo', 'decoding' => 'async', 'alt' => $show_title ? '' : $name, 'sizes' => '(max-width: 599px) 120px, 200px' ) );
+        // Optional simpler mark for phones (Customizer → Site Identity → Logo on phones).
+        $small_id = absint( get_theme_mod( 'mde_logo_small', 0 ) );
+        $small    = $small_id ? wp_get_attachment_image_src( $small_id, 'medium' ) : false;
+        if ( $logo && $small ) {
+            $logo = sprintf(
+                '<picture class="tp-brand__picture"><source media="(max-width: 719px)" srcset="%1$s"%2$s>%3$s</picture>',
+                esc_url( $small[0] ),
+                $small[1] && $small[2] ? sprintf( ' width="%d" height="%d"', (int) $small[1], (int) $small[2] ) : '',
+                $logo
+            );
+        }
+        echo $logo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from wp_get_attachment_image() and escaped values.
+
     } else {
         echo '<span class="tp-brand__mark" aria-hidden="true">' . tpm9_icon( 'sun', 22 ) . '</span>';
     }

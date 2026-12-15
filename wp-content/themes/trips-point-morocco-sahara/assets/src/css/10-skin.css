@@ -507,8 +507,9 @@ h4 {
   .tp-drawer.is-entered .tp-drawer__lang { animation-delay: 0.42s; }
   .tp-drawer.is-entered .tp-drawer__contact { animation-delay: 0.46s; }
 
-  /* Opening a sub-menu early ends the cascade at once, so nothing traps it. */
-  .tp-drawer__panel.has-open-submenu .tp-menu--drawer > .menu-item {
+  /* Opening a sub-menu ends the cascade at once, so nothing traps it, and it does not
+     replay when the sub-menu closes again (is-settled stays until the drawer closes). */
+  .tp-drawer__panel:is(.has-open-submenu, .is-settled) .tp-menu--drawer > .menu-item {
     animation: none;
   }
 }

@@ -26,12 +26,14 @@ const read = (f) => readFileSync(join(src, f), 'utf8');
  */
 function minify(css) {
   const keep = [];
-  css = css.replace(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|url\([^)]*\))/g, (m) => {
-    keep.push(m);
+  // One left-to-right pass, so a quote inside a comment ("the page's") cannot start a
+  // string, and "/*" inside a string cannot start a comment.
+  css = css.replace(/\/\*[\s\S]*?\*\/|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|url\([^)]*\))/g, (m, kept) => {
+    if (!kept) return ' ';
+    keep.push(kept);
     return `\u0000${keep.length - 1}\u0000`;
   });
   css = css
-    .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/\s+/g, ' ')
     // Never remove the space *before* ":" — it is a descendant combinator in
     // selectors such as ".a :is(h2)".

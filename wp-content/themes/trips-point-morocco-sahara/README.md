@@ -40,6 +40,7 @@ No npm install is needed: the tools use Node built-ins only.
 
 - Open **Trips Point → Tour Content** to apply prepared illustrated maps and the Fes to Marrakech copy to existing tours. Applying content updates the selected records at their current publication status. Existing illustrated-map blocks and map shortcodes are preserved.
 - Open **Tours → Edit** to change the overview, the **Illustrated Route Map** block, and the itinerary, accommodation, facts, and booking fields. The map block’s **Show in the tour itinerary** setting controls its placement.
+- Upload a simplified logo (an icon without small text) under **Appearance → Customize → Site Identity → Logo on phones**; it replaces the logo below 720 px.
 - Edit the shared fact and tab labels in **Appearance → Customize → Trips Point — Design & Content → Global Labels & Tour Page Text**.
 - Add authorized guest feedback under **Trips Point → Tour Content** and approve it under **Comments**. The review tally counts published ratings. Open an individual comment to edit its rating or private source reference.
 

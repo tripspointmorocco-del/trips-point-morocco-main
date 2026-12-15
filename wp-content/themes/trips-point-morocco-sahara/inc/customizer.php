@@ -63,6 +63,8 @@ function tpm9_customize_register( $wp_customize ) {
 		$wp_customize->add_setting( $id, array( 'sanitize_callback' => 'absint' ) );
 		$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, $id, array( 'label' => sprintf( __( 'Hero slider photo %d', 'mde' ), $slide_i ), 'section' => 'mde_hero', 'mime_type' => 'image' ) ) );
 	}
+	$wp_customize->add_setting( 'mde_logo_small', array( 'default'=>0, 'sanitize_callback'=>'absint', 'transport'=>'refresh' ) );
+	$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'mde_logo_small', array( 'label'=>__( 'Logo on phones', 'mde' ), 'description'=>__( 'Optional. A simple mark (an icon or the logo without small text), ideally a square PNG or WebP of at least 96 px. Shown below 720 px wide in place of the logo.', 'mde' ), 'section'=>'title_tagline', 'mime_type'=>'image', 'priority'=>8 ) ) );
 	$wp_customize->add_setting( 'mde_show_site_title', array( 'default'=>true, 'sanitize_callback'=>'wp_validate_boolean', 'transport'=>'refresh' ) );
 	$wp_customize->add_control( 'mde_show_site_title', array( 'label'=>__( 'Show the site title next to the logo', 'mde' ), 'description'=>__( 'Applies to the header, mobile menu and footer.', 'mde' ), 'section'=>'title_tagline', 'type'=>'checkbox', 'priority'=>9 ) );
 	$wp_customize->add_setting( 'mde_hero_finder', array( 'default'=>false, 'sanitize_callback'=>'wp_validate_boolean' ) );

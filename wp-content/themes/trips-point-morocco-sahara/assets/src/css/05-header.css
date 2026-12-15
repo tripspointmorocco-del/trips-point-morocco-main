@@ -51,9 +51,19 @@
 }
 
 /* Beside the title, the logo works as a mark: keep it compact. */
-.tp-brand__logo:has(+ :is(.tp-brand__name, .tp-brand__text)) {
+.tp-brand__logo:has(+ :is(.tp-brand__name, .tp-brand__text)),
+.tp-brand__picture:has(+ :is(.tp-brand__name, .tp-brand__text)) > .tp-brand__logo {
   max-height: 50px;
   max-width: 140px;
+}
+
+/* <picture> (logo on phones) must not change the layout: the image stays the flex item. */
+.tp-brand__picture {
+  display: contents;
+}
+
+.tp-brand__picture > source {
+  display: none;
 }
 
 .tp-brand__name {
@@ -194,6 +204,9 @@
   opacity: 1;
   visibility: visible;
   transform: none;
+  /* Visible at once on opening, so the next Tab already reaches the sub-menu links;
+     closing still fades out with the base transition. */
+  transition: opacity var(--tp-fast), transform var(--tp-base) var(--tp-ease), visibility 0s;
 }
 
 .tp-menu--desktop .sub-menu a {

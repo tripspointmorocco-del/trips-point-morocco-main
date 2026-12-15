@@ -96,7 +96,10 @@
   *::backdrop {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* No transitions at all. A tiny duration is not enough: every element would then
+       transition the visibility it inherits, so a panel's contents stay hidden (and
+       cannot take focus) for a frame after the panel itself is shown. */
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }

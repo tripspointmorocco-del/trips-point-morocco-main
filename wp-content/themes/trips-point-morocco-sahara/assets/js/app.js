@@ -143,6 +143,7 @@
       toggle.setAttribute("aria-expanded", "false");
       document.documentElement.classList.remove("has-modal");
       while (submenuStack.length) submenuStack.at(-1)(false);
+      panel?.classList.remove("is-settled");
     };
     const finishClose = () => {
       if (!drawer.open) return;
@@ -241,14 +242,20 @@
         const hasSubmenu = submenuStack.length > 0;
         drawerActions.forEach((el) => (el.inert = hasSubmenu));
         panel?.classList.toggle("has-open-submenu", hasSubmenu);
+        if (on) panel?.classList.add("is-settled");
         if (on) {
           const scroller = item.closest(".sub-menu") || panel;
           if (scroller) scroller.scrollTop = 0;
           sub.scrollTop = 0;
-          // Wait a frame: the panel is still visibility:hidden until styles update.
-          requestAnimationFrame(() => {
-            if (drawer.classList.contains("is-entered") && item.classList.contains("is-open")) back.focus({ preventScroll: true });
-          });
+          // Move focus into the panel at once: the toggle that had it is now inert. If the
+          // panel cannot take focus yet (styles not updated), try again for a few frames.
+          let tries = 0;
+          const focusBack = () => {
+            if (!drawer.classList.contains("is-entered") || !item.classList.contains("is-open")) return;
+            back.focus({ preventScroll: true });
+            if (document.activeElement !== back && ++tries < 10) requestAnimationFrame(focusBack);
+          };
+          focusBack();
         } else if (returnFocus) {
           btn.focus({ preventScroll: true });
         }
