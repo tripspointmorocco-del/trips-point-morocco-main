@@ -478,10 +478,17 @@ function tpm9_primary_menu( $context = 'desktop' ) {
     };
     $items = array();
     foreach ( tpm9_fallback_menu_items() as $item ) {
-        $url      = tpm9_nav_url( $item['url'], $tour_url );
+        // Tour types with no tours are left out (with their sub-items) until a tour is added.
+        $url = tpm9_menu_tour_type_link( tpm9_nav_url( $item['url'], $tour_url ) );
+        if ( null === $url ) {
+            continue;
+        }
         $children = array();
         foreach ( ! empty( $item['children'] ) ? $item['children'] : array() as $child ) {
-            $children[] = array( 'label' => $child['label'], 'url' => tpm9_nav_url( $child['url'], $url ) );
+            $child_url = tpm9_menu_tour_type_link( tpm9_nav_url( $child['url'], $url ) );
+            if ( null !== $child_url ) {
+                $children[] = array( 'label' => $child['label'], 'url' => $child_url );
+            }
         }
         $items[] = array( 'label' => $item['label'], 'url' => $url, 'children' => $children );
     }

@@ -398,15 +398,50 @@ function tpm9_menu_item_is_empty_tour_type( $item ) {
     if ( 'custom' !== $item->type ) {
         return false;
     }
-    $query = array();
-    wp_parse_str( (string) wp_parse_url( $item->url, PHP_URL_QUERY ), $query );
-    $archive = wp_parse_url( (string) get_post_type_archive_link( 'mde_tour' ), PHP_URL_PATH );
-    $path    = wp_parse_url( $item->url, PHP_URL_PATH );
-    if ( empty( $query['type'] ) || ! $archive || untrailingslashit( (string) $path ) !== untrailingslashit( $archive ) ) {
+    $slug = tpm9_url_tour_type( $item->url );
+    if ( null === $slug ) {
         return false;
     }
-    $term = get_term_by( 'slug', sanitize_title( $query['type'] ), 'mde_tour_type' );
+    $term = get_term_by( 'slug', $slug, 'mde_tour_type' );
     return ! $term || ! $term->count;
+}
+
+/**
+ * The tour type a "/tours/?type=<slug>" link filters by, or null for any other link.
+ *
+ * @param string $url Link.
+ * @return string|null
+ */
+function tpm9_url_tour_type( $url ) {
+    $query = array();
+    wp_parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $query );
+    $archive = wp_parse_url( (string) get_post_type_archive_link( 'mde_tour' ), PHP_URL_PATH );
+    $path    = wp_parse_url( $url, PHP_URL_PATH );
+    if ( empty( $query['type'] ) || ! $archive || untrailingslashit( (string) $path ) !== untrailingslashit( $archive ) ) {
+        return null;
+    }
+    return sanitize_title( $query['type'] );
+}
+
+/**
+ * A menu link as it should be printed: null to leave it out (a tour type with no tours),
+ * the type's own page for a bare "/tours/?type=<slug>" link, otherwise unchanged.
+ *
+ * @param string $url Link.
+ * @return string|null
+ */
+function tpm9_menu_tour_type_link( $url ) {
+    $slug = tpm9_url_tour_type( $url );
+    if ( null === $slug ) {
+        return $url;
+    }
+    $term = get_term_by( 'slug', $slug, 'mde_tour_type' );
+    if ( ! $term || ! $term->count ) {
+        return null;
+    }
+    $query = array();
+    wp_parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $query );
+    return array( 'type' ) === array_keys( $query ) ? ( tpm9_tour_type_url( $slug ) ?: $url ) : $url;
 }
 
 add_filter( 'wp_nav_menu_objects', static function ( $items ) {
