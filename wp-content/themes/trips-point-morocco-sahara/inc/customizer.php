@@ -255,7 +255,6 @@ function tpm9_customize_register( $wp_customize ) {
 	$labels = array(
 		'mde_label_all_tours' => array('All tours','All tours'),
 		'mde_label_share' => array('Share','Share'),
-		'mde_label_save' => array('Save','Save'),
 		'mde_label_from' => array('From','From'),
 		'mde_label_per_person' => array('Per person','per person'),
 		'mde_label_overview' => array('Overview tab','Overview'),

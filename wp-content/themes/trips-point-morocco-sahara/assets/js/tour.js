@@ -140,31 +140,6 @@
       }, 2200);
     } catch (_e) {}
   });
-  const save = q("[data-tpm92-save]");
-  if (save) {
-    const key = "tpm92_saved_tours";
-    let arr = [];
-    try {
-      arr = JSON.parse(localStorage.getItem(key) || "[]");
-    } catch (_e) {}
-    const id = String(save.dataset.tour || "");
-    const setSaved = (saved) => {
-      save.classList.toggle("is-saved", saved);
-      save.setAttribute("aria-pressed", String(saved));
-    };
-    setSaved(arr.includes(id));
-    save.addEventListener("click", () => {
-      let a = [];
-      try {
-        a = JSON.parse(localStorage.getItem(key) || "[]");
-      } catch (_e) {}
-      const i = a.indexOf(id);
-      if (i >= 0) a.splice(i, 1);
-      else a.push(id);
-      setSaved(i < 0);
-      localStorage.setItem(key, JSON.stringify(a));
-    });
-  }
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const galleryMain = q("[data-gallery-main]");
   const galleryThumbs = qa("[data-gallery-index]");

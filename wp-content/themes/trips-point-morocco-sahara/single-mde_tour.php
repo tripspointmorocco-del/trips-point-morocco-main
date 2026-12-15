@@ -129,7 +129,6 @@ while ( have_posts() ) :
                         </button>
                         <div class="tpm92-actions">
                             <button type="button" class="tp-chip-btn" data-tpm92-share><?php echo tpm9_icon( 'share', 18 ); // phpcs:ignore ?><span data-share-label aria-live="polite"><?php echo esc_html( get_theme_mod( 'mde_label_share', __( 'Share', 'mde' ) ) ); ?></span></button>
-                            <button type="button" class="tp-chip-btn" data-tpm92-save data-tour="<?php echo esc_attr( (string) $id ); ?>" aria-pressed="false"><?php echo tpm9_icon( 'heart', 18 ); // phpcs:ignore ?><span><?php echo esc_html( get_theme_mod( 'mde_label_save', __( 'Save', 'mde' ) ) ); ?></span></button>
                         </div>
                         <button type="button" class="tpm92-gallery-counter" data-gallery-open aria-label="<?php echo esc_attr( get_theme_mod( 'mde_ui_open_photo_gallery', __( 'Open photo gallery', 'mde' ) ) ); ?>">
                             <?php echo tpm9_icon( 'image', 16 ); // phpcs:ignore ?>
