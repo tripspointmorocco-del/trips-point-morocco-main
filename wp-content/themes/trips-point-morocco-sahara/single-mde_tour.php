@@ -50,14 +50,14 @@ while ( have_posts() ) :
     $rating        = tpm92_rating( $id );
     $gallery       = array_values( array_filter( tpm92_gallery( $id ), 'wp_attachment_is_image' ) );
     $highlights    = tpm92_lines( tpm92_meta( $id, 'highlights' ) );
-    $itinerary     = tpm92_lines( tpm92_meta( $id, 'itinerary' ) );
+    $itinerary     = tpm9_tour_list( $id, 'itinerary' );
     $accommodation = $itinerary ? (array) get_post_meta( $id, '_tpm9_itinerary_accommodation', true ) : array();
     $has_itinerary = $itinerary || $map_images || $has_route || '' !== $itinerary_map;
-    $included      = tpm92_lines( tpm92_meta( $id, 'included' ) );
-    $excluded      = tpm92_lines( tpm92_meta( $id, 'excluded' ) );
+    $included      = tpm9_tour_list( $id, 'included' );
+    $excluded      = tpm9_tour_list( $id, 'excluded' );
     $important     = tpm92_lines( tpm92_meta( $id, 'important_info' ) );
     $not_suitable  = tpm92_lines( tpm92_meta( $id, 'not_suitable' ) );
-    $faq           = tpm92_lines( tpm92_meta( $id, 'faq' ) );
+    $faq           = tpm9_tour_list( $id, 'faq' );
     $has_info      = $important || $not_suitable || $languages;
     $has_included  = $included || $excluded;
     $facts         = array_filter( array(

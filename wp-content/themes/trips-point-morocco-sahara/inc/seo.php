@@ -174,7 +174,7 @@ function tpm9_tour_schema_data( $id ) {
         );
     }
 
-    $itinerary = tpm9_lines( tpm9_tour_meta( $id, 'itinerary' ) );
+    $itinerary = tpm9_tour_list( $id, 'itinerary' );
     if ( $itinerary ) {
         $items = array();
         foreach ( $itinerary as $index => $line ) {

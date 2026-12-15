@@ -368,6 +368,44 @@ function tpm9_fallback_menu_items( $raw = null ) {
     return $items;
 }
 
+/**
+ * A tour's list field (itinerary, included, excluded, faq), without the booking plugin's
+ * sample content. Tours imported from the demo still carry placeholder lists ("Departure and
+ * first landscapes", "Meals when stated", an FAQ telling the owner to "add your exact pickup
+ * zones") that the old Additional CSS hid. They are left out until real text replaces them;
+ * the data itself is not touched.
+ *
+ * @param int    $id  Tour ID.
+ * @param string $key Field name without the _mde_ prefix.
+ * @return string[]
+ */
+function tpm9_tour_list( $id, $key ) {
+    $lines = tpm9_lines( tpm9_tour_meta( $id, $key ) );
+    if ( ! $lines ) {
+        return $lines;
+    }
+    $text = implode( "\n", $lines );
+    switch ( $key ) {
+        case 'itinerary':
+            $demo = (bool) preg_match( '/^\s*Departure (?:and|&|&amp;) first landscapes\b/im', $text );
+            break;
+        case 'included':
+            $demo = (bool) preg_match( '/^\s*(?:Meals|Accommodation) when stated\s*$/im', $text );
+            break;
+        case 'excluded':
+            // The sample "Not included" list, only when it is exactly that list.
+            $sample = array( 'flights', 'travel insurance', 'personal expenses', 'optional activities not listed' );
+            $demo   = ! array_diff( array_map( 'strtolower', $lines ), $sample ) && tpm9_tour_list( $id, 'included' ) !== tpm9_lines( tpm9_tour_meta( $id, 'included' ) );
+            break;
+        case 'faq':
+            $demo = (bool) preg_match( '/\b(?:Add your exact|Update this answer|with your real (?:policy|details))\b/i', $text );
+            break;
+        default:
+            $demo = false;
+    }
+    return $demo ? array() : $lines;
+}
+
 /* Tour-template aliases (tpm92_*) -------------------------------------
  * Kept so the single-tour template and child themes keep working. */
 
