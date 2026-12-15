@@ -217,7 +217,8 @@
 
   .tpm92-gallery:not(.is-single) .tpm92-gallery-side {
     height: 0;
-    min-height: 100%;
+    /* Leave room for its 2px bottom margin, so the thumbnails stop 2px above the facts bar. */
+    min-height: calc(100% - 2px);
   }
 }
 
