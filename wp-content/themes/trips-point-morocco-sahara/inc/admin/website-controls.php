@@ -68,8 +68,63 @@ function tpm9_dashboard_website_fields() {
             'mde_home_gallery_title' => __( 'Gallery heading', 'mde' ),
             'mde_home_gallery_ids'   => __( 'Gallery image IDs', 'mde' ),
         );
+        // Business details used in the header, footer, contact buttons and trust lines.
+        $fields['contact'] = array(
+            'mde_phone'    => __( 'Phone (as shown)', 'mde' ),
+            'mde_whatsapp' => __( 'WhatsApp number, digits with country code (e.g. 212612345678)', 'mde' ),
+            'mde_email'    => __( 'Contact email', 'mde' ),
+            'mde_address'  => __( 'Address', 'mde' ),
+            'mde_license'  => __( 'Licence or registration number (shown in the footer)', 'mde' ),
+        );
+        $fields['social'] = array(
+            'mde_facebook'           => __( 'Facebook page', 'mde' ),
+            'mde_instagram'          => __( 'Instagram profile', 'mde' ),
+            'mde_youtube'            => __( 'YouTube channel', 'mde' ),
+            'mde_tripadvisor'        => __( 'Tripadvisor page', 'mde' ),
+            'mde_google_reviews_url' => __( 'Google reviews page', 'mde' ),
+        );
     }
     return $fields;
+}
+
+/**
+ * Input type of a quick-edit field: email, url, tel or text.
+ *
+ * @param string $key Setting name.
+ * @return string
+ */
+function tpm9_website_field_type( $key ) {
+    if ( 'mde_email' === $key ) {
+        return 'email';
+    }
+    if ( in_array( $key, array( 'mde_facebook', 'mde_instagram', 'mde_youtube', 'mde_tripadvisor', 'mde_google_reviews_url' ), true ) ) {
+        return 'url';
+    }
+    return in_array( $key, array( 'mde_phone', 'mde_whatsapp' ), true ) ? 'tel' : 'text';
+}
+
+/**
+ * Clean a submitted quick-edit value the way the Customizer does for the same setting.
+ *
+ * @param string $key   Setting name.
+ * @param string $value Raw (unslashed) value.
+ * @return string|WP_Error
+ */
+function tpm9_website_field_clean( $key, $value ) {
+    if ( 'mde_home_gallery_ids' === $key ) {
+        return implode( ',', tpm9_home_gallery_ids( $value ) );
+    }
+    if ( 'mde_whatsapp' === $key ) {
+        return preg_replace( '/\D+/', '', $value );
+    }
+    switch ( tpm9_website_field_type( $key ) ) {
+        case 'email':
+            $value = trim( $value );
+            return '' === $value || is_email( $value ) ? sanitize_email( $value ) : new WP_Error( 'bad-email' );
+        case 'url':
+            return esc_url_raw( trim( $value ), array( 'http', 'https' ) );
+    }
+    return sanitize_text_field( $value );
 }
 
 function tpm9_dashboard_save_website() {
@@ -93,8 +148,12 @@ function tpm9_dashboard_save_website() {
         if ( ! isset( $_POST[ $key ] ) || ! is_string( $_POST[ $key ] ) ) {
             wp_die( esc_html__( 'A required settings field was missing.', 'mde' ), '', array( 'response' => 400 ) );
         }
-        $value = wp_unslash( $_POST[ $key ] );
-        $values[ $key ] = 'mde_home_gallery_ids' === $key ? implode( ',', tpm9_home_gallery_ids( $value ) ) : sanitize_text_field( $value );
+        $value = tpm9_website_field_clean( $key, wp_unslash( $_POST[ $key ] ) );
+        if ( is_wp_error( $value ) ) {
+            wp_safe_redirect( add_query_arg( 'status', $value->get_error_code(), $redirect ) );
+            exit;
+        }
+        $values[ $key ] = $value;
     }
     if ( isset( $values['blogname'] ) && '' === $values['blogname'] ) {
         wp_safe_redirect( add_query_arg( 'status', 'empty-name', $redirect ) );
@@ -103,7 +162,7 @@ function tpm9_dashboard_save_website() {
     foreach ( $values as $key => $value ) {
         if ( 'identity' === $group ) {
             update_option( $key, $value );
-        } elseif ( $value !== tpm9_mod( $key ) ) {
+        } elseif ( $value !== tpm9_website_field_value( $key ) ) {
             set_theme_mod( $key, $value );
         }
     }
@@ -141,23 +200,45 @@ function tpm9_dashboard_editor_links( $title, $links ) {
     <?php
 }
 
+/**
+ * The value a quick-edit field shows: what the site uses now.
+ *
+ * @param string $key Setting name.
+ * @return string
+ */
+function tpm9_website_field_value( $key ) {
+    if ( in_array( $key, array( 'blogname', 'blogdescription' ), true ) ) {
+        return (string) get_option( $key );
+    }
+    return array_key_exists( $key, tpm9_copy_defaults() ) ? tpm9_mod( $key ) : (string) get_theme_mod( $key, '' );
+}
+
 function tpm9_dashboard_website( $from_pages = false ) {
     $titles = array(
         'identity' => __( 'Site identity', 'mde' ),
         'hero'     => __( 'Homepage hero text', 'mde' ),
         'gallery'  => __( 'Homepage photo gallery', 'mde' ),
+        'contact'  => __( 'Contact and business details', 'mde' ),
+        'social'   => __( 'Social and review pages', 'mde' ),
     );
     $previews = array(
         'identity' => array( 'title_tagline', __( 'Logo and identity preview', 'mde' ) ),
         'hero'     => array( 'mde_hero', __( 'Hero photos and preview', 'mde' ) ),
         'gallery'  => array( 'mde_home_layout', __( 'Gallery position and visibility', 'mde' ) ),
+        'contact'  => array( 'mde_contact', __( 'Contact and booking settings', 'mde' ) ),
+        'social'   => array( 'mde_footer', __( 'Footer preview', 'mde' ) ),
     );
     $status = isset( $_GET['status'] ) && is_string( $_GET['status'] ) ? sanitize_key( wp_unslash( $_GET['status'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
-    if ( 'saved' === $status || 'empty-name' === $status ) {
+    $messages = array(
+        'saved'      => __( 'Website settings saved.', 'mde' ),
+        'empty-name' => __( 'Enter a site name before saving.', 'mde' ),
+        'bad-email'  => __( 'That email address is not valid; nothing was saved.', 'mde' ),
+    );
+    if ( isset( $messages[ $status ] ) ) {
         $saved = 'saved' === $status;
         ?>
         <div class="notice notice-<?php echo $saved ? 'success' : 'error'; ?>" role="status"><p>
-            <?php echo esc_html( $saved ? __( 'Website settings saved.', 'mde' ) : __( 'Enter a site name before saving.', 'mde' ) ); ?>
+            <?php echo esc_html( $messages[ $status ] ); ?>
         </p></div>
         <?php
     }
@@ -175,7 +256,7 @@ function tpm9_dashboard_website( $from_pages = false ) {
                     <?php wp_nonce_field( 'tpm9_save_website_' . $group ); ?>
                     <?php foreach ( $fields as $key => $label ) : ?>
                         <label for="<?php echo esc_attr( 'tpd-' . $key ); ?>"><?php echo esc_html( $label ); ?></label>
-                        <input type="text" id="<?php echo esc_attr( 'tpd-' . $key ); ?>" name="<?php echo esc_attr( $key ); ?>" value="<?php echo esc_attr( 'identity' === $group ? get_option( $key ) : tpm9_mod( $key ) ); ?>" <?php if ( 'blogname' === $key ) : ?>required<?php endif; ?> <?php if ( 'mde_home_gallery_ids' === $key ) : ?>data-tpm9-gallery<?php endif; ?>>
+                        <input type="<?php echo esc_attr( tpm9_website_field_type( $key ) ); ?>" id="<?php echo esc_attr( 'tpd-' . $key ); ?>" name="<?php echo esc_attr( $key ); ?>" value="<?php echo esc_attr( tpm9_website_field_value( $key ) ); ?>"<?php echo 'mde_whatsapp' === $key ? ' inputmode="numeric"' : ''; ?> <?php if ( 'blogname' === $key ) : ?>required<?php endif; ?> <?php if ( 'mde_home_gallery_ids' === $key ) : ?>data-tpm9-gallery<?php endif; ?>>
                     <?php endforeach; ?>
                     <div class="tpd-form__actions">
                         <button type="submit" class="button button-primary"><?php esc_html_e( 'Save changes', 'mde' ); ?></button>

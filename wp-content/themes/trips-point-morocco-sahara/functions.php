@@ -53,6 +53,7 @@ foreach ( array(
     'page-header-block',
     'reviews',
     'tours',
+    'tour-meta',
     'template-filters',
     'catalog',
     'redirects',

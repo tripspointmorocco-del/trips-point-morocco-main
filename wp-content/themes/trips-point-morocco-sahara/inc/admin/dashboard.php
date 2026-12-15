@@ -252,6 +252,8 @@ function tpm9_dashboard_checklist() {
         ),
     );
 
+    $items = array_merge( $items, tpm9_dashboard_content_checks() );
+
     if ( tpm9_booking_available() && current_user_can( 'manage_options' ) ) {
         $items[] = array(
             'label' => __( 'Set the booking notification email', 'mde' ),
@@ -259,6 +261,134 @@ function tpm9_dashboard_checklist() {
             'url'   => admin_url( 'edit.php?post_type=mde_tour&page=tpmtours3-settings' ),
             'hint'  => __( 'Where new booking requests are sent.', 'mde' ),
         );
+    }
+    return $items;
+}
+
+/**
+ * A short list of names for a checklist line: "A, B, C and 2 more".
+ *
+ * @param string[] $names Names.
+ * @return string
+ */
+function tpm9_dashboard_name_list( $names ) {
+    $names = array_values( array_unique( $names ) );
+    $shown = array_slice( $names, 0, 3 );
+    $more  = count( $names ) - count( $shown );
+    /* translators: 1: comma-separated names, 2: number of further items. */
+    return $more ? sprintf( __( '%1$s and %2$d more', 'mde' ), implode( ', ', $shown ), $more ) : implode( ', ', $shown );
+}
+
+/**
+ * Content checks for the setup list: sample text, missing or repeated tour photos, leftover
+ * Additional CSS, an unbacked licence claim and editor plugins nothing uses. Each line only
+ * appears while there is something to do, so a finished site shows a short list.
+ *
+ * @return array<int, array{label:string,done:bool,url:string,hint:string}>
+ */
+function tpm9_dashboard_content_checks() {
+    $items = array();
+    $tours = post_type_exists( 'mde_tour' ) ? get_posts( array(
+        'post_type'        => 'mde_tour',
+        'post_status'      => 'publish',
+        'numberposts'      => 300,
+        'fields'           => 'ids',
+        'suppress_filters' => true,
+    ) ) : array();
+
+    $sample = array();
+    $no_photo = array();
+    $covers = array();
+    foreach ( $tours as $id ) {
+        foreach ( array( 'itinerary', 'included', 'faq' ) as $key ) {
+            if ( tpm9_lines( tpm9_tour_meta( $id, $key ) ) && ! tpm9_tour_list( $id, $key ) ) {
+                $sample[ $id ] = get_the_title( $id );
+            }
+        }
+        $cover = (int) get_post_thumbnail_id( $id );
+        if ( ! $cover && ! array_filter( tpm9_tour_gallery_ids( $id ), 'wp_attachment_is_image' ) ) {
+            $no_photo[ $id ] = get_the_title( $id );
+        } elseif ( $cover ) {
+            $covers[ $cover ][] = get_the_title( $id );
+        }
+    }
+    $shared = array_merge( array(), ...array_values( array_filter( $covers, static function ( $titles ) {
+        return count( $titles ) > 1;
+    } ) ) );
+
+    if ( $sample ) {
+        $items[] = array(
+            /* translators: %s: tour names. */
+            'label' => sprintf( __( 'Replace the sample itinerary, inclusions or FAQ: %s', 'mde' ), tpm9_dashboard_name_list( $sample ) ),
+            'done'  => false,
+            'url'   => get_edit_post_link( (int) array_key_first( $sample ), 'url' ),
+            'hint'  => __( 'These sections are hidden on the tour page until they hold your real text.', 'mde' ),
+        );
+    }
+    if ( $no_photo ) {
+        $items[] = array(
+            /* translators: %s: tour names. */
+            'label' => sprintf( __( 'Add a photo to: %s', 'mde' ), tpm9_dashboard_name_list( $no_photo ) ),
+            'done'  => false,
+            'url'   => get_edit_post_link( (int) array_key_first( $no_photo ), 'url' ),
+            'hint'  => __( 'Tour cards without a photo show a plain drawing.', 'mde' ),
+        );
+    }
+    if ( $shared ) {
+        $items[] = array(
+            /* translators: %s: tour names. */
+            'label' => sprintf( __( 'Give these tours their own cover photo: %s', 'mde' ), tpm9_dashboard_name_list( $shared ) ),
+            'done'  => false,
+            'url'   => admin_url( 'edit.php?post_type=mde_tour' ),
+            'hint'  => __( 'They use the same featured image, so their cards look alike.', 'mde' ),
+        );
+    }
+
+    $css = trim( (string) wp_get_custom_css() );
+    if ( strlen( $css ) > 1024 && current_user_can( 'edit_css' ) ) {
+        $items[] = array(
+            /* translators: %s: size such as "4 KB". */
+            'label' => sprintf( __( 'Additional CSS holds %s of rules', 'mde' ), size_format( strlen( $css ) ) ),
+            'done'  => false,
+            'url'   => tpm9_customizer_url( 'custom_css' ),
+            'hint'  => __( 'Rules there can hide content and override the theme. Ask your developer to move them into the theme.', 'mde' ),
+        );
+    }
+
+    if ( preg_match( '/licen[cs]ed|registered/i', (string) get_option( 'blogdescription' ) ) ) {
+        $items[] = array(
+            'label' => __( 'Add your licence number', 'mde' ),
+            'done'  => '' !== trim( (string) tpm9_opt( 'license' ) ),
+            'url'   => tpm9_dashboard_url( 'website' ),
+            'hint'  => __( 'The tagline says the company is licensed; the number shows in the footer so visitors can check it.', 'mde' ),
+        );
+    }
+
+    if ( current_user_can( 'activate_plugins' ) ) {
+        global $wpdb;
+        if ( defined( 'UAGB_VER' ) ) {
+            $uses = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status IN ('publish','draft','private','future') AND post_content LIKE '%<!-- wp:uagb/%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            if ( ! $uses ) {
+                $items[] = array(
+                    'label' => __( 'Deactivate Spectra: no page uses its blocks', 'mde' ),
+                    'done'  => false,
+                    'url'   => admin_url( 'plugins.php' ),
+                    'hint'  => __( 'It still loads its code on the site. Reactivate it if you want to build with its blocks.', 'mde' ),
+                );
+            }
+        }
+        if ( class_exists( 'Classic_Editor' ) ) {
+            $blocks = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status IN ('publish','draft','private','future') AND post_type IN ('post','page','mde_tour') AND post_content LIKE '%<!-- wp:%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            if ( $blocks ) {
+                $items[] = array(
+                    /* translators: %d: number of posts, pages and tours. */
+                    'label' => sprintf( _n( 'Deactivate Classic Editor: %d entry is built with blocks', 'Deactivate Classic Editor: %d entries are built with blocks', $blocks, 'mde' ), $blocks ),
+                    'done'  => false,
+                    'url'   => admin_url( 'plugins.php' ),
+                    'hint'  => __( 'Tours, guides and page headers use the theme’s blocks; Classic Editor shows them as code.', 'mde' ),
+                );
+            }
+        }
     }
     return $items;
 }

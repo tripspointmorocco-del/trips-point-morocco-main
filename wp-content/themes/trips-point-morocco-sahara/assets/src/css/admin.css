@@ -98,7 +98,7 @@
   font-weight: 600;
 }
 
-.tpd-form input[type="text"] {
+.tpd-form :is(input[type="text"], input[type="email"], input[type="url"], input[type="tel"]) {
   width: 100%;
   margin: 0 0 0.5rem;
 }
