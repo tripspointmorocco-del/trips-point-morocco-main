@@ -1492,12 +1492,14 @@ h4 {
   font-stretch: normal;
 }
 
-/* Reviews ------------------------------------------------------------ */
+/* Reviews ------------------------------------------------------------
+   Design system: white card, 12px radius, light silver border, soft teal
+   accents and gold-ink stars; Cormorant italic for the traveller's words. */
 .tp-quote,
 .tp-review > .tp-quote {
   position: relative;
-  padding: clamp(1.25rem, 4vw, 1.75rem);
-  border: 1px solid #e9ded0;
+  padding: clamp(1.5rem, 1.1rem + 1.6vw, 2rem);
+  border: 1px solid var(--tp-sand-line);
   border-radius: var(--tp-radius);
   background: var(--tp-surface);
   box-shadow: var(--tp-shadow-sm);
@@ -1506,12 +1508,12 @@ h4 {
 .tp-quote::before {
   content: "\201C";
   position: absolute;
-  top: 0.5rem;
+  top: 0.75rem;
   right: 1.25rem;
-  color: #efe5d8;
+  color: color-mix(in srgb, var(--tp-accent) 16%, var(--tp-surface));
   pointer-events: none;
   font-family: var(--tp-font-display);
-  font-size: 5rem;
+  font-size: 4.5rem;
   line-height: 1;
 }
 
@@ -1519,10 +1521,22 @@ h4 {
 .tp-quote .tp-review__text {
   color: var(--tp-ink);
   font-family: var(--tp-font-display);
-  font-size: 1.1875rem;
+  font-size: 1.25rem;
   font-style: italic;
-  line-height: 1.55;
+  line-height: 1.5;
   overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* In a card grid, stars, words and signature share rows across the cards,
+   so the dividers line up even when one tour name wraps. */
+@supports (grid-template-rows: subgrid) {
+  .tp-grid--cards > .tp-quote {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 1.25rem;
+  }
 }
 
 .tp-quote > .tp-rating .tp-rating__value {
@@ -1538,20 +1552,27 @@ h4 {
   gap: 1rem;
 }
 
+.tp-quote figcaption {
+  padding-top: 1rem;
+  border-top: 1px solid var(--tp-sand-line);
+}
+
 .tp-quote .tp-review__who {
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
 .tp-quote figcaption strong {
-  font-size: 0.84375rem;
+  color: var(--tp-night);
+  font-size: var(--tp-fs-sm);
   font-weight: 600;
 }
 
 .tp-quote figcaption a {
   color: var(--tp-accent);
-  font-size: 0.75rem;
+  font-size: var(--tp-fs-xs);
   font-weight: 500;
+  text-underline-offset: 0.2em;
 }
 
 .tp-quote__avatar,
@@ -1565,8 +1586,8 @@ h4 {
 
 .tp-quote :is(.tp-quote__avatar, .tp-review__avatar) {
   flex: none;
-  background: #f3e5d2;
-  color: var(--tp-heading);
+  background: var(--tp-sand);
+  color: var(--tp-night);
 }
 
 /* FAQ accordion ------------------------------------------------------ */

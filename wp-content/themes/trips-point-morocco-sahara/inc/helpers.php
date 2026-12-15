@@ -32,7 +32,7 @@ function tpm9_opt( $key, $default = '' ) {
 }
 
 function tpm9_home_section_order( $value = null ) {
-    $sections = array( 'trust', 'tours', 'comparison', 'why', 'story', 'gallery', 'reviews', 'faq', 'blog', 'content', 'final' );
+    $sections = array( 'trust', 'tours', 'comparison', 'why', 'story', 'gallery', 'faq', 'reviews', 'blog', 'content', 'final' );
     if ( null === $value ) {
         $value = get_theme_mod( 'mde_home_section_order', implode( ', ', $sections ) );
     }
