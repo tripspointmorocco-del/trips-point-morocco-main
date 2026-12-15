@@ -576,3 +576,25 @@ body.single-post .tp-article__body img { max-width: 100%; height: auto; border-r
   body.single-post .tp-article__image img { max-height: 280px; }
   body.single-post .tp-article__aside { position: static; }
 }
+
+/* [tpm_enquiry] form (inc/enquiry.php). */
+.tpm-enquiry form {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: var(--tp-sand);
+  border-radius: var(--tp-radius);
+}
+.tpm-enquiry label { display: grid; gap: 0.35rem; min-width: 0; font-weight: 600; }
+.tpm-enquiry :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--tp-silver);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--tp-ink);
+  font: inherit;
+  font-weight: 400;
+}
+.tpm-enquiry form p { margin: 0; font-size: 0.9rem; }

@@ -55,6 +55,8 @@ foreach ( array(
     'tours',
     'template-filters',
     'catalog',
+    'redirects',
+    'enquiry',
     'seo',
     'ajax',
     'customizer',
