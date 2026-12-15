@@ -1,2 +1,9 @@
 .vscode/
 u530029138_31AmJ.sql
+# Secrets and server-generated files: never commit
+wp-config.php
+*.sql
+*.sql.gz
+wp-content/mcp.log
+wp-content/debug.log
+wp-content/uploads/wc-logs/
