@@ -489,6 +489,16 @@
     pending.forEach((g) => {
       [...g.children].forEach((child, i) => child.style.setProperty("--tp-i", String(Math.min(i, 8))));
       g.classList.add("is-pending");
+      // Keyboard focus can reach a card before scrolling does: show the group at once.
+      g.addEventListener(
+        "focusin",
+        () => {
+          if (!pending.includes(g)) return;
+          pending = pending.filter((x) => x !== g);
+          reveal(g);
+        },
+        { once: true },
+      );
     });
     let frame = 0;
     const check = () => {

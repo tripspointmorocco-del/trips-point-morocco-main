@@ -50,6 +50,13 @@
   margin-top: 0.15rem;
 }
 
+/* Phone and email: 24px tall tap targets (WCAG 2.5.8). */
+.tp-footer__contact a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  margin-block: -0.25rem;
+}
+
 .tp-footer__social {
   display: flex;
   gap: 0.5rem;

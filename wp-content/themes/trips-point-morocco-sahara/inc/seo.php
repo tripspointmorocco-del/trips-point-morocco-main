@@ -242,3 +242,63 @@ add_filter( 'rank_math/json_ld', static function ( $data ) {
     }
     return $data;
 }, 99 );
+
+/* Rank Math corrections ------------------------------------------------------ */
+
+/**
+ * Pages are not articles. Rank Math types every page (home, About, Contact, the travel
+ * guide) as an Article written by a Person (the admin's user name). Keep the WebPage,
+ * give it the type that fits, and drop the article and its author (audit SEO-02).
+ */
+add_filter( 'rank_math/json_ld', static function ( $data ) {
+    if ( ! is_array( $data ) || ! ( is_front_page() || is_page() ) ) {
+        return $data;
+    }
+    $page_type = 'WebPage';
+    $slug      = is_page() ? (string) get_post_field( 'post_name', get_queried_object_id() ) : '';
+    if ( 'about' === $slug || 0 === strpos( $slug, 'about-' ) ) {
+        $page_type = 'AboutPage';
+    } elseif ( 'contact' === $slug || 0 === strpos( $slug, 'contact-' ) ) {
+        $page_type = 'ContactPage';
+    } elseif ( in_array( $slug, array( 'travel-guide', 'blog', 'blogs' ), true ) ) {
+        $page_type = 'CollectionPage';
+    }
+    foreach ( $data as $key => $entity ) {
+        $types = isset( $entity['@type'] ) ? (array) $entity['@type'] : array();
+        if ( array_intersect( $types, array( 'Article', 'BlogPosting', 'NewsArticle', 'Person' ) ) ) {
+            unset( $data[ $key ] );
+            continue;
+        }
+        if ( in_array( 'WebPage', $types, true ) ) {
+            unset( $data[ $key ]['author'] );
+            if ( ! is_front_page() ) {
+                $data[ $key ]['@type'] = $page_type;
+            }
+        }
+    }
+    return $data;
+}, 100 );
+
+/**
+ * Homepage title: "Home - Site" says nothing in search results. Use the hero's one-line
+ * description with the site name instead (audit SEO-04). Other titles are left to Rank Math.
+ *
+ * @param string $title Title from Rank Math.
+ * @return string
+ */
+function tpm9_front_page_title( $title ) {
+    $front = (int) get_option( 'page_on_front' );
+    if ( ! is_front_page() || ! $front ) {
+        return $title;
+    }
+    $page = trim( wp_strip_all_tags( get_the_title( $front ) ) );
+    if ( '' === $page || 0 !== stripos( trim( (string) $title ), $page . ' ' ) || ! in_array( strtolower( $page ), array( 'home', 'homepage', 'home page', 'accueil', 'inicio' ), true ) ) {
+        return $title;
+    }
+    $line = trim( (string) tpm9_mod( 'mde_hero_eyebrow' ) );
+    $name = trim( wp_strip_all_tags( get_bloginfo( 'name' ) ) );
+    return '' !== $line ? $line . ' – ' . $name : $name;
+}
+add_filter( 'rank_math/frontend/title', 'tpm9_front_page_title', 20 );
+add_filter( 'rank_math/opengraph/facebook/og_title', 'tpm9_front_page_title', 20 );
+add_filter( 'rank_math/opengraph/twitter/title', 'tpm9_front_page_title', 20 );

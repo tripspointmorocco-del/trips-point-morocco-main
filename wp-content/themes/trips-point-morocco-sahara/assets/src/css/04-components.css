@@ -630,6 +630,10 @@
 }
 
 .tp-breadcrumbs a {
+  /* 24px tall tap target (WCAG 2.5.8) without changing the line's look. */
+  display: inline-block;
+  padding-block: 0.25rem;
+  margin-block: -0.25rem;
   color: var(--tp-night);
   text-decoration: none;
 }

@@ -89,6 +89,14 @@
   }
 }
 
+/* A printed page shows every card, scrolled to or not. */
+@media print {
+  .js [data-reveal-group].is-pending > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
