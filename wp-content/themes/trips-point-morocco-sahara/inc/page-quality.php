@@ -150,9 +150,10 @@ add_filter( 'rank_math/frontend/robots', static function ( $robots ) {
 } );
 
 // Same pages out of Rank Math's sitemap.
+// Rank Math passes a database row here, not a WP_Post.
 add_filter( 'rank_math/sitemap/entry', static function ( $url, $type, $object ) {
-    if ( 'post' === $type && $object instanceof WP_Post && 'page' === $object->post_type
-        && ( tpm9_is_commerce_leftover( $object->ID ) || '' !== tpm9_page_placeholder_kind( $object ) ) ) {
+    $page = 'post' === $type && is_object( $object ) && 'page' === ( $object->post_type ?? '' ) ? get_post( (int) $object->ID ) : null;
+    if ( $page && ( tpm9_is_commerce_leftover( $page->ID ) || '' !== tpm9_page_placeholder_kind( $page ) ) ) {
         return false;
     }
     return $url;
@@ -195,9 +196,9 @@ function tpm9_unready_pages() {
 // Rank Math keeps built sitemaps until content changes: rebuild them once when these
 // rules change, so hidden pages leave the sitemap without the owner saving anything.
 add_action( 'init', static function () {
-    if ( '11' === get_option( 'tpm9_sitemap_rules' ) || ! class_exists( '\\RankMath\\Sitemap\\Cache' ) ) {
+    if ( '11.1' === get_option( 'tpm9_sitemap_rules' ) || ! class_exists( '\\RankMath\\Sitemap\\Cache' ) ) {
         return;
     }
     \RankMath\Sitemap\Cache::invalidate_storage();
-    update_option( 'tpm9_sitemap_rules', '11', false );
+    update_option( 'tpm9_sitemap_rules', '11.1', false );
 }, 99 );

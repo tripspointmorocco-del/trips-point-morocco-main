@@ -46,7 +46,7 @@ $tpm9_label_for = static function ( $term ) use ( $tpm9_override, $tpm9_format )
     return '' !== $tpm9_override ? $tpm9_override : strtr( $tpm9_format, array( '%s' => $term->name, '%1$s' => $term->name, '%%' => '%' ) );
 };
 $tpm9_first   = $tpm9_tabs ? $tpm9_tabs[0] : null;
-$tpm9_all_url = $tpm9_first ? add_query_arg( 'type', $tpm9_first->slug, $tpm9_archive ) : $tpm9_archive;
+$tpm9_all_url = $tpm9_first ? ( tpm9_tour_type_url( $tpm9_first->slug ) ?: add_query_arg( 'type', $tpm9_first->slug, $tpm9_archive ) ) : $tpm9_archive;
 $tpm9_all_lbl = $tpm9_first ? $tpm9_label_for( $tpm9_first ) : ( $tpm9_override ?: get_theme_mod( 'mde_label_discover_all_tours', __( 'See all tours', 'mde' ) ) );
 
 if ( ! $tpm9_ids && ! current_user_can( 'edit_posts' ) ) {
