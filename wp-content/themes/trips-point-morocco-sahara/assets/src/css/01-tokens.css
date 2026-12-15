@@ -39,8 +39,9 @@
   --tp-success-bg: #e3f3e9;
   --tp-danger: #a3321f;
   --tp-danger-bg: #fbe7e2;
-  --tp-wa: #25d366;
-  --tp-wa-deep: #128c7e;
+  --tp-wa: #25d366;        /* brand green: icons and fills without text */
+  --tp-wa-deep: #075e54;   /* white text on it: 7.7:1 */
+  --tp-wa-ink: #075e54;    /* WhatsApp-coloured text on light backgrounds: 7.4:1 */
   --tp-focus: var(--tp-accent-ink);
 
   /* Type */
@@ -66,12 +67,22 @@
   --tp-admin-bar: var(--wp-admin--admin-bar--height, 0px);
 
   /* Travel guide layout */
-  --content-max: var(--tp-narrow);
-  --wide-max: 1100px;
+  --tp-wide-max: 1100px;
+  --tp-gutter-min: 1.25rem;
   --section-gap: 3rem;
   --block-gap: 1.5rem;
-  --navbar-height: 72px;
-  --page-gutter: 1.25rem;
+
+  /* Spacing scale (4px base). Use for new and reworked components. */
+  --tp-space-1: 0.25rem;
+  --tp-space-2: 0.5rem;
+  --tp-space-3: 0.75rem;
+  --tp-space-4: 1rem;
+  --tp-space-5: 1.5rem;
+  --tp-space-6: 2rem;
+  --tp-space-7: 3rem;
+  --tp-space-8: 4rem;
+  --tp-space-9: 6rem;
+  --tp-space-10: 8rem;
 
   /* Shape and depth (radius: customizer) */
   --tp-radius: 12px;

@@ -221,6 +221,8 @@
   background: var(--tp-accent);
   transform: translateY(-50%);
   transition: height var(--tp-base) var(--tp-ease);
+
+  display: none;
 }
 
 .tp-menu--desktop .sub-menu a:hover,
@@ -413,6 +415,8 @@
 .tp-drawer::backdrop {
   backdrop-filter: blur(3px);
   opacity: 0;
+
+  background: rgb(15 45 52 / 0.35);
 }
 
 .tp-drawer[open] {
@@ -526,6 +530,8 @@
   border-right: 1.75px solid currentColor;
   transform: rotate(45deg);
   opacity: 0.45;
+
+  display: none;
 }
 
 /* Contact */

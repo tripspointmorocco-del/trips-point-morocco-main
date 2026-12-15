@@ -125,28 +125,5 @@ body .tp-btn--primary:hover { --tp-btn-bg:var(--tp-accent-hover); }
   .tp-header .tp-brand .tp-brand__logo {max-width:3rem}
 }
 
-.tpm-subdomains .tp-lang__menu {width:min(14.5rem,72vw)}
-body .tpm-options {display:grid;gap:.3rem;list-style:none;margin:0;padding:0}
-body .tpm-options li {margin:0;padding:0}
-body .tpm-options .tpm-choice {
- display:flex;align-items:center;justify-content:flex-start;gap:.65rem;
- padding:.55rem .65rem;border-radius:9px;font-size:.88rem;font-weight:500;
- color:var(--tp-ink);text-decoration:none;line-height:1.35;
-}
-.tpm-choice b {display:grid;place-items:center;min-width:2rem;height:1.7rem;border-radius:6px;background:var(--tp-sand);color:var(--tp-night);font-size:.72rem}
-body .tpm-options a.tpm-choice:is(:hover,[aria-current]) {background:var(--tp-sand);color:var(--tp-accent-ink)}
-.tpm-choice[aria-current] b {background:var(--tp-accent);color:var(--tp-on-accent)}
-.tpm-choice :is(small,svg) {margin-inline-start:auto}
-.tpm-choice small {color:var(--tp-muted);font-size:.71rem}
-body .tpm-options .tpm-choice[aria-disabled] {color:var(--tp-muted);cursor:default}
-body .tpm-options--footer {display:flex;gap:.5rem;flex-wrap:wrap}
-body .tpm-options--footer .tpm-choice {padding:0;border:1px solid var(--tp-footer-line);color:var(--tp-on-accent)}
-body .tpm-options--footer .tpm-choice b {background:transparent;color:var(--tp-on-accent);height:2rem;min-width:2.5rem}
-body .tpm-options--footer a.tpm-choice:is(:hover,[aria-current]) {background:var(--tp-on-accent)}
-body .tpm-options--footer a.tpm-choice:is(:hover,[aria-current]) b {color:var(--tp-accent)}
-body .tpm-options--footer .tpm-choice[aria-disabled] {opacity:.8;border-style:dashed}
-
-/* Keep the footer language links within their column on tablet layouts. */
-@media (720px <= width < 1000px) {
-  .tp-footer .tp-footer__lang .tpm-options--footer { flex-wrap: wrap !important; }
-}
+/* The plugin's language list (.tpm-options) is gone with the plugin; the theme's
+   .tp-lang-list is styled in 05-header.css. */

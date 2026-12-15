@@ -1222,7 +1222,7 @@
   margin-top: 1rem;
   padding-top: 1rem;
   border-top: 1px solid var(--tp-line);
-  color: var(--tp-wa);
+  color: var(--tp-wa-ink);
   font-size: var(--tp-fs-sm);
   font-weight: 650;
   text-decoration: none;

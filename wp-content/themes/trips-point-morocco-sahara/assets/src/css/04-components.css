@@ -911,12 +911,14 @@ a.page-numbers:hover {
 }
 
 /* Tags --------------------------------------------------------------- */
-.tp-tags {
+/* .tp-prose .tp-tags outranks the prose list spacing (.tp-prose > * + *, .tp-prose :is(ul, ol)). */
+.tp-tags,
+.tp-prose .tp-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 2.5rem !important;
-  padding: 0 !important;
+  margin-top: 2.5rem;
+  padding: 0;
   list-style: none;
 }
 
@@ -928,4 +930,22 @@ a.page-numbers:hover {
   color: var(--tp-night);
   font-size: var(--tp-fs-sm);
   text-decoration: none;
+}
+
+/* Final look (merged from 10-skin.css) ------------------------------ */
+
+/* The "see all" button below the tour grid carries the brand colour. */
+.tp-section__actions .tp-btn--dark {
+  --tp-btn-bg: var(--tp-accent);
+  --tp-btn-fg: var(--tp-on-accent);
+  --tp-btn-bd: var(--tp-accent);
+}
+
+.tp-quote > .tp-rating {
+  --tp-star: #b56113;
+}
+
+.tp-section__actions .tp-btn--dark:hover {
+  --tp-btn-bg: var(--tp-accent-hover);
+  --tp-btn-bd: var(--tp-accent-hover);
 }

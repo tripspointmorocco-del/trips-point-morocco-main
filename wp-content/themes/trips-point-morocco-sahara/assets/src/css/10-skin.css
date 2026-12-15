@@ -1,6 +1,6 @@
 /* ==========================================================================
    Skin: "Sahara editorial"
-   Cormorant Garamond display headings over DM Sans body, terracotta actions,
+   Cormorant Garamond display headings over DM Sans body, teal actions,
    gold labels, midnight bands and a warm cream page. Loaded last in
    main.min.css so it restyles the components above without touching their
    layout or behaviour. Remove this file (and rebuild) to return to the
@@ -54,11 +54,6 @@ h4 {
 
 .tp-section--night :is(h1, h2, h3, h4) {
   color: var(--tp-sand);
-}
-
-::selection {
-  background: color-mix(in srgb, var(--tp-gold) 35%, transparent);
-  color: var(--tp-ink);
 }
 
 /* Section labels and headings --------------------------------------- */
@@ -125,18 +120,6 @@ h4 {
   flex: 1 1 0;
   min-width: 12.5rem;
   max-width: 20rem;
-}
-
-/* The "see all" button below the tour grid carries the brand colour. */
-.tp-section__actions .tp-btn--dark {
-  --tp-btn-bg: var(--tp-accent);
-  --tp-btn-fg: var(--tp-on-accent);
-  --tp-btn-bd: var(--tp-accent);
-}
-
-.tp-section__actions .tp-btn--dark:hover {
-  --tp-btn-bg: var(--tp-accent-hover);
-  --tp-btn-bd: var(--tp-accent-hover);
 }
 
 /* Buttons ------------------------------------------------------------ */
@@ -309,10 +292,6 @@ h4 {
   white-space: nowrap;
 }
 
-.tp-menu--desktop .sub-menu a::before {
-  display: none;
-}
-
 .tp-menu--desktop .sub-menu a:hover,
 .tp-menu--desktop .sub-menu a:focus-visible,
 .tp-menu--desktop .sub-menu .current-menu-item > a {
@@ -359,14 +338,6 @@ h4 {
 .tp-lang__menu a:focus-visible {
   background: color-mix(in srgb, var(--tp-accent) 6%, transparent);
   color: var(--tp-accent);
-}
-
-/* Mobile drawer --------------------------------------------------------
-   A white sheet: serif links on sand hairlines, sub-menus that slide in
-   from the right with a back row, the booking button straight after the
-   links and the languages as quiet text links. */
-.tp-drawer::backdrop {
-  background: rgb(15 45 52 / 0.35);
 }
 
 .tp-drawer__panel {
@@ -606,10 +577,6 @@ h4 {
   line-height: 1.3;
 }
 
-.tp-menu--drawer .sub-menu a::after {
-  display: none;
-}
-
 .tp-menu--drawer .sub-menu a:hover,
 .tp-menu--drawer .sub-menu .current-menu-item > a {
   background: transparent;
@@ -726,28 +693,11 @@ h4 {
   background: var(--tp-night-deep);
 }
 
-.tp-hero__img {
-  filter: brightness(0.85) contrast(1.1);
-}
-
 .tp-hero::before {
   background: linear-gradient(135deg, rgb(6 36 43 / 0.84) 0%, rgb(15 58 68 / 0.55) 50%, rgb(84 34 1 / 0.3) 100%);
 }
 
-/* Fine drifting sand over the photo. */
-.tp-hero::after {
-  content: "";
-  position: absolute;
-  inset: -200px;
-  z-index: -1;
-  background: radial-gradient(circle, rgb(234 242 243 / 0.06) 1px, transparent 1px) 0 0 / 80px 80px;
-  pointer-events: none;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .tp-hero::after {
-    animation: tp-sand-drift 60s linear infinite;
-  }
 
   .tp-hero__content {
     animation: tp-hero-rise 1.2s ease-out 0.2s both;
@@ -804,10 +754,6 @@ h4 {
   line-height: 1.6;
   text-transform: uppercase;
   text-shadow: none;
-}
-
-.tp-hero__kicker::before {
-  display: none;
 }
 
 .tp-hero__title {
@@ -1292,7 +1238,7 @@ h4 {
   border-top: 1px solid var(--tp-sand-line);
 }
 
-/* Price: small uppercase "from" over a serif terracotta amount. */
+/* Price: small uppercase "from" over a serif teal amount. */
 .tp-tour-card .tp-price {
   align-items: baseline;
   row-gap: 0.25rem;
@@ -1550,10 +1496,6 @@ h4 {
   overflow-wrap: anywhere;
 }
 
-.tp-quote > .tp-rating {
-  --tp-star: #b56113;
-}
-
 .tp-quote > .tp-rating .tp-rating__value {
   display: none;
 }
@@ -1565,11 +1507,6 @@ h4 {
 .tp-review-list:has(.tp-review > .tp-quote) {
   display: grid;
   gap: 1rem;
-}
-
-.tp-quote .tp-review__head,
-.tp-quote .tp-review__foot {
-  order: 1;
 }
 
 .tp-quote .tp-review__who {
@@ -1741,7 +1678,7 @@ h4 {
   background: var(--tp-sand);
 }
 
-/* Closing call to action: terracotta band --------------------------- */
+/* Closing call to action: accent band --------------------------- */
 .tp-final {
   padding-block: 4.5rem;
   background: linear-gradient(135deg, var(--tp-accent) 0%, color-mix(in srgb, var(--tp-accent) 82%, #000) 100%);
@@ -1777,7 +1714,7 @@ h4 {
 .tp-final__text {
   max-width: 48rem;
   margin-bottom: 1.25rem;
-  color: rgb(255 255 255 / 0.82);
+  color: color-mix(in srgb, var(--tp-on-accent) 92%, transparent);
   font-size: 1rem;
   font-weight: 300;
 }
@@ -1946,14 +1883,14 @@ h4 {
 .tp-wa-float {
   gap: 0.75rem;
   padding: 0;
-  background: linear-gradient(135deg, var(--tp-wa) 0%, var(--tp-wa-deep) 100%);
-  box-shadow: 0 4px 24px rgb(37 211 102 / 0.45);
+  background: linear-gradient(135deg, #0d7a6c 0%, var(--tp-wa-deep) 100%);
+  box-shadow: 0 4px 24px rgb(7 94 84 / 0.4);
   transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .tp-wa-float:hover {
-  background: linear-gradient(135deg, var(--tp-wa) 0%, var(--tp-wa-deep) 100%);
-  box-shadow: 0 8px 32px rgb(37 211 102 / 0.6);
+  background: linear-gradient(135deg, #0d7a6c 0%, var(--tp-wa-deep) 100%);
+  box-shadow: 0 8px 32px rgb(7 94 84 / 0.5);
   transform: translateY(-3px);
 }
 

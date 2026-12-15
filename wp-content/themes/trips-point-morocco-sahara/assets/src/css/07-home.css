@@ -44,6 +44,8 @@
   object-position: center 60%;
   transform: scale(1.06);
   transition: transform 9s linear;
+
+  filter: brightness(0.85) contrast(1.1);
 }
 
 .tp-hero__slide.is-active .tp-hero__img {
@@ -77,6 +79,8 @@
   height: 3px;
   border-radius: 2px;
   background: var(--tp-accent);
+
+  display: none;
 }
 
 .tp-hero__title span {

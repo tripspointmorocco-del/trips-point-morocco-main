@@ -283,6 +283,23 @@ function tpm9_darken_to_contrast( $hex, $bg, $target = 4.5 ) {
 }
 
 /**
+ * Darken a colour until it reaches 4.5:1 on every background it is used on.
+ *
+ * @param string   $hex Text colour.
+ * @param string[] $bgs Background colours.
+ * @return string
+ */
+function tpm9_ink_on( $hex, array $bgs ) {
+    $ink = $hex;
+    foreach ( $bgs as $bg ) {
+        if ( tpm9_contrast( $ink, $bg ) < 4.5 ) {
+            $ink = tpm9_darken_to_contrast( $ink, $bg );
+        }
+    }
+    return $ink;
+}
+
+/**
  * Print Customizer colours, typography, and radius as CSS custom properties.
  */
 function tpm9_customize_css() {
@@ -297,10 +314,12 @@ function tpm9_customize_css() {
     // Text on accent buttons: whichever of night/white reads better.
     $css['--tp-on-accent'] = tpm9_contrast( $accent, $night ) >= tpm9_contrast( $accent, '#ffffff' ) ? $night : '#ffffff';
     // Accent used as text on light backgrounds (links, kickers) must reach 4.5:1.
-    $css['--tp-accent-ink'] = tpm9_contrast( $accent, $paper ) >= 4.5 ? $accent : tpm9_darken_to_contrast( $accent, $paper );
+    // Checked on paper and on the soft "sand" bands, where kickers and links also sit.
+    $light  = array( $paper, $css['--tp-sand'] ?? $paper, '#ffffff' );
+    $css['--tp-accent-ink'] = tpm9_ink_on( $accent, $light );
     // One gold drives stars and accents; small gold text is darkened until it stays readable.
     $css['--tp-gold']      = $css['--tp-star'];
-    $css['--tp-gold-ink']  = tpm9_contrast( $css['--tp-star'], $paper ) >= 4.5 ? $css['--tp-star'] : tpm9_darken_to_contrast( $css['--tp-star'], $paper );
+    $css['--tp-gold-ink']  = tpm9_ink_on( $css['--tp-star'], $light );
     $css['--tp-radius']     = max( 0, min( 28, absint( get_theme_mod( 'mde_radius', 12 ) ) ) ) . 'px';
     $fonts = tpm9_font_choices();
     $body = tpm9_selected_font( 'mde_body_font', 'dm-sans' );

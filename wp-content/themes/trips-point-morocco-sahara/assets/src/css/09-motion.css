@@ -100,3 +100,21 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Final look (merged from 10-skin.css) ------------------------------ */
+
+/* Fine drifting sand over the photo. */
+.tp-hero::after {
+  content: "";
+  position: absolute;
+  inset: -200px;
+  z-index: -1;
+  background: radial-gradient(circle, rgb(234 242 243 / 0.06) 1px, transparent 1px) 0 0 / 80px 80px;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tp-hero::after {
+    animation: tp-sand-drift 60s linear infinite;
+  }
+}

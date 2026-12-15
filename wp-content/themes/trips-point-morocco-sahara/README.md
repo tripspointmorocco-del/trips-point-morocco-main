@@ -48,3 +48,15 @@ No npm install is needed: the tools use Node built-ins only.
 - Classes use the `tp-` prefix (block__element--modifier). The tour page keeps `tpm92-` classes because `assets/js/tour.js` relies on them.
 - Visitor-facing default text lives in `tpm9_copy_defaults()`; read it with `tpm9_mod()`.
 - Colours come from Customizer → Trips Point → Brand & Design and are printed as `--tp-*` custom properties.
+
+## Styling rules
+
+- **All styling lives in `assets/src/css`.** Keep Appearance → Customize → Additional CSS empty: rules there are not versioned, load after the theme and end up fighting it with `!important`. Change the source file, run `npm run build`, commit `assets/dist` with it.
+- Tokens are in `01-tokens.css`: colours, type scale, spacing (`--tp-space-1` … `--tp-space-10`, 4 px base), radius, shadows, motion. Use them instead of raw values.
+- `!important` is only for utilities (`[hidden]`, `.screen-reader-text`, honeypot fields) and the reduced-motion reset.
+- Text colours must reach 4.5:1 (3:1 at 24 px or 18.66 px bold). Gold and the brand WhatsApp green are decorative; for text use `--tp-gold-ink`, `--tp-accent-ink` (both computed from the Customizer colours to pass on paper and sand) and `--tp-wa-ink` / `--tp-wa-deep`.
+- `10-skin.css` is the final visual layer and still overrides parts of `04`–`08`. When reworking a component, move its rules from the skin into the component file in the same change and check that nothing else moves.
+
+## Plugin hand-over (December 2026)
+
+The theme replaces TPM Catalog Display, TPM Archive Metadata and TPM92 Mobile Tour Tabs. Run `tools/migrations/stage2-truthful-tours.php`, then `tools/migrations/stage2b-catalog-data.php` with WP-CLI (dry run first; `apply`; `rollback` if needed) before deactivating them. Retired addresses are redirected from the `tpm9_redirects` option (`inc/redirects.php`).

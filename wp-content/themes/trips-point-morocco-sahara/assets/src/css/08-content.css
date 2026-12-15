@@ -598,3 +598,10 @@ body.single-post .tp-article__body img { max-width: 100%; height: auto; border-r
   font-weight: 400;
 }
 .tpm-enquiry form p { margin: 0; font-size: 0.9rem; }
+
+/* Final look (merged from 10-skin.css) ------------------------------ */
+
+.tp-quote .tp-review__head,
+.tp-quote .tp-review__foot {
+  order: 1;
+}
