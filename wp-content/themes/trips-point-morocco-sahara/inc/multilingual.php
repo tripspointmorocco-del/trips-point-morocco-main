@@ -66,6 +66,27 @@ function tpm9_travel_guide_url() {
     return tpm9_localized_home_url();
 }
 
+/**
+ * Language subdomains saved under Settings → Language links (option `tpm_subdomain_links`,
+ * shared with the former Catalog Display plugin so saved links carry over).
+ *
+ * @return array<int, array{code:string,label:string,url:string}> Rows with a code and label.
+ */
+function tpm9_subdomain_languages() {
+    $rows = array();
+    foreach ( (array) get_option( 'tpm_subdomain_links', array() ) as $row ) {
+        if ( ! is_array( $row ) || empty( $row['code'] ) || empty( $row['label'] ) ) {
+            continue;
+        }
+        $rows[] = array(
+            'code'  => (string) $row['code'],
+            'label' => (string) $row['label'],
+            'url'   => isset( $row['url'] ) ? (string) $row['url'] : '',
+        );
+    }
+    return $rows;
+}
+
 function tpm9_language_items() {
     $items = array();
 
@@ -101,6 +122,26 @@ function tpm9_language_items() {
                     'current' => isset( $lang['language_code'] ) && 0 === stripos( $current_locale, (string) $lang['language_code'] ),
                 );
             }
+        }
+        return $items;
+    }
+
+    // No translation plugin: English here, other languages on their own subdomains
+    // (Settings → Language links). Entries without a URL yet are left out.
+    if ( ! function_exists( 'icl_get_languages' ) ) {
+        $items[] = array(
+            'code'    => 'EN',
+            'name'    => 'English',
+            'url'     => home_url( '/' ),
+            'current' => true,
+        );
+        foreach ( tpm9_subdomain_languages() as $row ) {
+            $items[] = array(
+                'code'    => strtoupper( $row['code'] ),
+                'name'    => $row['label'],
+                'url'     => $row['url'],
+                'current' => false,
+            );
         }
         return $items;
     }

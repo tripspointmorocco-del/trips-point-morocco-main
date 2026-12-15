@@ -88,7 +88,7 @@ $tpm9_total     = (int) $tpm9_breakdown['total'];
             'next_text' => '<span class="screen-reader-text">' . esc_html( get_theme_mod( 'mde_ui_newer_reviews', __( 'Newer reviews', 'mde' ) ) ) . '</span>' . tpm9_icon( 'next', 18 ),
         ) );
         ?>
-    <?php elseif ( $tpm9_is_tour && ! get_post_meta( get_the_ID(), '_tpm9_demo_reviews', true ) ) : ?>
+    <?php elseif ( $tpm9_is_tour ) : ?>
         <p class="tp-reviews__empty"><?php echo esc_html( get_theme_mod( 'mde_label_no_reviews', __( 'No customer reviews yet.', 'mde' ) ) ); ?></p>
     <?php endif; ?>
 

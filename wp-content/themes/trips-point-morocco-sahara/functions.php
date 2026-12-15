@@ -13,6 +13,7 @@
  *   reviews.php       ratings, helpful votes, review sorting
  *   tours.php         related tours, fallback images, meeting map
  *   template-filters.php  tour archive filters and sorting
+ *   catalog.php       tours archive photo hero, term hero images
  *   seo.php           meta description + TouristTrip schema fallback
  *   ajax.php          front-end AJAX endpoints
  *   customizer.php    Customizer panel
@@ -53,6 +54,7 @@ foreach ( array(
     'reviews',
     'tours',
     'template-filters',
+    'catalog',
     'seo',
     'ajax',
     'customizer',
@@ -68,4 +70,5 @@ if ( is_admin() ) {
     require_once TPM9_THEME_DIR . '/inc/admin/website-controls.php';
     require_once TPM9_THEME_DIR . '/inc/admin/tour-content.php';
     require_once TPM9_THEME_DIR . '/inc/admin/tour-reviews.php';
+    require_once TPM9_THEME_DIR . '/inc/admin/language-links.php';
 }

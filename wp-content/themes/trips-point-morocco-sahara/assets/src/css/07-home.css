@@ -678,3 +678,31 @@
   object-fit: cover;
   border-radius: var(--tp-radius);
 }
+
+/* Homepage tour cards: duration/route as a small pill, no card badge; story
+   figures read "14 tour itineraries". Moved from Customizer → Additional CSS (December 2026). */
+.home #tours .tp-tour-card__badge { display: none; }
+.home #tours .tp-tour-card__meta {
+  display: inline-flex;
+  align-self: start;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: var(--tp-sand);
+  color: var(--tp-night);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.home #tours .tp-tour-card__meta .tp-icon { display: none; }
+.home #tours .tp-tour-card__meta span + span::before {
+  content: "";
+  width: 0.2rem;
+  height: 0.2rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.home .tp-story__stats div { flex-flow: row-reverse wrap; justify-content: flex-end; align-items: baseline; column-gap: 0.45rem; }
+.home .tp-story__stats dt { text-transform: lowercase; }

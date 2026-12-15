@@ -74,7 +74,9 @@ while ( have_posts() ) :
         'included'  => $has_included ? get_theme_mod( 'mde_label_included', __( 'Included', 'mde' ) ) : '',
         'info'      => $has_info ? get_theme_mod( 'mde_label_info', __( 'Good to know', 'mde' ) ) : '',
         'faq'       => $faq ? get_theme_mod( 'mde_label_faq_short', __( 'FAQ', 'mde' ) ) : '',
-        'reviews'   => get_theme_mod( 'mde_label_reviews', __( 'Reviews', 'mde' ) ),
+        // Reviews are added by the team (Trips Point → Tour Content) and approved under Comments;
+        // the section and its tab appear once a tour has at least one published review.
+        'reviews'   => $rating['count'] ? get_theme_mod( 'mde_label_reviews', __( 'Reviews', 'mde' ) ) : '',
     ) );
     ?>
     <main id="primary" tabindex="-1" class="tp-main tpm92-tour-page">
@@ -329,11 +331,12 @@ while ( have_posts() ) :
                             </section>
                         <?php endif; ?>
 
-                        <section id="reviews" class="tpm92-section tpm92-reviews" aria-labelledby="reviews-title">
-                            <h2 id="reviews-title"><?php echo esc_html( get_theme_mod( 'mde_label_customer_reviews', __( 'Traveller reviews', 'mde' ) ) ); ?></h2>
-                            <?php comments_template(); ?>
-                            <?php get_template_part( 'template-parts/tour-demo-reviews' ); ?>
-                        </section>
+                        <?php if ( $rating['count'] ) : ?>
+                            <section id="reviews" class="tpm92-section tpm92-reviews" aria-labelledby="reviews-title">
+                                <h2 id="reviews-title"><?php echo esc_html( get_theme_mod( 'mde_label_customer_reviews', __( 'Traveller reviews', 'mde' ) ) ); ?></h2>
+                                <?php comments_template(); ?>
+                            </section>
+                        <?php endif; ?>
                     </div>
 
                     <aside class="tpm92-booking-col" id="book" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_ui_booking', __( 'Book this tour', 'mde' ) ) ); ?>">

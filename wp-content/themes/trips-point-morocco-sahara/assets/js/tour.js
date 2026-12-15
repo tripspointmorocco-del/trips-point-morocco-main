@@ -264,8 +264,18 @@
     if (e.target === modal) closeLightbox();
   });
 
-  // Section tabs: highlight the section in view.
+  // Section tabs: highlight the section in view, and keep the active tab
+  // visible when the tab row scrolls sideways (narrow screens).
   const navLinks = qa("[data-section-nav] a[href^='#']");
+  const revealTab = (tab) => {
+    const list = tab.closest("ul");
+    if (!list || list.scrollWidth <= list.clientWidth) return;
+    const listBox = list.getBoundingClientRect();
+    const tabBox = tab.getBoundingClientRect();
+    const distance = tabBox.left + tabBox.width / 2 - (listBox.left + list.clientLeft + list.clientWidth / 2);
+    // Horizontal only: scrollIntoView would also move the page.
+    if (Math.abs(distance) >= 1) list.scrollBy({ left: distance, behavior: reduceMotion.matches ? "instant" : "smooth" });
+  };
   if (navLinks.length && "IntersectionObserver" in window) {
     const byId = new Map(navLinks.map((a) => [a.getAttribute("href").slice(1), a]));
     const visible = new Set();
@@ -276,13 +286,24 @@
         if (!current) return;
         navLinks.forEach((a) => {
           if (a === byId.get(current)) {
-            if (!a.hasAttribute("aria-current")) a.setAttribute("aria-current", "true");
+            if (!a.hasAttribute("aria-current")) {
+              a.setAttribute("aria-current", "true");
+              revealTab(a);
+            }
           } else {
             a.removeAttribute("aria-current");
           }
         });
       },
       { rootMargin: "-30% 0px -60% 0px" },
+    );
+    window.addEventListener(
+      "resize",
+      () => {
+        const active = navLinks.find((a) => a.hasAttribute("aria-current"));
+        if (active) revealTab(active);
+      },
+      { passive: true },
     );
     byId.forEach((_a, id) => {
       const el = document.getElementById(id);

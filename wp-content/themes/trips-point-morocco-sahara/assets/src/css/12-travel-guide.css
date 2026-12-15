@@ -214,3 +214,38 @@ body:has([data-guide-toc]) .tp-header {
     --block-gap: 1.25rem;
   }
 }
+
+/* Article cards on listings (travel guide, categories, search).
+   Moved from Customizer → Additional CSS (December 2026). */
+body:not(.home) #primary > .tp-page-header + .tp-section:has(.tp-post-card) { padding-block: clamp(24px, 4vw, 56px); }
+body:not(.home) #primary .tp-grid--cards:has(> .tp-post-card) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+body:not(.home) #primary .tp-post-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--tp-surface);
+  border: 1px solid #e5e7e5;
+  border-radius: var(--tp-radius);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.04);
+}
+body:not(.home) #primary .tp-post-card__media { aspect-ratio: 16 / 10; height: auto; overflow: hidden; }
+body:not(.home) #primary .tp-post-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+body:not(.home) #primary .tp-post-card__body { flex: 1; padding: 20px; }
+body:not(.home) #primary .tp-post-card__meta { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 0 0 10px; font-size: 12px; line-height: 1.5; }
+body:not(.home) #primary .tp-post-card__title { margin: 0 0 10px; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.35; overflow-wrap: anywhere; }
+body:not(.home) #primary .tp-post-card__excerpt { margin: 0; font-size: 14px; line-height: 1.65; }
+
+@media (max-width: 900px) {
+  body:not(.home) #primary .tp-grid--cards:has(> .tp-post-card) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+}
+
+@media (max-width: 560px) {
+  body:not(.home) #primary .tp-grid--cards:has(> .tp-post-card) { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  body:not(.home) #primary .tp-post-card__body { padding: 16px; }
+}

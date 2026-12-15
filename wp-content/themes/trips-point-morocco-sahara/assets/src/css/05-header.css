@@ -101,6 +101,8 @@
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.25;
+  /* Gold ink: the lighter brand gold is below 4.5:1 on the white header. */
+  color: var(--tp-gold-ink);
 }
 
 @media (max-width: 599px) {

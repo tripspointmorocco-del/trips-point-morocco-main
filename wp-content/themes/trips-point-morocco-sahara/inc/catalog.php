@@ -1,0 +1,276 @@
+<?php
+/**
+ * Tour catalogue: photo hero for the tours archive and the tour-type / destination
+ * archives, the hero image field on those terms, and the site-wide hero styling.
+ *
+ * Moved here from the "Trips Point Catalog Display" plugin. While that plugin is active
+ * it keeps rendering its own copy, so this module stays out of the way: no template,
+ * styles or term fields are registered twice. Deactivating the plugin hands over to
+ * the theme with the same markup, classes, term meta (`tpm_landscape_image`) and URLs.
+ *
+ * Unlike the plugin, the hero copy is not written in code: it comes from the term
+ * description (Tours → Tour types / Destinations) or Customizer → Trips Point →
+ * Blog, Archives & 404.
+ *
+ * @package TripsPoint
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+/**
+ * Whether the legacy catalog plugin is still active (it defines tpmcd_pairs()).
+ */
+function tpm9_catalog_plugin_active() {
+    return function_exists( 'tpmcd_pairs' );
+}
+
+/**
+ * Tour-type and destination archives use the tours archive template.
+ */
+function tpm9_catalog_template( $template ) {
+    if ( tpm9_catalog_plugin_active() || ! is_tax( array( 'mde_destination', 'mde_tour_type' ) ) ) {
+        return $template;
+    }
+    $archive = locate_template( 'archive-mde_tour.php' );
+    return $archive ? $archive : $template;
+}
+add_filter( 'template_include', 'tpm9_catalog_template', 98 );
+
+/**
+ * Styles and script for the photo heroes; called from tpm9_enqueue().
+ */
+function tpm9_enqueue_catalog_assets() {
+    if ( tpm9_catalog_plugin_active() ) {
+        return;
+    }
+    tpm9_enqueue_style( 'tpm9-catalog', 'assets/dist/catalog.min.css', array( 'tpm9-main' ) );
+    $cover = get_theme_mod( 'mde_hero_image' );
+    if ( ! $cover ) {
+        $cover = tpm9_first_tour_image_id();
+    }
+    $src = $cover ? wp_get_attachment_image_url( $cover, 'full' ) : '';
+    if ( ! $src ) {
+        $src = get_theme_file_uri( 'assets/images/hero-placeholder.jpg' );
+    }
+    wp_add_inline_style( 'tpm9-catalog', 'body .tp-page-header:not(.tp-page-header--image),.tpm-landscape{background-image:url("' . esc_url_raw( $src ) . '")}' );
+    tpm9_enqueue_script( 'tpm9-catalog', 'assets/js/catalog.js' );
+}
+
+/**
+ * Totals shown in the hero for the current (filtered) set of tours.
+ *
+ * @return array{count:int,cities:int,price:string,votes:int,average:float,photo:int}
+ */
+function tpm9_catalog_totals() {
+    global $wp_query;
+    // Count the whole filtered set, not only the current page.
+    $trips = $wp_query->posts;
+    if ( $wp_query->found_posts > count( $trips ) ) {
+        $all   = new WP_Query( array_merge( $wp_query->query_vars, array(
+            'post_type'           => 'mde_tour',
+            'posts_per_page'      => -1,
+            'nopaging'            => true,
+            'paged'               => 1,
+            'offset'              => 0,
+            'no_found_rows'       => true,
+            'ignore_sticky_posts' => true,
+        ) ) );
+        $trips = $all->posts;
+    }
+
+    $cities = array();
+    $prices = array();
+    $votes  = 0;
+    $score  = 0.0;
+    $photo  = 0;
+    foreach ( $trips as $trip ) {
+        $route = html_entity_decode( (string) tpm9_tour_meta( $trip->ID, 'location' ), ENT_QUOTES, 'UTF-8' );
+        $parts = preg_split( '/\s*(?:→|->|–| to )\s*/iu', $route );
+        if ( count( $parts ) > 1 && trim( $parts[0] ) ) {
+            $cities[ strtolower( trim( $parts[0] ) ) ] = true;
+        }
+        $value = tpm9_price_number( tpm9_tour_meta( $trip->ID, 'price' ) );
+        if ( $value > 0 ) {
+            $currency            = tpm9_tour_meta( $trip->ID, 'currency', 'EUR' ) ?: 'EUR';
+            $prices[ $currency ] = min( $prices[ $currency ] ?? $value, $value );
+        }
+        $rating = tpm9_tour_rating( $trip->ID );
+        $votes += (int) $rating['count'];
+        $score += (float) $rating['average'] * (int) $rating['count'];
+        if ( ! $photo ) {
+            $thumb = get_post_thumbnail_id( $trip->ID );
+            if ( $thumb && wp_get_attachment_image_url( $thumb, 'full' ) ) {
+                $photo = (int) $thumb;
+            }
+        }
+    }
+
+    return array(
+        'count'   => count( $trips ),
+        'cities'  => count( $cities ),
+        // A "from" price only makes sense in a single currency.
+        'price'   => 1 === count( $prices ) ? tpm9_money( reset( $prices ), key( $prices ) ) : '',
+        'votes'   => $votes,
+        'average' => $votes ? $score / $votes : 0.0,
+        'photo'   => $photo,
+    );
+}
+
+/**
+ * Photo hero for the tours archive.
+ *
+ * @param string $type        Selected tour-type slug, or ''.
+ * @param string $destination Selected destination slug, or ''.
+ */
+function tpm9_catalog_hero( $type = '', $destination = '' ) {
+    $style = $type ? get_term_by( 'slug', $type, 'mde_tour_type' ) : false;
+    $place = $destination ? get_term_by( 'slug', $destination, 'mde_destination' ) : false;
+    $name  = $style ? $style->name : '';
+    $title = $name ? $name : get_theme_mod( 'mde_tour_archive_title', __( 'Tours and experiences', 'mde' ) );
+    if ( $place ) {
+        /* translators: %s: destination name. */
+        $title = $name ? $name . ' · ' . $place->name : sprintf( __( '%s Tours', 'mde' ), $place->name );
+    }
+
+    $term  = $place ? $place : $style;
+    $intro = $term ? trim( wp_strip_all_tags( term_description( $term->term_id, $term->taxonomy ) ) ) : '';
+    if ( '' === $intro ) {
+        $intro = $term
+            /* translators: %s: archive title. */
+            ? sprintf( __( 'Explore %s. Compare departure points, itineraries and prices to find your trip.', 'mde' ), $title )
+            : get_theme_mod( 'mde_tour_archive_intro', __( 'Filter by destination and travel style, then open a tour to check dates and book.', 'mde' ) );
+    }
+
+    $totals = tpm9_catalog_totals();
+    $stats  = array( _n( 'Tour', 'Tours', $totals['count'], 'mde' ) => number_format_i18n( $totals['count'] ) );
+    if ( $totals['cities'] ) {
+        $stats[ _n( 'Departure city', 'Departure cities', $totals['cities'], 'mde' ) ] = number_format_i18n( $totals['cities'] );
+    }
+    if ( $totals['price'] ) {
+        $stats[ __( 'From', 'mde' ) ] = $totals['price'];
+    }
+    if ( $totals['votes'] ) {
+        /* translators: %d: number of reviews. */
+        $stats[ sprintf( _n( '%d review', '%d reviews', $totals['votes'], 'mde' ), $totals['votes'] ) ] = number_format_i18n( $totals['average'], 1 ) . ' ★';
+    }
+
+    $photo = $term ? absint( get_term_meta( $term->term_id, 'tpm_landscape_image', true ) ) : 0;
+    if ( ! $photo || ! wp_get_attachment_image_url( $photo, 'full' ) ) {
+        $photo = $totals['photo'] ? $totals['photo'] : absint( get_theme_mod( 'mde_hero_image' ) );
+    }
+    $words = preg_split( '/\s+/u', trim( (string) $title ), 2 );
+    $label = array_filter( array(
+        $name ? $name : get_theme_mod( 'mde_tour_archive_kicker', __( 'Explore Morocco', 'mde' ) ),
+        $place ? $place->name : '',
+        $totals['price'] ? __( 'From', 'mde' ) . ' ' . $totals['price'] : '',
+    ) );
+    ?>
+    <header class="tpm-landscape">
+        <?php
+        if ( $photo ) {
+            echo wp_get_attachment_image( $photo, 'full', false, array( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core markup.
+                'class'         => 'tpm-landscape__photo',
+                'alt'           => '',
+                'loading'       => 'eager',
+                'fetchpriority' => 'high',
+                'sizes'         => '100vw',
+            ) );
+        }
+        ?>
+        <div class="tp-container">
+            <p class="tpm-label"><span aria-hidden="true">★</span> <?php echo esc_html( implode( ' · ', $label ) ); ?></p>
+            <nav class="tpm-path" aria-label="<?php esc_attr_e( 'Breadcrumb', 'mde' ); ?>"><a href="<?php echo esc_url( tpm9_localized_home_url() ); ?>"><?php echo esc_html( get_theme_mod( 'mde_label_home', __( 'Home', 'mde' ) ) ); ?></a> / <span aria-current="page"><?php echo esc_html( $title ); ?></span></nav>
+            <h1><?php echo esc_html( $words[0] ); ?><?php if ( ! empty( $words[1] ) ) : ?> <em><?php echo esc_html( $words[1] ); ?></em><?php endif; ?></h1>
+            <p class="tpm-caption"><?php echo esc_html( wp_trim_words( $intro, 50 ) ); ?></p>
+            <dl class="tpm-totals">
+                <?php foreach ( $stats as $stat_label => $stat_value ) : ?>
+                    <div><dt><?php echo esc_html( $stat_label ); ?></dt><dd><?php echo esc_html( $stat_value ); ?></dd></div>
+                <?php endforeach; ?>
+            </dl>
+        </div>
+        <a class="tpm-down" href="#tour-results"><?php echo esc_html( get_theme_mod( 'mde_scroll_label', __( 'Scroll', 'mde' ) ) ); ?></a>
+    </header>
+    <?php
+}
+
+/* Hero image field on tour types and destinations -------------------------- */
+
+/**
+ * Field on the term edit screen.
+ *
+ * @param WP_Term $term Term being edited.
+ */
+function tpm9_catalog_term_image_field( $term ) {
+    wp_enqueue_media();
+    $id = absint( get_term_meta( $term->term_id, 'tpm_landscape_image', true ) );
+    $src = $id ? wp_get_attachment_image_url( $id, 'medium' ) : '';
+    ?>
+    <tr class="form-field">
+        <th scope="row"><label for="tpm-cover-select"><?php esc_html_e( 'Hero image', 'mde' ); ?></label></th>
+        <td>
+            <?php wp_nonce_field( 'tpm_cover_' . $term->term_id, 'tpm_cover_check' ); ?>
+            <input type="hidden" id="tpm-cover-id" name="tpm_cover" value="<?php echo esc_attr( (string) $id ); ?>">
+            <img id="tpm-cover-preview" width="200" alt="" src="<?php echo esc_url( (string) $src ); ?>"<?php echo $src ? '' : ' hidden'; ?>>
+            <p>
+                <button type="button" class="button" id="tpm-cover-select"><?php esc_html_e( 'Choose image', 'mde' ); ?></button>
+                <button type="button" class="button" id="tpm-cover-reset"><?php esc_html_e( 'Use tour photo', 'mde' ); ?></button>
+            </p>
+            <p class="description"><?php esc_html_e( 'Shown behind the title of this archive. Without one, the first tour photo is used.', 'mde' ); ?></p>
+            <script>
+            (() => {
+                const field = document.getElementById('tpm-cover-id');
+                const preview = document.getElementById('tpm-cover-preview');
+                document.getElementById('tpm-cover-select').addEventListener('click', () => {
+                    const frame = wp.media({ library: { type: 'image' }, multiple: false });
+                    frame.on('select', () => {
+                        const photo = frame.state().get('selection').first().toJSON();
+                        field.value = photo.id;
+                        preview.src = (photo.sizes && photo.sizes.medium ? photo.sizes.medium.url : photo.url);
+                        preview.hidden = false;
+                    });
+                    frame.open();
+                });
+                document.getElementById('tpm-cover-reset').addEventListener('click', () => {
+                    field.value = 0;
+                    preview.hidden = true;
+                });
+            })();
+            </script>
+        </td>
+    </tr>
+    <?php
+}
+
+/**
+ * Save the hero image of a term.
+ *
+ * @param int $term_id Term ID.
+ */
+function tpm9_catalog_term_image_save( $term_id ) {
+    if ( ! isset( $_POST['tpm_cover'], $_POST['tpm_cover_check'] ) || ! current_user_can( 'edit_term', $term_id ) ||
+        ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['tpm_cover_check'] ) ), 'tpm_cover_' . $term_id ) ) {
+        return;
+    }
+    $photo = absint( $_POST['tpm_cover'] );
+    if ( ! $photo ) {
+        delete_term_meta( $term_id, 'tpm_landscape_image' );
+    } elseif ( wp_attachment_is_image( $photo ) ) {
+        update_term_meta( $term_id, 'tpm_landscape_image', $photo );
+    }
+}
+
+/**
+ * Register the term field once the plugin has had its chance to load (it registers its own).
+ */
+function tpm9_catalog_register_term_fields() {
+    if ( tpm9_catalog_plugin_active() ) {
+        return;
+    }
+    foreach ( array( 'mde_tour_type', 'mde_destination' ) as $taxonomy ) {
+        add_action( $taxonomy . '_edit_form_fields', 'tpm9_catalog_term_image_field' );
+        add_action( 'edited_' . $taxonomy, 'tpm9_catalog_term_image_save' );
+    }
+}
+add_action( 'admin_init', 'tpm9_catalog_register_term_fields' );

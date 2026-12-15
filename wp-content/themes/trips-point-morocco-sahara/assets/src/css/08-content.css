@@ -542,3 +542,37 @@
   outline-offset: -2px;
   border-radius: 6px;
 }
+
+/* Single article: compact photo header and readable body.
+   Moved from Customizer → Additional CSS (December 2026). */
+body.single-post #primary .tp-article > .tp-page-header {
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: clamp(40px, 6vw, 80px) 0;
+  color: #fff;
+}
+body.single-post .tp-article .tp-page-header__title {
+  margin: 16px 0;
+  color: #fff;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+body.single-post .tp-article .tp-page-header__intro,
+body.single-post .tp-article .tp-breadcrumbs,
+body.single-post .tp-article .tp-breadcrumbs a,
+body.single-post .tp-article__meta { color: #fff; }
+body.single-post .tp-article__meta { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+body.single-post .tp-article__image { max-width: 1100px; margin: 28px auto; }
+body.single-post .tp-article__image img { display: block; width: 100%; height: auto; max-height: 480px; object-fit: cover; border-radius: var(--tp-radius); }
+body.single-post .tp-article__layout { gap: 32px; padding-block: 24px 48px; }
+body.single-post .tp-article__body { min-width: 0; line-height: 1.8; overflow-wrap: anywhere; }
+body.single-post .tp-article__body img { max-width: 100%; height: auto; border-radius: var(--tp-radius-sm); }
+
+@media (max-width: 767px) {
+  body.single-post .tp-article__layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  body.single-post .tp-article__image { margin: 18px auto; }
+  body.single-post .tp-article__image img { max-height: 280px; }
+  body.single-post .tp-article__aside { position: static; }
+}

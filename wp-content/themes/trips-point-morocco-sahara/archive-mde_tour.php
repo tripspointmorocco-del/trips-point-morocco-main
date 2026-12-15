@@ -14,6 +14,11 @@ get_header();
 
 $tpm9_destination = sanitize_title( tpm9_get_query_value( 'destination' ) );
 $tpm9_type        = sanitize_title( tpm9_get_query_value( 'type' ) );
+if ( is_tax( 'mde_tour_type' ) ) {
+    $tpm9_type = get_queried_object()->slug;
+} elseif ( is_tax( 'mde_destination' ) ) {
+    $tpm9_destination = get_queried_object()->slug;
+}
 $tpm9_min_price   = tpm9_price_number( tpm9_get_query_value( 'min_price' ) );
 $tpm9_sort        = tpm9_get_tour_sort();
 $tpm9_active      = $tpm9_destination || $tpm9_type || $tpm9_min_price > 0 || $tpm9_sort;
@@ -22,17 +27,11 @@ $tpm9_found       = (int) $GLOBALS['wp_query']->found_posts;
 ?>
 <main id="primary" tabindex="-1" class="tp-main">
     <?php
-    tpm9_page_header( array(
-        'kicker' => get_theme_mod( 'mde_tour_archive_kicker', __( 'Explore Morocco', 'mde' ) ),
-        'title'  => get_theme_mod( 'mde_tour_archive_title', __( 'Tours and experiences', 'mde' ) ),
-        'intro'  => esc_html( get_theme_mod( 'mde_tour_archive_intro', __( 'Filter by destination and travel style, then open a tour to check dates and book.', 'mde' ) ) ),
-        'crumbs' => array(
-            array( get_theme_mod( 'mde_label_home', __( 'Home', 'mde' ) ), tpm9_localized_home_url() ),
-            array( get_theme_mod( 'mde_tour_archive_title', __( 'Tours and experiences', 'mde' ) ), '' ),
-        ),
-    ) );
+    // Photo hero with live totals (inc/catalog.php). Its copy comes from the tour type or
+    // destination description, so it is edited under Tours → Tour types / Destinations.
+    tpm9_catalog_hero( $tpm9_type, $tpm9_destination );
     ?>
-    <section class="tp-section tp-section--paper tp-section--tight">
+    <section id="tour-results" class="tp-section tp-section--paper tp-section--tight">
         <div class="tp-container">
             <?php
             $tpm9_types = get_theme_mod( 'mde_show_archive_filters', true ) && taxonomy_exists( 'mde_tour_type' )

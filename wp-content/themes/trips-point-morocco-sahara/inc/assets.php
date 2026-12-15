@@ -75,7 +75,11 @@ function tpm9_enqueue() {
         tpm9_enqueue_style( 'tpm9-tour', 'assets/dist/tour.min.css', array( 'tpm9-main' ) );
         tpm9_enqueue_script( 'tpm9-tour', 'assets/js/tour.js' );
         wp_localize_script( 'tpm9-tour', 'TPM92Tour', tpm9_tour_script_data( get_queried_object_id() ) );
+        // tour.js keeps the active tab in view itself; the TPM92 Mobile Tour Tabs plugin can be deactivated.
+        wp_dequeue_script( 'tpm92-mobile-tabs' );
     }
+
+    tpm9_enqueue_catalog_assets();
 
     if ( is_singular() && comments_open() && get_option( 'thread_comments' ) && ! is_singular( 'mde_tour' ) ) {
         wp_enqueue_script( 'comment-reply' );

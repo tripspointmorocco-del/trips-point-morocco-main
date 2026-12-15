@@ -54,6 +54,7 @@ function build() {
   const bundles = {
     'main.min.css': parts,
     'tour.min.css': ['tour.css'],
+    'catalog.min.css': ['catalog.css'],
     'admin.min.css': ['admin.css'],
     'editor.min.css': ['01-tokens.css', 'editor.css', '11-article-blocks.css', '13-home-blocks.css', '14-page-header-block.css'],
   };
