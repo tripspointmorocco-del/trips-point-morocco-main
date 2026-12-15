@@ -31,7 +31,7 @@ define( 'DB_NAME', 'u530029138_31AmJ' );
 define( 'DB_USER', 'u530029138_jbxEn' );
 
 /** Database password */
-define( 'DB_PASSWORD', 'Kc!6tvPb%.' );
+define( 'DB_PASSWORD', 'Alix@2313' );
 
 /** Database hostname */
 define( 'DB_HOST', '127.0.0.1' );
