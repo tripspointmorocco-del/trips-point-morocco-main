@@ -78,6 +78,48 @@
   font-weight: 650;
 }
 
+/* Title row: from 1000px the price and the way to book sit beside the title. */
+.tpm92-head__book {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .tpm92-head__row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2.5rem;
+  }
+
+  .tpm92-head__main {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .tpm92-head__book {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+    padding-bottom: 0.125rem;
+  }
+
+  .tpm92-head__book .tp-price {
+    justify-content: flex-end;
+  }
+
+  .tpm92-head__book .tp-price__from,
+  .tpm92-head__book .tp-price__unit {
+    color: var(--tp-muted);
+    font-size: var(--tp-fs-sm);
+  }
+
+  .tpm92-head__book .tp-price__amount {
+    font-size: 1.875rem;
+  }
+}
+
 /* Gallery ------------------------------------------------------------ */
 .tpm92-gallery {
   --tpm92-gallery-gap: 0.75rem;
@@ -96,7 +138,11 @@
 .tpm92-gallery-stage {
   position: relative;
   /* Keep the previous stage height when the gallery is narrowed to 80%. */
-  height: calc((min(100vw - 2 * var(--tp-gutter), var(--tp-max)) - var(--tpm92-gallery-rail-space, 0px)) * 0.625);
+  /* Wide screens: capped so the photos leave room for the facts and tabs in the first screen. */
+  height: min(
+    calc((min(100vw - 2 * var(--tp-gutter), var(--tp-max)) - var(--tpm92-gallery-rail-space, 0px)) * 0.625),
+    clamp(20rem, 56svh, 36rem)
+  );
   border-radius: var(--tp-radius-lg);
   background: var(--tp-sand);
   overflow: hidden;
@@ -283,8 +329,17 @@
 }
 
 /* Facts -------------------------------------------------------------- */
+/* The frame sets the width, so the strip lines up with the gallery at every size (UX-11). */
 .tpm92-facts-frame {
-  display: contents;
+  width: min(100%, var(--tpm92-frame-width, 100%));
+  margin: var(--tpm92-frame-gap, 1.25rem) auto;
+  border-radius: var(--tp-radius-lg);
+  overflow: hidden;
+}
+
+.tpm92-facts-frame > .tpm92-facts {
+  width: 100%;
+  margin: 0;
 }
 
 .tpm92-facts {
@@ -413,20 +468,6 @@
 @media (720px <= width < 1200px) {
   .tpm92-tour-page {
     --tpm92-frame-width: min(80%, var(--tp-max));
-  }
-
-  /* Size the frame separately from the fact colors and borders set in Additional CSS. */
-  .tpm92-facts-frame {
-    display: block;
-    width: min(100%, var(--tpm92-frame-width, 100%));
-    margin: var(--tpm92-frame-gap, 1.25rem) auto;
-    border-radius: var(--tp-radius-lg);
-    overflow: hidden;
-  }
-
-  .tpm92-facts-frame > .tpm92-facts {
-    width: 100%;
-    margin: 0;
   }
 
   .tpm92-facts > div {
@@ -955,7 +996,7 @@
 
 /* Booking card ------------------------------------------------------- */
 .tpm92-booking-col {
-  scroll-margin-top: var(--tpm92-tabs-height);
+  scroll-margin-top: calc(var(--tpm92-tabs-height) + 0.75rem);
 }
 
 @media (min-width: 1000px) {
@@ -1266,6 +1307,54 @@
   color: var(--tp-night);
   font-size: var(--tp-fs-lg);
   font-weight: 760;
+}
+
+/* WhatsApp sits in the bar on tour pages: the floating bubble is not shown there. */
+.tpm92-mobile-book__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tpm92-mobile-book__chat {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--tp-line);
+  border-radius: 50%;
+  background: var(--tp-paper);
+  color: var(--tp-wa-ink);
+  transition: border-color var(--tp-fast), background-color var(--tp-fast);
+}
+
+.tpm92-mobile-book__chat:hover {
+  border-color: var(--tp-wa-ink);
+  background: color-mix(in srgb, var(--tp-wa) 10%, var(--tp-paper));
+}
+
+.tpm92-mobile-book__chat:focus-visible {
+  outline: 2px solid var(--tp-accent);
+  outline-offset: 2px;
+}
+
+/* Narrow phones: keep price, WhatsApp (44px target) and the button on one line. */
+@media (max-width: 359px) {
+  .tpm92-mobile-book {
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+  }
+
+  .tpm92-mobile-book__actions {
+    gap: 0.375rem;
+  }
+
+  .tpm92-mobile-book .tp-btn {
+    padding-inline: 0.75rem;
+    letter-spacing: 0.02em;
+  }
 }
 
 /* Off-screen and out of the tab order while the booking card is in view. */

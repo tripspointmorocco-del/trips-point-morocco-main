@@ -14,6 +14,17 @@ function tpm9_has_seo_plugin() {
 }
 
 /**
+ * Whether an SEO plugin already prints structured data. Rank Math only does when its
+ * Schema module is on; with it off (as on the live site) the theme's schema is the only one.
+ */
+function tpm9_seo_plugin_schema() {
+    if ( defined( 'WPSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' ) || defined( 'AIOSEO_VERSION' ) || class_exists( 'WPSEO_Options' ) ) {
+        return true;
+    }
+    return defined( 'RANK_MATH_VERSION' ) && class_exists( 'RankMath\\Helper' ) && \RankMath\Helper::is_module_active( 'rich-snippet' );
+}
+
+/**
  * Emit structured data without allowing HTML from editorial fields.
  */
 function tpm9_json_ld( $schema ) {
@@ -29,7 +40,7 @@ function tpm9_english_editorial() {
  */
 function tpm9_breadcrumb_schema( $items ) {
     static $emitted = false;
-    if ( $emitted || count( $items ) < 2 || ! is_singular() || is_front_page() || is_preview() || post_password_required() || ! tpm9_english_editorial() || tpm9_has_seo_plugin() ) {
+    if ( $emitted || count( $items ) < 2 || ! is_singular() || is_front_page() || is_preview() || post_password_required() || ! tpm9_english_editorial() || tpm9_seo_plugin_schema() ) {
         return;
     }
     $list = array();
@@ -47,7 +58,7 @@ function tpm9_breadcrumb_schema( $items ) {
 }
 
 function tpm9_article_schema() {
-    if ( ! is_singular( 'post' ) || is_preview() || post_password_required() || ! tpm9_english_editorial() || tpm9_has_seo_plugin() ) {
+    if ( ! is_singular( 'post' ) || is_preview() || post_password_required() || ! tpm9_english_editorial() || tpm9_seo_plugin_schema() ) {
         return;
     }
     $post = get_queried_object();
@@ -81,7 +92,7 @@ add_action( 'wp_head', 'tpm9_article_schema', 30 );
  */
 function tpm9_collect_faq_schema( $html, $block ) {
     $style = $block['attrs']['className'] ?? '';
-    if ( ! is_singular( array( 'post', 'page' ) ) || ! is_main_query() || ! in_the_loop() || get_the_ID() !== get_queried_object_id() || is_preview() || post_password_required() || ! tpm9_english_editorial() || tpm9_has_seo_plugin() || ! preg_match( '/(?:^|\s)is-style-travel-faq(?:\s|$)/', $style ) ) {
+    if ( ! is_singular( array( 'post', 'page' ) ) || ! is_main_query() || ! in_the_loop() || get_the_ID() !== get_queried_object_id() || is_preview() || post_password_required() || ! tpm9_english_editorial() || tpm9_seo_plugin_schema() || ! preg_match( '/(?:^|\s)is-style-travel-faq(?:\s|$)/', $style ) ) {
         return $html;
     }
     if ( preg_match( '~<summary\b[^>]*>(.*?)</summary>(.*)</details>\s*$~is', $html, $parts ) ) {
@@ -129,17 +140,20 @@ function tpm9_meta_description() {
 }
 add_action( 'wp_head', 'tpm9_meta_description', 3 );
 
-function tpm9_tour_schema() {
-    if ( ! is_singular( 'mde_tour' ) || tpm9_has_seo_plugin() ) return;
-    $id = get_queried_object_id();
-    if ( ! $id ) return;
+/**
+ * TouristTrip data for a tour, from the same fields the page shows.
+ *
+ * @param int $id Tour ID.
+ * @return array
+ */
+function tpm9_tour_schema_data( $id ) {
     $description = has_excerpt( $id )
         ? get_the_excerpt( $id )
         : wp_trim_words( wp_strip_all_tags( strip_shortcodes( get_post_field( 'post_content', $id ) ) ), 40, '' );
     $description = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( strip_shortcodes( $description ) ) ) );
     $schema = array(
-        '@context' => 'https://schema.org',
         '@type' => 'TouristTrip',
+        '@id' => get_permalink( $id ) . '#trip',
         'name' => get_the_title( $id ),
         'description' => $description,
         'url' => get_permalink( $id ),
@@ -207,6 +221,24 @@ function tpm9_tour_schema() {
             'worstRating' => 1,
         );
     }
-    tpm9_json_ld( $schema );
+    return $schema;
+}
+
+function tpm9_tour_schema_wanted() {
+    return is_singular( 'mde_tour' ) && ! is_preview() && ! post_password_required() && get_queried_object_id();
+}
+
+function tpm9_tour_schema() {
+    if ( tpm9_tour_schema_wanted() && ! tpm9_seo_plugin_schema() ) {
+        tpm9_json_ld( tpm9_tour_schema_data( get_queried_object_id() ) );
+    }
 }
 add_action( 'wp_head', 'tpm9_tour_schema', 30 );
+
+// With Rank Math's Schema module on, the trip joins Rank Math's own graph instead.
+add_filter( 'rank_math/json_ld', static function ( $data ) {
+    if ( tpm9_tour_schema_wanted() && is_array( $data ) ) {
+        $data['TouristTrip'] = tpm9_tour_schema_data( get_queried_object_id() );
+    }
+    return $data;
+}, 99 );

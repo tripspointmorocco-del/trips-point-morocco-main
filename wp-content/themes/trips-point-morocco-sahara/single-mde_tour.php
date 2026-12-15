@@ -90,6 +90,8 @@ while ( have_posts() ) :
                         array( get_the_title(), '' ),
                     ) );
                     ?>
+                    <div class="tpm92-head__row">
+                    <div class="tpm92-head__main">
                     <?php
                     $tpm9_tour = get_post();
                     echo tpm9_tour_title_heading( $tpm9_tour, tpm9_find_block_attributes( $tour_blocks, 'tpm/tour-title' ) ?? array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the heading renderer.
@@ -108,6 +110,21 @@ while ( have_posts() ) :
                             <li class="tpm92-meta__flag"><?php echo esc_html( get_theme_mod( 'mde_label_likely_sellout', __( 'Likely to sell out', 'mde' ) ) ); ?></li>
                         <?php endif; ?>
                     </ul>
+                    </div>
+                    <?php // Desktop: price and the way to book in the first screen; phones have the bar at the bottom. ?>
+                    <div class="tpm92-head__book">
+                        <p class="tp-price">
+                            <?php if ( $price > 0 ) : ?>
+                                <span class="tp-price__from"><?php echo esc_html( get_theme_mod( 'mde_label_from', __( 'From', 'mde' ) ) ); ?></span>
+                                <strong class="tp-price__amount"><?php echo esc_html( $price_label ); ?></strong>
+                                <span class="tp-price__unit"><?php echo esc_html( get_theme_mod( 'mde_label_per_person', __( 'per person', 'mde' ) ) ); ?></span>
+                            <?php else : ?>
+                                <strong class="tp-price__amount tp-price__amount--request"><?php echo esc_html( $price_label ); ?></strong>
+                            <?php endif; ?>
+                        </p>
+                        <a class="tp-btn tp-btn--primary" href="#book"><span><?php echo esc_html( get_theme_mod( 'mde_label_mobile_book', __( 'Check availability', 'mde' ) ) ); ?></span></a>
+                    </div>
+                    </div>
                 </div>
             </header>
 
@@ -486,7 +503,12 @@ while ( have_posts() ) :
                     <small><?php echo esc_html( $price > 0 ? get_theme_mod( 'mde_label_from', __( 'From', 'mde' ) ) : '' ); ?></small>
                     <strong><?php echo esc_html( $price_label ); ?></strong>
                 </p>
-                <a class="tp-btn tp-btn--primary" href="#book"><span><?php echo esc_html( get_theme_mod( 'mde_label_mobile_book', __( 'Check availability', 'mde' ) ) ); ?></span></a>
+                <div class="tpm92-mobile-book__actions">
+                    <?php if ( $chat_url ) : ?>
+                        <a class="tpm92-mobile-book__chat" href="<?php echo esc_url( $chat_url ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_label_ask_whatsapp', __( 'Ask a question on WhatsApp', 'mde' ) ) ); ?>"><?php echo tpm9_icon( 'whatsapp', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+                    <?php endif; ?>
+                    <a class="tp-btn tp-btn--primary" href="#book"><span><?php echo esc_html( get_theme_mod( 'mde_label_mobile_book', __( 'Check availability', 'mde' ) ) ); ?></span></a>
+                </div>
             </div>
 
             <?php if ( $gallery ) : ?>

@@ -179,6 +179,22 @@ function tpm9_migrations_page() {
             </tbody>
         </table>
 
+        <?php
+        // Booking protection (audit SEC-03): the booking form limits attempts per visitor IP. Behind a CDN
+        // that IP can be the CDN's, shared by everyone; this shows what the site sees for this visit.
+        $tpm9_remote  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+        $tpm9_limited = (string) apply_filters( 'tpmtours3_client_ip', $tpm9_remote );
+        $tpm9_headers = array();
+        foreach ( array( 'HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP', 'HTTP_CF_CONNECTING_IP', 'HTTP_TRUE_CLIENT_IP' ) as $tpm9_header ) {
+            if ( ! empty( $_SERVER[ $tpm9_header ] ) ) {
+                $tpm9_headers[] = str_replace( '_', '-', substr( $tpm9_header, 5 ) ) . ': ' . sanitize_text_field( wp_unslash( $_SERVER[ $tpm9_header ] ) );
+            }
+        }
+        ?>
+        <h2><?php esc_html_e( 'Booking protection check', 'mde' ); ?></h2>
+        <p><?php esc_html_e( 'The booking form limits how often one visitor can send requests, by IP address. Compare the address below with the one shown at whatismyip.com: if they differ, every visitor may share one limit. Send this box with the dry-run output.', 'mde' ); ?></p>
+        <textarea readonly rows="4" style="width:100%;max-width:60rem;font-family:monospace;font-size:12px"><?php echo esc_textarea( "Booking form sees: {$tpm9_limited}\nREMOTE_ADDR: {$tpm9_remote}\n" . ( $tpm9_headers ? implode( "\n", $tpm9_headers ) : 'No forwarding headers.' ) ); ?></textarea>
+
         <?php if ( is_array( $out ) && isset( tpm9_migrations()[ $out['key'] ] ) ) : ?>
             <h2 id="tpm9-output">
                 <?php
