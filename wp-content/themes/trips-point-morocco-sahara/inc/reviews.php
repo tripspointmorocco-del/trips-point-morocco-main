@@ -302,16 +302,22 @@ function tpm9_review_filters() {
 /**
  * Review sort and filters (rating, language) on the tour page's review list.
  *
- * @param WP_Comment_Query $query Comment query.
+ * Hooked to comments_template_query_args, which shapes exactly the query behind the
+ * tour's review list. (WP_Comment_Query has no set() method, so a pre_get_comments
+ * callback calling $query->set() silently does nothing.)
+ *
+ * @param array $args WP_Comment_Query arguments built by comments_template().
+ * @return array
  */
-function tpm9_review_sort_query( $query ) {
-    if ( is_admin() || ! is_singular( 'mde_tour' ) ) {
-        return;
+function tpm9_review_query_args( $args ) {
+    if ( is_admin() || ! is_singular( 'mde_tour' ) || (int) ( $args['post_id'] ?? 0 ) !== get_queried_object_id() ) {
+        return $args;
     }
-    // Only the review list of the current tour, not every comment query on the page.
-    if ( (int) $query->query_vars['post_id'] !== get_queried_object_id() ) {
-        return;
-    }
+    // All of a tour's reviews load at once; the page shows four and "Show more reviews" reveals
+    // the rest. WordPress comment paging would count unfiltered reviews and can land a filtered
+    // list on an empty page, so it is switched off here.
+    unset( $args['number'], $args['offset'] );
+
     $filters = tpm9_review_filters();
     $meta    = array();
     if ( $filters['rating'] ) {
@@ -334,18 +340,17 @@ function tpm9_review_sort_query( $query ) {
             'compare' => 'EXISTS',
             'type'    => 'NUMERIC',
         );
-        $query->set( 'orderby', array( 'tpm9_rating_order' => 'highest' === $filters['sort'] ? 'DESC' : 'ASC', 'comment_date_gmt' => 'DESC' ) );
-    } elseif ( 'oldest' === $filters['sort'] ) {
-        $query->set( 'orderby', 'comment_date_gmt' );
-        $query->set( 'order', 'ASC' );
+        $args['orderby'] = array( 'tpm9_rating_order' => 'highest' === $filters['sort'] ? 'DESC' : 'ASC', 'comment_date_gmt' => 'DESC' );
+        unset( $args['order'] );
     } else {
-        $query->set( 'orderby', 'comment_date_gmt' );
-        $query->set( 'order', 'DESC' );
+        $args['orderby'] = 'comment_date_gmt';
+        $args['order']   = 'oldest' === $filters['sort'] ? 'ASC' : 'DESC';
     }
 
     if ( $meta ) {
-        $meta['relation'] = 'AND';
-        $query->set( 'meta_query', $meta );
+        $meta['relation']   = 'AND';
+        $args['meta_query'] = $meta; // phpcs:ignore WordPress.DB.SlowDBQuery
     }
+    return $args;
 }
-add_action( 'pre_get_comments', 'tpm9_review_sort_query' );
+add_filter( 'comments_template_query_args', 'tpm9_review_query_args' );
