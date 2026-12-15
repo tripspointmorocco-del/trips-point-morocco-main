@@ -799,7 +799,8 @@
   --tpm92-day-dot: 0.5rem;
   --tpm92-day-dot-center: 1.5rem;
   --tpm92-day-line-clearance: calc(var(--tpm92-day-dot) / 2 + 0.25rem);
-  --tpm92-day-color: #f43f52;
+  /* The theme accent (Customizer brand colour), like the links and the title underline. */
+  --tpm92-day-color: var(--tp-accent);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -817,7 +818,7 @@
   inset-block: calc(var(--tpm92-day-dot-center) + var(--tpm92-day-line-clearance))
     calc(var(--tpm92-day-line-clearance) - var(--tpm92-day-dot-center));
   inset-inline-start: calc((var(--tpm92-day-rail) - 1px) / 2);
-  border-inline-start: 1px dotted color-mix(in srgb, var(--tpm92-day-color) 65%, transparent);
+  border-inline-start: 1px dotted color-mix(in srgb, var(--tpm92-day-color) 45%, transparent);
   pointer-events: none;
 }
 
@@ -843,6 +844,7 @@
   margin-block-start: calc(var(--tpm92-day-dot-center) - 0.75rem - var(--tpm92-day-dot) / 2);
   border-radius: 50%;
   background: var(--tpm92-day-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tpm92-day-color) 16%, transparent);
 }
 
 .tpm92-day__text {
