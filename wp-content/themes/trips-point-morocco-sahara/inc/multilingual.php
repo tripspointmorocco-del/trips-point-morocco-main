@@ -172,7 +172,8 @@ function tpm9_language_items() {
 function tpm9_language_links() {
     $items = array();
     foreach ( tpm9_language_items() as $item ) {
-        $code = strtoupper( substr( (string) ( $item['code'] ?? '' ), 0, 2 ) );
+        // Language part of a code or locale: 'fr', 'fr_FR' and 'fr-FR' give FR; 'ber' stays BER.
+        $code = strtoupper( substr( preg_split( '/[_-]/', (string) ( $item['code'] ?? '' ) )[0], 0, 3 ) );
         $url  = (string) ( $item['url'] ?? '' );
         if ( '' === $code || '' === $url ) {
             continue;

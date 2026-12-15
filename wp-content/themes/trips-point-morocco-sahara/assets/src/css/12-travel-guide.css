@@ -1,4 +1,6 @@
+/* Guide articles use a taller header (72px; 64px elsewhere). */
 html:has(.tp-article--guide) {
+  --tp-header-h: 72px;
   scrollbar-gutter: stable;
 }
 

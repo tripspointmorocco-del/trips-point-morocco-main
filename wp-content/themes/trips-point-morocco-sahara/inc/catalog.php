@@ -41,18 +41,47 @@ add_filter( 'template_include', 'tpm9_catalog_template', 98 );
 /**
  * Styles and script for the photo heroes; called from tpm9_enqueue().
  */
+/**
+ * Cache key part that changes whenever tours or reviews change, so cached totals and the
+ * cover photo never outlive the data they were built from.
+ *
+ * @return string
+ */
+function tpm9_catalog_generation() {
+    return (string) get_option( 'tpm9_catalog_generation', '1' );
+}
+
+function tpm9_catalog_bump() {
+    update_option( 'tpm9_catalog_generation', (string) microtime( true ), false );
+}
+add_action( 'save_post_mde_tour', 'tpm9_catalog_bump' );
+add_action( 'wp_insert_comment', 'tpm9_catalog_bump' );
+add_action( 'edit_comment', 'tpm9_catalog_bump' );
+add_action( 'transition_comment_status', 'tpm9_catalog_bump' );
+add_action( 'customize_save_after', 'tpm9_catalog_bump' );
+add_action( 'deleted_post', static function ( $post_id, $post = null ) {
+    if ( $post && 'mde_tour' === $post->post_type ) {
+        tpm9_catalog_bump();
+    }
+}, 10, 2 );
+
 function tpm9_enqueue_catalog_assets() {
     if ( tpm9_catalog_plugin_active() ) {
         return;
     }
     tpm9_enqueue_style( 'tpm9-catalog', 'assets/dist/catalog.min.css', array( 'tpm9-main' ) );
-    $cover = get_theme_mod( 'mde_hero_image' );
-    if ( ! $cover ) {
-        $cover = tpm9_first_tour_image_id();
-    }
-    $src = $cover ? wp_get_attachment_image_url( $cover, 'full' ) : '';
+    $key = 'tpm9_cover_' . md5( tpm9_catalog_generation() . '|' . get_theme_mod( 'mde_hero_image' ) );
+    $src = get_transient( $key );
     if ( ! $src ) {
-        $src = get_theme_file_uri( 'assets/images/hero-placeholder.jpg' );
+        $cover = get_theme_mod( 'mde_hero_image' );
+        if ( ! $cover ) {
+            $cover = tpm9_first_tour_image_id();
+        }
+        $src = $cover ? wp_get_attachment_image_url( $cover, 'full' ) : '';
+        if ( ! $src ) {
+            $src = get_theme_file_uri( 'assets/images/hero-placeholder.jpg' );
+        }
+        set_transient( $key, $src, DAY_IN_SECONDS );
     }
     wp_add_inline_style( 'tpm9-catalog', 'body .tp-page-header:not(.tp-page-header--image),.tpm-landscape{background-image:url("' . esc_url_raw( $src ) . '")}' );
     tpm9_enqueue_script( 'tpm9-catalog', 'assets/js/catalog.js' );
@@ -64,6 +93,23 @@ function tpm9_enqueue_catalog_assets() {
  * @return array{count:int,cities:int,price:string,votes:int,average:float,photo:int}
  */
 function tpm9_catalog_totals() {
+    global $wp_query;
+    $key    = 'tpm9_totals_' . md5( tpm9_catalog_generation() . '|' . serialize( $wp_query->query_vars ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
+    $cached = get_transient( $key );
+    if ( is_array( $cached ) ) {
+        return $cached;
+    }
+    $totals = tpm9_catalog_compute_totals();
+    set_transient( $key, $totals, DAY_IN_SECONDS );
+    return $totals;
+}
+
+/**
+ * Count, departure cities, lowest price and rating of the whole filtered set.
+ *
+ * @return array
+ */
+function tpm9_catalog_compute_totals() {
     global $wp_query;
     // Count the whole filtered set, not only the current page.
     $trips = $wp_query->posts;

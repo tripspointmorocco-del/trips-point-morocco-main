@@ -1523,11 +1523,3 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
   .tpm92-tour .tpm92-tabs > ul.tp-container { border-radius: 12px; }
   .tpm92-tour .tpm92-tabs > ul > li > a { border-radius: 8px; }
 }
-
-/* Tour title on phones (was printed in <head> by the Catalog Display plugin). */
-@media (max-width: 719px) {
-  .tpm92-head .tpm92-title {
-    font-size: calc(clamp(1.375rem, 6.4vw, 2rem) * var(--tp-heading-scale, 1));
-    line-height: 1.15;
-  }
-}

@@ -50,7 +50,7 @@ function tpm9_enquiry_shortcode( $atts ) {
             . '</p></div>';
     }
 
-    wp_enqueue_script( 'tpm9-enquiry', TPM9_THEME_URI . '/assets/js/enquiry.js', array(), TPM9_THEME_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+    tpm9_enqueue_script( 'tpm9-enquiry', 'assets/js/enquiry.js' ); // version follows the file
 
     ob_start();
     ?>

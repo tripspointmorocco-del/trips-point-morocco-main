@@ -118,11 +118,6 @@
   min-width: 0;
 }
 
-@media (min-width: 1100px) {
-  .tp-header__nav {
-  }
-}
-
 .tp-menu {
   margin: 0;
   padding: 0;
@@ -441,12 +436,6 @@
 
 .tp-drawer.is-entered::backdrop {
   opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tp-drawer__panel,
-  .tp-drawer::backdrop {
-  }
 }
 
 .tp-drawer__head {

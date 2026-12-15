@@ -42,10 +42,22 @@ function tpm9_redirect_target( $path ) {
         return $map[ $path ];
     }
     if ( preg_match( '~^/([a-z]{2,3})/~', $path, $match ) ) {
-        foreach ( tpm9_subdomain_languages() as $language ) {
-            if ( strtolower( $language['code'] ) === $match[1] ) {
-                return '' !== $language['url'] ? $language['url'] : '/';
+        // Until Settings → Language links is saved, French and Spanish are the known languages.
+        $languages = false === get_option( 'tpm_subdomain_links', false )
+            ? array( array( 'code' => 'fr', 'url' => '' ), array( 'code' => 'es', 'url' => '' ) )
+            : tpm9_subdomain_languages();
+        foreach ( $languages as $language ) {
+            if ( strtolower( $language['code'] ) !== $match[1] ) {
+                continue;
             }
+            if ( '' !== $language['url'] ) {
+                return $language['url'];
+            }
+            // No language site yet: the closest English page.
+            if ( '/' . $match[1] . '/' === $path ) {
+                return '/';
+            }
+            return preg_match( '~^/[a-z]{2,3}/tours/~', $path ) ? '/tours/' : '/travel-guide/';
         }
     }
     return '';
@@ -62,12 +74,18 @@ function tpm9_legacy_redirect() {
     if ( '' === $target ) {
         return;
     }
+    if ( '/tours/' === $target && isset( $_GET['type'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        // Keep the tour-type filter of an old /fr/tours/?type=… link.
+        $target = add_query_arg( 'type', sanitize_title( wp_unslash( $_GET['type'] ) ), $target ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    }
     if ( 0 === strpos( $target, '/' ) ) {
         $target = home_url( $target );
     }
-    // Language sites are subdomains validated on save; allow their hosts.
+    // Language sites are subdomains validated on save; allow their hosts. Anything else on a
+    // foreign host is ignored (wp_safe_redirect would send a permanent 301 to wp-admin).
     add_filter( 'allowed_redirect_hosts', 'tpm9_language_redirect_hosts' );
-    if ( wp_safe_redirect( $target, 301, 'Trips Point Morocco' ) ) {
+    $target = wp_validate_redirect( $target, '' );
+    if ( '' !== $target && wp_safe_redirect( $target, 301, 'Trips Point Morocco' ) ) {
         exit;
     }
 }

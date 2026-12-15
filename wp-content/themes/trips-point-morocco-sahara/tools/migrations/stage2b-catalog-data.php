@@ -57,10 +57,18 @@ if ( ! post_type_exists( 'mde_tour' ) || ! function_exists( 'tpm9_tour_gallery_i
 }
 
 $GLOBALS['tpm2b'] = array(
-	'apply'  => $tpm2b_apply,
-	'report' => array(),
-	'count'  => 0,
+	'apply'   => $tpm2b_apply,
+	'report'  => array(),
+	'count'   => 0,
+	'planned' => array(),
 );
+
+// WP-CLI runs without a user, so WordPress would filter post content through kses on every
+// wp_update_post() and strip iframes, forms and scripts from posts whose status or title
+// changes. This script writes trusted values only.
+if ( $tpm2b_apply || $tpm2b_undo ) {
+	kses_remove_filters();
+}
 
 /* ======================================================================
    Change helpers: report in a dry run, log then change with "apply".
@@ -88,6 +96,25 @@ function tpm2b_change( $section, $text ) {
 
 function tpm2b_label( $post ) {
 	return '#' . $post->ID . ' ' . $post->post_name;
+}
+
+/**
+ * Save one redirect at once (not at the end of the run), so a run that stops halfway
+ * never leaves a drafted post without its redirect. Existing entries are kept.
+ */
+function tpm2b_redirect( $from, $to ) {
+	$map = get_option( 'tpm9_redirects', array() );
+	$map = is_array( $map ) ? $map : array();
+	if ( $from === $to || '/' === $from || isset( $map[ $from ] ) || isset( $GLOBALS['tpm2b']['planned'][ $from ] ) ) {
+		return;
+	}
+	$GLOBALS['tpm2b']['planned'][ $from ] = $to;
+	if ( ! tpm2b_change( 'Redirects (301, applied only when the address would be a 404)', "$from → $to" ) ) {
+		return;
+	}
+	tpm2b_log( array( 'redirect', $from ) );
+	$map[ $from ] = $to;
+	update_option( 'tpm9_redirects', $map, false );
 }
 
 /** Root-relative path of a post's current address, e.g. '/tours/x/'. */
@@ -273,6 +300,13 @@ if ( $tpm2b_undo ) {
 			case 'created':
 				wp_delete_post( $entry[1], true );
 				break;
+			case 'redirect':
+				$map = get_option( 'tpm9_redirects', array() );
+				if ( is_array( $map ) ) {
+					unset( $map[ $entry[1] ] );
+					$map ? update_option( 'tpm9_redirects', $map, false ) : delete_option( 'tpm9_redirects' );
+				}
+				break;
 		}
 	}
 	delete_option( 'tpm_stage2b_log' );
@@ -281,9 +315,6 @@ if ( $tpm2b_undo ) {
 	return;
 }
 
-$tpm2b_redirects = get_option( 'tpm9_redirects', array() );
-$tpm2b_redirects = is_array( $tpm2b_redirects ) ? $tpm2b_redirects : array();
-$tpm2b_new_redirects = array();
 $tpm2b_dropped = array(); // Post ID => kept post ID (0 when none).
 
 /* ======================================================================
@@ -299,6 +330,10 @@ if ( '' === $tpm2b_wa || '212600000000' === $tpm2b_wa ) {
 if ( ! get_theme_mod( 'mde_show_floating_whatsapp', true ) ) {
 	tpm2b_mod( '8 WhatsApp', 'mde_show_floating_whatsapp', true, 'Floating WhatsApp button → on (the plugin forced it on)' );
 }
+
+// Posts the plugin hid as French/Spanish (step 2); computed first so step 1 leaves them alone.
+$tpm2b_excluded = get_option( 'tpm_english_exclusions', array() );
+$tpm2b_hidden   = array_map( 'absint', (array) ( $tpm2b_excluded['language'] ?? array() ) );
 
 /* ======================================================================
    1. Duplicate tours and FAQs
@@ -320,13 +355,20 @@ foreach ( array(
 	}
 	// The plugin kept the "-2" record of the 4-day tour and the first record of the others.
 	list( $copy, $original ) = '4-day-merzouga-desert-tour' === $slug ? array( $first, $second ) : array( $second, $first );
-	tpm2b_post_field( '1 Duplicates', $copy, 'post_status', 'draft', 'duplicate tour → draft (original #' . $original->ID . ')' );
 	tpm2b_meta_add( '1 Duplicates', $original->ID, '_wp_old_slug', $copy->post_name, "301 from /tours/{$copy->post_name}/ to this tour" );
+	tpm2b_post_field( '1 Duplicates', $copy, 'post_status', 'draft', 'duplicate tour → draft (original #' . $original->ID . ')' );
 	$tpm2b_dropped[ $copy->ID ] = $original->ID;
 }
 foreach ( array( 453 => 47, 460 => 422, 462 => 461 ) as $copy_id => $original_id ) {
 	$copy     = get_post( $copy_id );
 	$original = get_post( $original_id );
+	// A translation with an untranslated title is not a duplicate (the plugin compared languages too).
+	if ( in_array( $copy_id, $tpm2b_hidden, true ) || in_array( $original_id, $tpm2b_hidden, true ) ) {
+		continue;
+	}
+	if ( function_exists( 'pll_get_post_language' ) && pll_get_post_language( $copy_id ) !== pll_get_post_language( $original_id ) ) {
+		continue;
+	}
 	if ( $copy && $original && 'mde_faq' === $copy->post_type && 'mde_faq' === $original->post_type && 'publish' === $copy->post_status && 'publish' === $original->post_status && tpm2b_title( $copy ) === tpm2b_title( $original ) ) {
 		tpm2b_post_field( '1 Duplicates', $copy, 'post_status', 'draft', "duplicate FAQ → draft (original #$original_id)" );
 	}
@@ -335,8 +377,6 @@ foreach ( array( 453 => 47, 460 => 422, 462 => 461 ) as $copy_id => $original_id
 /* ======================================================================
    2. French/Spanish leftovers
    ====================================================================== */
-$tpm2b_excluded = get_option( 'tpm_english_exclusions', array() );
-$tpm2b_hidden   = array_map( 'absint', (array) ( $tpm2b_excluded['language'] ?? array() ) );
 $tpm2b_protect  = array( (int) get_option( 'page_on_front' ), (int) get_option( 'page_for_posts' ) );
 foreach ( $tpm2b_hidden as $id ) {
 	$post = get_post( $id );
@@ -349,10 +389,10 @@ foreach ( $tpm2b_hidden as $id ) {
 	}
 	$path   = tpm2b_path( $post );
 	$target = 'mde_tour' === $post->post_type ? '/tours/' : ( 'page' === $post->post_type ? '/' : '/travel-guide/' );
-	tpm2b_post_field( '2 Translations', $post, 'post_status', 'draft', "{$post->post_type} hidden from the English site → draft" );
-	if ( 'mde_faq' !== $post->post_type && '/' !== $path && ! isset( $tpm2b_redirects[ $path ] ) ) {
-		$tpm2b_new_redirects[ $path ] = $target;
+	if ( 'mde_faq' !== $post->post_type ) {
+		tpm2b_redirect( $path, $target );
 	}
+	tpm2b_post_field( '2 Translations', $post, 'post_status', 'draft', "{$post->post_type} hidden from the English site → draft" );
 	$tpm2b_dropped[ $id ] = 0;
 }
 
@@ -398,12 +438,12 @@ foreach ( $tpm2b_articles as $post ) {
 	}
 	$why = in_array( $post->post_name, $tpm2b_legacy, true ) ? 'legacy article hidden from the guide' : 'duplicate of #' . $kept->ID;
 	$path = tpm2b_path( $post );
-	tpm2b_post_field( '3 Travel guide', $post, 'post_status', 'draft', "$why → draft" );
 	if ( $kept ) {
 		tpm2b_meta_add( '3 Travel guide', $kept->ID, '_wp_old_slug', $post->post_name, "301 from /{$post->post_name}/ to this article" );
-	} elseif ( ! isset( $tpm2b_redirects[ $path ] ) ) {
-		$tpm2b_new_redirects[ $path ] = '/travel-guide/';
+	} else {
+		tpm2b_redirect( $path, '/travel-guide/' );
 	}
+	tpm2b_post_field( '3 Travel guide', $post, 'post_status', 'draft', "$why → draft" );
 	$tpm2b_dropped[ $post->ID ] = $kept ? $kept->ID : 0;
 }
 $tpm2b_guide = get_page_by_path( 'travel-guide' );
@@ -447,14 +487,14 @@ foreach ( array(
 	if ( isset( $tpm2b_dropped[ $post->ID ] ) || 'publish' !== $post->post_status ) {
 		// Dropped as a duplicate: its guide address goes to the article that was kept.
 		$kept = $tpm2b_dropped[ $post->ID ] ?? 0;
-		$tpm2b_new_redirects[ $old ] = $kept ? tpm2b_path( get_post( $kept ) ) : '/travel-guide/';
+		tpm2b_redirect( $old, $kept && 'publish' === get_post_status( $kept ) ? tpm2b_path( get_post( $kept ) ) : '/travel-guide/' );
 		continue;
 	}
 	$taken = tpm2b_by_slug( $to, array( 'post', 'page' ) );
 	if ( $taken && $taken->ID !== $post->ID ) {
 		if ( 'publish' === $taken->post_status && ! isset( $tpm2b_dropped[ $taken->ID ] ) ) {
 			tpm2b_note( '4 Guide addresses', tpm2b_label( $post ) . ": slug '$to' belongs to published " . tpm2b_label( $taken ) . ' — left as is; ' . $old . ' will redirect to ' . tpm2b_path( $post ) );
-			$tpm2b_new_redirects[ $old ] = tpm2b_path( $post );
+			tpm2b_redirect( $old, tpm2b_path( $post ) );
 			continue;
 		}
 		tpm2b_post_field( '4 Guide addresses', $taken, 'post_name', $to . '-old', "draft frees the slug '$to' → '$to-old'" );
@@ -464,7 +504,7 @@ foreach ( array(
 		WP_CLI::warning( tpm2b_label( get_post( $post->ID ) ) . ": WordPress did not accept the slug '$to'; check it before switching the plugin off." );
 		continue;
 	}
-	$tpm2b_new_redirects[ $old ] = '/' . $to . '/';
+	tpm2b_redirect( $old, '/' . $to . '/' );
 }
 
 /* ======================================================================
@@ -620,10 +660,23 @@ function tpm2b_fix_type( $url, $where ) {
 	return $url;
 }
 foreach ( get_posts( array( 'post_type' => 'nav_menu_item', 'post_status' => 'any', 'posts_per_page' => -1, 'suppress_filters' => true, 'lang' => '' ) ) as $item ) {
-	if ( 'custom' !== get_post_meta( $item->ID, '_menu_item_type', true ) ) {
+	$type = get_post_meta( $item->ID, '_menu_item_type', true );
+	// The plugin rewrote every link to /tours/, including items added as the Tours archive.
+	$archive = 'post_type_archive' === $type && 'mde_tour' === get_post_meta( $item->ID, '_menu_item_object', true );
+	if ( 'custom' !== $type && ! $archive ) {
 		continue;
 	}
-	$url = (string) get_post_meta( $item->ID, '_menu_item_url', true );
+	$url = $archive ? '/tours/' : (string) get_post_meta( $item->ID, '_menu_item_url', true );
+	if ( $archive ) {
+		$new = tpm2b_fix_type( tpm2b_link( $item->post_title, $url ), "Menu link '{$item->post_title}'" );
+		if ( $new !== $url ) {
+			tpm2b_meta( '7 Links', $item->ID, '_menu_item_type', 'custom', "menu item '{$item->post_title}' (Tours archive) → custom link $new" );
+			tpm2b_meta( '7 Links', $item->ID, '_menu_item_object', 'custom', 'object → custom' );
+			tpm2b_meta( '7 Links', $item->ID, '_menu_item_object_id', (string) $item->ID, 'object id → itself (custom link)' );
+			tpm2b_meta( '7 Links', $item->ID, '_menu_item_url', home_url( $new ), "url → $new" );
+		}
+		continue;
+	}
 	$new = tpm2b_fix_type( tpm2b_link( $item->post_title, $url ), "Menu link '{$item->post_title}'" );
 	if ( $new !== $url ) {
 		tpm2b_meta( '7 Links', $item->ID, '_menu_item_url', 0 === strpos( $new, '/' ) ? home_url( $new ) : $new, "menu link '{$item->post_title}' → $new" );
@@ -740,18 +793,6 @@ if ( is_array( $tpm2b_titles ) ) {
 /* ======================================================================
    Redirects, report
    ====================================================================== */
-$tpm2b_new_redirects = array_diff_key( $tpm2b_new_redirects, $tpm2b_redirects );
-foreach ( $tpm2b_new_redirects as $from => $to ) {
-	if ( $from === $to ) {
-		unset( $tpm2b_new_redirects[ $from ] );
-		continue;
-	}
-	tpm2b_note( 'Redirects (301, applied only when the address would be a 404)', "$from → $to" );
-}
-if ( $tpm2b_new_redirects ) {
-	tpm2b_option( 'Redirects (301, applied only when the address would be a 404)', 'tpm9_redirects', $tpm2b_redirects + $tpm2b_new_redirects, sprintf( 'Save %d redirects in tpm9_redirects', count( $tpm2b_new_redirects ) ) );
-}
-
 ksort( $GLOBALS['tpm2b']['report'], SORT_NATURAL );
 foreach ( $GLOBALS['tpm2b']['report'] as $section => $lines ) {
 	WP_CLI::log( '' );

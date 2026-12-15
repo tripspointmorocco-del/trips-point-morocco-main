@@ -278,15 +278,8 @@
   border-bottom: 0;
 }
 
-@media (min-width: 720px) and (hover: hover) {
-  .tp-compare__table tbody tr:hover > * {
-  }
-}
-
 /* Phones: each row becomes a small card. */
 @media (max-width: 719px) {
-  .tp-compare {
-  }
 
   .tp-compare__table thead {
     position: absolute;

@@ -63,7 +63,7 @@ if ( $tpm_mig_undo ) {
 			if ( null === $value ) {
 				delete_post_meta( $tour->ID, $meta_key );
 			} else {
-				update_post_meta( $tour->ID, $meta_key, $value );
+				update_post_meta( $tour->ID, $meta_key, wp_slash( $value ) ); // WordPress unslashes meta on save.
 			}
 		}
 		delete_post_meta( $tour->ID, $tpm_mig_key );

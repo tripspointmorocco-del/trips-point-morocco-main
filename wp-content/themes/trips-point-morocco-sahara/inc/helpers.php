@@ -126,10 +126,23 @@ function tpm9_tour_meta( $id, $key, $default = '' ) {
     return '' !== $value ? $value : $default;
 }
 
+/**
+ * Number from a typed price: "€1,250", "1.250,50", "1 250", "195.00", "195,5".
+ * With both separators the last one is the decimal point; a comma (or repeated dots)
+ * followed by groups of exactly three digits separates thousands.
+ */
 function tpm9_price_number( $value ) {
     $value = preg_replace( '/[^0-9,.]/', '', (string) $value );
-    if ( false !== strpos( $value, ',' ) && false === strpos( $value, '.' ) ) {
-        $value = str_replace( ',', '.', $value );
+    $comma = strrpos( $value, ',' );
+    $dot   = strrpos( $value, '.' );
+    if ( false !== $comma && false !== $dot ) {
+        $decimal = $comma > $dot ? ',' : '.';
+        $value   = str_replace( ',' === $decimal ? '.' : ',', '', $value );
+        $value   = str_replace( ',', '.', $value );
+    } elseif ( false !== $comma ) {
+        $value = preg_match( '/^\d{1,3}(,\d{3})+$/', $value ) ? str_replace( ',', '', $value ) : str_replace( ',', '.', $value );
+    } elseif ( preg_match( '/^\d{1,3}(\.\d{3}){2,}$/', $value ) ) {
+        $value = str_replace( '.', '', $value );
     }
     return max( 0, (float) $value );
 }

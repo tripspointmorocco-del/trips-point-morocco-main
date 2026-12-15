@@ -14,10 +14,14 @@ get_header();
 
 $tpm9_destination = sanitize_title( tpm9_get_query_value( 'destination' ) );
 $tpm9_type        = sanitize_title( tpm9_get_query_value( 'type' ) );
+// On a term archive the term is the only filter applied to the results (see
+// tpm9_archive_filter_query()), so the page shows only that one.
 if ( is_tax( 'mde_tour_type' ) ) {
-    $tpm9_type = get_queried_object()->slug;
+    $tpm9_type        = get_queried_object()->slug;
+    $tpm9_destination = '';
 } elseif ( is_tax( 'mde_destination' ) ) {
     $tpm9_destination = get_queried_object()->slug;
+    $tpm9_type        = '';
 }
 $tpm9_min_price   = tpm9_price_number( tpm9_get_query_value( 'min_price' ) );
 $tpm9_sort        = tpm9_get_tour_sort();

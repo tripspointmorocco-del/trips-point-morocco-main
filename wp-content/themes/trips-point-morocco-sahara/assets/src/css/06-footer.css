@@ -12,11 +12,6 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
 }
 
-@media (min-width: 960px) {
-  .tp-footer__grid {
-  }
-}
-
 .tp-footer__brand {
   display: grid;
   align-content: start;
