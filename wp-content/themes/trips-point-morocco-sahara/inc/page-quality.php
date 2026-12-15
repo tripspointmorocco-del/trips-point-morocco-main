@@ -191,3 +191,13 @@ function tpm9_unready_pages() {
     }
     return $pages;
 }
+
+// Rank Math keeps built sitemaps until content changes: rebuild them once when these
+// rules change, so hidden pages leave the sitemap without the owner saving anything.
+add_action( 'init', static function () {
+    if ( '11' === get_option( 'tpm9_sitemap_rules' ) || ! class_exists( '\\RankMath\\Sitemap\\Cache' ) ) {
+        return;
+    }
+    \RankMath\Sitemap\Cache::invalidate_storage();
+    update_option( 'tpm9_sitemap_rules', '11', false );
+}, 99 );
