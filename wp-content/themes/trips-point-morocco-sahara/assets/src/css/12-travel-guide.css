@@ -250,3 +250,97 @@ body:not(.home) #primary .tp-post-card__excerpt { margin: 0; font-size: 14px; li
   body:not(.home) #primary .tp-grid--cards:has(> .tp-post-card) { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   body:not(.home) #primary .tp-post-card__body { padding: 16px; }
 }
+
+/* Travel guide index */
+#primary.tp-guide-index .tp-page-header {
+  min-height: clamp(380px, 36vw, 560px);
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+}
+
+#primary.tp-guide-index .tp-page-header__title {
+  max-width: none;
+  margin: 0 0 1rem;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.tp-guide-index .tp-chips ul {
+  margin-block: 1.5rem 0;
+}
+
+.tp-guide-index .tp-chips a {
+  background: var(--tp-surface);
+  color: var(--tp-night);
+  min-height: 44px;
+  padding-inline: clamp(.625rem, 2vw, 1rem);
+  font-size: .875rem;
+}
+
+.tp-guide-index .tp-chips a:is([aria-current], :hover, :focus-visible) {
+  background: var(--tp-accent);
+  border-color: var(--tp-accent);
+  color: white;
+}
+
+main#primary.tp-guide-index .tp-post-card__body,
+#primary.tp-main.tp-guide-index article.tp-post-card--featured .tp-post-card__body {
+  gap: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#primary.tp-main.tp-guide-index article.tp-post-card--featured {
+  height: auto;
+}
+
+#primary.tp-main.tp-guide-index article.tp-post-card--featured .tp-post-card__title {
+  font-size: clamp(1.375rem, 2.4vw, 2.125rem);
+  line-height: 1.2;
+}
+
+#primary.tp-main.tp-guide-index article.tp-post-card--featured .tp-post-card__excerpt {
+  font-size: 1rem;
+}
+
+.tp-guide-index .tp-grid--after-featured {
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+@media (min-width: 760px) {
+  #primary.tp-main.tp-guide-index article.tp-post-card--featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+  }
+
+  #primary.tp-main.tp-guide-index article.tp-post-card--featured .tp-post-card__media {
+    position: relative;
+    aspect-ratio: auto;
+    min-height: clamp(17rem, 26vw, 23rem);
+    border-radius: 0;
+  }
+
+  #primary.tp-main.tp-guide-index article.tp-post-card--featured .tp-post-card__media > * {
+    position: absolute;
+    inset: 0;
+  }
+
+  #primary.tp-main.tp-guide-index article.tp-post-card--featured .tp-post-card__body {
+    padding: clamp(1.5rem, 3vw, 3rem);
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1200px) {
+  #primary.tp-guide-index .tp-grid--after-featured:has(> :nth-child(8):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .tp-guide-index .tp-chips a {
+    padding-inline: .5rem;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+}

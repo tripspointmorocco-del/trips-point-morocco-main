@@ -32,7 +32,7 @@ if ( count( $tpm9_cats ) > 1 ) {
     $tpm9_filter .= '</ul></nav>';
 }
 ?>
-<main id="primary" tabindex="-1" class="tp-main">
+<main id="primary" tabindex="-1" class="tp-main tp-guide-index">
     <?php
     tpm9_page_header( array(
         'post'   => $tpm9_page ?: ( $tpm9_posts_page ? get_post( $tpm9_posts_page ) : null ),

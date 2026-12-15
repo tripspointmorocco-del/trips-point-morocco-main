@@ -89,12 +89,13 @@
   -webkit-line-clamp: 2;
   overflow: hidden;
   overflow-wrap: anywhere;
-  font-family: var(--tp-font);
+  /* Anta is self-hosted and declared in theme.json (fontFamilies → tagline). */
+  font-family: "Anta", var(--tp-font);
   font-size: 0.75rem;
-  font-weight: 500;
+  font-style: normal;
+  font-weight: 400;
   line-height: 1.25;
-  /* Gold ink: the lighter brand gold is below 4.5:1 on the white header. */
-  color: var(--tp-gold-ink);
+  color: var(--tp-gold);
 }
 
 @media (max-width: 599px) {

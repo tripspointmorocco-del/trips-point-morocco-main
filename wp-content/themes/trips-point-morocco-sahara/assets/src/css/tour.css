@@ -282,8 +282,7 @@
   }
 
   .tpm92-gallery-side,
-  .tpm92-gallery-nav,
-  .tpm92-actions [data-tpm92-save] {
+  .tpm92-gallery-nav {
     display: none;
   }
 
@@ -1613,4 +1612,186 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
   .tpm92-tour .tpm92-facts,
   .tpm92-tour .tpm92-tabs > ul.tp-container { border-radius: 12px; }
   .tpm92-tour .tpm92-tabs > ul > li > a { border-radius: 8px; }
+}
+
+/* Keep the active underline without vertical tab dividers. */
+.tpm92-tour nav.tpm92-tabs[data-section-nav] > ul.tp-container > li,
+.tpm92-tour nav.tpm92-tabs[data-section-nav] > ul.tp-container > li > a {
+  border-inline: 0 !important;
+}
+
+/* No dividers drawn with shadows, except the active tab's underline below. */
+.tpm92-tour nav.tpm92-tabs[data-section-nav] > ul.tp-container > li,
+.tpm92-tour nav.tpm92-tabs[data-section-nav] > ul.tp-container > li > a:not([aria-current]:not([aria-current="false"])) {
+  box-shadow: none !important;
+}
+
+.tpm92-tour nav.tpm92-tabs[data-section-nav] > ul.tp-container > li::before,
+.tpm92-tour nav.tpm92-tabs[data-section-nav] > ul.tp-container > li > a::before {
+  content: none !important;
+}
+
+/* ==========================================================================
+   Moved from Additional CSS ("AI Connect" rules), December 2026.
+   Kept as the site showed them; delete the copies in Additional CSS.
+   ========================================================================== */
+
+/* Teal tour tabs flush with the tour facts and gallery ------------------ */
+.single-mde_tour .tpm92-gallery { margin-bottom: 0; }
+.single-mde_tour .tpm92-facts-frame { margin-block: 0; border-radius: 0; }
+.single-mde_tour .tpm92-facts-frame > .tpm92-facts { margin-block: 0; border-radius: 0; }
+.single-mde_tour .tpm92-tour .tpm92-tabs {
+  margin-block: 0;
+  background: var(--tp-sand);
+  border: 0;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 8px 18px -4px rgba(15, 58, 68, .36), 0 2px 4px rgba(15, 58, 68, .12);
+}
+.single-mde_tour .tpm92-tour .tpm92-tabs > ul.tp-container { background: transparent; margin-block: 0; border: 0; box-shadow: none; border-radius: inherit; }
+.single-mde_tour .tpm92-tabs a { color: var(--tp-night); }
+.single-mde_tour .tpm92-tabs a:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--tp-night);
+  background: transparent;
+  border-bottom-color: transparent;
+}
+.single-mde_tour .tpm92-tabs a[aria-current] { font-weight: 750; }
+.single-mde_tour .tpm92-tabs a:focus-visible { outline: 2px solid var(--tp-night); outline-offset: -3px; }
+.single-mde_tour .tpm92-tour :is(.tpm92-facts-frame, .tpm92-tabs) {
+  width: min(100%, var(--tpm92-frame-width, 80%));
+  margin: 0 auto;
+  padding: 0;
+}
+.single-mde_tour .tpm92-facts-frame { background: var(--tp-night); }
+.single-mde_tour .tpm92-facts-frame > dl.tpm92-facts {
+  background: rgba(255, 255, 255, .18);
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .18);
+}
+.single-mde_tour .tpm92-facts > div { background: var(--tp-night); }
+.single-mde_tour .tpm92-facts dt { color: #c6e1e5; }
+.single-mde_tour .tpm92-facts dd { color: #fff; }
+.single-mde_tour .tpm92-facts .tpm92-facts__icon { color: #ffda88; background: transparent; }
+.single-mde_tour .tpm92-gallery:has(+ .tpm92-facts-frame) .tpm92-gallery-stage { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+
+/* Responsive scrolling tour tabs ---------------------------------------- */
+.single-mde_tour .tpm92-tour .tpm92-tabs {
+  position: sticky;
+  top: calc(var(--tp-header-h) + var(--tp-admin-bar, 0px));
+  z-index: 5;
+  min-width: 0;
+}
+.single-mde_tour .tpm92-tour .tpm92-tabs > ul.tp-container {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 8px;
+  gap: clamp(4px, 1vw, 14px);
+  padding: 0 8px;
+  scrollbar-width: none;
+}
+.single-mde_tour .tpm92-tour .tpm92-tabs > ul > li { flex: 0 0 auto; }
+.single-mde_tour .tpm92-tour .tpm92-tabs > ul > li > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0 clamp(8px, 1.6vw, 18px);
+  box-sizing: border-box;
+  min-height: 45px;
+  border: 0;
+}
+@media (max-width: 719px) {
+  .single-mde_tour .tpm92-tour .tpm92-tabs > ul > li { flex-grow: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .single-mde_tour .tpm92-tour .tpm92-tabs > ul.tp-container { scroll-behavior: auto; }
+}
+
+/* Active tour tab underline --------------------------------------------- */
+.single-mde_tour .tpm92-tour .tpm92-tabs > ul > li > a[aria-current]:not([aria-current="false"]) {
+  box-shadow: inset 0 -3px 0 var(--tp-accent);
+}
+
+/* Responsive tour booking widget ---------------------------------------- */
+.single-mde_tour .tpm92-price-head:empty { display: none; }
+.single-mde_tour .tpm92-booking-card {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: clamp(14px, 4vw, 22px);
+}
+#tpm92-booking-form { grid-template-columns: minmax(0, 1fr); }
+#tpm92-booking-form .tpm92-form-grid:not(.tpm92-form-grid--single) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+}
+#tpm92-booking-form :is(.tp-field, .tp-select, .tpm92-guests, .tpm92-details-step) { min-width: 0; }
+#tpm92-booking-form .tp-field :is(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  font-size: 16px;
+}
+#tpm92-booking-form .tpm92-counter-row { flex-wrap: wrap; gap: 8px; }
+#tpm92-booking-form .tpm92-counter button { width: 44px; height: 44px; }
+#tpm92-booking-form .tpm92-submit { white-space: normal; height: auto; min-height: 48px; }
+#tpm92-booking-form :is(input, select, textarea, summary, button) { scroll-margin-block: 4rem; }
+.single-mde_tour .tpm92-booking-card {
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
+.tpm92-price-head:empty + #tpm92-booking-form:has(.tpm92-counter-row__price) {
+  position: relative;
+  padding-top: 3.75rem;
+}
+.tpm92-price-head:empty + #tpm92-booking-form .tpm92-counter-row__price {
+  position: absolute;
+  inset: 0 0 auto;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid var(--tp-line);
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--tp-night);
+}
+.tpm92-price-head:empty + #tpm92-booking-form .tpm92-counter-row__price::after {
+  content: " per person";
+  font-size: .875rem;
+  font-weight: 400;
+}
+:lang(fr) .tpm92-price-head:empty + #tpm92-booking-form .tpm92-counter-row__price::after { content: " par personne"; }
+:lang(es) .tpm92-price-head:empty + #tpm92-booking-form .tpm92-counter-row__price::after { content: " por persona"; }
+@media (min-width: 1000px) {
+  .single-mde_tour .tpm92-booking-col { align-self: stretch; }
+  .single-mde_tour .tpm92-booking-card {
+    --booking-top: calc(var(--tp-header-h, 72px) + var(--tp-admin-bar, 0px) + var(--tpm92-tabs-height, 45px) + 10px);
+    --booking-gap: clamp(6px, calc((100dvh - var(--booking-top) - 410px) / 24), 12px);
+    position: sticky;
+    top: var(--booking-top);
+    padding: clamp(12px, 2dvh, 18px) 16px;
+  }
+  #tpm92-booking-form { gap: var(--booking-gap); }
+  #tpm92-booking-form .tpm92-form-grid:not(.tpm92-form-grid--single) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 164px), 1fr));
+    gap: 8px;
+  }
+  .tpm92-price-head:empty + #tpm92-booking-form:has(.tpm92-counter-row__price) { padding-top: 2.85rem; }
+  .tpm92-price-head:empty + #tpm92-booking-form .tpm92-counter-row__price { font-size: 1.35rem; padding-bottom: .35rem; }
+  #tpm92-booking-form .tpm92-counter-row { padding-block: 4px; }
+  #tpm92-booking-form .tpm92-summary { gap: 3px; }
+  #tpm92-booking-form .is-total { margin-top: 0; padding-top: 5px; }
+  #tpm92-booking-form .tpm92-submit { min-height: 44px; padding-block: 8px; }
+  #tpm92-booking-form .tpm92-helper { margin: 0; }
+  .single-mde_tour .tpm92-whatsapp { margin-top: var(--booking-gap); padding-top: var(--booking-gap); }
+  .single-mde_tour .tpm92-booking-card:has(.tpm92-details-step[open]) { position: static; }
+}
+@media (min-width: 1000px) and (max-height: 640px) {
+  .single-mde_tour .tpm92-booking-card { position: static; }
+}
+
+/* Gallery Save button only on phones ------------------------------------ */
+@media (min-width: 720px) {
+  .tpm92-gallery .tp-chip-btn[data-tpm92-save] { display: none; }
 }
