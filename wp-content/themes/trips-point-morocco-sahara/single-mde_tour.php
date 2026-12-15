@@ -122,7 +122,6 @@ while ( have_posts() ) :
                                 <strong class="tp-price__amount tp-price__amount--request"><?php echo esc_html( $price_label ); ?></strong>
                             <?php endif; ?>
                         </p>
-                        <a class="tp-btn tp-btn--primary" href="#book"><span><?php echo esc_html( get_theme_mod( 'mde_label_mobile_book', __( 'Check availability', 'mde' ) ) ); ?></span></a>
                     </div>
                     </div>
                 </div>
@@ -507,7 +506,6 @@ while ( have_posts() ) :
                     <?php if ( $chat_url ) : ?>
                         <a class="tpm92-mobile-book__chat" href="<?php echo esc_url( $chat_url ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_label_ask_whatsapp', __( 'Ask a question on WhatsApp', 'mde' ) ) ); ?>"><?php echo tpm9_icon( 'whatsapp', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
                     <?php endif; ?>
-                    <a class="tp-btn tp-btn--primary" href="#book"><span><?php echo esc_html( get_theme_mod( 'mde_label_mobile_book', __( 'Check availability', 'mde' ) ) ); ?></span></a>
                 </div>
             </div>
 
