@@ -33,6 +33,10 @@ function tpm9_tour_review_import_form( $tours ) {
                 <td><input id="tpm9-review-rating" name="rating" type="number" min="1" max="5" required></td>
             </tr>
             <tr>
+                <th scope="row"><label for="tpm9-review-lang"><?php esc_html_e( 'Language', 'mde' ); ?></label></th>
+                <td><?php tpm9_review_language_select( 'review_lang', 'tpm9-review-lang', '' ); ?></td>
+            </tr>
+            <tr>
                 <th scope="row"><label for="tpm9-review-text"><?php esc_html_e( 'Guest review', 'mde' ); ?></label></th>
                 <td><textarea class="large-text" id="tpm9-review-text" name="review_text" rows="4" maxlength="65525" required></textarea></td>
             </tr>
@@ -96,6 +100,9 @@ function tpm9_add_tour_review_action() {
             '_tpm9_review_fingerprint' => $fingerprint,
         ),
     ) ) );
+    if ( $comment_id ) {
+        tpm9_review_save_language( $comment_id, sanitize_key( tpm9_tour_review_value( 'review_lang' ) ) );
+    }
     if ( ! $comment_id ) {
         tpm9_tour_content_notice( __( 'The review could not be saved.', 'mde' ), true );
     }
@@ -114,6 +121,7 @@ add_action( 'add_meta_boxes_comment', 'tpm9_tour_review_meta_box' );
 function tpm9_tour_review_meta_fields( $comment ) {
     $rating = (int) get_comment_meta( $comment->comment_ID, 'mde_rating', true );
     $source = get_comment_meta( $comment->comment_ID, '_tpm9_review_source', true );
+    $lang   = (string) get_comment_meta( $comment->comment_ID, 'mde_review_lang', true );
     wp_nonce_field( 'tpm9_save_review_' . $comment->comment_ID, 'tpm9_review_nonce' );
     ?>
     <p><label for="tpm9-edit-rating"><?php esc_html_e( 'Guest rating', 'mde' ); ?></label>
@@ -123,6 +131,9 @@ function tpm9_tour_review_meta_fields( $comment ) {
                 <option value="<?php echo esc_attr( (string) $stars ); ?>" <?php selected( $rating, $stars ); ?>><?php echo esc_html( (string) $stars ); ?></option>
             <?php endfor; ?>
         </select>
+    </p>
+    <p><label for="tpm9-edit-review-lang"><?php esc_html_e( 'Language', 'mde' ); ?></label>
+        <?php tpm9_review_language_select( 'tpm9_review_lang', 'tpm9-edit-review-lang', $lang ); ?>
     </p>
     <p><label for="tpm9-edit-review-source"><?php esc_html_e( 'Private source reference', 'mde' ); ?></label>
         <input class="widefat" id="tpm9-edit-review-source" name="tpm9_review_source" maxlength="245" value="<?php echo esc_attr( $source ); ?>">
@@ -145,6 +156,8 @@ function tpm9_tour_review_save_meta( $comment_id ) {
         update_comment_meta( $comment_id, 'mde_rating', (int) $rating );
     }
 
+    tpm9_review_save_language( $comment_id, sanitize_key( tpm9_tour_review_value( 'tpm9_review_lang' ) ) );
+
     $source = sanitize_text_field( tpm9_tour_review_value( 'tpm9_review_source' ) );
     if ( '' === $source ) {
         delete_comment_meta( $comment_id, '_tpm9_review_source' );
@@ -153,3 +166,33 @@ function tpm9_tour_review_save_meta( $comment_id ) {
     }
 }
 add_action( 'edit_comment', 'tpm9_tour_review_save_meta', 5 );
+
+/**
+ * Language dropdown for a review (empty = not set).
+ *
+ * @param string $name     Field name.
+ * @param string $id       Field id.
+ * @param string $selected Current language code.
+ */
+function tpm9_review_language_select( $name, $id, $selected ) {
+    echo '<select class="widefat" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">';
+    echo '<option value="">' . esc_html__( '— Not set —', 'mde' ) . '</option>';
+    foreach ( tpm9_review_languages() as $code => $label ) {
+        echo '<option value="' . esc_attr( $code ) . '"' . selected( $selected, $code, false ) . '>' . esc_html( $label ) . '</option>';
+    }
+    echo '</select>';
+}
+
+/**
+ * Store a review's language, or remove it when empty or unknown.
+ *
+ * @param int    $comment_id Review (comment) ID.
+ * @param string $lang       Language code.
+ */
+function tpm9_review_save_language( $comment_id, $lang ) {
+    if ( isset( tpm9_review_languages()[ $lang ] ) ) {
+        update_comment_meta( $comment_id, 'mde_review_lang', $lang );
+    } else {
+        delete_comment_meta( $comment_id, 'mde_review_lang' );
+    }
+}

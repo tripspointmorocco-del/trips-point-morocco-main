@@ -60,6 +60,7 @@ function tpm9_review_slots_fields( $post ) {
         $text      = $comment ? $comment->comment_content : '';
         $rating    = $comment ? (int) get_comment_meta( $comment->comment_ID, 'mde_rating', true ) : 5;
         $date      = $comment ? mysql2date( 'Y-m-d', $comment->comment_date ) : '';
+        $lang      = $comment ? (string) get_comment_meta( $comment->comment_ID, 'mde_review_lang', true ) : '';
         $source    = $comment ? (string) get_comment_meta( $comment->comment_ID, '_tpm9_review_source', true ) : '';
         $published = $comment && '1' === (string) $comment->comment_approved;
         $field     = static function ( $key ) use ( $i ) {
@@ -90,6 +91,8 @@ function tpm9_review_slots_fields( $post ) {
                     </select></label>
                 <label for="<?php echo esc_attr( $id( 'date' ) ); ?>" style="flex:0 1 11em"><?php esc_html_e( 'Review date', 'mde' ); ?><br>
                     <input class="widefat" type="date" id="<?php echo esc_attr( $id( 'date' ) ); ?>" name="<?php echo esc_attr( $field( 'date' ) ); ?>" max="<?php echo esc_attr( wp_date( 'Y-m-d' ) ); ?>" value="<?php echo esc_attr( $date ); ?>"></label>
+                <label for="<?php echo esc_attr( $id( 'lang' ) ); ?>" style="flex:0 1 10em"><?php esc_html_e( 'Language', 'mde' ); ?><br>
+                    <?php tpm9_review_language_select( $field( 'lang' ), $id( 'lang' ), $lang ); ?></label>
             </p>
             <p><label for="<?php echo esc_attr( $id( 'text' ) ); ?>"><?php esc_html_e( 'Review', 'mde' ); ?></label><br>
                 <textarea class="widefat" id="<?php echo esc_attr( $id( 'text' ) ); ?>" name="<?php echo esc_attr( $field( 'text' ) ); ?>" rows="4" maxlength="65525"><?php echo esc_textarea( $text ); ?></textarea></p>
@@ -128,6 +131,7 @@ function tpm9_review_slots_save( $tour_id ) {
         $rating  = $rating >= 1 && $rating <= 5 ? $rating : 5;
         $genuine = '1' === (string) ( $row['genuine'] ?? '' );
         $date    = (string) ( $row['date'] ?? '' );
+        $lang    = sanitize_key( (string) ( $row['lang'] ?? '' ) );
         $comment = $existing[ $i ] ?? null;
 
         // An emptied slot removes its review.
@@ -168,6 +172,7 @@ function tpm9_review_slots_save( $tour_id ) {
         }
 
         update_comment_meta( $comment_id, 'mde_rating', $rating );
+        tpm9_review_save_language( $comment_id, $lang );
         if ( '' === $source ) {
             delete_comment_meta( $comment_id, '_tpm9_review_source' );
         } else {

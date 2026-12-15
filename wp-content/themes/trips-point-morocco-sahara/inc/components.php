@@ -409,6 +409,8 @@ function tpm9_comment_callback( $comment, $args, $depth ) {
     $helpful  = (int) get_comment_meta( $comment->comment_ID, 'tpm9_helpful', true );
     $author   = get_comment_author( $comment );
     $is_tour  = 'mde_tour' === get_post_type( $comment->comment_post_ID );
+    $lang     = $is_tour ? (string) get_comment_meta( $comment->comment_ID, 'mde_review_lang', true ) : '';
+    $lang     = tpm9_review_languages()[ $lang ] ?? '';
     ?>
     <li <?php comment_class( 'tp-review', $comment ); ?> id="comment-<?php comment_ID(); ?>">
         <article<?php echo $is_tour ? ' class="tp-quote"' : ''; ?>>
@@ -421,6 +423,7 @@ function tpm9_comment_callback( $comment, $args, $depth ) {
                     <strong><?php echo esc_html( $author ); ?></strong>
                     <span>
                         <time datetime="<?php echo esc_attr( get_comment_date( 'c', $comment ) ); ?>"><?php echo esc_html( get_comment_date( '', $comment ) ); ?></time>
+                        <?php if ( $lang ) : ?><span class="tp-review__lang"><?php echo tpm9_icon( 'globe', 14 ); // phpcs:ignore ?><?php echo esc_html( $lang ); ?></span><?php endif; ?>
                         <?php if ( $verified ) : ?><span class="tp-review__verified"><?php echo tpm9_icon( 'shield', 14 ); // phpcs:ignore ?><?php echo esc_html( get_theme_mod( 'mde_label_verified', __( 'Verified booking', 'mde' ) ) ); ?></span><?php endif; ?>
                     </span>
                 </div>

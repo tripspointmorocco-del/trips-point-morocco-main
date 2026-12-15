@@ -224,36 +224,128 @@ add_action( 'wp_ajax_tpm9_review_helpful', 'tpm9_review_helpful_ajax' );
 add_action( 'wp_ajax_nopriv_tpm9_review_helpful', 'tpm9_review_helpful_ajax' );
 
 /**
- * Review sort control (Most recent / Highest / Lowest) for `?review_sort=`.
+ * Languages a review can be written in: code => name. Stored on the review as the
+ * `mde_review_lang` comment meta and offered in the tour page's language filter.
+ *
+ * @return array<string, string>
+ */
+function tpm9_review_languages() {
+    return apply_filters( 'tpm9_review_languages', array(
+        'en' => __( 'English', 'mde' ),
+        'fr' => __( 'French', 'mde' ),
+        'es' => __( 'Spanish', 'mde' ),
+        'de' => __( 'German', 'mde' ),
+        'it' => __( 'Italian', 'mde' ),
+        'nl' => __( 'Dutch', 'mde' ),
+        'pt' => __( 'Portuguese', 'mde' ),
+        'ar' => __( 'Arabic', 'mde' ),
+    ) );
+}
+
+/**
+ * Number of approved reviews of a tour per language, only for languages in use.
+ *
+ * @param int $post_id Tour post ID.
+ * @return array<string, int> Language code => count, in tpm9_review_languages() order.
+ */
+function tpm9_review_language_counts( $post_id ) {
+    global $wpdb;
+    static $memo = array();
+    $post_id = absint( $post_id );
+    if ( isset( $memo[ $post_id ] ) ) {
+        return $memo[ $post_id ];
+    }
+    $rows = $wpdb->get_results( $wpdb->prepare(
+        "SELECT cm.meta_value AS lang, COUNT(*) AS cnt
+         FROM {$wpdb->comments} c
+         INNER JOIN {$wpdb->commentmeta} cm
+            ON cm.comment_id = c.comment_ID
+           AND cm.meta_key = 'mde_review_lang'
+         WHERE c.comment_post_ID = %d
+           AND c.comment_approved = '1'
+         GROUP BY cm.meta_value",
+        $post_id
+    ) );
+    $found = array();
+    foreach ( (array) $rows as $row ) {
+        $found[ (string) $row->lang ] = (int) $row->cnt;
+    }
+    $counts = array();
+    foreach ( array_keys( tpm9_review_languages() ) as $code ) {
+        if ( ! empty( $found[ $code ] ) ) {
+            $counts[ $code ] = $found[ $code ];
+        }
+    }
+    $memo[ $post_id ] = $counts;
+    return $counts;
+}
+
+/**
+ * The review filters requested in the URL (?review_sort=, ?review_rating=, ?review_lang=),
+ * validated. Unknown values fall back to "all" / most recent.
+ *
+ * @return array{sort: string, rating: int, lang: string}
+ */
+function tpm9_review_filters() {
+    // phpcs:disable WordPress.Security.NonceVerification -- read-only listing filters.
+    $sort   = isset( $_GET['review_sort'] ) ? sanitize_key( wp_unslash( $_GET['review_sort'] ) ) : 'recent';
+    $rating = isset( $_GET['review_rating'] ) ? absint( $_GET['review_rating'] ) : 0;
+    $lang   = isset( $_GET['review_lang'] ) ? sanitize_key( wp_unslash( $_GET['review_lang'] ) ) : '';
+    // phpcs:enable
+    return array(
+        'sort'   => in_array( $sort, array( 'recent', 'highest', 'lowest', 'oldest' ), true ) ? $sort : 'recent',
+        'rating' => $rating >= 1 && $rating <= 5 ? $rating : 0,
+        'lang'   => isset( tpm9_review_languages()[ $lang ] ) ? $lang : '',
+    );
+}
+
+/**
+ * Review sort and filters (rating, language) on the tour page's review list.
  *
  * @param WP_Comment_Query $query Comment query.
  */
 function tpm9_review_sort_query( $query ) {
-    if ( is_admin() || ! is_singular( 'mde_tour' ) || ! isset( $_GET['review_sort'] ) ) {
+    if ( is_admin() || ! is_singular( 'mde_tour' ) ) {
         return;
     }
     // Only the review list of the current tour, not every comment query on the page.
     if ( (int) $query->query_vars['post_id'] !== get_queried_object_id() ) {
         return;
     }
-    $sort = sanitize_key( wp_unslash( $_GET['review_sort'] ) );
-    if ( ! in_array( $sort, array( 'recent', 'highest', 'lowest', 'oldest' ), true ) ) {
-        return;
+    $filters = tpm9_review_filters();
+    $meta    = array();
+    if ( $filters['rating'] ) {
+        $meta[] = array(
+            'key'   => 'mde_rating',
+            'value' => $filters['rating'],
+            'type'  => 'NUMERIC',
+        );
+    }
+    if ( $filters['lang'] ) {
+        $meta[] = array(
+            'key'   => 'mde_review_lang',
+            'value' => $filters['lang'],
+        );
     }
 
-    if ( 'highest' === $sort || 'lowest' === $sort ) {
-        $query->set( 'meta_key', 'mde_rating' );
-        $query->set( 'meta_query', array(
-            array(
-                'key'     => 'mde_rating',
-                'compare' => 'EXISTS',
-            ),
-        ) );
-        $query->set( 'orderby', 'meta_value_num' );
-        $query->set( 'order', 'highest' === $sort ? 'DESC' : 'ASC' );
-    } elseif ( 'oldest' === $sort ) {
+    if ( 'highest' === $filters['sort'] || 'lowest' === $filters['sort'] ) {
+        $meta['tpm9_rating_order'] = array(
+            'key'     => 'mde_rating',
+            'compare' => 'EXISTS',
+            'type'    => 'NUMERIC',
+        );
+        $query->set( 'orderby', array( 'tpm9_rating_order' => 'highest' === $filters['sort'] ? 'DESC' : 'ASC', 'comment_date_gmt' => 'DESC' ) );
+    } elseif ( 'oldest' === $filters['sort'] ) {
         $query->set( 'orderby', 'comment_date_gmt' );
         $query->set( 'order', 'ASC' );
+    } else {
+        $query->set( 'orderby', 'comment_date_gmt' );
+        $query->set( 'order', 'DESC' );
+    }
+
+    if ( $meta ) {
+        $meta['relation'] = 'AND';
+        $query->set( 'meta_query', $meta );
     }
 }
 add_action( 'pre_get_comments', 'tpm9_review_sort_query' );

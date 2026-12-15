@@ -10,10 +10,8 @@ if ( ! defined( 'ABSPATH' ) || post_password_required() ) {
 }
 
 $tpm9_is_tour = 'mde_tour' === get_post_type();
-$tpm9_sort    = isset( $_GET['review_sort'] ) ? sanitize_key( wp_unslash( $_GET['review_sort'] ) ) : 'recent'; // phpcs:ignore WordPress.Security.NonceVerification
-if ( ! in_array( $tpm9_sort, array( 'recent', 'highest', 'lowest', 'oldest' ), true ) ) {
-    $tpm9_sort = 'recent';
-}
+$tpm9_filters = tpm9_review_filters();
+$tpm9_sort    = $tpm9_filters['sort'];
 $tpm9_breakdown = $tpm9_is_tour ? tpm9_review_breakdown( get_the_ID() ) : array( 'total' => 0 );
 $tpm9_total     = (int) $tpm9_breakdown['total'];
 ?>
@@ -61,8 +59,40 @@ $tpm9_total     = (int) $tpm9_breakdown['total'];
     <?php endif; ?>
 
     <?php if ( $tpm9_is_tour && $tpm9_total > 1 ) : ?>
-        <form class="tp-review-sort" method="get" action="<?php echo esc_url( get_permalink() ); ?>#comments">
-            <div class="tp-field tp-field--inline">
+        <?php
+        $tpm9_langs     = tpm9_review_language_counts( get_the_ID() );
+        $tpm9_lang_name = tpm9_review_languages();
+        $tpm9_filtered  = $tpm9_filters['rating'] || $tpm9_filters['lang'];
+        ?>
+        <form class="tp-review-sort" method="get" action="<?php echo esc_url( get_permalink() ); ?>#reviews" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_label_filter_reviews', __( 'Filter reviews', 'mde' ) ) ); ?>">
+            <div class="tp-field">
+                <label for="tp-review-rating"><?php echo esc_html( get_theme_mod( 'mde_label_review_rating_filter', __( 'Rating', 'mde' ) ) ); ?></label>
+                <span class="tp-select">
+                    <select id="tp-review-rating" name="review_rating" data-autosubmit>
+                        <option value=""><?php echo esc_html( get_theme_mod( 'mde_label_all_ratings', __( 'All ratings', 'mde' ) ) ); ?></option>
+                        <?php for ( $tpm9_star = 5; $tpm9_star >= 1; $tpm9_star-- ) : ?>
+                            <?php $tpm9_n = (int) $tpm9_breakdown['counts'][ $tpm9_star ]; ?>
+                            <option value="<?php echo esc_attr( (string) $tpm9_star ); ?>" <?php selected( $tpm9_filters['rating'], $tpm9_star ); ?><?php disabled( 0 === $tpm9_n && $tpm9_filters['rating'] !== $tpm9_star ); ?>><?php echo esc_html( sprintf( tpm9_format_mod( 'mde_label_star', __( '%d star', 'mde' ) ), $tpm9_star ) . ' (' . number_format_i18n( $tpm9_n ) . ')' ); ?></option>
+                        <?php endfor; ?>
+                    </select>
+                    <?php echo tpm9_icon( 'chevron', 18 ); // phpcs:ignore ?>
+                </span>
+            </div>
+            <?php if ( $tpm9_langs ) : ?>
+                <div class="tp-field">
+                    <label for="tp-review-lang"><?php echo esc_html( get_theme_mod( 'mde_label_review_language', __( 'Language', 'mde' ) ) ); ?></label>
+                    <span class="tp-select">
+                        <select id="tp-review-lang" name="review_lang" data-autosubmit>
+                            <option value=""><?php echo esc_html( get_theme_mod( 'mde_label_all_languages', __( 'All languages', 'mde' ) ) ); ?></option>
+                            <?php foreach ( $tpm9_langs as $tpm9_code => $tpm9_n ) : ?>
+                                <option value="<?php echo esc_attr( $tpm9_code ); ?>" <?php selected( $tpm9_filters['lang'], $tpm9_code ); ?>><?php echo esc_html( $tpm9_lang_name[ $tpm9_code ] . ' (' . number_format_i18n( $tpm9_n ) . ')' ); ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <?php echo tpm9_icon( 'chevron', 18 ); // phpcs:ignore ?>
+                    </span>
+                </div>
+            <?php endif; ?>
+            <div class="tp-field">
                 <label for="tp-review-sort"><?php echo esc_html( get_theme_mod( 'mde_label_sort_reviews', __( 'Sort reviews', 'mde' ) ) ); ?></label>
                 <span class="tp-select">
                     <select id="tp-review-sort" name="review_sort" data-autosubmit>
@@ -75,12 +105,15 @@ $tpm9_total     = (int) $tpm9_breakdown['total'];
                 </span>
             </div>
             <noscript><button class="tp-btn tp-btn--outline tp-btn--sm" type="submit"><?php echo esc_html( get_theme_mod( 'mde_label_apply_reviews', __( 'Apply', 'mde' ) ) ); ?></button></noscript>
+            <?php if ( $tpm9_filtered ) : ?>
+                <a class="tp-review-sort__clear" href="<?php echo esc_url( get_permalink() . ( 'recent' !== $tpm9_sort ? '?review_sort=' . rawurlencode( $tpm9_sort ) : '' ) . '#reviews' ); ?>"><?php echo esc_html( get_theme_mod( 'mde_label_clear_filters', __( 'Clear filters', 'mde' ) ) ); ?></a>
+            <?php endif; ?>
         </form>
     <?php endif; ?>
 
     <?php if ( have_comments() ) : ?>
         <ol class="tp-review-list"<?php echo $tpm9_is_tour ? ' data-review-list="4"' : ''; ?>>
-            <?php wp_list_comments( array( 'style' => 'ol', 'short_ping' => true, 'avatar_size' => 0, 'callback' => 'tpm9_comment_callback' ) ); ?>
+            <?php wp_list_comments( array( 'style' => 'ol', 'short_ping' => true, 'avatar_size' => 0, 'callback' => 'tpm9_comment_callback', 'reverse_top_level' => $tpm9_is_tour ? false : null ) ); ?>
         </ol>
         <?php if ( $tpm9_is_tour ) : ?>
             <?php // Revealed by app.js when there are more than four reviews; without JavaScript every review shows. ?>
@@ -92,6 +125,8 @@ $tpm9_total     = (int) $tpm9_breakdown['total'];
             'next_text' => '<span class="screen-reader-text">' . esc_html( get_theme_mod( 'mde_ui_newer_reviews', __( 'Newer reviews', 'mde' ) ) ) . '</span>' . tpm9_icon( 'next', 18 ),
         ) );
         ?>
+    <?php elseif ( $tpm9_is_tour && $tpm9_total > 0 ) : ?>
+        <p class="tp-reviews__none-match"><?php echo esc_html( get_theme_mod( 'mde_label_no_matching_reviews', __( 'No reviews match these filters.', 'mde' ) ) ); ?></p>
     <?php elseif ( $tpm9_is_tour ) : ?>
         <?php
         // Before the first published review: say so plainly, and point to the company's public
