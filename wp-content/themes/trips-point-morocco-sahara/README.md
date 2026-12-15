@@ -60,6 +60,6 @@ No npm install is needed: the tools use Node built-ins only.
 
 ## Plugin hand-over (December 2026)
 
-The theme replaces TPM Catalog Display, TPM Archive Metadata and TPM92 Mobile Tour Tabs. Run `tools/migrations/stage2-truthful-tours.php`, then `tools/migrations/stage2b-catalog-data.php` with WP-CLI (dry run first; `apply`; `rollback` if needed) before deactivating them. Retired addresses are redirected from the `tpm9_redirects` option (`inc/redirects.php`).
+The theme replaces TPM Catalog Display, TPM Archive Metadata and TPM92 Mobile Tour Tabs. Without SSH, run the data updates from **Tools → Trips Point updates** (administrators only: dry run, apply, rollback, output shown on the page). With SSH, run `tools/migrations/stage2-truthful-tours.php`, then `tools/migrations/stage2b-catalog-data.php` with WP-CLI (dry run first; `apply`; `rollback` if needed) before deactivating them. Retired addresses are redirected from the `tpm9_redirects` option (`inc/redirects.php`).
 
 `tools/migrations/stage6-homepage.php` (same dry run / `apply` / `rollback`) puts the Sahara photo `hero-desert.jpg` under the Sahara headline; pass `photo=<file name or ID>` to choose another.

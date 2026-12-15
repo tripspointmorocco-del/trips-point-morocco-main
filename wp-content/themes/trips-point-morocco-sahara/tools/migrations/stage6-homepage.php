@@ -17,9 +17,11 @@
  * @package TripsPoint
  */
 
-if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
-	exit( "Run with: wp eval-file <this file> [apply|rollback]\n" );
+// WP-CLI, or Tools → Trips Point updates (inc/admin/migrations.php); never a direct request.
+if ( ! ( defined( 'WP_CLI' ) && WP_CLI ) && ! defined( 'TPM9_MIGRATION_WEB' ) ) {
+	exit;
 }
+require_once __DIR__ . '/io.php';
 
 $tpm6_args  = isset( $args ) && is_array( $args ) ? $args : array();
 $tpm6_apply = in_array( 'apply', $tpm6_args, true );
@@ -35,7 +37,7 @@ const TPM6_ABSENT = '__tpm6_absent__';
 if ( $tpm6_undo ) {
 	$log = get_option( 'tpm_stage6_log', array() );
 	if ( ! $log ) {
-		WP_CLI::success( 'Nothing to roll back.' );
+		TPM9_Migration_IO::success( 'Nothing to roll back.' );
 		return;
 	}
 	foreach ( array_reverse( $log ) as $entry ) {
@@ -45,11 +47,11 @@ if ( $tpm6_undo ) {
 		} else {
 			set_theme_mod( $name, $old );
 		}
-		WP_CLI::log( "restored $name" );
+		TPM9_Migration_IO::log( "restored $name" );
 	}
 	delete_option( 'tpm_stage6_log' );
 	do_action( 'litespeed_purge_all' );
-	WP_CLI::success( sprintf( 'Rolled back %d changes.', count( $log ) ) );
+	TPM9_Migration_IO::success( sprintf( 'Rolled back %d changes.', count( $log ) ) );
 	return;
 }
 
@@ -84,12 +86,12 @@ function tpm6_find_image( $wanted ) {
 
 $tpm6_desert = tpm6_find_image( $tpm6_photo ? $tpm6_photo : 'hero-desert.jpg' );
 if ( ! $tpm6_desert ) {
-	WP_CLI::error( sprintf( 'No image "%s" in the media library. Pass photo=<attachment ID or file name> to choose another Sahara photo.', $tpm6_photo ? $tpm6_photo : 'hero-desert.jpg' ) );
+	TPM9_Migration_IO::error( sprintf( 'No image "%s" in the media library. Pass photo=<attachment ID or file name> to choose another Sahara photo.', $tpm6_photo ? $tpm6_photo : 'hero-desert.jpg' ) );
 }
 $tpm6_meta = wp_get_attachment_metadata( $tpm6_desert );
-WP_CLI::log( sprintf( 'Hero photo: #%d %s (%dx%d)', $tpm6_desert, tpm6_file( $tpm6_desert ), $tpm6_meta['width'] ?? 0, $tpm6_meta['height'] ?? 0 ) );
+TPM9_Migration_IO::log( sprintf( 'Hero photo: #%d %s (%dx%d)', $tpm6_desert, tpm6_file( $tpm6_desert ), $tpm6_meta['width'] ?? 0, $tpm6_meta['height'] ?? 0 ) );
 if ( ( $tpm6_meta['width'] ?? 0 ) && $tpm6_meta['width'] < 1440 ) {
-	WP_CLI::warning( 'That photo is narrower than 1440 px; it will look soft on large screens.' );
+	TPM9_Migration_IO::warning( 'That photo is narrower than 1440 px; it will look soft on large screens.' );
 }
 
 // Plan the theme mod changes: the Sahara photo first, waterfall photos out of the slides.
@@ -116,21 +118,21 @@ $tpm6_front = (int) get_option( 'page_on_front' );
 if ( $tpm6_front && has_block( 'tpm/hero', $tpm6_front ) ) {
 	foreach ( parse_blocks( (string) get_post_field( 'post_content', $tpm6_front ) ) as $tpm6_block ) {
 		if ( 'tpm/hero' === $tpm6_block['blockName'] && ! empty( $tpm6_block['attrs']['ids'] ) ) {
-			WP_CLI::warning( 'The front page has a Homepage hero block with its own photos (' . $tpm6_block['attrs']['ids'] . '). Change them in the block editor; this script only changes the Customizer photos.' );
+			TPM9_Migration_IO::warning( 'The front page has a Homepage hero block with its own photos (' . $tpm6_block['attrs']['ids'] . '). Change them in the block editor; this script only changes the Customizer photos.' );
 		}
 	}
 }
 
 if ( ! $tpm6_changes ) {
-	WP_CLI::success( 'Nothing to change: the hero already starts with that photo.' );
+	TPM9_Migration_IO::success( 'Nothing to change: the hero already starts with that photo.' );
 	return;
 }
 foreach ( $tpm6_changes as $tpm6_change ) {
-	WP_CLI::log( '  - ' . $tpm6_change[1] );
+	TPM9_Migration_IO::log( '  - ' . $tpm6_change[1] );
 }
 if ( ! $tpm6_apply ) {
-	WP_CLI::log( '' );
-	WP_CLI::success( sprintf( 'Dry run: %d changes. Run again with "apply" to write them.', count( $tpm6_changes ) ) );
+	TPM9_Migration_IO::log( '' );
+	TPM9_Migration_IO::success( sprintf( 'Dry run: %d changes. Run again with "apply" to write them.', count( $tpm6_changes ) ) );
 	return;
 }
 
@@ -142,4 +144,4 @@ foreach ( $tpm6_changes as $tpm6_mod => $tpm6_change ) {
 	set_theme_mod( $tpm6_mod, $tpm6_change[0] );
 }
 do_action( 'litespeed_purge_all' );
-WP_CLI::success( sprintf( '%d changes saved (undo with "rollback"). Check the homepage at phone and desktop width.', count( $tpm6_changes ) ) );
+TPM9_Migration_IO::success( sprintf( '%d changes saved (undo with "rollback"). Check the homepage at phone and desktop width.', count( $tpm6_changes ) ) );

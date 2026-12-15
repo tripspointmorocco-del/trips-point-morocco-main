@@ -26,9 +26,11 @@
  * @package TripsPoint
  */
 
-if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
-	exit; // Never runnable over HTTP.
+// WP-CLI, or Tools → Trips Point updates (inc/admin/migrations.php); never a direct request.
+if ( ! ( defined( 'WP_CLI' ) && WP_CLI ) && ! defined( 'TPM9_MIGRATION_WEB' ) ) {
+	exit;
 }
+require_once __DIR__ . '/io.php';
 
 $tpm_mig_args  = isset( $args ) ? array_map( 'strtolower', (array) $args ) : array();
 $tpm_mig_apply = in_array( 'apply', $tpm_mig_args, true );
@@ -38,7 +40,7 @@ $tpm_mig_olds  = in_array( 'clear-all-old-prices', $tpm_mig_args, true );
 $tpm_mig_key   = '_tpm_stage2_backup';
 
 if ( ! post_type_exists( 'mde_tour' ) ) {
-	WP_CLI::error( 'The mde_tour post type is not registered. Activate TPM Tours & Booking first.' );
+	TPM9_Migration_IO::error( 'The mde_tour post type is not registered. Activate TPM Tours & Booking first.' );
 }
 
 $tpm_mig_tours = get_posts( array(
@@ -68,10 +70,10 @@ if ( $tpm_mig_undo ) {
 		}
 		delete_post_meta( $tour->ID, $tpm_mig_key );
 		$restored++;
-		WP_CLI::log( sprintf( 'Restored #%d %s (%d fields)', $tour->ID, $tour->post_name, count( $backup ) ) );
+		TPM9_Migration_IO::log( sprintf( 'Restored #%d %s (%d fields)', $tour->ID, $tour->post_name, count( $backup ) ) );
 	}
 	do_action( 'litespeed_purge_all' );
-	WP_CLI::success( sprintf( 'Rollback complete: %d tours restored.', $restored ) );
+	TPM9_Migration_IO::success( sprintf( 'Rollback complete: %d tours restored.', $restored ) );
 	return;
 }
 
@@ -111,7 +113,7 @@ foreach ( $tpm_mig_tours as $tour ) {
 		if ( $seeded || $tpm_mig_olds ) {
 			$changes['_mde_old_price'] = array( $old_raw, $seeded ? 'seeded price × 1.12' : 'clear-all-old-prices' );
 		} else {
-			WP_CLI::warning( sprintf( '#%d %s: compare-at price %s does not match the demo formula. Kept; confirm it is a real previous price.', $id, $tour->post_name, $old_raw ) );
+			TPM9_Migration_IO::warning( sprintf( '#%d %s: compare-at price %s does not match the demo formula. Kept; confirm it is a real previous price.', $id, $tour->post_name, $old_raw ) );
 		}
 	}
 
@@ -147,12 +149,12 @@ foreach ( $tpm_mig_tours as $tour ) {
 	);
 }
 
-WP_CLI::log( sprintf( "\nTours scanned: %d. Mode: %s%s.\n", count( $tpm_mig_tours ), $tpm_mig_apply ? 'APPLY' : 'DRY RUN', $tpm_mig_facts ? ' + clear-demo-facts' : '' ) );
-WP_CLI\Utils\format_items( 'table', $tpm_mig_rows, array( 'ID', 'slug', 'status', 'changes', 'demo facts' ) );
+TPM9_Migration_IO::log( sprintf( "\nTours scanned: %d. Mode: %s%s.\n", count( $tpm_mig_tours ), $tpm_mig_apply ? 'APPLY' : 'DRY RUN', $tpm_mig_facts ? ' + clear-demo-facts' : '' ) );
+TPM9_Migration_IO::table( $tpm_mig_rows, array( 'ID', 'slug', 'status', 'changes', 'demo facts' ) );
 
 foreach ( $tpm_mig_plan as $id => $changes ) {
 	foreach ( $changes as $meta_key => list( $value, $reason ) ) {
-		WP_CLI::log( sprintf( '  #%d %-22s "%s" → deleted (%s)', $id, $meta_key, $value, $reason ) );
+		TPM9_Migration_IO::log( sprintf( '  #%d %-22s "%s" → deleted (%s)', $id, $meta_key, $value, $reason ) );
 	}
 }
 
@@ -172,19 +174,19 @@ if ( $tpm_mig_apply && $tpm_mig_plan ) {
 		}
 	}
 	do_action( 'litespeed_purge_all' );
-	WP_CLI::success( sprintf( '%d tours updated. Backup stored in %s; undo with "rollback".', count( $tpm_mig_plan ), $tpm_mig_key ) );
+	TPM9_Migration_IO::success( sprintf( '%d tours updated. Backup stored in %s; undo with "rollback".', count( $tpm_mig_plan ), $tpm_mig_key ) );
 } elseif ( $tpm_mig_apply ) {
-	WP_CLI::success( 'Nothing to change.' );
+	TPM9_Migration_IO::success( 'Nothing to change.' );
 } else {
-	WP_CLI::log( "\nDry run: nothing was changed. Add \"apply\" to write these changes." );
+	TPM9_Migration_IO::log( "\nDry run: nothing was changed. Add \"apply\" to write these changes." );
 }
 
 if ( ! $tpm_mig_facts ) {
-	WP_CLI::log( 'Seeded demo facts were reported, not changed. After the owner confirms them, run again with "apply clear-demo-facts".' );
+	TPM9_Migration_IO::log( 'Seeded demo facts were reported, not changed. After the owner confirms them, run again with "apply clear-demo-facts".' );
 }
 
 /* ------------------------------------------- duplicate / demo content report */
-WP_CLI::log( "\nContent clean-up report (read-only, for Stage 2b):" );
+TPM9_Migration_IO::log( "\nContent clean-up report (read-only, for Stage 2b):" );
 
 $tpm_mig_report = array();
 foreach ( $tpm_mig_tours as $tour ) {
@@ -229,7 +231,7 @@ foreach ( get_posts( array( 'post_type' => array( 'post', 'mde_faq' ), 'post_sta
 }
 
 if ( $tpm_mig_report ) {
-	WP_CLI\Utils\format_items( 'table', $tpm_mig_report, array( 'type', 'ID', 'slug', 'notes' ) );
+	TPM9_Migration_IO::table( $tpm_mig_report, array( 'type', 'ID', 'slug', 'notes' ) );
 } else {
-	WP_CLI::log( 'No duplicate or demo content found.' );
+	TPM9_Migration_IO::log( 'No duplicate or demo content found.' );
 }

@@ -44,16 +44,18 @@
  * @package TripsPoint
  */
 
-if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
-	exit; // Never runnable over HTTP.
+// WP-CLI, or Tools → Trips Point updates (inc/admin/migrations.php); never a direct request.
+if ( ! ( defined( 'WP_CLI' ) && WP_CLI ) && ! defined( 'TPM9_MIGRATION_WEB' ) ) {
+	exit;
 }
+require_once __DIR__ . '/io.php';
 
 $tpm2b_args  = isset( $args ) ? array_map( 'strtolower', (array) $args ) : array();
 $tpm2b_apply = in_array( 'apply', $tpm2b_args, true );
 $tpm2b_undo  = in_array( 'rollback', $tpm2b_args, true );
 
 if ( ! post_type_exists( 'mde_tour' ) || ! function_exists( 'tpm9_tour_gallery_ids' ) ) {
-	WP_CLI::error( 'Run this with the Trips Point theme and TPM Tours & Booking active.' );
+	TPM9_Migration_IO::error( 'Run this with the Trips Point theme and TPM Tours & Booking active.' );
 }
 
 $GLOBALS['tpm2b'] = array(
@@ -135,7 +137,7 @@ function tpm2b_post_field( $section, $post, $field, $value, $why ) {
 	tpm2b_log( array( 'post', $post->ID, $field, $post->$field ) );
 	$result = wp_update_post( wp_slash( array( 'ID' => $post->ID, $field => $value ) ), true );
 	if ( is_wp_error( $result ) ) {
-		WP_CLI::error( 'Could not update ' . tpm2b_label( $post ) . ': ' . $result->get_error_message() );
+		TPM9_Migration_IO::error( 'Could not update ' . tpm2b_label( $post ) . ': ' . $result->get_error_message() );
 	}
 	clean_post_cache( $post->ID );
 	return true;
@@ -182,7 +184,7 @@ function tpm2b_term_field( $section, $term, $field, $value, $why ) {
 	tpm2b_log( array( 'term', $term->term_id, $term->taxonomy, $field, $term->$field ) );
 	$result = wp_update_term( $term->term_id, $term->taxonomy, wp_slash( array( $field => $value ) ) );
 	if ( is_wp_error( $result ) ) {
-		WP_CLI::error( "Could not update term {$term->slug}: " . $result->get_error_message() );
+		TPM9_Migration_IO::error( "Could not update term {$term->slug}: " . $result->get_error_message() );
 	}
 	return true;
 }
@@ -258,7 +260,7 @@ function tpm2b_is_demo_photo( $url ) {
 if ( $tpm2b_undo ) {
 	$log = get_option( 'tpm_stage2b_log', array() );
 	if ( ! is_array( $log ) || ! $log ) {
-		WP_CLI::success( 'Nothing to roll back.' );
+		TPM9_Migration_IO::success( 'Nothing to roll back.' );
 		return;
 	}
 	foreach ( array_reverse( $log ) as $entry ) {
@@ -311,7 +313,7 @@ if ( $tpm2b_undo ) {
 	}
 	delete_option( 'tpm_stage2b_log' );
 	do_action( 'litespeed_purge_all' );
-	WP_CLI::success( sprintf( 'Rolled back %d changes. Reactivate TPM Catalog Display if it was switched off.', count( $log ) ) );
+	TPM9_Migration_IO::success( sprintf( 'Rolled back %d changes. Reactivate TPM Catalog Display if it was switched off.', count( $log ) ) );
 	return;
 }
 
@@ -458,7 +460,7 @@ if ( ! $tpm2b_guide ) {
 			'post_content' => '',
 		) ), true );
 		if ( is_wp_error( $id ) ) {
-			WP_CLI::error( 'Could not create the travel guide page: ' . $id->get_error_message() );
+			TPM9_Migration_IO::error( 'Could not create the travel guide page: ' . $id->get_error_message() );
 		}
 		tpm2b_log( array( 'created', $id ) );
 	}
@@ -501,7 +503,7 @@ foreach ( array(
 	}
 	tpm2b_post_field( '4 Guide addresses', $post, 'post_name', $to, "slug '$from' → '$to' (/$from/ keeps working through WordPress's old-slug redirect)" );
 	if ( $GLOBALS['tpm2b']['apply'] && get_post_field( 'post_name', $post->ID ) !== $to ) {
-		WP_CLI::warning( tpm2b_label( get_post( $post->ID ) ) . ": WordPress did not accept the slug '$to'; check it before switching the plugin off." );
+		TPM9_Migration_IO::warning( tpm2b_label( get_post( $post->ID ) ) . ": WordPress did not accept the slug '$to'; check it before switching the plugin off." );
 		continue;
 	}
 	tpm2b_redirect( $old, '/' . $to . '/' );
@@ -795,23 +797,23 @@ if ( is_array( $tpm2b_titles ) ) {
    ====================================================================== */
 ksort( $GLOBALS['tpm2b']['report'], SORT_NATURAL );
 foreach ( $GLOBALS['tpm2b']['report'] as $section => $lines ) {
-	WP_CLI::log( '' );
-	WP_CLI::log( "== $section" );
+	TPM9_Migration_IO::log( '' );
+	TPM9_Migration_IO::log( "== $section" );
 	foreach ( $lines as $line ) {
-		WP_CLI::log( '  - ' . $line );
+		TPM9_Migration_IO::log( '  - ' . $line );
 	}
 }
-WP_CLI::log( '' );
+TPM9_Migration_IO::log( '' );
 
 $tpm2b_changes = $GLOBALS['tpm2b']['count'];
 if ( ! $tpm2b_changes ) {
-	WP_CLI::success( 'Nothing to change.' );
+	TPM9_Migration_IO::success( 'Nothing to change.' );
 	return;
 }
 if ( ! $tpm2b_apply ) {
-	WP_CLI::log( sprintf( 'Dry run: %d changes listed above, nothing saved. Run again with "apply".', $tpm2b_changes ) );
+	TPM9_Migration_IO::log( sprintf( 'Dry run: %d changes listed above, nothing saved. Run again with "apply".', $tpm2b_changes ) );
 	return;
 }
 do_action( 'litespeed_purge_all' );
-WP_CLI::success( sprintf( '%d changes saved (log: option tpm_stage2b_log; undo with "rollback").', $tpm2b_changes ) );
-WP_CLI::log( 'Next: deactivate TPM Catalog Display, TPM Archive Metadata and TPM92 Mobile Tour Tabs, empty Customizer → Additional CSS, then check /tours/, /travel-guide/, /contact/ and a tour page.' );
+TPM9_Migration_IO::success( sprintf( '%d changes saved (log: option tpm_stage2b_log; undo with "rollback").', $tpm2b_changes ) );
+TPM9_Migration_IO::log( 'Next: deactivate TPM Catalog Display, TPM Archive Metadata and TPM92 Mobile Tour Tabs, empty Customizer → Additional CSS, then check /tours/, /travel-guide/, /contact/ and a tour page.' );
