@@ -245,11 +245,100 @@
   font-size: var(--tp-fs-xl);
 }
 
+.tp-reviews__more {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0 0;
+}
+
+.tp-reviews__more[hidden] {
+  display: none;
+}
+
+/* Before the first review: a quiet card that says so plainly. */
 .tp-reviews__empty {
-  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  border: 1px solid var(--tp-sand-line);
   border-radius: var(--tp-radius);
-  background: var(--tp-sand-soft);
+  background: var(--tp-surface);
+  box-shadow: var(--tp-shadow-sm);
+}
+
+.tp-reviews__empty-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: var(--tp-sand);
+  color: var(--tp-gold-ink);
+}
+
+.tp-reviews__empty-body {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.tp-reviews__empty-title {
+  margin: 0;
+  color: var(--tp-night);
+  font-family: var(--tp-font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tp-reviews__empty-text {
+  margin: 0;
   color: var(--tp-muted);
+  font-size: var(--tp-fs-sm);
+  text-wrap: pretty;
+}
+
+.tp-reviews__elsewhere {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tp-reviews__elsewhere a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--tp-sand-line);
+  border-radius: 8px;
+  background: var(--tp-paper);
+  color: var(--tp-accent);
+  font-size: var(--tp-fs-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--tp-fast), background-color var(--tp-fast);
+}
+
+.tp-reviews__elsewhere a:hover {
+  border-color: var(--tp-accent);
+  background: var(--tp-sand);
+}
+
+.tp-reviews__elsewhere a:focus-visible {
+  outline: 2px solid var(--tp-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 479px) {
+  .tp-reviews__empty {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .tp-review-summary {
@@ -604,4 +693,9 @@ body.single-post .tp-article__body img { max-width: 100%; height: auto; border-r
 .tp-quote .tp-review__head,
 .tp-quote .tp-review__foot {
   order: 1;
+}
+
+/* Reviews beyond the first four wait behind "Show more reviews" (app.js). */
+.tp-review-list > li[hidden] {
+  display: none;
 }

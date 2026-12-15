@@ -541,6 +541,24 @@
   /* Selects that apply immediately (review sort). ----------------------- */
   $$("select[data-autosubmit]").forEach((s) => s.addEventListener("change", () => s.form?.requestSubmit()));
 
+  /* Tour reviews: show the first four, then the rest on request. ----- */
+  $$("[data-review-list]").forEach((list) => {
+    const limit = Number(list.dataset.reviewList) || 4;
+    const items = [...list.children].filter((li) => li.matches("li"));
+    const more = list.parentElement?.querySelector(".tp-reviews__more");
+    const btn = more?.querySelector("[data-review-more]");
+    if (!btn || items.length <= limit) return;
+    items.slice(limit).forEach((li) => { li.hidden = true; });
+    more.hidden = false;
+    btn.addEventListener("click", () => {
+      items.forEach((li) => { li.hidden = false; });
+      more.hidden = true;
+      const first = items[limit].querySelector("article") || items[limit];
+      first.setAttribute("tabindex", "-1");
+      first.focus({ preventScroll: true });
+    });
+  });
+
   /* Review "helpful" votes, with one retry on an expired cached nonce. --- */
   document.addEventListener("click", async (e) => {
     const btn = e.target.closest("[data-helpful]");

@@ -79,9 +79,13 @@ $tpm9_total     = (int) $tpm9_breakdown['total'];
     <?php endif; ?>
 
     <?php if ( have_comments() ) : ?>
-        <ol class="tp-review-list">
+        <ol class="tp-review-list"<?php echo $tpm9_is_tour ? ' data-review-list="4"' : ''; ?>>
             <?php wp_list_comments( array( 'style' => 'ol', 'short_ping' => true, 'avatar_size' => 0, 'callback' => 'tpm9_comment_callback' ) ); ?>
         </ol>
+        <?php if ( $tpm9_is_tour ) : ?>
+            <?php // Revealed by app.js when there are more than four reviews; without JavaScript every review shows. ?>
+            <p class="tp-reviews__more" hidden><button type="button" class="tp-btn tp-btn--outline" data-review-more><?php echo esc_html( get_theme_mod( 'mde_label_more_reviews', __( 'Show more reviews', 'mde' ) ) ); ?></button></p>
+        <?php endif; ?>
         <?php
         the_comments_pagination( array(
             'prev_text' => tpm9_icon( 'previous', 18 ) . '<span class="screen-reader-text">' . esc_html( get_theme_mod( 'mde_ui_older_reviews', __( 'Older reviews', 'mde' ) ) ) . '</span>',
@@ -89,7 +93,30 @@ $tpm9_total     = (int) $tpm9_breakdown['total'];
         ) );
         ?>
     <?php elseif ( $tpm9_is_tour ) : ?>
-        <p class="tp-reviews__empty"><?php echo esc_html( get_theme_mod( 'mde_label_no_reviews', __( 'No customer reviews yet.', 'mde' ) ) ); ?></p>
+        <?php
+        // Before the first published review: say so plainly, and point to the company's public
+        // review pages when they are set (Website controls → Google reviews / Tripadvisor page).
+        $tpm9_review_links = array_filter( array(
+            'google'      => array( esc_url( (string) tpm9_opt( 'google_reviews_url' ), array( 'https' ) ), get_theme_mod( 'mde_label_google_reviews', __( 'Google reviews', 'mde' ) ) ),
+            'tripadvisor' => array( esc_url( (string) tpm9_opt( 'tripadvisor' ), array( 'https' ) ), get_theme_mod( 'mde_label_tripadvisor_reviews', __( 'Tripadvisor reviews', 'mde' ) ) ),
+        ), static function ( $link ) {
+            return '' !== $link[0];
+        } );
+        ?>
+        <div class="tp-reviews__empty">
+            <span class="tp-reviews__empty-icon" aria-hidden="true"><?php echo tpm9_icon( 'star', 22 ); // phpcs:ignore ?></span>
+            <div class="tp-reviews__empty-body">
+                <p class="tp-reviews__empty-title"><?php echo esc_html( get_theme_mod( 'mde_label_no_reviews', __( 'No reviews for this tour yet.', 'mde' ) ) ); ?></p>
+                <p class="tp-reviews__empty-text"><?php echo esc_html( get_theme_mod( 'mde_label_no_reviews_text', __( 'Reviews from travellers who have taken this tour will appear here.', 'mde' ) ) ); ?></p>
+                <?php if ( $tpm9_review_links ) : ?>
+                    <ul class="tp-reviews__elsewhere">
+                        <?php foreach ( $tpm9_review_links as $tpm9_icon_name => $tpm9_link ) : ?>
+                            <li><a href="<?php echo esc_url( $tpm9_link[0] ); ?>" target="_blank" rel="noopener"><?php echo 'tripadvisor' === $tpm9_icon_name ? tpm9_icon( 'tripadvisor', 18 ) : tpm9_icon( 'star', 18 ); // phpcs:ignore ?><span><?php echo esc_html( $tpm9_link[1] ); ?></span></a></li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+            </div>
+        </div>
     <?php endif; ?>
 
     <?php
