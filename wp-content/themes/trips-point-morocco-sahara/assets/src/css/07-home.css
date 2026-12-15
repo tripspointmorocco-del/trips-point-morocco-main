@@ -161,32 +161,6 @@
   background: var(--tp-sand-soft);
 }
 
-.tp-finder .tp-field > label {
-  color: var(--tp-muted);
-  font-size: var(--tp-fs-xs);
-  font-weight: 600;
-}
-
-.tp-finder select {
-  min-height: 2.25rem;
-  padding: 0 2rem 0.25rem 0;
-  border: 0;
-  background: transparent;
-  font-size: var(--tp-fs-base);
-  font-weight: 650;
-  box-shadow: none;
-}
-
-.tp-finder select:focus-visible {
-  box-shadow: none;
-  outline: 3px solid var(--tp-focus);
-  outline-offset: 4px;
-}
-
-.tp-finder .tp-select .tp-icon {
-  right: 0;
-}
-
 .tp-finder__submit {
   min-height: 3.5rem;
 }

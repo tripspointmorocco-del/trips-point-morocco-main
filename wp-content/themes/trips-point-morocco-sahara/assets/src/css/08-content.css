@@ -428,17 +428,6 @@
   min-width: 0;
 }
 
-.tp-review-sort .tp-field > label {
-  font-size: var(--tp-fs-xs);
-}
-
-.tp-review-sort select {
-  width: 100%;
-  min-height: 44px;
-  padding-block: 0.375rem;
-  font-size: var(--tp-fs-sm);
-}
-
 .tp-review-sort__clear {
   display: inline-flex;
   align-items: center;

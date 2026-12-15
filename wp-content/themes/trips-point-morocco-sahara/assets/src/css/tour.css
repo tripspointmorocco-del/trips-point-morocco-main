@@ -198,6 +198,13 @@
   scrollbar-width: thin;
 }
 
+/* Tablet and desktop: a little air below the thumbnails. */
+@media (min-width: 720px) {
+  .tpm92-gallery-side {
+    margin-bottom: 2px;
+  }
+}
+
 @media (min-width: 1000px) {
   .tpm92-gallery-side {
     flex-direction: column;
@@ -1730,7 +1737,7 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  min-height: 44px;
+  min-height: 48px;
   font-size: 16px;
 }
 #tpm92-booking-form .tpm92-counter-row { flex-wrap: wrap; gap: 8px; }
