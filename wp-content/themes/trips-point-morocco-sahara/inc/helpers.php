@@ -406,6 +406,29 @@ function tpm9_tour_list( $id, $key ) {
     return $demo ? array() : $lines;
 }
 
+/**
+ * A post's categories without WordPress's default "Uncategorized" one, which says nothing
+ * to a reader and is not offered as a guide topic.
+ *
+ * @param int|WP_Post|null $post Post (default: current).
+ * @return WP_Term[]
+ */
+function tpm9_post_categories( $post = null ) {
+    return array_values( array_filter( (array) get_the_category( $post ), 'tpm9_is_topic_category' ) );
+}
+
+/**
+ * Whether a category is a real topic (not the default "Uncategorized").
+ *
+ * @param WP_Term $term Category.
+ * @return bool
+ */
+function tpm9_is_topic_category( $term ) {
+    return $term instanceof WP_Term
+        && (int) $term->term_id !== (int) get_option( 'default_category' )
+        && 0 !== strpos( $term->slug, 'uncategorized' );
+}
+
 /* Tour-template aliases (tpm92_*) -------------------------------------
  * Kept so the single-tour template and child themes keep working. */
 

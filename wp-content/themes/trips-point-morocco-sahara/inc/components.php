@@ -272,7 +272,7 @@ function tpm9_post_card( $post, $args = array() ) {
     }
     $args    = wp_parse_args( $args, array( 'heading' => 'h3', 'words' => 22, 'size' => 'mde-card', 'featured' => false, 'eager' => false ) );
     $heading = in_array( $args['heading'], array( 'h2', 'h3', 'h4' ), true ) ? $args['heading'] : 'h3';
-    $cats    = get_the_category( $post->ID );
+    $cats    = tpm9_post_categories( $post->ID );
     $cat     = $cats ? $cats[0]->name : get_theme_mod( 'mde_post_category_fallback', __( 'Morocco Travel', 'mde' ) );
     ?>
     <article class="tp-post-card<?php echo $args['featured'] ? ' tp-post-card--featured' : ''; ?>">

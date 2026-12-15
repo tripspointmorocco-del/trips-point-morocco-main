@@ -51,7 +51,14 @@ $tpm9_found       = (int) $GLOBALS['wp_query']->found_posts;
                 ?>
                 <nav class="tp-tabs tp-tabs--archive" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_label_filter_type', __( 'Tour type', 'mde' ) ) ); ?>">
                     <?php foreach ( $tpm9_tabs as $tpm9_slug => $tpm9_name ) : ?>
-                        <a class="tp-tabs__tab" href="<?php echo esc_url( add_query_arg( array_filter( $tpm9_keep + array( 'type' => $tpm9_slug ) ), $tpm9_reset ) ); ?>"<?php echo $tpm9_slug === $tpm9_type ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $tpm9_name ); ?></a>
+                        <?php
+                        // Without other filters a type tab opens the type's own page (/tour-type/…/).
+                        $tpm9_href = $tpm9_keep || '' === $tpm9_slug ? '' : tpm9_tour_type_url( $tpm9_slug );
+                        if ( '' === $tpm9_href ) {
+                            $tpm9_href = add_query_arg( array_filter( $tpm9_keep + array( 'type' => $tpm9_slug ) ), $tpm9_reset );
+                        }
+                        ?>
+                        <a class="tp-tabs__tab" href="<?php echo esc_url( $tpm9_href ); ?>"<?php echo $tpm9_slug === $tpm9_type ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $tpm9_name ); ?></a>
                     <?php endforeach; ?>
                 </nav>
             <?php endif; ?>

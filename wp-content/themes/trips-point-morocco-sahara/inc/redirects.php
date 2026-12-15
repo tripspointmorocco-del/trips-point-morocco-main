@@ -75,8 +75,9 @@ function tpm9_legacy_redirect() {
         return;
     }
     if ( '/tours/' === $target && isset( $_GET['type'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        // Keep the tour-type filter of an old /fr/tours/?type=… link.
-        $target = add_query_arg( 'type', sanitize_title( wp_unslash( $_GET['type'] ) ), $target ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        // Keep the tour type of an old /fr/tours/?type=… link: straight to that type's page.
+        $tpm9_type = sanitize_title( wp_unslash( $_GET['type'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $target    = tpm9_tour_type_url( $tpm9_type ) ?: add_query_arg( 'type', $tpm9_type, $target );
     }
     if ( 0 === strpos( $target, '/' ) ) {
         $target = home_url( $target );

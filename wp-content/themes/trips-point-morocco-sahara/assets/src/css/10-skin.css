@@ -1091,6 +1091,34 @@ h4 {
     width: 100%;
     justify-content: space-between;
   }
+
+  /* Phones: label beside its select, so the bar stays short above the first tour. */
+  .tp-archive-bar {
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    padding: 0.75rem;
+  }
+
+  .tp-archive-bar .tp-filter {
+    gap: 0.5rem;
+  }
+
+  .tp-archive-bar .tp-field {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .tp-archive-bar .tp-select select {
+    min-height: 2.75rem;
+  }
+}
+
+@media (max-width: 859px) {
+  .tp-tabs--archive {
+    margin-bottom: 1rem;
+  }
 }
 
 /* Blog category chips follow the same language. */

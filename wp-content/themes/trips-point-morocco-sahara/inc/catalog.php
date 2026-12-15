@@ -347,3 +347,123 @@ function tpm9_catalog_register_term_fields() {
     }
 }
 add_action( 'admin_init', 'tpm9_catalog_register_term_fields' );
+
+/* Tour types: one address each, no empty ones in the menu ----------------- */
+
+/**
+ * The address of a tour type's own page (/tour-type/<slug>/), or '' when there is no such type.
+ *
+ * @param string $slug Tour type slug.
+ * @return string
+ */
+function tpm9_tour_type_url( $slug ) {
+    $term = $slug ? get_term_by( 'slug', $slug, 'mde_tour_type' ) : false;
+    $link = $term ? get_term_link( $term ) : '';
+    return is_string( $link ) ? $link : '';
+}
+
+/**
+ * /tours/?type=desert-tours is the same list as /tour-type/desert-tours/, which has its own
+ * description and title for search engines: send the bare filter address there. Links that
+ * combine the type with other filters (sort, destination) stay as they are.
+ */
+function tpm9_tour_type_redirect() {
+    if ( ! is_post_type_archive( 'mde_tour' ) || is_paged() || ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true ) ) {
+        return;
+    }
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only navigation.
+    if ( array( 'type' ) !== array_keys( $_GET ) ) {
+        return;
+    }
+    $url = tpm9_tour_type_url( sanitize_title( tpm9_get_query_value( 'type' ) ) );
+    // An unknown type would only show an empty list: go to all tours instead.
+    if ( wp_safe_redirect( $url ? $url : get_post_type_archive_link( 'mde_tour' ), 301, 'Trips Point Morocco' ) ) {
+        exit;
+    }
+}
+add_action( 'template_redirect', 'tpm9_tour_type_redirect', 21 );
+
+/**
+ * Whether a menu item leads to a tour type with no published tours (or one that no longer
+ * exists). Such items are left out of menus until a tour is added to the type.
+ *
+ * @param WP_Post $item Menu item.
+ * @return bool
+ */
+function tpm9_menu_item_is_empty_tour_type( $item ) {
+    if ( 'taxonomy' === $item->type && 'mde_tour_type' === $item->object ) {
+        $term = get_term( (int) $item->object_id, 'mde_tour_type' );
+        return ! $term || is_wp_error( $term ) || ! $term->count;
+    }
+    if ( 'custom' !== $item->type ) {
+        return false;
+    }
+    $query = array();
+    wp_parse_str( (string) wp_parse_url( $item->url, PHP_URL_QUERY ), $query );
+    $archive = wp_parse_url( (string) get_post_type_archive_link( 'mde_tour' ), PHP_URL_PATH );
+    $path    = wp_parse_url( $item->url, PHP_URL_PATH );
+    if ( empty( $query['type'] ) || ! $archive || untrailingslashit( (string) $path ) !== untrailingslashit( $archive ) ) {
+        return false;
+    }
+    $term = get_term_by( 'slug', sanitize_title( $query['type'] ), 'mde_tour_type' );
+    return ! $term || ! $term->count;
+}
+
+add_filter( 'wp_nav_menu_objects', static function ( $items ) {
+    $removed = array();
+    foreach ( $items as $item ) {
+        if ( tpm9_menu_item_is_empty_tour_type( $item ) ) {
+            $removed[ (int) $item->ID ] = true;
+        }
+    }
+    if ( ! $removed ) {
+        return $items;
+    }
+    // Drop the sub-items of a removed item as well.
+    do {
+        $more = false;
+        foreach ( $items as $item ) {
+            if ( ! isset( $removed[ (int) $item->ID ] ) && isset( $removed[ (int) $item->menu_item_parent ] ) ) {
+                $removed[ (int) $item->ID ] = true;
+                $more                       = true;
+            }
+        }
+    } while ( $more );
+    $items = array_values( array_filter( $items, static function ( $item ) use ( $removed ) {
+        return ! isset( $removed[ (int) $item->ID ] );
+    } ) );
+    // A parent whose sub-items are all gone is no longer a parent.
+    $parents = array_flip( array_map( static function ( $item ) {
+        return (int) $item->menu_item_parent;
+    }, $items ) );
+    foreach ( $items as $item ) {
+        if ( ! isset( $parents[ (int) $item->ID ] ) ) {
+            $item->classes = array_diff( (array) $item->classes, array( 'menu-item-has-children' ) );
+        }
+    }
+    return $items;
+} );
+
+/**
+ * A tours list with no tours in it (an empty type or destination): kept out of search results.
+ *
+ * @return bool
+ */
+function tpm9_is_empty_tour_listing() {
+    return ( is_post_type_archive( 'mde_tour' ) || is_tax( array( 'mde_tour_type', 'mde_destination' ) ) )
+        && 0 === (int) $GLOBALS['wp_query']->found_posts;
+}
+
+add_filter( 'wp_robots', static function ( $robots ) {
+    if ( tpm9_is_empty_tour_listing() ) {
+        $robots['noindex'] = true;
+    }
+    return $robots;
+} );
+
+add_filter( 'rank_math/frontend/robots', static function ( $robots ) {
+    if ( tpm9_is_empty_tour_listing() ) {
+        $robots['index'] = 'noindex';
+    }
+    return $robots;
+} );

@@ -16,7 +16,7 @@ $tpm9_guide = ! empty( $args['travel_guide'] );
     while ( have_posts() ) :
         the_post();
         $tpm9_minutes = max( 1, (int) ceil( str_word_count( wp_strip_all_tags( get_the_content() ) ) / 220 ) );
-        $tpm9_cats    = get_the_category();
+        $tpm9_cats    = tpm9_post_categories();
         $tpm9_cat     = $tpm9_cats ? $tpm9_cats[0] : null;
         $tpm9_show_cta = ! $tpm9_guide || ( ! post_password_required() && $GLOBALS['page'] >= $GLOBALS['numpages'] );
         $tpm9_editorial = $tpm9_guide && tpm9_english_editorial() && ! post_password_required();

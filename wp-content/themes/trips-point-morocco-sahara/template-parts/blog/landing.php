@@ -20,7 +20,7 @@ $tpm9_posts_page = is_home() ? (int) get_option( 'page_for_posts' ) : 0;
 $tpm9_paged  = max( 1, (int) $tpm9_q->get( 'paged' ), (int) $tpm9_q->get( 'page' ) );
 $tpm9_posts  = $tpm9_q->posts;
 $tpm9_first  = 1 === $tpm9_paged && $tpm9_posts ? array_shift( $tpm9_posts ) : null;
-$tpm9_cats   = get_categories( array( 'hide_empty' => true, 'number' => 8, 'orderby' => 'count', 'order' => 'DESC' ) );
+$tpm9_cats   = array_slice( array_values( array_filter( get_categories( array( 'hide_empty' => true, 'number' => 9, 'orderby' => 'count', 'order' => 'DESC' ) ), 'tpm9_is_topic_category' ) ), 0, 8 );
 
 $tpm9_filter = '';
 if ( count( $tpm9_cats ) > 1 ) {
