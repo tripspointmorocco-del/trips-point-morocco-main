@@ -344,6 +344,17 @@ function tpm9_dashboard_content_checks() {
         );
     }
 
+    $unready = function_exists( 'tpm9_unready_pages' ) ? tpm9_unready_pages() : array();
+    if ( $unready ) {
+        $items[] = array(
+            /* translators: %s: page titles. */
+            'label' => sprintf( __( 'Write these pages: %s', 'mde' ), tpm9_dashboard_name_list( array_keys( $unready ) ) ),
+            'done'  => false,
+            'url'   => reset( $unready ),
+            'hint'  => __( 'They still show setup text or nothing at all, so they are kept out of Google until you do.', 'mde' ),
+        );
+    }
+
     $css = trim( (string) wp_get_custom_css() );
     if ( strlen( $css ) > 1024 && current_user_can( 'edit_css' ) ) {
         $items[] = array(

@@ -553,7 +553,10 @@ function tpm9_footer_menu( $location ) {
     list( $key, $default, $base ) = $fallbacks[ $location ];
     echo '<ul class="tp-footer__links">';
     foreach ( tpm9_link_lines( get_theme_mod( $key, $default ) ) as $link ) {
-        echo '<li><a href="' . esc_url( tpm9_footer_link_url( $link[1], $base ) ) . '">' . esc_html( $link[0] ) . '</a></li>';
+        $url = tpm9_menu_tour_type_link( tpm9_footer_link_url( $link[1], $base ) );
+        if ( null !== $url ) {
+            echo '<li><a href="' . esc_url( $url ) . '">' . esc_html( $link[0] ) . '</a></li>';
+        }
     }
     echo '</ul>';
 }

@@ -375,7 +375,9 @@ function tpm9_tour_type_redirect() {
     if ( array( 'type' ) !== array_keys( $_GET ) ) {
         return;
     }
-    $url = tpm9_tour_type_url( sanitize_title( tpm9_get_query_value( 'type' ) ) );
+    $slug = sanitize_title( tpm9_get_query_value( 'type' ) );
+    // Older links used the type without its language suffix (day-trips for day-trips-en).
+    $url = tpm9_tour_type_url( $slug ) ?: tpm9_tour_type_url( $slug . '-en' );
     // An unknown type would only show an empty list: go to all tours instead.
     if ( wp_safe_redirect( $url ? $url : get_post_type_archive_link( 'mde_tour' ), 301, 'Trips Point Morocco' ) ) {
         exit;
@@ -435,10 +437,11 @@ function tpm9_menu_tour_type_link( $url ) {
     if ( null === $slug ) {
         return $url;
     }
-    $term = get_term_by( 'slug', $slug, 'mde_tour_type' );
+    $term = get_term_by( 'slug', $slug, 'mde_tour_type' ) ?: get_term_by( 'slug', $slug . '-en', 'mde_tour_type' );
     if ( ! $term || ! $term->count ) {
         return null;
     }
+    $slug  = $term->slug;
     $query = array();
     wp_parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $query );
     return array( 'type' ) === array_keys( $query ) ? ( tpm9_tour_type_url( $slug ) ?: $url ) : $url;

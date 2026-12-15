@@ -302,3 +302,52 @@ function tpm9_front_page_title( $title ) {
 add_filter( 'rank_math/frontend/title', 'tpm9_front_page_title', 20 );
 add_filter( 'rank_math/opengraph/facebook/og_title', 'tpm9_front_page_title', 20 );
 add_filter( 'rank_math/opengraph/twitter/title', 'tpm9_front_page_title', 20 );
+
+/**
+ * Titles over 60 characters lose the end in search results anyway: there, drop the
+ * " - Site name" suffix so the page's own words stay visible. Paginated lists get their
+ * page number, so page 2 of the travel guide is not a copy of page 1 (audit Stage 11).
+ *
+ * @param string $title Title from Rank Math.
+ * @return string
+ */
+function tpm9_tidy_title( $title ) {
+    $title = (string) $title;
+    $paged = max( (int) get_query_var( 'paged' ), (int) tpm9_get_query_value( 'paged' ) );
+    if ( $paged > 1 && false === stripos( $title, (string) $paged ) ) {
+        /* translators: 1: title, 2: page number. */
+        $title = sprintf( __( '%1$s – Page %2$d', 'mde' ), $title, $paged );
+    }
+    if ( is_front_page() || ( function_exists( 'mb_strlen' ) ? mb_strlen( $title ) : strlen( $title ) ) <= 60 ) {
+        return $title;
+    }
+    $name = trim( wp_strip_all_tags( get_bloginfo( 'name' ) ) );
+    foreach ( array( ' - ', ' – ', ' — ', ' | ' ) as $sep ) {
+        $suffix = $sep . $name;
+        if ( '' !== $name && strlen( $title ) > strlen( $suffix ) && 0 === strcasecmp( substr( $title, -strlen( $suffix ) ), $suffix ) ) {
+            return substr( $title, 0, -strlen( $suffix ) );
+        }
+    }
+    return $title;
+}
+add_filter( 'rank_math/frontend/title', 'tpm9_tidy_title', 30 );
+
+/**
+ * Category archives without a description get one from the category itself.
+ *
+ * @param string $description Description from Rank Math.
+ * @return string
+ */
+function tpm9_category_description( $description ) {
+    if ( ! is_category() || '' !== trim( (string) $description ) ) {
+        return $description;
+    }
+    $term = get_queried_object();
+    $text = $term instanceof WP_Term ? trim( wp_strip_all_tags( term_description( $term ) ) ) : '';
+    if ( '' === $text && $term instanceof WP_Term ) {
+        /* translators: %s: category name. */
+        $text = sprintf( __( '%s: Morocco travel guides from our team in Marrakech, with routes, timings and what to check before you book.', 'mde' ), $term->name );
+    }
+    return wp_html_excerpt( $text, 158, '…' );
+}
+add_filter( 'rank_math/frontend/description', 'tpm9_category_description', 20 );

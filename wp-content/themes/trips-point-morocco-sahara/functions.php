@@ -57,6 +57,7 @@ foreach ( array(
     'template-filters',
     'catalog',
     'redirects',
+    'page-quality',
     'enquiry',
     'seo',
     'ajax',

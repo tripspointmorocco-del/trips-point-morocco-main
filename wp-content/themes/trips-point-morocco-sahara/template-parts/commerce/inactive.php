@@ -20,7 +20,7 @@ $tpm9_pages = array(
     ),
     'checkout' => array(
         __( 'Send a booking request', 'mde' ),
-        __( 'Choose your departure on the tour page, review the trip details, and enter your contact information in the booking panel. This demo uses tour enquiries in place of online checkout.', 'mde' ),
+        __( 'Choose your departure on the tour page, review the trip details, and enter your contact information in the booking panel. We confirm every booking request personally.', 'mde' ),
     ),
     'account'  => array(
         __( 'Find information about your trip', 'mde' ),
