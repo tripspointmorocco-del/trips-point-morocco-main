@@ -207,7 +207,8 @@ function tpm9_language_links() {
 }
 
 /**
- * Language switcher for the header (disclosure menu), drawer and footer (inline list).
+ * Language switcher for the header, drawer and footer: a button showing the current
+ * language that opens a menu of all of them.
  *
  * Nothing renders on a single-language install, so there are no dead links.
  *
@@ -224,26 +225,6 @@ function tpm9_language_switcher( $context = 'header' ) {
     }
     $label = get_theme_mod( 'mde_ui_language', __( 'Language', 'mde' ) );
 
-    if ( 'header' !== $context ) {
-        echo '<nav class="tp-lang-list tp-lang-list--' . esc_attr( $context ) . '" data-no-translation aria-label="' . esc_attr( $label ) . '"><ul>';
-        // The drawer has room to show the language name; the footer shows codes only.
-        $name_class = 'drawer' === $context ? 'tp-lang-list__name' : 'screen-reader-text';
-        foreach ( $items as $item ) {
-            $lc = strtolower( $item['code'] );
-            printf(
-                '<li><a href="%1$s" hreflang="%2$s" lang="%2$s"%3$s><span class="tp-lang-list__code" aria-hidden="true">%4$s</span><span class="%6$s">%5$s</span></a></li>',
-                esc_url( $item['url'] ),
-                esc_attr( $lc ),
-                $item['current'] ? ' aria-current="page"' : '',
-                esc_html( $item['code'] ),
-                esc_html( $item['name'] ),
-                esc_attr( $name_class )
-            );
-        }
-        echo '</ul></nav>';
-        return;
-    }
-
     $current = $items[0];
     foreach ( $items as $item ) {
         if ( $item['current'] ) {
@@ -254,7 +235,8 @@ function tpm9_language_switcher( $context = 'header' ) {
     /* translators: %s: current language name. */
     $button_label = sprintf( tpm9_format_mod( 'mde_ui_change_language', __( 'Change language, current: %s', 'mde' ) ), $current['name'] );
 
-    echo '<details class="tp-lang" data-no-translation data-dismissable>';
+    // The same disclosure everywhere: one button for the current language, the others in its menu.
+    echo '<details class="tp-lang tp-lang--' . esc_attr( $context ) . '" data-no-translation data-dismissable>';
     echo '<summary class="tp-lang__button" aria-label="' . esc_attr( $button_label ) . '">' . tpm9_icon( 'globe', 18 ) . '<span aria-hidden="true">' . esc_html( $current['code'] ) . '</span>' . tpm9_icon( 'chevron', 14, 'tp-lang__chevron' ) . '</summary>';
     echo '<nav class="tp-lang__menu" aria-label="' . esc_attr( $label ) . '"><ul>';
     foreach ( $items as $item ) {

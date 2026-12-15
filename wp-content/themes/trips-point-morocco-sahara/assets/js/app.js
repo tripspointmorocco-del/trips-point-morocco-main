@@ -174,6 +174,13 @@
     drawer.addEventListener("keydown", (e) => {
       if (e.key !== "Escape") return;
       e.preventDefault();
+      // An open language menu closes first; the next Esc closes the drawer.
+      const menu = $("details[data-dismissable][open]", drawer);
+      if (menu) {
+        menu.open = false;
+        $("summary", menu)?.focus();
+        return;
+      }
       dismiss();
     });
     drawer.addEventListener("cancel", (e) => {

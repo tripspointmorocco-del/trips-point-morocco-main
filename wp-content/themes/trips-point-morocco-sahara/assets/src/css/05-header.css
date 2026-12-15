@@ -369,6 +369,48 @@
   font-weight: 650;
 }
 
+/* Drawer and footer: always shown, and the menu opens upwards (both sit at the bottom). */
+.tp-lang--drawer,
+.tp-lang--footer {
+  display: inline-block;
+}
+
+.tp-lang--drawer .tp-lang__button,
+.tp-lang--footer .tp-lang__button {
+  min-height: 2.75rem;
+  padding-inline: 0.875rem;
+}
+
+.tp-lang--drawer .tp-lang__menu,
+.tp-lang--footer .tp-lang__menu {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+}
+
+.tp-lang--footer .tp-lang__button,
+.tp-lang--footer .tp-lang__button:hover {
+  border-color: var(--tp-footer-line, rgb(255 255 255 / 0.25));
+  color: #fff;
+}
+
+.tp-lang--footer .tp-lang__button:hover,
+.tp-lang--footer[open] .tp-lang__button {
+  border-color: #fff;
+}
+
+/* The menu is light: its links do not take the footer's white text. */
+.tp-footer .tp-lang__menu a {
+  color: var(--tp-night);
+}
+
+.tp-footer .tp-lang__menu a:hover,
+.tp-footer .tp-lang__menu a:focus-visible {
+  color: var(--tp-accent);
+  text-decoration: none;
+}
+
 /* Inline language list (drawer, footer) ------------------------------ */
 .tp-lang-list ul {
   display: flex;
