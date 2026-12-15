@@ -35,6 +35,12 @@ function tpm9_migrations() {
             'title' => __( '3. Homepage photo', 'mde' ),
             'text'  => __( 'Puts the Sahara camel-caravan photo under the "Sahara is calling" headline in place of the waterfall.', 'mde' ),
         ),
+        'tour_p3m' => array(
+            'file'  => 'tour-private-3-day-merzouga.php',
+            'log'   => 'tpm_tour_p3m_log',
+            'title' => __( '4. Tour text: Private 3-Day Marrakech to Merzouga', 'mde' ),
+            'text'  => __( 'Replaces the sample text on this tour (itinerary, highlights, included, FAQ, group size) with the real three-day route. Price, photos and cancellation terms are not touched. Dry run lists every field it would change.', 'mde' ),
+        ),
     );
 }
 
@@ -55,7 +61,8 @@ function tpm9_migration_applied( $key ) {
             'suppress_filters' => true,
         ) );
     }
-    return (bool) get_option( 'stage2b' === $key ? 'tpm_stage2b_log' : 'tpm_stage6_log' );
+    $log = tpm9_migrations()[ $key ]['log'] ?? ( 'stage2b' === $key ? 'tpm_stage2b_log' : 'tpm_stage6_log' );
+    return (bool) get_option( $log );
 }
 
 add_action( 'admin_menu', static function () {
