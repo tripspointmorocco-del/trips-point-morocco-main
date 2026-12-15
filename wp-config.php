@@ -92,8 +92,13 @@ $table_prefix = 'wp_';
  * @link https://wordpress.org/support/article/debugging-in-wordpress/
  */
 if ( ! defined( 'WP_DEBUG' ) ) {
-	define( 'WP_DEBUG', true );
+	define( 'WP_DEBUG', false );
 }
+// Never print PHP errors to visitors (they reveal file paths); log them instead.
+if ( ! defined( 'WP_DEBUG_DISPLAY' ) ) {
+	define( 'WP_DEBUG_DISPLAY', false );
+}
+@ini_set( 'display_errors', '0' );
 
 define( 'FS_METHOD', 'direct' );
 define( 'COOKIEHASH', '9eb9f889acba85fb72d9e8146bcc5d6b' );
