@@ -751,30 +751,40 @@
   }
 }
 
-/* Itinerary: numbered timeline -------------------------------------- */
+/* Itinerary timeline ------------------------------------------------ */
 .tpm92-itinerary {
-  position: relative;
+  --tpm92-day-rail: 2.125rem;
+  --tpm92-day-gap: 0.5rem;
+  --tpm92-day-dot: 0.5rem;
+  --tpm92-day-dot-center: 1.5rem;
+  --tpm92-day-line-clearance: calc(var(--tpm92-day-dot) / 2 + 0.25rem);
+  --tpm92-day-color: #f43f52;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.tpm92-itinerary::before {
+.tpm92-itinerary > li {
+  position: relative;
+  margin: 0;
+}
+
+/* Connect each row to the next marker, including when its details are open. */
+.tpm92-itinerary > li:not(:last-child)::before {
   content: "";
   position: absolute;
-  top: 1.5rem;
-  bottom: 1.5rem;
-  left: 1.125rem;
-  width: 2px;
-  background: var(--tp-line);
+  inset-block: calc(var(--tpm92-day-dot-center) + var(--tpm92-day-line-clearance))
+    calc(var(--tpm92-day-line-clearance) - var(--tpm92-day-dot-center));
+  inset-inline-start: calc((var(--tpm92-day-rail) - 1px) / 2);
+  border-inline-start: 1px dotted color-mix(in srgb, var(--tpm92-day-color) 65%, transparent);
+  pointer-events: none;
 }
 
 .tpm92-day summary {
-  position: relative;
   display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  grid-template-columns: var(--tpm92-day-rail) minmax(0, 1fr) auto;
   align-items: center;
-  gap: 1rem;
+  gap: var(--tpm92-day-gap);
   padding: 0.75rem 0;
   list-style: none;
   cursor: pointer;
@@ -785,22 +795,13 @@
 }
 
 .tpm92-day__marker {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 999px;
-  background: var(--tp-paper);
-  box-shadow: inset 0 0 0 2px var(--tp-night);
-  color: var(--tp-night);
-  font-size: var(--tp-fs-sm);
-  font-weight: 760;
-  transition: background-color var(--tp-fast), color var(--tp-fast);
-}
-
-.tpm92-day[open] .tpm92-day__marker {
-  background: var(--tp-night);
-  color: #fff;
+  align-self: start;
+  justify-self: center;
+  width: var(--tpm92-day-dot);
+  height: var(--tpm92-day-dot);
+  margin-block-start: calc(var(--tpm92-day-dot-center) - 0.75rem - var(--tpm92-day-dot) / 2);
+  border-radius: 50%;
+  background: var(--tpm92-day-color);
 }
 
 .tpm92-day__text {
@@ -833,7 +834,8 @@
 }
 
 .tpm92-day__body {
-  padding: 0 0 1rem 3.25rem;
+  padding-block-end: 1rem;
+  padding-inline-start: calc(var(--tpm92-day-rail) + var(--tpm92-day-gap));
   color: var(--tp-muted);
 }
 
@@ -1365,7 +1367,7 @@
   text-underline-offset: 0.25em;
 }
 
-/* Skin: serif headings and terracotta markers (see 10-skin.css) ------- */
+/* Skin: serif headings (see 10-skin.css) ------------------------------ */
 .tpm92-title {
   font-family: var(--tp-font-display);
   font-size: calc(clamp(2rem, 1.4rem + 2.55vw, 3.125rem) * var(--tp-heading-scale, 1));
@@ -1395,19 +1397,6 @@
   font-size: 0.6875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.tpm92-day__marker {
-  box-shadow: inset 0 0 0 2px var(--tp-accent);
-  color: var(--tp-accent);
-  font-family: var(--tp-font-display);
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.tpm92-day[open] .tpm92-day__marker {
-  background: var(--tp-accent);
-  color: #fff;
 }
 
 .tpm92-day__text strong {

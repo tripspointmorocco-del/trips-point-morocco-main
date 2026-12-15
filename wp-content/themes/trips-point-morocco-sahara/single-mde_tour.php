@@ -214,7 +214,7 @@ while ( have_posts() ) :
                                     <?php get_template_part( 'template-parts/tour-route', null, array( 'stops' => $route_stops, 'images' => $map_images, 'illustrated_map' => $itinerary_map, 'embedded' => true ) ); ?>
                                 <?php endif; ?>
                                 <?php if ( $itinerary ) : ?>
-                                    <ol class="tpm92-itinerary">
+                                    <ol class="tpm92-itinerary" role="list">
                                         <?php foreach ( $itinerary as $i => $line ) : ?>
                                             <?php
                                             $p            = array_map( 'trim', explode( '|', $line, 3 ) );
@@ -225,7 +225,7 @@ while ( have_posts() ) :
                                             <li>
                                                 <details class="tpm92-day"<?php echo 0 === $i ? ' open' : ''; ?>>
                                                     <summary>
-                                                        <span class="tpm92-day__marker" aria-hidden="true"><?php echo esc_html( (string) ( $i + 1 ) ); ?></span>
+                                                        <span class="tpm92-day__marker" aria-hidden="true"></span>
                                                         <span class="tpm92-day__text">
                                                             <strong><?php echo esc_html( '' !== ( $p[0] ?? '' ) ? $p[0] : sprintf( tpm9_format_mod( 'mde_label_day', __( 'Day %d', 'mde' ) ), $i + 1 ) ); ?></strong>
                                                             <?php if ( ! empty( $p[2] ) ) : ?><small><?php echo esc_html( $p[2] ); ?></small><?php endif; ?>
