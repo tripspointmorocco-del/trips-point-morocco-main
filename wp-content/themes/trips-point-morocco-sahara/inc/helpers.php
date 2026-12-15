@@ -127,6 +127,41 @@ function tpm9_tour_meta( $id, $key, $default = '' ) {
 }
 
 /**
+ * Title used to spot the same entry published twice ("Tour", "Tour " and "tour" match).
+ *
+ * @param WP_Post|string $post Post or title.
+ * @return string
+ */
+function tpm9_title_key( $post ) {
+    $title = $post instanceof WP_Post ? $post->post_title : (string) $post;
+    $title = html_entity_decode( wp_strip_all_tags( $title ), ENT_QUOTES, 'UTF-8' );
+    $title = function_exists( 'mb_strtolower' ) ? mb_strtolower( $title ) : strtolower( $title );
+    // Any run of spaces (non-breaking too) is one space; "desert ?" matches "desert?".
+    $title = preg_replace( '/[\s\x{00A0}\x{202F}]+/u', ' ', $title );
+    return trim( preg_replace( '/ ([?!:;])/u', '$1', $title ) );
+}
+
+/**
+ * Keep the first post of each title, in the given order.
+ *
+ * @param WP_Post[] $posts Posts.
+ * @return WP_Post[]
+ */
+function tpm9_unique_by_title( array $posts ) {
+    $seen = array();
+    $out  = array();
+    foreach ( $posts as $post ) {
+        $key = tpm9_title_key( $post );
+        if ( '' !== $key && isset( $seen[ $key ] ) ) {
+            continue;
+        }
+        $seen[ $key ] = true;
+        $out[]        = $post;
+    }
+    return $out;
+}
+
+/**
  * Number from a typed price: "€1,250", "1.250,50", "1 250", "195.00", "195,5".
  * With both separators the last one is the decimal point; a comma (or repeated dots)
  * followed by groups of exactly three digits separates thousands.

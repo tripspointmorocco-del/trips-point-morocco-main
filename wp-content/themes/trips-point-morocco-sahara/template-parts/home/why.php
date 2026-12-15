@@ -10,6 +10,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $tpm9_icons = array( 'shield', 'star', 'money', 'whatsapp' );
+$tpm9_items = array();
+for ( $tpm9_i = 1; $tpm9_i <= 4; $tpm9_i++ ) {
+    $tpm9_title = trim( (string) tpm9_mod( 'mde_why_' . $tpm9_i . '_title' ) );
+    if ( '' !== $tpm9_title ) {
+        $tpm9_items[] = array(
+            'title'  => $tpm9_title,
+            'text'   => trim( (string) tpm9_mod( 'mde_why_' . $tpm9_i . '_text' ) ),
+            'metric' => trim( (string) get_theme_mod( 'mde_why_' . $tpm9_i . '_metric', '' ) ),
+            'icon'   => $tpm9_icons[ $tpm9_i - 1 ],
+        );
+    }
+}
+// No reasons, no section: a heading over an empty list says nothing.
+if ( ! $tpm9_items ) {
+    return;
+}
 ?>
 <section class="tp-section tp-section--night" aria-labelledby="tp-why-title">
     <div class="tp-container tp-why">
@@ -23,24 +39,19 @@ $tpm9_icons = array( 'shield', 'star', 'money', 'whatsapp' );
         ) );
         ?>
         <ul class="tp-why__list" data-reveal-group>
-            <?php for ( $tpm9_i = 1; $tpm9_i <= 4; $tpm9_i++ ) : ?>
-                <?php
-                $tpm9_title = tpm9_mod( 'mde_why_' . $tpm9_i . '_title' );
-                if ( '' === trim( $tpm9_title ) ) {
-                    continue;
-                }
-                $tpm9_metric = trim( (string) get_theme_mod( 'mde_why_' . $tpm9_i . '_metric', '' ) );
-                ?>
+            <?php foreach ( $tpm9_items as $tpm9_item ) : ?>
                 <li class="tp-why__item">
-                    <?php if ( $tpm9_metric ) : ?>
-                        <strong class="tp-why__metric"><?php echo esc_html( $tpm9_metric ); ?></strong>
+                    <?php if ( $tpm9_item['metric'] ) : ?>
+                        <strong class="tp-why__metric"><?php echo esc_html( $tpm9_item['metric'] ); ?></strong>
                     <?php else : ?>
-                        <span class="tp-why__icon"><?php echo tpm9_icon( $tpm9_icons[ $tpm9_i - 1 ], 26 ); // phpcs:ignore ?></span>
+                        <span class="tp-why__icon"><?php echo tpm9_icon( $tpm9_item['icon'], 26 ); // phpcs:ignore ?></span>
                     <?php endif; ?>
-                    <h3><?php echo esc_html( $tpm9_title ); ?></h3>
-                    <p><?php echo esc_html( tpm9_mod( 'mde_why_' . $tpm9_i . '_text' ) ); ?></p>
+                    <h3><?php echo esc_html( $tpm9_item['title'] ); ?></h3>
+                    <?php if ( '' !== $tpm9_item['text'] ) : ?>
+                        <p><?php echo esc_html( $tpm9_item['text'] ); ?></p>
+                    <?php endif; ?>
                 </li>
-            <?php endfor; ?>
+            <?php endforeach; ?>
         </ul>
     </div>
 </section>

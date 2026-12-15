@@ -65,6 +65,33 @@ add_action( 'deleted_post', static function ( $post_id, $post = null ) {
     }
 }, 10, 2 );
 
+/**
+ * Number of distinct published tours, as visitors see them: a tour saved twice under the same
+ * title counts once. Cached until a tour changes.
+ *
+ * @return int
+ */
+function tpm9_tour_count() {
+    if ( ! post_type_exists( 'mde_tour' ) ) {
+        return 0;
+    }
+    $key   = 'tpm9_tour_count_' . md5( tpm9_catalog_generation() );
+    $count = get_transient( $key );
+    if ( false === $count ) {
+        $tours = get_posts( array(
+            'post_type'        => 'mde_tour',
+            'post_status'      => 'publish',
+            'numberposts'      => -1,
+            'orderby'          => 'ID',
+            'order'            => 'ASC',
+            'suppress_filters' => false,
+        ) );
+        $count = count( tpm9_unique_by_title( $tours ) );
+        set_transient( $key, $count, DAY_IN_SECONDS );
+    }
+    return (int) $count;
+}
+
 function tpm9_enqueue_catalog_assets() {
     if ( tpm9_catalog_plugin_active() ) {
         return;

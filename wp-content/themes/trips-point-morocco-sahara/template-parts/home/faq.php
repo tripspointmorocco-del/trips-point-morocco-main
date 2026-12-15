@@ -9,13 +9,17 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+$tpm9_count = isset( $args['count'] ) ? max( 1, min( 12, absint( $args['count'] ) ) ) : tpm9_display_count( 'mde_home_faq_count', 7 );
+// A question saved twice (an old and a new copy) is shown once: fetch a few extra, keep the
+// first of each title.
 $tpm9_faqs = post_type_exists( 'mde_faq' ) ? get_posts( array(
     'post_type'   => 'mde_faq',
-    'numberposts' => isset( $args['count'] ) ? max( 1, min( 12, absint( $args['count'] ) ) ) : tpm9_display_count( 'mde_home_faq_count', 7 ),
+    'numberposts' => $tpm9_count + 12,
     'post_status' => 'publish',
     'orderby'     => 'menu_order title',
     'order'       => 'ASC',
 ) ) : array();
+$tpm9_faqs = array_slice( tpm9_unique_by_title( $tpm9_faqs ), 0, $tpm9_count );
 if ( ! $tpm9_faqs ) {
     return;
 }

@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $tpm9_image = absint( get_theme_mod( 'mde_story_image' ) ) ?: tpm9_first_tour_image_id( 1 );
 $tpm9_media = $tpm9_image ? wp_get_attachment_image( $tpm9_image, 'large', false, array( 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(min-width: 900px) 50vw, 100vw' ) ) : '';
-$tpm9_count = post_type_exists( 'mde_tour' ) ? (int) wp_count_posts( 'mde_tour' )->publish : 0;
+$tpm9_count = tpm9_tour_count();
 $tpm9_stats = array();
 for ( $tpm9_i = 1; $tpm9_i <= 4; $tpm9_i++ ) {
     $tpm9_value = trim( (string) get_theme_mod( 'mde_story_stat_' . $tpm9_i . '_value', '' ) );
@@ -22,6 +22,11 @@ for ( $tpm9_i = 1; $tpm9_i <= 4; $tpm9_i++ ) {
         continue;
     }
     $tpm9_stats[] = array( $tpm9_value, get_theme_mod( 'mde_story_stat_' . $tpm9_i . '_label', array( __( 'Tour itineraries', 'mde' ), __( 'Years of experience', 'mde' ), __( 'Destinations', 'mde' ), __( 'Starting price', 'mde' ) )[ $tpm9_i - 1 ] ) );
+}
+$tpm9_title = trim( (string) tpm9_mod( 'mde_story_title' ) );
+$tpm9_text  = trim( (string) tpm9_mod( 'mde_story_text' ) );
+if ( '' === $tpm9_title && '' === $tpm9_text && ! $tpm9_stats ) {
+    return;
 }
 ?>
 <section class="tp-story<?php echo $tpm9_media ? '' : ' tp-story--no-media'; ?>" aria-labelledby="tp-story-title">
@@ -34,8 +39,10 @@ for ( $tpm9_i = 1; $tpm9_i <= 4; $tpm9_i++ ) {
         <?php if ( tpm9_mod( 'mde_story_kicker' ) ) : ?>
             <p class="tp-kicker"><?php echo esc_html( tpm9_mod( 'mde_story_kicker' ) ); ?></p>
         <?php endif; ?>
-        <h2 class="tp-story__title" id="tp-story-title"><?php echo esc_html( tpm9_mod( 'mde_story_title' ) ); ?></h2>
-        <p class="tp-story__text"><?php echo esc_html( tpm9_mod( 'mde_story_text' ) ); ?></p>
+        <h2 class="tp-story__title" id="tp-story-title"><?php echo esc_html( $tpm9_title ); ?></h2>
+        <?php if ( '' !== $tpm9_text ) : ?>
+            <p class="tp-story__text"><?php echo esc_html( $tpm9_text ); ?></p>
+        <?php endif; ?>
         <?php if ( $tpm9_stats ) : ?>
             <dl class="tp-story__stats">
                 <?php foreach ( $tpm9_stats as $tpm9_stat ) : ?>

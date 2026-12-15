@@ -92,7 +92,9 @@ $tpm9_finder = ob_get_clean();
                 <span><?php echo esc_html( tpm9_mod( 'mde_hero_accent' ) ); ?></span>
             <?php endif; ?>
         </h1>
-        <p class="tp-hero__lead"><?php echo esc_html( tpm9_mod( 'mde_hero_subtitle' ) ); ?></p>
+        <?php if ( '' !== trim( (string) tpm9_mod( 'mde_hero_subtitle' ) ) ) : ?>
+            <p class="tp-hero__lead"><?php echo esc_html( tpm9_mod( 'mde_hero_subtitle' ) ); ?></p>
+        <?php endif; ?>
         <?php endif; ?>
 
         <?php if ( $tpm9_fields && $tpm9_show_finder ) : ?>

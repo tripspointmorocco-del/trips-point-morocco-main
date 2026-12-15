@@ -91,7 +91,7 @@ function tpm9_render_home_block( $slug, $attrs, $content ) {
         case 'icon':
             return tpm9_icon( $attrs['name'], min( 128, max( 1, $attrs['size'] ) ), $attrs['className'] ?? '' );
         case 'tour-count':
-            $count = post_type_exists( 'mde_tour' ) ? (int) wp_count_posts( 'mde_tour' )->publish : 0;
+            $count = tpm9_tour_count(); // distinct tours, as on the archive
             return sprintf( '<span class="%s">%s</span>', esc_attr( $attrs['className'] ?? '' ), esc_html( number_format_i18n( $count ) ) );
         case 'rating-summary':
             $rating = tpm9_site_rating();
