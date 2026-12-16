@@ -102,9 +102,18 @@ function tpm9_render_section_block( $slug ) {
         $part = 'post-article' === $slug ? 'template-parts/blog/post-article' : 'template-parts/blog/post-related';
         $args = tpm9_post_layout_flags();
     }
+    $lvl = ob_get_level();
     ob_start();
-    get_template_part( $part, null, $args );
+    try {
+        get_template_part( $part, null, $args );
+    } catch ( \Throwable $e ) {
+        echo '<!-- tpm9-debug:' . esc_html( $slug ) . ' threw ' . esc_html( get_class( $e ) . ': ' . $e->getMessage() . ' @' . basename( $e->getFile() ) . ':' . $e->getLine() ) . ' -->';
+    }
+    $lvl2 = ob_get_level();
     $html = trim( (string) ob_get_clean() );
+    if ( 'tour-reviews' === $slug ) {
+        $html .= '<!-- tpm9-debug:reviews lvl=' . $lvl . '/' . $lvl2 . ' len=' . strlen( $html ) . ' -->';
+    }
     if ( '' === $html ) {
         return 'tour' === $defs[ $slug ]['group'] ? '<!-- tpm9-debug:' . esc_html( $slug ) . ' empty singular=' . (int) is_singular( 'mde_tour' ) . ' -->' : '';
     }
