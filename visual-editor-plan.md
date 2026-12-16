@@ -63,7 +63,8 @@ Switching on is per page type and reversible (delete the layout to return to the
 6. **Dashboard and roles (built, awaiting staging check).** Done: dashboard tab **Visual editing** (`inc/admin/visual-editing.php`) listing the five page types with status, opening each page type's layout (created as a draft from the built-in blocks on first use, identified by meta so it survives publishing), "Use built-in layout" to switch back, an editor notice explaining publish/draft, wrapped-section spacing fix for tour dividers (verified identical in Chromium), and `visual-editing-guide.md`. Roles: administrators create and switch layouts; editors edit existing layouts' blocks. Not yet verified on staging: the admin screens and the redirect into the real editor.
    Original scope: "Edit visually" shortcuts per page type in the existing dashboard;
    editor roles; short owner guide.
-7. **Verification and rollout.** Full matrix below; then merge to `main` only with owner approval.
+7. **Verification and rollout (local checks done; staging checks and go-live pending).** Done locally: all changed PHP and JS lint clean; original vs new output identical for blog posts (normal and travel guide), blog listing (both entry points) and the tour page; homepage build/reset logic; layout create/switch/permissions; tour divider spacing and the patterns checked in Chromium (no overflow at 1280 and 393; stacking; full-width blocks); no new front-end scripts (editor and admin only); front-end CSS growth about 0.2 KB. Note: PR #1 merged Stage 1 into `main` (live) on 2026-12-16 14:25 UTC; verified healthy (home, tours, travel guide 200, REST route and `tpm_layout` present, no PHP errors); it changes nothing for visitors. Pending: `visual-editor-staging-checklist.md` on the staging copy, then owner-approved merge of the remaining stages.
+   Original scope: Full matrix below; then merge to `main` only with owner approval.
 
 ## Verification matrix (every stage)
 

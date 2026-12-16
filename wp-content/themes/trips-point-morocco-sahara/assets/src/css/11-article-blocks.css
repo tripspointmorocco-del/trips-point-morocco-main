@@ -65,3 +65,14 @@
 .tp-prose .tp-table-scroll-hint + figure {
   margin-block-start: 0;
 }
+
+/* Section patterns: button breathing room, and image + text copy aligned with the page text once stacked. */
+.wp-block-group.is-style-article-callout > .wp-block-buttons {
+  margin-block-start: 1rem;
+}
+
+@media (max-width: 600px) {
+  .wp-block-media-text.is-stacked-on-mobile > .wp-block-media-text__content {
+    padding-inline: 0;
+  }
+}
