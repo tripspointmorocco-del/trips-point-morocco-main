@@ -571,7 +571,11 @@
   font-weight: 600;
 }
 
+/* Select: a calm field with the chevron in a small sand chip. Browsers that
+   support customizable selects (appearance: base-select) also get a themed
+   picker; everywhere else the native list opens unchanged. */
 .tp-select {
+  --tp-select-h: 2.5rem;
   position: relative;
   display: block;
   min-width: 0;
@@ -581,41 +585,170 @@
   appearance: none;
   -webkit-appearance: none;
   display: block;
-  min-height: 38px;
+  min-height: var(--tp-select-h);
   padding-block: 0.375rem;
   padding-inline: 0.875rem 2.75rem;
   border: 1px solid var(--tp-line-strong);
-  border-radius: 8px;
+  border-radius: 10px;
   background-color: var(--tp-surface);
+  box-shadow: 0 1px 2px rgb(15 45 52 / 0.05);
+  color: var(--tp-night);
+  font-weight: 500;
+  line-height: 1.3;
   text-overflow: ellipsis;
   cursor: pointer;
+  transition: border-color var(--tp-fast) var(--tp-ease), background-color var(--tp-fast) var(--tp-ease), box-shadow var(--tp-fast) var(--tp-ease);
 }
 
-.tp-select select:enabled:is(:hover, :focus) {
+.tp-select select:enabled:hover {
+  border-color: color-mix(in srgb, var(--tp-accent) 55%, var(--tp-line-strong));
+  background-color: color-mix(in srgb, var(--tp-sand) 30%, var(--tp-surface));
+  box-shadow: 0 2px 6px rgb(15 45 52 / 0.07);
+}
+
+.tp-select select:enabled:focus {
   border-color: var(--tp-accent);
 }
 
 .tp-select select:focus-visible {
   outline: 2px solid var(--tp-accent);
   outline-offset: 2px;
-  box-shadow: none;
+  box-shadow: 0 2px 6px rgb(15 45 52 / 0.07);
 }
 
 .tp-select select:disabled {
   cursor: not-allowed;
-  background-color: var(--tp-sand);
+  background-color: var(--tp-sand-soft);
+  box-shadow: none;
   color: var(--tp-muted);
 }
 
 .tp-select .tp-icon {
   position: absolute;
   top: 50%;
-  inset-inline-end: 0.875rem;
-  width: 1.125rem;
-  height: 1.125rem;
-  transform: translateY(-50%);
+  inset-inline-end: 0.5rem;
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.25rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tp-sand) 80%, var(--tp-surface));
   color: var(--tp-accent-ink);
+  translate: 0 -50%;
+  transition: background-color var(--tp-fast) var(--tp-ease), color var(--tp-fast) var(--tp-ease), rotate var(--tp-base) var(--tp-ease);
   pointer-events: none;
+}
+
+.tp-select:has(select:enabled:is(:hover, :focus)) .tp-icon {
+  background: var(--tp-accent);
+  color: var(--tp-on-accent);
+}
+
+.tp-select:has(select:disabled) .tp-icon {
+  background: transparent;
+  color: var(--tp-muted);
+}
+
+@supports (appearance: base-select) {
+  .tp-select select,
+  .tp-select ::picker(select) {
+    appearance: base-select;
+  }
+
+  .tp-select select {
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+
+  .tp-select select::picker-icon {
+    display: none;
+  }
+
+  .tp-select:has(select:open) .tp-icon {
+    rotate: 180deg;
+    background: var(--tp-accent);
+    color: var(--tp-on-accent);
+  }
+
+  .tp-select ::picker(select) {
+    box-sizing: border-box;
+    min-width: anchor-size(width);
+    max-height: min(22rem, 60vh);
+    margin-block: 0.375rem;
+    padding: 0.3125rem;
+    border: 1px solid var(--tp-sand-line);
+    border-radius: 12px;
+    background: var(--tp-surface);
+    box-shadow: 0 12px 32px rgb(15 45 52 / 0.14), 0 2px 6px rgb(15 45 52 / 0.06);
+    color: var(--tp-ink);
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity var(--tp-fast) var(--tp-ease), translate var(--tp-base) var(--tp-ease), display var(--tp-base) allow-discrete, overlay var(--tp-base) allow-discrete;
+  }
+
+  .tp-select ::picker(select):not(:popover-open) {
+    opacity: 0;
+    translate: 0 -0.25rem;
+  }
+
+  @starting-style {
+    .tp-select ::picker(select):popover-open {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+  }
+
+  .tp-select option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.375rem;
+    padding: 0.4375rem 0.75rem;
+    border-radius: 8px;
+    color: var(--tp-ink);
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color var(--tp-fast) var(--tp-ease);
+  }
+
+  .tp-select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--tp-accent-ink);
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.2 4.2L19 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .tp-select option:not(:checked)::checkmark {
+    visibility: hidden;
+  }
+
+  .tp-select option:enabled:is(:hover, :focus-visible) {
+    outline: none;
+    background: color-mix(in srgb, var(--tp-sand) 75%, var(--tp-surface));
+  }
+
+  .tp-select option:checked {
+    color: var(--tp-night);
+    font-weight: 600;
+  }
+
+  .tp-select option:disabled {
+    color: color-mix(in srgb, var(--tp-muted) 70%, transparent);
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-select .tp-icon,
+  .tp-select ::picker(select) {
+    transition: none;
+  }
 }
 
 .tp-check {

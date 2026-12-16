@@ -161,6 +161,21 @@
   background: var(--tp-sand-soft);
 }
 
+/* In the finder the field itself is the surface: the select sits flush in it. */
+.tp-finder .tp-select select,
+.tp-finder .tp-select select:enabled:hover {
+  padding-inline-start: 0;
+  border-color: transparent;
+  background-color: transparent;
+  box-shadow: none;
+  font-size: var(--tp-fs-base);
+  font-weight: 600;
+}
+
+.tp-finder .tp-select .tp-icon {
+  inset-inline-end: 0;
+}
+
 .tp-finder__submit {
   min-height: 3.5rem;
 }
