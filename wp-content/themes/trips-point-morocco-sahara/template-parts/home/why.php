@@ -10,8 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $tpm9_icons = array( 'shield', 'star', 'money', 'whatsapp' );
-$tpm9_items = array();
-for ( $tpm9_i = 1; $tpm9_i <= 4; $tpm9_i++ ) {
+$tpm9_items = $args['items'] ?? array();
+for ( $tpm9_i = 1; ! isset( $args['items'] ) && $tpm9_i <= 4; $tpm9_i++ ) {
     $tpm9_title = trim( (string) tpm9_mod( 'mde_why_' . $tpm9_i . '_title' ) );
     if ( '' !== $tpm9_title ) {
         $tpm9_items[] = array(
@@ -31,9 +31,9 @@ if ( ! $tpm9_items ) {
     <div class="tp-container tp-why">
         <?php
         tpm9_section_head( array(
-            'kicker' => tpm9_mod( 'mde_why_kicker' ),
-            'title'  => tpm9_mod( 'mde_why_title' ),
-            'intro'  => tpm9_mod( 'mde_why_intro' ),
+            'kicker' => $args['kicker'] ?? tpm9_mod( 'mde_why_kicker' ),
+            'title'  => $args['title'] ?? tpm9_mod( 'mde_why_title' ),
+            'intro'  => $args['intro'] ?? tpm9_mod( 'mde_why_intro' ),
             'id'     => 'tp-why-title',
             'class'  => 'tp-why__head',
         ) );

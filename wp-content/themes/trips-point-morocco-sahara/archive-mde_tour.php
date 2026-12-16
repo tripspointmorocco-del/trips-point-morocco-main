@@ -127,6 +127,11 @@ $tpm9_found       = (int) $GLOBALS['wp_query']->found_posts;
             <?php endif; ?>
         </div>
     </section>
+    <?php
+    get_template_part( 'template-parts/tours/category', null, array(
+        'filters' => array( 'mde_tour_type' => $tpm9_type, 'mde_destination' => $tpm9_destination ),
+    ) );
+    ?>
 </main>
 <?php
 get_footer();

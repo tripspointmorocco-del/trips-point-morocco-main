@@ -65,6 +65,11 @@ $tpm9_reset       = get_post_type_archive_link( 'mde_tour' ) ?: tpm9_tours_archi
             <?php endif; ?>
         </div>
     </section>
+    <?php
+    get_template_part( 'template-parts/tours/category', null, array(
+        'filters' => array( 'mde_tour_type' => $tpm9_type, 'mde_destination' => $tpm9_destination ),
+    ) );
+    ?>
 </main>
 <?php
 get_footer();

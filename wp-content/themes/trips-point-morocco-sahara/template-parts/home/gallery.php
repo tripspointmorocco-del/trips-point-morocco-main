@@ -9,11 +9,11 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-$tpm9_gallery = tpm9_home_gallery_ids();
+$tpm9_gallery = $args['images'] ?? tpm9_home_gallery_ids();
 if ( ! $tpm9_gallery ) {
     return;
 }
-$tpm9_gallery_title = tpm9_mod( 'mde_home_gallery_title' );
+$tpm9_gallery_title = $args['title'] ?? tpm9_mod( 'mde_home_gallery_title' );
 ?>
 <section class="tp-section tp-section--paper" id="photo-gallery" aria-labelledby="tp-home-gallery-title">
     <div class="tp-container">

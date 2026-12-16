@@ -41,3 +41,10 @@ if ( ! $tpm9_tours ) {
         </div>
     </div>
 </section>
+<?php
+if ( empty( $args['showcase'] ) ) {
+    get_template_part( 'template-parts/tours/category', null, array(
+        'ids'   => $tpm9_tours,
+        'label' => get_the_title(),
+    ) );
+}

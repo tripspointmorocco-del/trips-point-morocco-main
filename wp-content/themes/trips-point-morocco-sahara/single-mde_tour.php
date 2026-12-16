@@ -450,6 +450,7 @@ while ( have_posts() ) :
             </div>
 
             <?php
+            get_template_part( 'template-parts/tours/category', null, array( 'tour_id' => $id ) );
             $related_ids = tpm9_related_tour_ids( $id, 3 );
             if ( $related_ids ) :
                 ?>
