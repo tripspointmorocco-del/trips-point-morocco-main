@@ -13,10 +13,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Photo for a story row: the chosen image, else a tour photo, so the row is never blank.
+ * Photo for a story row. The image (or a tour photo fallback) is chosen in tpm9_story_data().
  */
-$tpm9_story_photo = static function ( $attachment_id, $fallback_offset, $alt, $title = '' ) {
-    $attachment_id = absint( $attachment_id ) ?: tpm9_first_tour_image_id( $fallback_offset );
+$tpm9_story_photo = static function ( $attachment_id, $alt, $title = '' ) {
+    $attachment_id = absint( $attachment_id );
     if ( ! $attachment_id ) {
         return '';
     }
@@ -37,7 +37,7 @@ $tpm9_story_photo = static function ( $attachment_id, $fallback_offset, $alt, $t
 $tpm9_data = tpm9_story_data();
 $tpm9_rows = $tpm9_data['rows'];
 foreach ( $tpm9_rows as $tpm9_k => $tpm9_r ) {
-    $tpm9_rows[ $tpm9_k ]['media'] = $tpm9_story_photo( $tpm9_r['image'], 0, $tpm9_r['alt'], $tpm9_r['title'] );
+    $tpm9_rows[ $tpm9_k ]['media'] = $tpm9_story_photo( $tpm9_r['image'], $tpm9_r['alt'], $tpm9_r['title'] );
 }
 if ( ! $tpm9_rows ) {
     return;

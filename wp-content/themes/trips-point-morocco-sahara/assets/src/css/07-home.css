@@ -350,71 +350,7 @@
   line-height: 1;
 }
 
-/* Story -------------------------------------------------------------- */
-.tp-story {
-  display: grid;
-}
-
-@media (min-width: 900px) {
-  .tp-story {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-}
-
-.tp-story__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.tp-story__body {
-  display: grid;
-  align-content: center;
-  justify-items: start;
-  gap: 1.25rem;
-  padding: var(--tp-section) var(--tp-gutter);
-  max-width: 40rem;
-}
-
-@media (min-width: 900px) {
-  .tp-story__body {
-    padding-inline: clamp(2.5rem, 1rem + 4vw, 6rem);
-  }
-
-  .tp-story--no-media {
-    grid-template-columns: 1fr;
-  }
-
-  .tp-story--no-media .tp-story__body {
-    margin-inline: auto;
-    max-width: var(--tp-max);
-    width: 100%;
-  }
-}
-
-.tp-story__body .tp-kicker {
-  margin-bottom: -0.5rem;
-}
-
-/* Extra story blocks stack under the main one; every second block puts its photo on the right. */
-.tp-story--more {
-  border-top: 1px solid var(--tp-sand-line);
-}
-
-@media (min-width: 900px) {
-  .tp-story--flip .tp-story__media {
-    order: 2;
-  }
-
-  .tp-story--more .tp-story__body {
-    padding-block: clamp(3rem, 2rem + 3vw, 5rem);
-  }
-
-  .tp-story--more.tp-story--no-media {
-    min-height: 0;
-  }
-}
-
+/* Story figures (shown under the first Our Story row) ------------- */
 .tp-story__stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

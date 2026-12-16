@@ -20,7 +20,6 @@ h2,
 h3,
 h4,
 .tp-section-head__title,
-.tp-story__title,
 .tp-final__title,
 .tp-page-header__title,
 .tp-notfound__title,
@@ -1538,37 +1537,7 @@ h4 {
   line-height: 1.6;
 }
 
-/* Story: photo beside a white panel --------------------------------- */
-.tp-story {
-  background: var(--tp-surface);
-}
-
-.tp-story__media {
-  min-height: 18.75rem;
-}
-
-@media (min-width: 900px) {
-  .tp-story {
-    min-height: 31.25rem;
-  }
-
-  .tp-story__body {
-    padding: 5rem 4rem;
-  }
-}
-
-.tp-story__title {
-  font-size: calc(clamp(2rem, 4vw, 3rem) * var(--tp-heading-scale, 1));
-  font-weight: 300;
-}
-
-.tp-story__text {
-  color: var(--tp-muted);
-  font-size: 1rem;
-  font-weight: 300;
-  line-height: 1.7;
-}
-
+/* Story figures ---------------------------------------------------- */
 .tp-story__stats {
   gap: 1.5rem;
   margin-block: 0.5rem 1rem;
