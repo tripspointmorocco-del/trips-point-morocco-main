@@ -45,7 +45,8 @@ Switching on is per page type and reversible (delete the layout to return to the
 
 0. **Staging setup.** Owner creates the Hostinger staging site and deploys `staging-editor`.
    Baseline screenshots of all five page types at 1280 / 768 / 393 for later comparison.
-1. **Foundation.** Editor styles match the front end; wide/full alignment; a "Trips Point
+1. **Foundation (built, awaiting staging check).** Done: 12 homepage section blocks registered from the existing template parts (`inc/section-blocks.php`), a "Trips Point sections" block and pattern category, the private `tpm_layout` type with safe fallback, real site CSS in the editor preview for the front page and layouts, and a block button that opens the Homepage panel. Wide/full alignment already worked. Not yet verified: how the preview looks in the real editor (needs staging).
+   Original scope: Editor styles match the front end; wide/full alignment; a "Trips Point
    sections" pattern category; section-block registry; capability check; block allow-list.
 2. **Single Page and Blog post body.** Section patterns (intro, image + text, FAQ, call to
    action, gallery, itinerary); post layout chrome as blocks (byline, CTA, related guides).

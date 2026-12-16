@@ -62,6 +62,7 @@ foreach ( array(
     'seo',
     'ajax',
     'customizer',
+    'section-blocks',
 ) as $tpm9_file ) {
     require_once TPM9_THEME_DIR . '/inc/' . $tpm9_file . '.php';
 }
