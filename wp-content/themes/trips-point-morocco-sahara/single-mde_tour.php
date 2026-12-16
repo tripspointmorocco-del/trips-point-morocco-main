@@ -82,8 +82,9 @@ while ( have_posts() ) :
     $tpm9_ctx = get_defined_vars();
     unset( $tpm9_ctx['args'] );
     tpm9_tour_layout_flags( array( 'ctx' => $tpm9_ctx ) );
-    $tpm9_layout = tpm9_render_layout( 'tour' );
-    if ( '' !== $tpm9_layout ) {
+    // Tabs follow the blocks in a saved layout. The layout itself is rendered further down, in the
+    // content column, so each section runs at the same point in the page as the built-in markup did.
+    if ( tpm9_layout_block_names( 'tour' ) ) {
         $tabs = tpm9_tour_tabs_for_layout( $tabs );
     }
     ?>
@@ -196,6 +197,7 @@ while ( have_posts() ) :
                         <?php
                         // A saved block layout (Page layouts -> Single tour) places the sections below and
                         // may add others; without one they print in their built-in order, exactly as before.
+                        $tpm9_layout = tpm9_render_layout( 'tour' );
                         if ( '' !== $tpm9_layout ) {
                             echo $tpm9_layout; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered by WordPress blocks.
                         } else {
