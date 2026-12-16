@@ -25,10 +25,13 @@
       edit: () => h(Fragment, null,
         h(InspectorControls, null, h(PanelBody, { title: settings.title },
           h("p", null, settings.description),
-          h("p", null, __("Its text and photos are edited in the Homepage panel. Drag the block to move it, or delete it to remove the section.", "mde")),
-          h(Button, { variant: "secondary", onClick: openPanel }, __("Open Homepage panel", "mde")))),
+          h("p", null, settings.group === "post" ? __("Drag the block to move it, or delete it to remove it. Text and photos come from each post.", "mde") : __("Its text and photos are edited in the Homepage panel. Drag the block to move it, or delete it to remove the section.", "mde")),
+          settings.group === "post" ? null : h(Button, { variant: "secondary", onClick: openPanel }, __("Open Homepage panel", "mde")))),
         h("div", useBlockProps({ className: "tpm9-section-block" }),
-          h(Preview, { block: name, EmptyResponsePlaceholder: () => h("p", { className: "tpm9-section-block__empty" }, __("This section has nothing to show yet.", "mde")) }))),
+          settings.group === "post"
+            ? h("div", { className: "tpm9-section-block__placeholder" },
+              h("strong", null, settings.title), h("span", null, settings.description))
+            : h(Preview, { block: name, EmptyResponsePlaceholder: () => h("p", { className: "tpm9-section-block__empty" }, __("This section has nothing to show yet.", "mde")) }))),
       save: () => null,
     });
   });

@@ -1,0 +1,16 @@
+/* ==========================================================================
+   Section blocks: the wrapper adds no layout of its own, so a section looks
+   the same as before. Inside narrow page or post text it breaks out to the
+   full width, like the "full width" alignment.
+   ========================================================================== */
+
+.tpm9-section-block {
+  display: contents;
+}
+
+.tp-prose .tpm9-section-block {
+  display: block;
+  width: 100vw;
+  max-width: none;
+  margin-inline: calc(50% - 50vw);
+}

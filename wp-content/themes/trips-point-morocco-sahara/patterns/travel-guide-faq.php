@@ -2,7 +2,7 @@
 /**
  * Title: Travel guide FAQ
  * Slug: trips-point-morocco-sahara/travel-guide-faq
- * Categories: text
+ * Categories: text, tpm-sections
  * Post Types: post, page
  *
  * @package TripsPoint

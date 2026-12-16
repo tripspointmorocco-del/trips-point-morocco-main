@@ -48,7 +48,8 @@ Switching on is per page type and reversible (delete the layout to return to the
 1. **Foundation (built, awaiting staging check).** Done: 12 homepage section blocks registered from the existing template parts (`inc/section-blocks.php`), a "Trips Point sections" block and pattern category, the private `tpm_layout` type with safe fallback, real site CSS in the editor preview for the front page and layouts, and a block button that opens the Homepage panel. Wide/full alignment already worked. Not yet verified: how the preview looks in the real editor (needs staging).
    Original scope: Editor styles match the front end; wide/full alignment; a "Trips Point
    sections" pattern category; section-block registry; capability check; block allow-list.
-2. **Single Page and Blog post body.** Section patterns (intro, image + text, FAQ, call to
+2. **Single Page and Blog post body (built, awaiting staging check).** Done: six section patterns (intro, image + text, three highlights, call to action, key facts, gallery) plus the three travel-guide patterns under "Trips Point sections"; `single.php` split into article and related parts with a Blog post layout hook (output verified identical to before when no layout exists); blocks "Blog post article" and "Related travel guides"; section blocks can sit full width inside page text. The Single Page template already used the editor and needed no change. Not yet verified: patterns in the real inserter and the layout screen (needs staging).
+   Original scope: Section patterns (intro, image + text, FAQ, call to
    action, gallery, itinerary); post layout chrome as blocks (byline, CTA, related guides).
 3. **Homepage.** Section blocks for hero, trust, tours, comparison, why, story (with extra
    blocks), gallery, FAQ, reviews, blog, content, final. One-click "Build from current

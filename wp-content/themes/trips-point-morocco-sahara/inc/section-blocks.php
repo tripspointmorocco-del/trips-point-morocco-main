@@ -33,7 +33,12 @@ function tpm9_section_block_defs() {
             'description' => $description,
         );
     };
+    $post = static function ( $title, $description ) {
+        return array( 'title' => $title, 'part' => '', 'group' => 'post', 'single' => true, 'description' => $description );
+    };
     return array(
+        'post-article'    => $post( __( 'Blog post article', 'mde' ), __( 'The post title, photo, text and call to action. Place other sections before or after it.', 'mde' ) ),
+        'post-related'    => $post( __( 'Related travel guides', 'mde' ), __( 'Three more guides, chosen from the same category.', 'mde' ) ),
         'home-hero'       => $home( 'hero', __( 'Homepage hero', 'mde' ), __( 'Photo slider, headline and buttons.', 'mde' ) ),
         'home-trust'      => $home( 'trust', __( 'Trust bar', 'mde' ), __( 'Four short promises under the hero.', 'mde' ) ),
         'home-tours'      => $home( 'tours', __( 'Tours by category', 'mde' ), __( 'Tour cards grouped in tabs.', 'mde' ) ),
@@ -57,9 +62,35 @@ function tpm9_render_section_block( $slug ) {
     if ( ! isset( $defs[ $slug ] ) ) {
         return '';
     }
+    $part = $defs[ $slug ]['part'];
+    $args = array();
+    if ( 'post' === $defs[ $slug ]['group'] ) {
+        // Post blocks only make sense on a post, with the flags single.php set.
+        if ( ! is_singular( 'post' ) ) {
+            return '';
+        }
+        $part = 'post-article' === $slug ? 'template-parts/blog/post-article' : 'template-parts/blog/post-related';
+        $args = tpm9_post_layout_flags();
+    }
     ob_start();
-    get_template_part( $defs[ $slug ]['part'] );
-    return (string) ob_get_clean();
+    get_template_part( $part, null, $args );
+    $html = trim( (string) ob_get_clean() );
+    if ( '' === $html ) {
+        return '';
+    }
+    // The wrapper lets a section sit full width inside narrow page text (see 15-section-blocks.css).
+    return '<div class="tpm9-section-block tpm9-section-block--' . esc_attr( $slug ) . '">' . $html . '</div>';
+}
+
+/**
+ * Values single.php hands to the post blocks (for example whether this is a travel guide).
+ */
+function tpm9_post_layout_flags( $set = null ) {
+    static $flags = array();
+    if ( is_array( $set ) ) {
+        $flags = $set;
+    }
+    return $flags;
 }
 
 function tpm9_register_section_blocks() {
