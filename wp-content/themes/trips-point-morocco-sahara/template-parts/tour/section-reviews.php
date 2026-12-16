@@ -17,7 +17,7 @@ if ( empty( $args['ctx'] ) || ! is_array( $args['ctx'] ) ) {
 }
 extract( $args['ctx'], EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract -- Variables prepared by single-mde_tour.php.
 ?>
-<section id="reviews" class="tpm92-section tpm92-reviews" aria-labelledby="reviews-title">
+<section id="reviews" class="tpm92-section tpm92-reviews">
     <h2 id="reviews-title"><?php echo esc_html( get_theme_mod( 'mde_label_customer_reviews', __( 'Traveller reviews', 'mde' ) ) ); ?></h2>
     <?php comments_template(); ?>
 </section>
