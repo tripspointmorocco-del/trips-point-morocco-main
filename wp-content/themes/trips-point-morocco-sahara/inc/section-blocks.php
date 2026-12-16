@@ -36,7 +36,14 @@ function tpm9_section_block_defs() {
     $post = static function ( $title, $description ) {
         return array( 'title' => $title, 'part' => '', 'group' => 'post', 'single' => true, 'description' => $description );
     };
+    $blog = static function ( $title, $description ) {
+        return array( 'title' => $title, 'part' => '', 'group' => 'blog', 'single' => true, 'description' => $description );
+    };
     return array(
+        'blog-header'       => $blog( __( 'Blog header and categories', 'mde' ), __( 'The page title, introduction and category chips.', 'mde' ) ),
+        'blog-page-content' => $blog( __( 'Blog page text', 'mde' ), __( 'The text written in the Travel Guide page itself, shown above the posts.', 'mde' ) ),
+        'blog-posts'        => $blog( __( 'Blog posts', 'mde' ), __( 'The featured post, the post grid and the page numbers.', 'mde' ) ),
+        'blog-cta'          => $blog( __( 'Blog call to action', 'mde' ), __( 'The closing title and two buttons.', 'mde' ) ),
         'post-article'    => $post( __( 'Blog post article', 'mde' ), __( 'The post title, photo, text and call to action. Place other sections before or after it.', 'mde' ) ),
         'post-related'    => $post( __( 'Related travel guides', 'mde' ), __( 'Three more guides, chosen from the same category.', 'mde' ) ),
         'home-hero'       => $home( 'hero', __( 'Homepage hero', 'mde' ), __( 'Photo slider, headline and buttons.', 'mde' ) ),
@@ -64,7 +71,14 @@ function tpm9_render_section_block( $slug ) {
     }
     $part = $defs[ $slug ]['part'];
     $args = array();
-    if ( 'post' === $defs[ $slug ]['group'] ) {
+    if ( 'blog' === $defs[ $slug ]['group'] ) {
+        // Blog blocks only make sense on the listing, with the query landing.php set.
+        $args = tpm9_blog_layout_flags();
+        if ( ! $args ) {
+            return '';
+        }
+        $part = 'template-parts/blog/landing-' . ( 'blog-page-content' === $slug ? 'content' : substr( $slug, 5 ) );
+    } elseif ( 'post' === $defs[ $slug ]['group'] ) {
         // Post blocks only make sense on a post, with the flags single.php set.
         if ( ! is_singular( 'post' ) ) {
             return '';
@@ -80,6 +94,17 @@ function tpm9_render_section_block( $slug ) {
     }
     // The wrapper lets a section sit full width inside narrow page text (see 15-section-blocks.css).
     return '<div class="tpm9-section-block tpm9-section-block--' . esc_attr( $slug ) . '">' . $html . '</div>';
+}
+
+/**
+ * Values template-parts/blog/landing.php hands to the blog blocks (the query and page).
+ */
+function tpm9_blog_layout_flags( $set = null ) {
+    static $flags = array();
+    if ( is_array( $set ) ) {
+        $flags = $set;
+    }
+    return $flags;
 }
 
 /**

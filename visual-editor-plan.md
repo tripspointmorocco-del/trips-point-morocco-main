@@ -55,7 +55,8 @@ Switching on is per page type and reversible (delete the layout to return to the
    Original scope: Section blocks for hero, trust, tours, comparison, why, story (with extra
    blocks), gallery, FAQ, reviews, blog, content, final. One-click "Build from current
    homepage" so the owner starts from what is live. Homepage panel and Customizer keep working.
-4. **Blog listing.** Header, filter chips, post grid, pagination and CTA as blocks.
+4. **Blog listing (built, awaiting staging check).** Done: `landing.php` split into header, page text, posts and call-to-action parts with four matching blocks; a saved Blog listing layout can reorder, remove or add sections around them; with no layout the output is identical to before (verified for the main posts page and the Travel Guide page). Not yet verified on staging: the layout screen and the live listing in both entry points (`home.php`, `page-blog.php`).
+   Original scope: Header, filter chips, post grid, pagination and CTA as blocks.
 5. **Single Tour.** Overview, itinerary + route map, included, info, FAQ, reviews, related as
    blocks in the main column; booking card and gallery locked in place.
 6. **Dashboard and roles.** "Edit visually" shortcuts per page type in the existing dashboard;
