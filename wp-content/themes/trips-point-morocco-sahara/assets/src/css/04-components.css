@@ -665,14 +665,6 @@
     display: none;
   }
 
-  .tp-select select selectedcontent {
-    flex: 1 1 auto;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
   .tp-select:has(select:open) .tp-icon {
     rotate: 180deg;
     background: var(--tp-accent);
