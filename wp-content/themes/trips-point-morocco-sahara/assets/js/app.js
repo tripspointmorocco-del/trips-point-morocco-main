@@ -484,6 +484,8 @@
   // A group is revealed once its top passes 92% of the viewport height, or it
   // is already above the viewport (fast scroll, anchor jump, End key), so
   // cards can never be left hidden. Groups that start on screen are skipped.
+  // Story rows made of editor blocks cannot carry the attribute, so they get it here.
+  $$(".tp-ourstory__row:not([data-reveal-group])").forEach((row) => row.setAttribute("data-reveal-group", ""));
   let pending = $$("[data-reveal-group]");
   if (pending.length && !reduceMotion.matches) {
     const reveal = (g) => {

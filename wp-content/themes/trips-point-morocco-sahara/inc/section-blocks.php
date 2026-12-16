@@ -221,6 +221,7 @@ function tpm9_register_section_blocks() {
     wp_add_inline_script( $script, 'window.TPM9SectionBlocks = ' . wp_json_encode( array(
         'blocks'     => $editor,
         'panelSlot'  => 'tpm9-home-panel/home',
+        'editable'   => array( 'tpm/home-story' => 'story' ),
     ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
 }
 add_action( 'init', 'tpm9_register_section_blocks', 55 );

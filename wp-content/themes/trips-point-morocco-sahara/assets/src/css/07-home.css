@@ -709,3 +709,40 @@
     font-size: clamp(2rem, 1.6rem + 1.6vw, 2.375rem);
   }
 }
+
+/* Our Story as ordinary editor blocks: same look, picked from classes ------- */
+.tp-ourstory__media--brush-1 { --tp-brush: url("../images/masks/story-brush-01.svg"); }
+.tp-ourstory__media--brush-2 { --tp-brush: url("../images/masks/story-brush-02.svg"); }
+.tp-ourstory__media--brush-3 { --tp-brush: url("../images/masks/story-brush-03.svg"); }
+
+.tp-ourstory .tp-ourstory__media { margin: 0; }
+
+.tp-ourstory .tp-ourstory__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.tp-ourstory hr.wp-block-separator.tp-ourstory__rule:not(.is-style-wide):not(.is-style-dots) {
+  width: 3.25rem;
+  height: 2px;
+  margin: 0;
+  border: 0;
+  background: var(--tp-gold);
+  opacity: 1;
+}
+
+.tp-ourstory .tp-ourstory__more {
+  margin: 1.25rem 0 0;
+}
+
+.tp-ourstory .tp-ourstory__more .tp-ourstory__link {
+  margin-top: 0;
+}
+
+.tp-ourstory__row > .wp-block-group,
+.tp-ourstory__head > * {
+  max-width: none;
+}

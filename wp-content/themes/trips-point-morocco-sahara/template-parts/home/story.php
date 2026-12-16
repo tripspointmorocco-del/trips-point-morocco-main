@@ -34,60 +34,18 @@ $tpm9_story_photo = static function ( $attachment_id, $fallback_offset, $alt, $t
     return wp_get_attachment_image( $attachment_id, 'large', false, $attr );
 };
 
-$tpm9_rows = array();
-
-// Row 1: the main story, with its optional figures.
-$tpm9_count = tpm9_tour_count();
-$tpm9_stats = array();
-for ( $tpm9_i = 1; $tpm9_i <= 4; $tpm9_i++ ) {
-    $tpm9_value = trim( (string) get_theme_mod( 'mde_story_stat_' . $tpm9_i . '_value', '' ) );
-    if ( 1 === $tpm9_i && ( '' === $tpm9_value || '—' === $tpm9_value ) && $tpm9_count > 1 ) {
-        $tpm9_value = number_format_i18n( $tpm9_count );
-    }
-    if ( '' === $tpm9_value || '—' === $tpm9_value ) {
-        continue;
-    }
-    $tpm9_stats[] = array( $tpm9_value, get_theme_mod( 'mde_story_stat_' . $tpm9_i . '_label', array( __( 'Tour itineraries', 'mde' ), __( 'Years of experience', 'mde' ), __( 'Destinations', 'mde' ), __( 'Starting price', 'mde' ) )[ $tpm9_i - 1 ] ) );
-}
-$tpm9_title = trim( (string) tpm9_mod( 'mde_story_title' ) );
-$tpm9_text  = trim( (string) tpm9_mod( 'mde_story_text' ) );
-if ( '' !== $tpm9_title || '' !== $tpm9_text || $tpm9_stats ) {
-    $tpm9_rows[] = array(
-        'title'      => $tpm9_title,
-        'paras'      => preg_split( '/\R{2,}/', $tpm9_text, -1, PREG_SPLIT_NO_EMPTY ),
-        'media'      => $tpm9_story_photo( get_theme_mod( 'mde_story_image' ), 1, trim( (string) get_theme_mod( 'mde_story_alt', '' ) ), $tpm9_title ),
-        'mask'       => (int) get_theme_mod( 'mde_story_mask', 1 ),
-        'stats'      => $tpm9_stats,
-        'link_label' => trim( (string) get_theme_mod( 'mde_story_link_label', '' ) ),
-        'link_url'   => trim( (string) get_theme_mod( 'mde_story_link_url', '' ) ) ?: tpm9_page_url( 'about' ),
-    );
-}
-
-// Rows 2 and up: extra story blocks. A row shows when it has a title or text and is switched on.
-for ( $tpm9_i = 1; $tpm9_i <= tpm9_story_more_max(); $tpm9_i++ ) {
-    $tpm9_key   = 'mde_story_more_' . $tpm9_i . '_';
-    $tpm9_title = trim( (string) tpm9_mod( $tpm9_key . 'title' ) );
-    $tpm9_text  = trim( (string) tpm9_mod( $tpm9_key . 'text' ) );
-    if ( ( '' === $tpm9_title && '' === $tpm9_text ) || ! get_theme_mod( $tpm9_key . 'show', true ) ) {
-        continue;
-    }
-    $tpm9_rows[] = array(
-        'title'      => $tpm9_title,
-        'paras'      => preg_split( '/\R{2,}/', $tpm9_text, -1, PREG_SPLIT_NO_EMPTY ),
-        'media'      => $tpm9_story_photo( get_theme_mod( $tpm9_key . 'image' ), $tpm9_i + 1, trim( (string) get_theme_mod( $tpm9_key . 'alt', '' ) ), $tpm9_title ),
-        'mask'       => (int) get_theme_mod( $tpm9_key . 'mask', ( $tpm9_i % 3 ) + 1 ),
-        'stats'      => array(),
-        'link_label' => trim( (string) tpm9_mod( $tpm9_key . 'link_label' ) ),
-        'link_url'   => trim( (string) get_theme_mod( $tpm9_key . 'link_url', '' ) ) ?: tpm9_page_url( 'plan-your-trip' ),
-    );
+$tpm9_data = tpm9_story_data();
+$tpm9_rows = $tpm9_data['rows'];
+foreach ( $tpm9_rows as $tpm9_k => $tpm9_r ) {
+    $tpm9_rows[ $tpm9_k ]['media'] = $tpm9_story_photo( $tpm9_r['image'], 0, $tpm9_r['alt'], $tpm9_r['title'] );
 }
 if ( ! $tpm9_rows ) {
     return;
 }
 
-$tpm9_heading = trim( (string) tpm9_mod( 'mde_story_heading' ) );
-$tpm9_kicker  = trim( (string) tpm9_mod( 'mde_story_kicker' ) );
-$tpm9_start   = get_theme_mod( 'mde_story_flip', false ) ? 1 : 0; // 1 = first photo on the right.
+$tpm9_heading = $tpm9_data['heading'];
+$tpm9_kicker  = $tpm9_data['kicker'];
+$tpm9_start   = $tpm9_data['start'];
 ?>
 <section class="tp-ourstory"<?php echo '' !== $tpm9_heading ? ' aria-labelledby="tp-story-title"' : ''; ?>>
     <div class="tp-ourstory__inner">
