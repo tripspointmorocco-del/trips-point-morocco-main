@@ -83,7 +83,7 @@ function tpm9_render_section_block( $slug ) {
     if ( 'tour' === $defs[ $slug ]['group'] ) {
         // Tour blocks print one section of the tour page, from the data single-mde_tour.php prepared.
         $args = tpm9_tour_layout_flags();
-        if ( ! $args || ! is_singular( 'mde_tour' ) ) {
+        if ( ! $args ) {
             return '';
         }
         $part = 'template-parts/tour/section-' . substr( $slug, 5 );
@@ -106,7 +106,7 @@ function tpm9_render_section_block( $slug ) {
     get_template_part( $part, null, $args );
     $html = trim( (string) ob_get_clean() );
     if ( '' === $html ) {
-        return '';
+        return 'tour' === $defs[ $slug ]['group'] ? '<!-- tpm9-debug:' . esc_html( $slug ) . ' empty singular=' . (int) is_singular( 'mde_tour' ) . ' -->' : '';
     }
     // The wrapper lets a section sit full width inside narrow page text (see 15-section-blocks.css).
     return '<div class="tpm9-section-block tpm9-section-block--' . esc_attr( $slug ) . '">' . $html . '</div>';
