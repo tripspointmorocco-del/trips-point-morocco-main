@@ -1,6 +1,6 @@
 <?php
 /**
- * Homepage section: frequently asked questions (MDE FAQ posts).
+ * Frequently asked questions for the homepage and tour listings.
  *
  * @package TripsPoint
  */
@@ -10,16 +10,40 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $tpm9_count = isset( $args['count'] ) ? max( 1, min( 12, absint( $args['count'] ) ) ) : tpm9_display_count( 'mde_home_faq_count', 7 );
-// A question saved twice (an old and a new copy) is shown once: fetch a few extra, keep the
-// first of each title.
-$tpm9_faqs = post_type_exists( 'mde_faq' ) ? get_posts( array(
-    'post_type'   => 'mde_faq',
-    'numberposts' => $tpm9_count + 12,
-    'post_status' => 'publish',
-    'orderby'     => 'menu_order title',
-    'order'       => 'ASC',
-) ) : array();
-$tpm9_faqs = array_slice( tpm9_unique_by_title( $tpm9_faqs ), 0, $tpm9_count );
+$tpm9_faqs = array();
+foreach ( $args['tour_ids'] ?? array() as $tour_id ) {
+    foreach ( tpm9_tour_list( $tour_id, 'faq' ) as $line ) {
+        $parts = array_map( 'trim', explode( '|', $line, 2 ) );
+        if ( '' === $parts[0] || '' === ( $parts[1] ?? '' ) ) {
+            continue;
+        }
+        $key = mb_strtolower( $parts[0] );
+        if ( isset( $tpm9_faqs[ $key ] ) ) {
+            continue;
+        }
+        $tpm9_faqs[ $key ] = (object) array(
+            'post_title'   => $parts[0],
+            'post_content' => $parts[1],
+            'tour_id'      => $tour_id,
+        );
+        if ( count( $tpm9_faqs ) >= $tpm9_count ) {
+            break 2;
+        }
+    }
+}
+$tpm9_from_tours = ! empty( $tpm9_faqs );
+if ( ! $tpm9_from_tours && post_type_exists( 'mde_faq' ) ) {
+    // Use general questions when the selection has no saved answers.
+    $tpm9_faqs = get_posts( array(
+        'post_type'    => 'mde_faq',
+        'numberposts'  => $tpm9_count + 12,
+        'post_status'  => 'publish',
+        'has_password' => false,
+        'orderby'      => 'menu_order title',
+        'order'        => 'ASC',
+    ) );
+    $tpm9_faqs = array_slice( tpm9_unique_by_title( $tpm9_faqs ), 0, $tpm9_count );
+}
 if ( ! $tpm9_faqs ) {
     return;
 }
@@ -33,7 +57,7 @@ $tpm9_name  = $tpm9_inner ? wp_unique_id( 'tp-home-faq-' ) : 'tp-home-faq';
         <div class="tp-split__aside">
             <?php
             tpm9_section_head( array(
-                'kicker' => tpm9_mod( 'mde_faq_kicker' ),
+                'kicker' => $tpm9_from_tours ? $args['kicker'] : tpm9_mod( 'mde_faq_kicker' ),
                 'title'  => tpm9_mod( 'mde_faq_title' ),
                 'intro'  => tpm9_mod( 'mde_faq_intro' ),
                 'id'     => 'tp-faq-title',
@@ -52,7 +76,12 @@ $tpm9_name  = $tpm9_inner ? wp_unique_id( 'tp-home-faq-' ) : 'tp-home-faq';
             <?php foreach ( $tpm9_faqs as $tpm9_faq ) : ?>
                 <details class="tp-accordion__item" name="<?php echo esc_attr( $tpm9_name ); ?>">
                     <summary><span><?php echo esc_html( $tpm9_faq->post_title ); ?></span><?php echo tpm9_icon( 'plus', 20, 'tp-accordion__icon' ); // phpcs:ignore ?></summary>
-                    <div class="tp-accordion__body tp-prose"><?php echo wp_kses_post( wpautop( $tpm9_faq->post_content ) ); ?></div>
+                    <div class="tp-accordion__body tp-prose">
+                        <?php if ( $tpm9_from_tours ) : ?>
+                            <p><a href="<?php echo esc_url( get_permalink( $tpm9_faq->tour_id ) ); ?>"><?php echo esc_html( get_the_title( $tpm9_faq->tour_id ) ); ?></a></p>
+                        <?php endif; ?>
+                        <?php echo wp_kses_post( wpautop( $tpm9_faq->post_content ) ); ?>
+                    </div>
                 </details>
             <?php endforeach; ?>
         </div>

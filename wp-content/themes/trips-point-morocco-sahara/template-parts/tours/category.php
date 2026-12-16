@@ -1,6 +1,6 @@
 <?php
 /**
- * Trip details and reviews from the current selection or a single tour's category.
+ * Trip details, reviews and FAQs from the current selection or a single tour's category.
  *
  * @package TripsPoint
  */
@@ -97,3 +97,11 @@ get_template_part( 'template-parts/home/reviews', null, array(
     'tour_ids' => $review_ids ?: $ids,
     'kicker'   => $label,
 ) );
+
+// Individual tours already show their own questions beside the itinerary.
+if ( empty( $args['tour_id'] ) || ! tpm9_tour_list( $args['tour_id'], 'faq' ) ) {
+    get_template_part( 'template-parts/home/faq', null, array(
+        'tour_ids' => $review_ids ?: $ids,
+        'kicker'   => $label,
+    ) );
+}
