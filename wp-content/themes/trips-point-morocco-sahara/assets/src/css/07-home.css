@@ -682,3 +682,19 @@
 .tp-ourstory__head > * {
   max-width: none;
 }
+
+/* Trust bar after "Convert to editable blocks" (same look as the template part) */
+.tp-trust__item > .tp-trust__copy,
+.tp-trust__item > .wp-block-html {
+  margin: 0;
+}
+
+.tp-trust__copy {
+  font: inherit;
+  color: inherit;
+}
+
+.tp-trust__list.wp-block-group {
+  margin-block: 0;
+  padding: 0;
+}

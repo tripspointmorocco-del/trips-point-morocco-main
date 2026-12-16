@@ -64,6 +64,7 @@ foreach ( array(
     'customizer',
     'section-blocks',
     'story',
+    'trust',
 ) as $tpm9_file ) {
     require_once TPM9_THEME_DIR . '/inc/' . $tpm9_file . '.php';
 }

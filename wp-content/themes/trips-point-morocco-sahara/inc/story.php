@@ -14,6 +14,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Block array builders shared by the "Convert to editable blocks" serialisers.
+ */
+function tpm9_blk_leaf( $name, $attrs, $html ) {
+    return array( 'blockName' => $name, 'attrs' => $attrs, 'innerBlocks' => array(), 'innerHTML' => $html, 'innerContent' => array( $html ) );
+}
+
+function tpm9_blk_group( $attrs, $tag, $inner ) {
+    $id      = ! empty( $attrs['anchor'] ) ? ' id="' . esc_attr( $attrs['anchor'] ) . '"' : '';
+    $open    = '<' . $tag . $id . ' class="wp-block-group ' . esc_attr( $attrs['className'] ) . '">';
+    $content = array( $open );
+    foreach ( $inner as $unused ) {
+        $content[] = null;
+    }
+    $content[] = '</' . $tag . '>';
+    return array( 'blockName' => 'core/group', 'attrs' => $attrs, 'innerBlocks' => $inner, 'innerHTML' => $open . '</' . $tag . '>', 'innerContent' => $content );
+}
+
+/**
  * Story rows from the Customizer / Homepage panel settings.
  *
  * @return array{heading:string,kicker:string,start:int,rows:array<int,array<string,mixed>>}
@@ -87,19 +105,8 @@ function tpm9_story_editable_markup() {
         return '';
     }
 
-    $leaf = static function ( $name, $attrs, $html ) {
-        return array( 'blockName' => $name, 'attrs' => $attrs, 'innerBlocks' => array(), 'innerHTML' => $html, 'innerContent' => array( $html ) );
-    };
-    $group = static function ( $attrs, $tag, $inner ) {
-        $id      = ! empty( $attrs['anchor'] ) ? ' id="' . esc_attr( $attrs['anchor'] ) . '"' : '';
-        $open    = '<' . $tag . $id . ' class="wp-block-group ' . esc_attr( $attrs['className'] ) . '">';
-        $content = array( $open );
-        foreach ( $inner as $unused ) {
-            $content[] = null;
-        }
-        $content[] = '</' . $tag . '>';
-        return array( 'blockName' => 'core/group', 'attrs' => $attrs, 'innerBlocks' => $inner, 'innerHTML' => $open . '</' . $tag . '>', 'innerContent' => $content );
-    };
+    $leaf  = 'tpm9_blk_leaf';
+    $group = 'tpm9_blk_group';
     $heading = static function ( $level, $class, $text, $anchor = '' ) use ( $leaf ) {
         $attrs = array( 'level' => $level, 'className' => $class );
         if ( '' !== $anchor ) {
@@ -176,10 +183,14 @@ function tpm9_story_register_routes() {
             return current_user_can( 'edit_pages' );
         },
         'callback'            => static function ( WP_REST_Request $request ) {
-            if ( 'story' !== $request['section'] ) {
+            $builders = array(
+                'story' => 'tpm9_story_editable_markup',
+                'trust' => 'tpm9_trust_editable_markup',
+            );
+            if ( ! isset( $builders[ $request['section'] ] ) || ! is_callable( $builders[ $request['section'] ] ) ) {
                 return new WP_Error( 'tpm9_unknown_section', __( 'This section cannot be converted yet.', 'mde' ), array( 'status' => 404 ) );
             }
-            return rest_ensure_response( array( 'markup' => tpm9_story_editable_markup() ) );
+            return rest_ensure_response( array( 'markup' => call_user_func( $builders[ $request['section'] ] ) ) );
         },
     ) );
 }
