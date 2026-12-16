@@ -101,16 +101,3 @@ body .tp-btn--primary:hover { --tp-btn-bg:var(--tp-accent-hover); }
 }
 /* Breadcrumb link in the tours hero: 24px tall tap target (WCAG 2.5.8). */
 .tpm-path a{display:inline-block;padding-block:.25rem;margin-block:-.25rem}
-.tpm-tour-intro {
-  background: var(--tp-paper);
-  color: var(--tp-ink);
-  padding: clamp(1.25rem, 3vw, 2rem) 1.25rem;
-  text-align: center;
-}
-.tpm-tour-intro p {
-  margin: 0 auto;
-  max-width: 68ch;
-  font-size: clamp(1rem, 1.2vw, 1.125rem);
-  line-height: 1.65;
-  text-wrap: pretty;
-}

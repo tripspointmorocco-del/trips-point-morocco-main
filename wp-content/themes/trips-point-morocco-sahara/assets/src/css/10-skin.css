@@ -2101,3 +2101,34 @@ h4 {
     background: ButtonText;
   }
 }
+
+/* Tour archive introduction, shared by the catalog plugin and theme. */
+.tpm-tour-intro {
+  background: var(--tp-paper);
+  color: var(--tp-night);
+  padding: clamp(var(--tp-space-5), 3vw, var(--tp-space-7)) var(--tp-gutter);
+  text-align: center;
+  border-bottom: 1px solid var(--tp-line);
+}
+
+.tpm-tour-intro p {
+  max-width: 56ch;
+  margin: 0 auto;
+  font: 600 var(--tp-fs-xl)/1.38 var(--tp-font-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* An eight-point star between two fine gold rules. */
+.tpm-tour-intro::before {
+  content: "";
+  display: block;
+  width: 8rem;
+  height: var(--tp-space-4);
+  margin: 0 auto var(--tp-space-3);
+  background: var(--tp-gold);
+  clip-path: polygon(0 47%, 44% 47%, 45.6% 32%, 45.6% 15%, 48.2% 15%, 50% 0,
+    51.8% 15%, 54.4% 15%, 54.4% 32%, 56% 47%, 100% 47%, 100% 53%,
+    56% 53%, 54.4% 68%, 54.4% 85%, 51.8% 85%, 50% 100%, 48.2% 85%,
+    45.6% 85%, 45.6% 68%, 44% 53%, 0 53%);
+}
