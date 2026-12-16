@@ -28,41 +28,38 @@ $paths = route_paths( $map['days'], $points );
                 <path d="M18 19v17l6 5Z" fill="#b98159"/>
             </svg>
         </div>
-        <p class="tpm-route-map-scroll-hint"><?php esc_html_e( 'Scroll across to see the full map.', 'tpm-blocks' ); ?></p>
-        <div class="tpm-route-map-scroll" role="region" tabindex="0" aria-label="<?php esc_attr_e( 'Route illustration', 'tpm-blocks' ); ?>">
-            <?php // The route list below provides the illustration's text equivalent. ?>
-            <svg class="tpm-route-map-art" viewBox="0 0 960 390" aria-hidden="true" focusable="false">
-                <?php require __DIR__ . '/terrain.php'; ?>
-                <?php foreach ( $map['days'] as $index => $day ) : ?>
-                    <path d="<?php echo esc_attr( $paths[ $index ] ); ?>" fill="none"
-                        stroke="<?php echo esc_attr( $day['color'] ); ?>" stroke-dasharray="<?php echo esc_attr( $day['dash'] ?: 'none' ); ?>"
-                        stroke-width="<?php echo $day['dash'] ? '3.5' : '4.5'; ?>" stroke-linecap="round" stroke-linejoin="round"/>
-                <?php endforeach; ?>
-                <?php foreach ( $points as $point ) : ?>
-                    <?php
-                    $x = $point['x'];
-                    $y = $point['y'];
-                    $detail = $point['tag'] ?: $point['detail'];
-                    $label_y = $point['below'] ? $y + 25 : $y - ( $detail ? 31 : 15 );
-                    $marker_color = match ( $point['role'] ) {
-                        'start', 'end' => '#ad382d',
-                        'destination' => '#176d6b',
-                        default => '#232019',
-                    };
-                    ?>
-                    <circle cx="<?php echo esc_attr( $x ); ?>" cy="<?php echo esc_attr( $y ); ?>" r="<?php echo $point['tag'] ? '8' : '4.5'; ?>"
-                        fill="<?php echo esc_attr( $marker_color ); ?>" stroke="#fff1d4" stroke-width="2"/>
-                    <text class="tpm-route-map-place" x="<?php echo esc_attr( $x ); ?>" y="<?php echo esc_attr( $label_y ); ?>" text-anchor="middle">
-                        <?php echo esc_html( $point['name'] ); ?>
-                        <?php if ( $detail ) : ?>
-                            <tspan class="<?php echo $point['tag'] ? 'tpm-route-map-tag' : 'tpm-route-map-note'; ?>" x="<?php echo esc_attr( $x ); ?>" dy="16">
-                                <?php echo esc_html( $detail ); ?>
-                            </tspan>
-                        <?php endif; ?>
-                    </text>
-                <?php endforeach; ?>
-            </svg>
-        </div>
+        <?php // The route list below provides the illustration's text equivalent. ?>
+        <svg class="tpm-route-map-art" viewBox="0 0 960 390" aria-hidden="true" focusable="false">
+            <?php require __DIR__ . '/terrain.php'; ?>
+            <?php foreach ( $map['days'] as $index => $day ) : ?>
+                <path d="<?php echo esc_attr( $paths[ $index ] ); ?>" fill="none"
+                    stroke="<?php echo esc_attr( $day['color'] ); ?>" stroke-dasharray="<?php echo esc_attr( $day['dash'] ?: 'none' ); ?>"
+                    stroke-width="<?php echo $day['dash'] ? '3.5' : '4.5'; ?>" stroke-linecap="round" stroke-linejoin="round"/>
+            <?php endforeach; ?>
+            <?php foreach ( $points as $point ) : ?>
+                <?php
+                $x = $point['x'];
+                $y = $point['y'];
+                $detail = $point['tag'] ?: $point['detail'];
+                $label_y = $point['below'] ? $y + 25 : $y - ( $detail ? 31 : 15 );
+                $marker_color = match ( $point['role'] ) {
+                    'start', 'end' => '#ad382d',
+                    'destination' => '#176d6b',
+                    default => '#232019',
+                };
+                ?>
+                <circle cx="<?php echo esc_attr( $x ); ?>" cy="<?php echo esc_attr( $y ); ?>" r="<?php echo $point['tag'] ? '8' : '4.5'; ?>"
+                    fill="<?php echo esc_attr( $marker_color ); ?>" stroke="#fff1d4" stroke-width="2"/>
+                <text class="tpm-route-map-place" x="<?php echo esc_attr( $x ); ?>" y="<?php echo esc_attr( $label_y ); ?>" text-anchor="middle">
+                    <?php echo esc_html( $point['name'] ); ?>
+                    <?php if ( $detail ) : ?>
+                        <tspan class="<?php echo $point['tag'] ? 'tpm-route-map-tag' : 'tpm-route-map-note'; ?>" x="<?php echo esc_attr( $x ); ?>" dy="16">
+                            <?php echo esc_html( $detail ); ?>
+                        </tspan>
+                    <?php endif; ?>
+                </text>
+            <?php endforeach; ?>
+        </svg>
         <?php if ( $map['summary'] ) : ?>
             <div class="tpm-route-map-summary"><?php echo esc_html( $map['summary'] ); ?></div>
         <?php endif; ?>

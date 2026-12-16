@@ -19,34 +19,17 @@
     container: route-map / inline-size;
 }
 
-.tpm-route-map-scroll {
-    overflow-x: auto;
-}
-
-.tpm-route-map-scroll:focus-visible,
 .tpm-route-map-stops summary:focus-visible {
     outline: 2px solid #176d6b;
     outline-offset: 3px;
 }
 
-.tpm-illustrated-route .tpm-route-map-scroll-hint {
-    display: none;
-    font-size: .8125rem;
-    margin: .2rem 1rem .55rem;
-}
-
-@container route-map (width < 720px) {
-    .tpm-illustrated-route .tpm-route-map-scroll-hint {
-        display: block;
-    }
-}
-
 .tpm-route-map-key {
-    align-items: flex-start;
+    align-items: center;
     display: flex;
-    gap: 1rem;
+    gap: min(2cqi, 1rem);
     justify-content: flex-end;
-    padding: .65rem 1rem 0;
+    padding: .65rem min(3cqi, 1rem) 0;
 }
 
 .tpm-illustrated-route .tpm-route-map-key ul {
@@ -55,23 +38,63 @@
     border-radius: 6px;
     display: flex;
     flex-wrap: wrap;
-    gap: .4rem .9rem;
+    gap: min(2.5cqi, .9rem);
     list-style: none;
     margin: 0;
-    padding: .48rem .65rem;
+    padding: .48rem min(2cqi, .65rem);
 }
 
 .tpm-illustrated-route .tpm-route-map-key li {
     align-items: center;
     display: flex;
-    font-size: .8125rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: clamp(12px, 4cqi, 14px);
     font-weight: 650;
-    gap: .35rem;
+    gap: min(1cqi, .35rem);
     margin: 0;
     padding: 0;
 }
 
+.tpm-route-map-key li svg {
+    width: min(6cqi, 36px);
+}
+
+/* Phones (393px and narrower): a compact legend that uses the full width. */
+@container route-map (max-width: 420px) {
+    .tpm-route-map-key {
+        gap: .5rem;
+        justify-content: space-between;
+        padding: .5rem .5rem .5rem;
+    }
+
+    .tpm-illustrated-route .tpm-route-map-key ul {
+        flex: 1 1 auto;
+        gap: .2rem .75rem;
+        min-width: 0;
+        padding: .35rem .5rem;
+    }
+
+    .tpm-illustrated-route .tpm-route-map-key li {
+        font-size: 12px;
+        font-weight: 600;
+        gap: .375rem;
+        line-height: 1.3;
+    }
+
+    .tpm-route-map-key li svg {
+        flex: none;
+        width: 24px;
+    }
+
+    .tpm-route-map-compass {
+        width: 26px;
+    }
+}
+
 .tpm-route-map-compass {
+    width: min(9cqi, 36px);
+    height: auto;
     flex: none;
     font-size: 13px;
     font-weight: 700;
@@ -80,7 +103,6 @@
 .tpm-illustrated-route .tpm-route-map-art {
     display: block;
     height: auto;
-    min-width: 720px;
     width: 100%;
 }
 
