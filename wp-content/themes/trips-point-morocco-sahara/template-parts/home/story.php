@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Photo for a story row: the chosen image, else a tour photo, so the row is never blank.
  */
-$tpm9_story_photo = static function ( $attachment_id, $fallback_offset, $alt ) {
+$tpm9_story_photo = static function ( $attachment_id, $fallback_offset, $alt, $title = '' ) {
     $attachment_id = absint( $attachment_id ) ?: tpm9_first_tour_image_id( $fallback_offset );
     if ( ! $attachment_id ) {
         return '';
@@ -25,6 +25,9 @@ $tpm9_story_photo = static function ( $attachment_id, $fallback_offset, $alt ) {
         'decoding' => 'async',
         'sizes'    => '(min-width: 1240px) 570px, (min-width: 768px) 46vw, 100vw',
     );
+    if ( '' === $alt && '' === trim( (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ) ) {
+        $alt = $title; // A photo with no description of its own is described by its row title.
+    }
     if ( '' !== $alt ) {
         $attr['alt'] = $alt;
     }
@@ -52,7 +55,7 @@ if ( '' !== $tpm9_title || '' !== $tpm9_text || $tpm9_stats ) {
     $tpm9_rows[] = array(
         'title'      => $tpm9_title,
         'paras'      => preg_split( '/\R{2,}/', $tpm9_text, -1, PREG_SPLIT_NO_EMPTY ),
-        'media'      => $tpm9_story_photo( get_theme_mod( 'mde_story_image' ), 1, trim( (string) get_theme_mod( 'mde_story_alt', '' ) ) ),
+        'media'      => $tpm9_story_photo( get_theme_mod( 'mde_story_image' ), 1, trim( (string) get_theme_mod( 'mde_story_alt', '' ) ), $tpm9_title ),
         'mask'       => (int) get_theme_mod( 'mde_story_mask', 1 ),
         'stats'      => $tpm9_stats,
         'link_label' => trim( (string) get_theme_mod( 'mde_story_link_label', '' ) ),
@@ -71,7 +74,7 @@ for ( $tpm9_i = 1; $tpm9_i <= tpm9_story_more_max(); $tpm9_i++ ) {
     $tpm9_rows[] = array(
         'title'      => $tpm9_title,
         'paras'      => preg_split( '/\R{2,}/', $tpm9_text, -1, PREG_SPLIT_NO_EMPTY ),
-        'media'      => $tpm9_story_photo( get_theme_mod( $tpm9_key . 'image' ), $tpm9_i + 1, trim( (string) get_theme_mod( $tpm9_key . 'alt', '' ) ) ),
+        'media'      => $tpm9_story_photo( get_theme_mod( $tpm9_key . 'image' ), $tpm9_i + 1, trim( (string) get_theme_mod( $tpm9_key . 'alt', '' ) ), $tpm9_title ),
         'mask'       => (int) get_theme_mod( $tpm9_key . 'mask', ( $tpm9_i % 3 ) + 1 ),
         'stats'      => array(),
         'link_label' => trim( (string) tpm9_mod( $tpm9_key . 'link_label' ) ),
