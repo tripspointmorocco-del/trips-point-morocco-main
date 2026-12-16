@@ -588,7 +588,7 @@
   min-height: var(--tp-select-h);
   padding-block: 0.375rem;
   padding-inline: 0.875rem 2.75rem;
-  border: 1px solid var(--tp-line-strong);
+  border: 1px solid var(--tp-field-line);
   border-radius: 10px;
   background-color: var(--tp-surface);
   box-shadow: 0 1px 2px rgb(15 45 52 / 0.05);
@@ -601,7 +601,7 @@
 }
 
 .tp-select select:enabled:hover {
-  border-color: color-mix(in srgb, var(--tp-accent) 55%, var(--tp-line-strong));
+  border-color: color-mix(in srgb, var(--tp-accent) 70%, var(--tp-field-line));
   background-color: color-mix(in srgb, var(--tp-sand) 30%, var(--tp-surface));
   box-shadow: 0 2px 6px rgb(15 45 52 / 0.07);
 }
@@ -769,7 +769,7 @@
   min-height: 2.5rem;
   padding-block: 0.375rem;
   padding-inline: 0.875rem 2.75rem;
-  border: 1px solid var(--tp-line-strong);
+  border: 1px solid var(--tp-field-line);
   border-radius: 10px;
   background-color: var(--tp-surface);
   box-shadow: 0 1px 2px rgb(15 45 52 / 0.05);
@@ -784,7 +784,7 @@
 }
 
 .tp-field input[type="date"]:enabled:hover {
-  border-color: color-mix(in srgb, var(--tp-accent) 55%, var(--tp-line-strong));
+  border-color: color-mix(in srgb, var(--tp-accent) 70%, var(--tp-field-line));
   background-color: color-mix(in srgb, var(--tp-sand) 30%, var(--tp-surface));
   box-shadow: 0 2px 6px rgb(15 45 52 / 0.07);
 }

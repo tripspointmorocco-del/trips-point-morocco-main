@@ -170,7 +170,7 @@ textarea {
   width: 100%;
   min-height: 3rem;
   padding: 0.75rem 1rem;
-  border: 1.5px solid var(--tp-line-strong);
+  border: 1.5px solid var(--tp-field-line);
   border-radius: var(--tp-radius-sm);
   background: var(--tp-paper);
   color: var(--tp-ink);
@@ -187,7 +187,7 @@ textarea {
 input:hover,
 select:hover,
 textarea:hover {
-  border-color: color-mix(in srgb, var(--tp-ink) 40%, transparent);
+  border-color: color-mix(in srgb, var(--tp-ink) 72%, transparent);
 }
 
 input:focus-visible,
@@ -213,7 +213,7 @@ input[type="radio"] {
 }
 
 ::placeholder {
-  color: color-mix(in srgb, var(--tp-muted) 80%, transparent);
+  color: var(--tp-muted);
 }
 
 /* Dark surfaces: the darkened accent would vanish, so focus uses the accent. */

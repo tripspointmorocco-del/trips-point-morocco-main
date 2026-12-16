@@ -134,6 +134,7 @@ A warm paper ground with a cool teal accent and a restrained gold.
 - **Headline** (600, 1.875-2.75rem): page and section headings. **Title** (600, 1.375-1.75rem): cards, sub-sections, prices.
 - **Body** (400, 1.0625rem, line-height 1.65, measure 65-75ch): reading text. **Label** (600, 0.8125rem, 0.08em tracking, uppercase): tabs, buttons, nav. Uppercase tracking is reserved for these.
 - Form text is 16px on phones so iPhones do not zoom into fields.
+- No text is smaller than 12px (labels, badges, kickers, chips use 12px uppercase), and text under 15px is never weight 300.
 
 ## Layout
 Content is 1240px wide with a 760px reading column and a fluid gutter (`clamp(1.25rem, 4vw, 2.5rem)`). Spacing follows a 4px scale (4, 8, 12, 16, 24, 32, 48, 64, 96, 128). Breakpoints in use: 720px (tablet), 860px (archive bar), 1024px (gallery and tour layout), 1280px. Filters and tabs stay on one line on tablet; on phones they scroll or shrink rather than wrap.
@@ -144,7 +145,7 @@ Flat with soft lift. Surfaces at rest use a 1px border and tonal fills; only flo
 **Shadow Vocabulary:** `--tp-shadow-sm` 0 2px 12px rgb(15 45 52 / 0.07) (cards at rest); `--tp-shadow` 0 8px 32px rgb(15 45 52 / 0.12) (floating); `--tp-shadow-lg` 0 20px 60px rgb(15 45 52 / 0.22) (hero finder). Controls use 0 1px 2px rgb(15 45 52 / 0.05), rising to 0 2px 6px rgb(15 45 52 / 0.07) on hover.
 
 ## Shapes
-Radius is Customizer-editable (12px default): cards and gallery 12px, small controls and buttons 8px, fields and selects 10px, feature panels 18px, pills (badges, chips) 999px. Borders are 1px silver; focus uses a 2px teal outline with a 2px offset.
+Radius is Customizer-editable (12px default): cards and gallery 12px, small controls and buttons 8px, fields and selects 10px, feature panels 18px, pills (badges, chips) 999px. Decorative borders are 1px silver; form fields use `--tp-field-line` (brown at 52%, 3.2:1) so their edge is always visible; focus uses a 2px teal outline with a 2px offset.
 
 ## Components
 
@@ -175,6 +176,7 @@ Tour cards are white 12px-radius panels with a soft shadow at rest, an image, a 
 ### Don't:
 - **Don't** use gold for text or bright WhatsApp green behind white text.
 - **Don't** add hard offset shadows, glass blur, gradient text or heavy ornament on content.
+- **Don't** use gold (`--tp-gold`) for text on a white or light surface (use `--tp-gold-ink`), or set placeholder or helper text below 4.5:1.
 - **Don't** write sample reviews, invented ratings or unverified claims.
 - **Don't** re-add the tour price block, "Check availability" links or the Save button (owner decisions).
 - **Don't** wrap archive filters onto several lines on tablet or phone.

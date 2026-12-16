@@ -33,6 +33,7 @@
   --tp-sand-line: var(--tp-silver-light);
   --tp-line: color-mix(in srgb, var(--tp-ink) 13%, transparent);
   --tp-line-strong: color-mix(in srgb, var(--tp-ink) 24%, transparent);
+  --tp-field-line: color-mix(in srgb, var(--tp-ink) 52%, transparent); /* form field edge: 3.2:1 on paper, white and sand */
   --tp-night-soft: color-mix(in srgb, var(--tp-night) 86%, #fff);
   --tp-accent-hover: color-mix(in srgb, var(--tp-accent) 80%, #000);
   --tp-success: #23704a;

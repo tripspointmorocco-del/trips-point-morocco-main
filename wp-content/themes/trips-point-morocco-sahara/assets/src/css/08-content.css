@@ -627,7 +627,7 @@
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  color: color-mix(in srgb, var(--tp-ink) 30%, transparent);
+  color: color-mix(in srgb, var(--tp-ink) 50%, transparent);
   cursor: pointer;
   transition: color var(--tp-fast), transform var(--tp-fast) var(--tp-ease);
 }
@@ -650,7 +650,7 @@
 }
 
 .tp-stars-input__options:hover input:checked ~ label:not(:hover, :hover ~ label) {
-  color: color-mix(in srgb, var(--tp-ink) 30%, transparent);
+  color: color-mix(in srgb, var(--tp-ink) 50%, transparent);
 }
 
 .tp-stars-input label:active {
