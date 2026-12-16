@@ -79,6 +79,8 @@
     const [orderChanged, setOrderChanged] = useState(false);
     const [status, setStatus] = useState({ type: "", text: "" });
     const [saving, setSaving] = useState(false);
+    const [confirming, setConfirming] = useState("");
+    const [switching, setSwitching] = useState(false);
 
     useEffect(() => {
       apiFetch({ path: "/tpm9/v1/home" })
@@ -115,6 +117,30 @@
         .finally(() => setSaving(false));
     };
 
+    const switchLayout = (action) => {
+      setSwitching(true);
+      apiFetch({ path: "/tpm9/v1/home/layout", method: "POST", data: { action } })
+        .then(() => window.location.reload())
+        .catch((error) => { setSwitching(false); setConfirming(""); setStatus({ type: "error", text: error?.message || __("The layout could not be changed. Nothing was changed.", "mde") }); });
+    };
+
+    const blocksMode = data?.mode === "blocks";
+    const layoutBox = data ? h(PanelBody, { key: "layout-mode", title: __("Page layout", "mde"), initialOpen: true },
+      h("p", { className: "tpm9-hp__note" }, blocksMode
+        ? __("This page is built from blocks. Click the + button to add a section, drag blocks to reorder them, and delete a block to remove its section. Use the sections below to edit their text and photos.", "mde")
+        : __("The homepage uses the classic layout: its order and show/hide switches are set below. Build it from blocks to add, remove and reorder sections right on the page.", "mde")),
+      confirming
+        ? h(Fragment, null,
+          h("p", { className: "tpm9-hp__note" }, confirming === "build"
+            ? __("This replaces this page's content with one block per current homepage section. The look stays the same, and the old content is kept as a backup and in revisions.", "mde")
+            : __("This removes the section blocks and returns to the classic layout.", "mde")),
+          h("div", { className: "tpm9-hp__row" },
+            h(Button, { variant: "primary", isBusy: switching, disabled: switching, onClick: () => switchLayout(confirming) }, __("Confirm", "mde")),
+            h(Button, { variant: "tertiary", disabled: switching, onClick: () => setConfirming("") }, __("Cancel", "mde"))))
+        : h(Button, { variant: "secondary", disabled: dirty, onClick: () => setConfirming(blocksMode ? "reset" : "build") },
+          blocksMode ? __("Return to classic layout", "mde") : __("Build from current homepage", "mde")),
+      dirty && !confirming ? h("p", { className: "tpm9-hp__note" }, __("Save your changes first.", "mde")) : null) : null;
+
     const header = h("div", { className: "tpm9-hp__bar" },
       h(Button, { variant: "primary", onClick: save, disabled: !dirty || saving, isBusy: saving }, saving ? __("Saving…", "mde") : __("Save homepage", "mde")),
       h(Button, { variant: "tertiary", href: TPM9HomePanel.homeUrl, target: "_blank", rel: "noopener" }, __("View homepage", "mde")),
@@ -139,12 +165,13 @@
       data ? h(Fragment, null,
         h("p", { className: "tpm9-hp__note", style: { padding: "12px 16px 0" } },
           __("These are the same settings as Appearance → Customize, so either place works. Colours, fonts, menu and footer are still in the Customizer.", "mde")),
-        data.schema.map((group, index) => h(PanelBody, { key: group.id, title: group.title, initialOpen: index === 0 },
-          group.id === "layout" ? h(Fragment, null,
+        layoutBox,
+        data.schema.map((group, index) => h(PanelBody, { key: group.id, title: group.title, initialOpen: false },
+          group.id === "layout" && !blocksMode ? h(Fragment, null,
             h("div", { className: "tpm9-hp__label" }, __("Order below the hero", "mde")),
             h(OrderList, { order, sections: data.sections, onChange: (next) => { setOrder(next); setOrderChanged(true); } }),
             h("div", { style: { height: 16 } })) : null,
-          group.fields.map((field) => h("div", { key: field.id, className: "tpm9-hp__field" },
+          group.fields.filter((field) => !(blocksMode && group.id === "layout" && field.id.startsWith("mde_show_"))).map((field) => h("div", { key: field.id, className: "tpm9-hp__field" },
             h(Field, { field, value: values[field.id], onChange: (value) => setValue(field.id, value) })))))) : null);
   }
 

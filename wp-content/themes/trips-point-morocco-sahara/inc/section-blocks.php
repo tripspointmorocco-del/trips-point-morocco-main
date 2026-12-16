@@ -226,3 +226,92 @@ function tpm9_section_preview_styles( $settings, $context ) {
     return $settings;
 }
 add_filter( 'block_editor_settings_all', 'tpm9_section_preview_styles', 20, 2 );
+
+/* Homepage: block layout or classic layout ------------------------------------ */
+
+/**
+ * Whether a list of parsed blocks (or any of their children) holds a homepage section block.
+ */
+function tpm9_blocks_have_home_section( $blocks ) {
+    foreach ( (array) $blocks as $block ) {
+        if ( ! empty( $block['blockName'] ) && 0 === strpos( $block['blockName'], 'tpm/home-' ) ) {
+            return true;
+        }
+        if ( ! empty( $block['innerBlocks'] ) && tpm9_blocks_have_home_section( $block['innerBlocks'] ) ) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
+ * True when the front page's own content holds section blocks. Then the homepage prints
+ * that content; otherwise it keeps the classic layout (order and switches from settings).
+ */
+function tpm9_home_uses_blocks( $post = null ) {
+    $post = get_post( $post );
+    return $post && 'page' === $post->post_type && has_blocks( $post->post_content )
+        && tpm9_blocks_have_home_section( parse_blocks( $post->post_content ) );
+}
+
+/**
+ * Block markup that reproduces the classic homepage: same sections, same order, hidden
+ * sections left out.
+ */
+function tpm9_home_build_markup() {
+    $slugs = array();
+    if ( get_theme_mod( 'mde_show_hero', true ) ) {
+        $slugs[] = 'hero';
+    }
+    foreach ( tpm9_home_section_order() as $section ) {
+        if ( 'content' === $section || get_theme_mod( 'mde_show_' . $section, true ) ) {
+            $slugs[] = $section;
+        }
+    }
+    $defs = tpm9_section_block_defs();
+    $out  = array();
+    foreach ( $slugs as $slug ) {
+        if ( isset( $defs[ 'home-' . $slug ] ) ) {
+            $out[] = '<!-- wp:tpm/home-' . $slug . ' /-->';
+        }
+    }
+    return implode( "\n\n", $out );
+}
+
+/**
+ * Switch the front page between block layout and classic layout.
+ *
+ * "build" replaces the page content with section blocks (the old content is kept in a meta
+ * backup and in revisions). "reset" removes the section blocks so the classic layout returns.
+ *
+ * @return string|WP_Error New mode: "blocks" or "classic".
+ */
+function tpm9_home_switch_layout( $action ) {
+    $id   = (int) get_option( 'page_on_front' );
+    $post = $id ? get_post( $id ) : null;
+    if ( ! $post || 'page' !== $post->post_type ) {
+        return new WP_Error( 'tpm9_no_front_page', __( 'Choose a static front page in Settings → Reading first.', 'mde' ), array( 'status' => 400 ) );
+    }
+    if ( 'build' === $action ) {
+        if ( ! tpm9_home_uses_blocks( $post ) && '' !== trim( $post->post_content ) && ! get_post_meta( $id, '_tpm9_content_before_blocks', true ) ) {
+            update_post_meta( $id, '_tpm9_content_before_blocks', wp_slash( $post->post_content ) );
+        }
+        $result = wp_update_post( wp_slash( array( 'ID' => $id, 'post_content' => tpm9_home_build_markup() ) ), true );
+        return is_wp_error( $result ) ? $result : 'blocks';
+    }
+    if ( 'reset' === $action ) {
+        $kept = array();
+        foreach ( parse_blocks( $post->post_content ) as $block ) {
+            if ( ! tpm9_blocks_have_home_section( array( $block ) ) ) {
+                $kept[] = $block;
+            }
+        }
+        $content = serialize_blocks( $kept );
+        if ( '' === trim( $content ) ) {
+            $content = (string) get_post_meta( $id, '_tpm9_content_before_blocks', true );
+        }
+        $result = wp_update_post( wp_slash( array( 'ID' => $id, 'post_content' => $content ) ), true );
+        return is_wp_error( $result ) ? $result : 'classic';
+    }
+    return new WP_Error( 'tpm9_bad_action', __( 'Unknown action.', 'mde' ), array( 'status' => 400 ) );
+}

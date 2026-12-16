@@ -86,7 +86,7 @@ function tpm9_customize_register( $wp_customize ) {
 	) );
 	$wp_customize->add_control( 'mde_home_section_order', array(
 		'label' => __( 'Section order below the hero', 'mde' ),
-		'description' => __( 'Move the section names into the order you want, separated by commas. Use the visibility checkboxes to hide sections.', 'mde' ),
+		'description' => __( 'Move the section names into the order you want, separated by commas. Use the visibility checkboxes to hide sections. If the Home page is built from blocks (Pages → Home → Homepage panel), set the order and visibility on the page instead; these two settings then have no effect.', 'mde' ),
 		'section' => 'mde_home_layout',
 		'type' => 'textarea',
 	) );
