@@ -1,0 +1,197 @@
+<?php
+/**
+ * Section blocks: every existing page section as a block the owner can add, remove
+ * and reorder in the block editor.
+ *
+ * Each block is server-rendered by the template part the site already uses, so the
+ * markup, CSS and behaviour are identical to today. Text and photos keep coming from
+ * the same settings (edit them in the Homepage panel or the Customizer).
+ *
+ * Also registers the private `tpm_layout` post type: one record per page type that has
+ * no content of its own (blog listing, tour, post). Its block list drives that template;
+ * with no blocks saved, the template renders exactly as before.
+ *
+ * @package TripsPoint
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+/**
+ * Section block definitions. Names are stored in saved content: never rename them.
+ *
+ * @return array<string, array{title:string, part:string, group:string, single:bool, description:string}>
+ */
+function tpm9_section_block_defs() {
+    $home = static function ( $slug, $title, $description, $single = true ) {
+        return array(
+            'title'       => $title,
+            'part'        => 'template-parts/home/' . $slug,
+            'group'       => 'home',
+            'single'      => $single,
+            'description' => $description,
+        );
+    };
+    return array(
+        'home-hero'       => $home( 'hero', __( 'Homepage hero', 'mde' ), __( 'Photo slider, headline and buttons.', 'mde' ) ),
+        'home-trust'      => $home( 'trust', __( 'Trust bar', 'mde' ), __( 'Four short promises under the hero.', 'mde' ) ),
+        'home-tours'      => $home( 'tours', __( 'Tours by category', 'mde' ), __( 'Tour cards grouped in tabs.', 'mde' ) ),
+        'home-comparison' => $home( 'comparison', __( 'Desert comparison table', 'mde' ), __( 'Compare the desert trips side by side.', 'mde' ) ),
+        'home-why'        => $home( 'why', __( 'Why book direct', 'mde' ), __( 'Four reasons to book with you.', 'mde' ) ),
+        'home-story'      => $home( 'story', __( 'Our story', 'mde' ), __( 'Photo, text, figures and the extra story blocks.', 'mde' ) ),
+        'home-gallery'    => $home( 'gallery', __( 'Photo gallery', 'mde' ), __( 'The homepage photo gallery.', 'mde' ) ),
+        'home-faq'        => $home( 'faq', __( 'Questions (FAQ)', 'mde' ), __( 'Frequently asked questions.', 'mde' ) ),
+        'home-reviews'    => $home( 'reviews', __( 'Traveller reviews', 'mde' ), __( 'Approved tour reviews.', 'mde' ) ),
+        'home-blog'       => $home( 'blog', __( 'Travel guides', 'mde' ), __( 'Latest travel guide articles.', 'mde' ) ),
+        'home-content'    => $home( 'content', __( 'Content from a page', 'mde' ), __( 'Shows the page chosen in the Customizer.', 'mde' ) ),
+        'home-final'      => $home( 'final', __( 'Final call to action', 'mde' ), __( 'Closing title and two buttons.', 'mde' ) ),
+    );
+}
+
+/**
+ * Render one section block through its template part.
+ */
+function tpm9_render_section_block( $slug ) {
+    $defs = tpm9_section_block_defs();
+    if ( ! isset( $defs[ $slug ] ) ) {
+        return '';
+    }
+    ob_start();
+    get_template_part( $defs[ $slug ]['part'] );
+    return (string) ob_get_clean();
+}
+
+function tpm9_register_section_blocks() {
+    $script = 'tpm9-section-blocks-editor';
+    wp_register_script( $script, get_theme_file_uri( 'assets/js/section-blocks-editor.js' ), array(
+        'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-i18n', 'wp-server-side-render', 'wp-data',
+    ), tpm9_asset_version( 'assets/js/section-blocks-editor.js' ), true );
+
+    $editor = array();
+    foreach ( tpm9_section_block_defs() as $slug => $def ) {
+        $name = 'tpm/' . $slug;
+        if ( WP_Block_Type_Registry::get_instance()->is_registered( $name ) ) {
+            continue;
+        }
+        $settings = array(
+            'api_version' => 3,
+            'title'       => $def['title'],
+            'description' => $def['description'],
+            'category'    => 'tpm-sections',
+            'attributes'  => array(),
+            'supports'    => array( 'html' => false, 'multiple' => ! $def['single'], 'customClassName' => false, 'reusable' => false ),
+        );
+        register_block_type( $name, $settings + array(
+            'editor_script'   => $script,
+            'render_callback' => static function () use ( $slug ) {
+                return tpm9_render_section_block( $slug );
+            },
+        ) );
+        $editor[ $name ] = $settings + array( 'group' => $def['group'] );
+    }
+    wp_add_inline_script( $script, 'window.TPM9SectionBlocks = ' . wp_json_encode( array(
+        'blocks'     => $editor,
+        'panelSlot'  => 'tpm9-home-panel/home',
+    ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
+}
+add_action( 'init', 'tpm9_register_section_blocks', 55 );
+
+/**
+ * Inserter category and pattern category for the theme's sections.
+ */
+function tpm9_section_block_categories( $categories ) {
+    array_unshift( $categories, array( 'slug' => 'tpm-sections', 'title' => __( 'Trips Point sections', 'mde' ), 'icon' => null ) );
+    return $categories;
+}
+add_filter( 'block_categories_all', 'tpm9_section_block_categories' );
+
+function tpm9_register_section_pattern_category() {
+    register_block_pattern_category( 'tpm-sections', array( 'label' => __( 'Trips Point sections', 'mde' ) ) );
+}
+add_action( 'init', 'tpm9_register_section_pattern_category' );
+
+/* Layouts for page types without content of their own ------------------------ */
+
+/**
+ * Page types that can have a block layout (slug => label).
+ */
+function tpm9_layout_types() {
+    return array(
+        'blog-listing' => __( 'Blog listing', 'mde' ),
+        'tour'         => __( 'Single tour', 'mde' ),
+        'post'         => __( 'Blog post', 'mde' ),
+    );
+}
+
+function tpm9_register_layout_post_type() {
+    register_post_type( 'tpm_layout', array(
+        'labels'              => array( 'name' => __( 'Page layouts', 'mde' ), 'singular_name' => __( 'Page layout', 'mde' ) ),
+        'public'              => false,
+        'show_ui'             => true,
+        'show_in_menu'        => false,
+        'show_in_rest'        => true,
+        'supports'            => array( 'title', 'editor', 'revisions' ),
+        'capability_type'     => 'page',
+        'map_meta_cap'        => true,
+        'exclude_from_search' => true,
+        'rewrite'             => false,
+        'query_var'           => false,
+        'can_export'          => true,
+    ) );
+}
+add_action( 'init', 'tpm9_register_layout_post_type' );
+
+/**
+ * The saved layout post for a page type, or null. Slug is "layout-{type}".
+ */
+function tpm9_layout_post( $type ) {
+    if ( ! isset( tpm9_layout_types()[ $type ] ) ) {
+        return null;
+    }
+    $found = get_posts( array(
+        'post_type'        => 'tpm_layout',
+        'name'             => 'layout-' . $type,
+        'post_status'      => 'publish',
+        'posts_per_page'   => 1,
+        'no_found_rows'    => true,
+        'suppress_filters' => true,
+    ) );
+    return $found ? $found[0] : null;
+}
+
+/**
+ * Rendered layout for a page type, or '' so the template keeps its built-in markup.
+ */
+function tpm9_render_layout( $type ) {
+    $post = tpm9_layout_post( $type );
+    if ( ! $post || ! has_blocks( $post->post_content ) ) {
+        return '';
+    }
+    return do_blocks( $post->post_content );
+}
+
+/**
+ * Give the editor the real site stylesheet on screens that preview section blocks
+ * (the front page and layouts), so a block looks in the editor like it does on the site.
+ * WordPress scopes these rules to the editor canvas, and other screens are unchanged.
+ */
+function tpm9_section_preview_styles( $settings, $context ) {
+    $post = isset( $context->post ) ? $context->post : null;
+    if ( ! $post ) {
+        return $settings;
+    }
+    $is_front  = 'page' === $post->post_type && (int) $post->ID === (int) get_option( 'page_on_front' );
+    if ( 'tpm_layout' !== $post->post_type && ! $is_front ) {
+        return $settings;
+    }
+    $file = TPM9_THEME_DIR . '/assets/dist/main.min.css';
+    if ( is_readable( $file ) ) {
+        $settings['styles'][] = array(
+            'css'     => (string) file_get_contents( $file ), // phpcs:ignore WordPress.WP.AlternativeFunctions
+            'baseURL' => get_theme_file_uri( 'assets/dist/' ),
+        );
+    }
+    return $settings;
+}
+add_filter( 'block_editor_settings_all', 'tpm9_section_preview_styles', 20, 2 );

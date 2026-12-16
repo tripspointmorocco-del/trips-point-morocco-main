@@ -1,0 +1,84 @@
+# Visual editing plan: Homepage, Single Tour, Single Page, Blog listing, Blog posts
+
+Branch: `staging-editor` (never merged to `main` until it has passed on the staging copy).
+Editor: the built-in WordPress block editor (decided). No new plugin.
+
+## Scope
+
+In: Homepage, Single Tour, Single Page, Blog listing, individual blog posts.
+Add, edit, remove and rearrange sections without code, keeping today's design, dashboard,
+functionality and responsiveness.
+
+Out: header, footer, Tours Archive, new dynamic fields, full block-theme conversion.
+
+## What exists today (so we build on it, not around it)
+
+| Page type | Today | Gap |
+|---|---|---|
+| Single Page | `page.php` already prints `the_content()` and a `tpm/page-header` block | Already editable. Missing: section patterns, wide/full-width layout, editor looks different from the site |
+| Blog post | `single.php` prints `the_content()` (reading time, byline, trust, CTA, related are fixed) | Body editable. Header/CTA/related blocks are fixed |
+| Homepage | `front-page.php` renders template parts in an order saved in the Customizer; text lives in theme mods. A Homepage panel (shipped) edits those settings | Sections can be hidden/reordered but not added, duplicated or removed, and not edited on the page |
+| Blog listing | `home.php` -> `template-parts/blog/landing.php`, copy in theme mods | Fixed layout |
+| Single Tour | `single-mde_tour.php` (500 lines), content from tour fields | Fixed section order. New dynamic fields are out of scope, so only layout can be editable |
+
+Already in the theme: `theme.json`, `editor-styles` (`editor.min.css`), `align-wide`, blocks `tpm/hero`,
+`tpm/tour-explorer`, `tpm/faq`, `tpm/tour-reviews`, `tpm/section`, `tpm/page-header`, route map.
+
+## Architecture
+
+**Section blocks.** Each existing section is exposed as a server-rendered block that calls the
+existing template part, so markup, CSS and behaviour stay identical. Block settings hold only
+what the section already reads (counts, show/hide); text keeps coming from the same settings,
+shown in the block's sidebar. No new data model.
+
+**Layouts as block lists.**
+- Homepage: the Home page's own content holds the blocks.
+- Blog listing, Single Tour, Blog post chrome: one block list each, stored in a private
+  `tpm_layout` post type (one record per page type), edited in the normal block editor.
+- Single Tour keeps its two-column structure: blocks arrange the main column; the sticky
+  booking card stays fixed so booking and forms cannot be removed by accident.
+
+**Safe fallback.** If a layout has no blocks yet, the template renders exactly as today.
+Switching on is per page type and reversible (delete the layout to return to the old output).
+
+## Stages (each is testable on staging on its own)
+
+0. **Staging setup.** Owner creates the Hostinger staging site and deploys `staging-editor`.
+   Baseline screenshots of all five page types at 1280 / 768 / 393 for later comparison.
+1. **Foundation (built, awaiting staging check).** Done: 12 homepage section blocks registered from the existing template parts (`inc/section-blocks.php`), a "Trips Point sections" block and pattern category, the private `tpm_layout` type with safe fallback, real site CSS in the editor preview for the front page and layouts, and a block button that opens the Homepage panel. Wide/full alignment already worked. Not yet verified: how the preview looks in the real editor (needs staging).
+   Original scope: Editor styles match the front end; wide/full alignment; a "Trips Point
+   sections" pattern category; section-block registry; capability check; block allow-list.
+2. **Single Page and Blog post body.** Section patterns (intro, image + text, FAQ, call to
+   action, gallery, itinerary); post layout chrome as blocks (byline, CTA, related guides).
+3. **Homepage.** Section blocks for hero, trust, tours, comparison, why, story (with extra
+   blocks), gallery, FAQ, reviews, blog, content, final. One-click "Build from current
+   homepage" so the owner starts from what is live. Homepage panel and Customizer keep working.
+4. **Blog listing.** Header, filter chips, post grid, pagination and CTA as blocks.
+5. **Single Tour.** Overview, itinerary + route map, included, info, FAQ, reviews, related as
+   blocks in the main column; booking card and gallery locked in place.
+6. **Dashboard and roles.** "Edit visually" shortcuts per page type in the existing dashboard;
+   editor roles; short owner guide.
+7. **Verification and rollout.** Full matrix below; then merge to `main` only with owner approval.
+
+## Verification matrix (every stage)
+
+- Look: before/after screenshots identical for a page with no edits (1280, 768, 393, 320).
+- Edit: add, remove, duplicate, reorder, save, reload; edit text and swap an image.
+- Function: booking form submit, date picker, selects, tour tabs, route map, FAQ accordion,
+  reviews, language switch, search, cart/commerce pages untouched.
+- Responsive: no horizontal overflow; tap targets >= 44px; contrast per `DESIGN.md`.
+- Dashboard: existing screens and the Homepage panel still work; Customizer settings in sync.
+- Performance: no new front-end script or stylesheet on pages that do not use a block.
+- Rollback: deleting a layout restores the previous output.
+
+## Risks
+
+- Tour template is large; blocks must not change booking markup or `tour.js` hooks.
+- Editors can delete sections; mitigate with locked blocks and the "Build from current" reset.
+- Stored block markup depends on block names; names are fixed in Stage 1 and not renamed later.
+- Multilingual links (`multilingual.php`) must resolve in block output.
+
+## Needs from the owner
+
+- Staging site address and a way to deploy the `staging-editor` branch to it.
+- A staging database copy, so the real homepage and tours can be tested.
