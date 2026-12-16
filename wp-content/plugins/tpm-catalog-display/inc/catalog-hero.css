@@ -149,3 +149,16 @@ body .tpm-options--footer .tpm-choice[aria-disabled] {opacity:.8;border-style:da
 @media (720px <= width < 1000px) {
   .tp-footer .tp-footer__lang .tpm-options--footer { flex-wrap: wrap !important; }
 }
+.tpm-tour-intro {
+  background: var(--tp-paper);
+  color: var(--tp-ink);
+  padding: clamp(1.25rem, 3vw, 2rem) 1.25rem;
+  text-align: center;
+}
+.tpm-tour-intro p {
+  margin: 0 auto;
+  max-width: 68ch;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}

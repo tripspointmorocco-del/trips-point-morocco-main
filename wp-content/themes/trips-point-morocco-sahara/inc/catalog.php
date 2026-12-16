@@ -208,7 +208,8 @@ function tpm9_catalog_hero( $type = '', $destination = '' ) {
     }
 
     $term  = $place ? $place : $style;
-    $intro = $term ? trim( wp_strip_all_tags( term_description( $term->term_id, $term->taxonomy ) ) ) : '';
+    $intro_term = $style ?: $place;
+    $intro = $intro_term ? trim( wp_strip_all_tags( term_description( $intro_term->term_id, $intro_term->taxonomy ) ) ) : '';
     if ( '' === $intro ) {
         $intro = $term
             /* translators: %s: archive title. */
@@ -256,7 +257,6 @@ function tpm9_catalog_hero( $type = '', $destination = '' ) {
             <p class="tpm-label"><span aria-hidden="true">★</span> <?php echo esc_html( implode( ' · ', $label ) ); ?></p>
             <nav class="tpm-path" aria-label="<?php esc_attr_e( 'Breadcrumb', 'mde' ); ?>"><a href="<?php echo esc_url( tpm9_localized_home_url() ); ?>"><?php echo esc_html( get_theme_mod( 'mde_label_home', __( 'Home', 'mde' ) ) ); ?></a> / <span aria-current="page"><?php echo esc_html( $title ); ?></span></nav>
             <h1><?php echo esc_html( $words[0] ); ?><?php if ( ! empty( $words[1] ) ) : ?> <em><?php echo esc_html( $words[1] ); ?></em><?php endif; ?></h1>
-            <p class="tpm-caption"><?php echo esc_html( wp_trim_words( $intro, 50 ) ); ?></p>
             <dl class="tpm-totals">
                 <?php foreach ( $stats as $stat_label => $stat_value ) : ?>
                     <div><dt><?php echo esc_html( $stat_label ); ?></dt><dd><?php echo esc_html( $stat_value ); ?></dd></div>
@@ -265,6 +265,9 @@ function tpm9_catalog_hero( $type = '', $destination = '' ) {
         </div>
         <a class="tpm-down" href="#tour-results"><?php echo esc_html( get_theme_mod( 'mde_scroll_label', __( 'Scroll', 'mde' ) ) ); ?></a>
     </header>
+    <div class="tpm-tour-intro">
+        <p><?php echo esc_html( wp_trim_words( wp_strip_all_tags( $intro ), 35 ) ); ?></p>
+    </div>
     <?php
 }
 

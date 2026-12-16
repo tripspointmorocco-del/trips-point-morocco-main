@@ -33,7 +33,8 @@ function tpm_catalog_hero( $type, $destination ) {
         $title = $name ? $name . ' · ' . $place->name : $place->name . ' ' . __( 'Tours', 'mde' );
     }
     $term = $place ?: $style;
-    $intro = $term ? trim( wp_strip_all_tags( term_description( $term->term_id, $term->taxonomy ) ) ) : get_theme_mod( 'mde_tour_archive_intro', '' );
+    $intro_term = $style ?: $place;
+    $intro = $intro_term ? trim( wp_strip_all_tags( term_description( $intro_term->term_id, $intro_term->taxonomy ) ) ) : get_theme_mod( 'mde_tour_archive_intro', '' );
     if ( ! $intro || 0 === strpos( $intro, 'Filter by destination' ) ) {
         $copy = array(
             '' => __( 'Explore Morocco from the Atlantic coast to the Sahara. Compare day trips, mountain walks and overnight desert routes from Marrakech and Fes.', 'mde' ),
@@ -42,7 +43,7 @@ function tpm_catalog_hero( $type, $destination ) {
             'shared-desert-tours-en' => __( 'Join other travellers on the road to the Sahara. Check the pickup point, group size and overnight camp for each departure.', 'mde' ),
             'day-trips-en' => __( 'Leave Marrakech in the morning and return the same day. Head for the Atlantic coast, the High Atlas or the ksar of Aït Ben Haddou.', 'mde' ),
         );
-        $intro = $place ? sprintf( __( 'Explore routes through %s. Compare departure points, travel times and what each trip includes.', 'mde' ), $place->name ) :
+        $intro = $place && ! $style ? sprintf( __( 'Explore routes through %s. Compare departure points, travel times and what each trip includes.', 'mde' ), $place->name ) :
             ( $copy[ $type ] ?? sprintf( __( 'Explore %s. Compare departure points, itineraries and prices to find your trip.', 'mde' ), $title ) );
     }
 
@@ -105,7 +106,6 @@ function tpm_catalog_hero( $type, $destination ) {
             ) ) ) ); ?></p>
             <div class="tpm-path"><a href="<?php echo esc_url( tpm9_localized_home_url() ); ?>"><?php echo esc_html( get_theme_mod( 'mde_label_home', __( 'Home', 'mde' ) ) ); ?></a> / <?php echo esc_html( $title ); ?></div>
             <h1><?php echo esc_html( $words[0] ); ?> <em><?php echo esc_html( $words[1] ?? '' ); ?></em></h1>
-            <p class="tpm-caption"><?php echo esc_html( wp_trim_words( wp_strip_all_tags( $intro ), 50 ) ); ?></p>
             <dl class="tpm-totals">
                 <?php foreach ( $stats as $label => $value ) : ?>
                     <div><dt><?php echo esc_html( $label ); ?></dt><dd><?php echo esc_html( $value ); ?></dd></div>
@@ -114,6 +114,9 @@ function tpm_catalog_hero( $type, $destination ) {
         </div>
         <a class="tpm-down" href="#tour-results"><?php echo esc_html( get_theme_mod( 'mde_scroll_label', __( 'Scroll', 'mde' ) ) ); ?></a>
     </header>
+    <div class="tpm-tour-intro">
+        <p><?php echo esc_html( wp_trim_words( wp_strip_all_tags( $intro ), 35 ) ); ?></p>
+    </div>
     <?php
 }
 
