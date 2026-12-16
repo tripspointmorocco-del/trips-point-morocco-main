@@ -39,7 +39,16 @@ function tpm9_section_block_defs() {
     $blog = static function ( $title, $description ) {
         return array( 'title' => $title, 'part' => '', 'group' => 'blog', 'single' => true, 'description' => $description );
     };
+    $tour = static function ( $title, $description ) {
+        return array( 'title' => $title, 'part' => '', 'group' => 'tour', 'single' => true, 'description' => $description );
+    };
     return array(
+        'tour-overview'     => $tour( __( 'Tour overview', 'mde' ), __( 'The overview text, highlights and who the tour suits.', 'mde' ) ),
+        'tour-itinerary'    => $tour( __( 'Tour itinerary and map', 'mde' ), __( 'The route map and the day-by-day plan.', 'mde' ) ),
+        'tour-included'     => $tour( __( 'Included and excluded', 'mde' ), __( 'What the price includes and what it does not.', 'mde' ) ),
+        'tour-info'         => $tour( __( 'Good to know', 'mde' ), __( 'Languages, important information and who the tour is not suited to.', 'mde' ) ),
+        'tour-faq'          => $tour( __( 'Tour questions (FAQ)', 'mde' ), __( 'Questions and answers for this tour.', 'mde' ) ),
+        'tour-reviews'      => $tour( __( 'Tour traveller reviews', 'mde' ), __( 'Approved reviews and the review form.', 'mde' ) ),
         'blog-header'       => $blog( __( 'Blog header and categories', 'mde' ), __( 'The page title, introduction and category chips.', 'mde' ) ),
         'blog-page-content' => $blog( __( 'Blog page text', 'mde' ), __( 'The text written in the Travel Guide page itself, shown above the posts.', 'mde' ) ),
         'blog-posts'        => $blog( __( 'Blog posts', 'mde' ), __( 'The featured post, the post grid and the page numbers.', 'mde' ) ),
@@ -71,7 +80,14 @@ function tpm9_render_section_block( $slug ) {
     }
     $part = $defs[ $slug ]['part'];
     $args = array();
-    if ( 'blog' === $defs[ $slug ]['group'] ) {
+    if ( 'tour' === $defs[ $slug ]['group'] ) {
+        // Tour blocks print one section of the tour page, from the data single-mde_tour.php prepared.
+        $args = tpm9_tour_layout_flags();
+        if ( ! $args || ! is_singular( 'mde_tour' ) ) {
+            return '';
+        }
+        $part = 'template-parts/tour/section-' . substr( $slug, 5 );
+    } elseif ( 'blog' === $defs[ $slug ]['group'] ) {
         // Blog blocks only make sense on the listing, with the query landing.php set.
         $args = tpm9_blog_layout_flags();
         if ( ! $args ) {
@@ -94,6 +110,60 @@ function tpm9_render_section_block( $slug ) {
     }
     // The wrapper lets a section sit full width inside narrow page text (see 15-section-blocks.css).
     return '<div class="tpm9-section-block tpm9-section-block--' . esc_attr( $slug ) . '">' . $html . '</div>';
+}
+
+/**
+ * Tour data (`ctx`) single-mde_tour.php hands to the tour blocks.
+ */
+function tpm9_tour_layout_flags( $set = null ) {
+    static $flags = array();
+    if ( is_array( $set ) ) {
+        $flags = $set;
+    }
+    return $flags;
+}
+
+/**
+ * Names of every block in a saved layout (children included).
+ *
+ * @return string[]
+ */
+function tpm9_layout_block_names( $type ) {
+    $post = tpm9_layout_post( $type );
+    if ( ! $post ) {
+        return array();
+    }
+    $names = array();
+    $walk  = static function ( $blocks ) use ( &$walk, &$names ) {
+        foreach ( $blocks as $block ) {
+            if ( ! empty( $block['blockName'] ) ) {
+                $names[] = $block['blockName'];
+            }
+            if ( ! empty( $block['innerBlocks'] ) ) {
+                $walk( $block['innerBlocks'] );
+            }
+        }
+    };
+    $walk( parse_blocks( $post->post_content ) );
+    return array_values( array_unique( $names ) );
+}
+
+/**
+ * Keep only the tour tabs whose section is in the saved layout, so the tab bar never links to
+ * a section the owner removed. Unknown anchors are kept.
+ */
+function tpm9_tour_tabs_for_layout( $tabs ) {
+    if ( ! tpm9_layout_post( 'tour' ) ) {
+        return $tabs;
+    }
+    $present = tpm9_layout_block_names( 'tour' );
+    $defs    = tpm9_section_block_defs();
+    foreach ( array_keys( $tabs ) as $anchor ) {
+        if ( isset( $defs[ 'tour-' . $anchor ] ) && ! in_array( 'tpm/tour-' . $anchor, $present, true ) ) {
+            unset( $tabs[ $anchor ] );
+        }
+    }
+    return $tabs;
 }
 
 /**

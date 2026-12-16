@@ -78,6 +78,14 @@ while ( have_posts() ) :
         // The section is always shown; before the first review it explains that none are published yet.
         'reviews'   => get_theme_mod( 'mde_label_reviews', __( 'Reviews', 'mde' ) ),
     ) );
+    // Hand the prepared tour data to the section parts and blocks, then render any saved layout.
+    $tpm9_ctx = get_defined_vars();
+    unset( $tpm9_ctx['args'] );
+    tpm9_tour_layout_flags( array( 'ctx' => $tpm9_ctx ) );
+    $tpm9_layout = tpm9_render_layout( 'tour' );
+    if ( '' !== $tpm9_layout ) {
+        $tabs = tpm9_tour_tabs_for_layout( $tabs );
+    }
     ?>
     <main id="primary" tabindex="-1" class="tp-main tpm92-tour-page">
         <article <?php post_class( 'tpm92-tour' ); ?>>
@@ -185,159 +193,17 @@ while ( have_posts() ) :
             <div class="tp-container tpm92-tour-content">
                 <div class="tpm92-layout">
                     <div class="tpm92-content">
-                        <section id="overview" class="tpm92-section" aria-labelledby="overview-title">
-                            <h2 id="overview-title"><?php echo esc_html( get_theme_mod( 'mde_label_overview', __( 'Overview', 'mde' ) ) ); ?></h2>
-                            <div class="tp-prose tpm92-prose"><?php tpm9_tour_overview( '' !== $itinerary_map ); ?></div>
-                            <?php if ( $highlights ) : ?>
-                                <div class="tpm92-highlights">
-                                    <h3><?php echo esc_html( get_theme_mod( 'mde_label_highlights', __( 'Highlights', 'mde' ) ) ); ?></h3>
-                                    <ul class="tp-checklist">
-                                        <?php foreach ( $highlights as $h ) : ?>
-                                            <li><?php echo tpm9_icon( 'check', 18 ); // phpcs:ignore ?><span><?php echo esc_html( $h ); ?></span></li>
-                                        <?php endforeach; ?>
-                                    </ul>
-                                </div>
-                            <?php endif; ?>
-                        </section>
-
-                        <?php if ( '' !== $trip_fit ) : ?>
-                            <section class="tpm92-fit" aria-labelledby="trip-fit-title">
-                                <h2 id="trip-fit-title"><?php esc_html_e( 'Who this tour suits', 'mde' ); ?></h2>
-                                <p><?php echo esc_html( $trip_fit ); ?></p>
-                            </section>
-                        <?php endif; ?>
-
-                        <?php if ( $has_itinerary ) : ?>
-                            <section id="itinerary" class="tpm92-section" aria-labelledby="itinerary-title">
-                                <div class="tpm92-section-title">
-                                    <h2 id="itinerary-title"><?php echo esc_html( get_theme_mod( 'mde_label_itinerary', __( 'Itinerary', 'mde' ) ) ); ?></h2>
-                                    <?php if ( count( $itinerary ) > 1 ) : ?>
-                                        <button type="button" class="tp-link" data-itinerary-toggle><?php echo esc_html( get_theme_mod( 'mde_label_expand_all', __( 'Expand all', 'mde' ) ) ); ?></button>
-                                    <?php endif; ?>
-                                </div>
-                                <?php if ( $has_route || $map_images || '' !== $itinerary_map ) : ?>
-                                    <?php get_template_part( 'template-parts/tour-route', null, array( 'stops' => $route_stops, 'images' => $map_images, 'illustrated_map' => $itinerary_map, 'embedded' => true ) ); ?>
-                                <?php endif; ?>
-                                <?php if ( $itinerary ) : ?>
-                                    <ol class="tpm92-itinerary" role="list">
-                                        <?php foreach ( $itinerary as $i => $line ) : ?>
-                                            <?php
-                                            $p            = array_map( 'trim', explode( '|', $line, 3 ) );
-                                            $stay         = $accommodation[ $i + 1 ] ?? array();
-                                            $stay_text    = $stay['description'] ?? '';
-                                            $stay_options = tpm9_lines( $stay['options'] ?? '' );
-                                            ?>
-                                            <li>
-                                                <details class="tpm92-day"<?php echo 0 === $i ? ' open' : ''; ?>>
-                                                    <summary>
-                                                        <span class="tpm92-day__marker" aria-hidden="true"></span>
-                                                        <span class="tpm92-day__text">
-                                                            <strong><?php echo esc_html( '' !== ( $p[0] ?? '' ) ? $p[0] : sprintf( tpm9_format_mod( 'mde_label_day', __( 'Day %d', 'mde' ) ), $i + 1 ) ); ?></strong>
-                                                            <?php if ( ! empty( $p[2] ) ) : ?><small><?php echo esc_html( $p[2] ); ?></small><?php endif; ?>
-                                                        </span>
-                                                        <?php echo tpm9_icon( 'chevron', 20, 'tpm92-day__icon' ); // phpcs:ignore ?>
-                                                    </summary>
-                                                    <div class="tpm92-day__body">
-                                                        <?php echo wp_kses_post( wpautop( $p[1] ?? '' ) ); ?>
-                                                        <?php if ( '' !== $stay_text || $stay_options ) : ?>
-                                                            <div class="tpm92-day__accommodation">
-                                                                <h3><?php esc_html_e( 'Accommodation', 'mde' ); ?></h3>
-                                                                <?php echo wp_kses_post( wpautop( esc_html( $stay_text ) ) ); ?>
-                                                                <?php if ( $stay_options ) : ?>
-                                                                    <ul class="tpm92-day__stays" role="list">
-                                                                        <?php foreach ( $stay_options as $option ) : ?>
-                                                                            <li><?php echo tpm9_icon( 'tent', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $option ); ?></li>
-                                                                        <?php endforeach; ?>
-                                                                    </ul>
-                                                                <?php endif; ?>
-                                                            </div>
-                                                        <?php endif; ?>
-                                                    </div>
-                                                </details>
-                                            </li>
-                                        <?php endforeach; ?>
-                                    </ol>
-                                <?php endif; ?>
-                            </section>
-                        <?php endif; ?>
-
-                        <?php if ( $has_included ) : ?>
-                            <section id="included" class="tpm92-section" aria-labelledby="included-title">
-                                <h2 id="included-title"><?php echo esc_html( get_theme_mod( 'mde_label_whats_included', __( 'What’s included', 'mde' ) ) ); ?></h2>
-                                <div class="tpm92-inclusions">
-                                    <?php if ( $included ) : ?>
-                                        <div>
-                                            <h3><?php echo esc_html( get_theme_mod( 'mde_label_included', __( 'Included', 'mde' ) ) ); ?></h3>
-                                            <ul class="tp-checklist">
-                                                <?php foreach ( $included as $x ) : ?>
-                                                    <li><?php echo tpm9_icon( 'check', 18 ); // phpcs:ignore ?><span><?php echo esc_html( $x ); ?></span></li>
-                                                <?php endforeach; ?>
-                                            </ul>
-                                        </div>
-                                    <?php endif; ?>
-                                    <?php if ( $excluded ) : ?>
-                                        <div>
-                                            <h3><?php echo esc_html( get_theme_mod( 'mde_label_not_included', __( 'Not included', 'mde' ) ) ); ?></h3>
-                                            <ul class="tp-checklist tp-checklist--no">
-                                                <?php foreach ( $excluded as $x ) : ?>
-                                                    <li><?php echo tpm9_icon( 'close', 18 ); // phpcs:ignore ?><span><?php echo esc_html( $x ); ?></span></li>
-                                                <?php endforeach; ?>
-                                            </ul>
-                                        </div>
-                                    <?php endif; ?>
-                                </div>
-                            </section>
-                        <?php endif; ?>
-
-                        <?php if ( $has_info ) : ?>
-                            <section id="info" class="tpm92-section" aria-labelledby="info-title">
-                                <h2 id="info-title"><?php echo esc_html( get_theme_mod( 'mde_label_important', __( 'Good to know', 'mde' ) ) ); ?></h2>
-                                <div class="tpm92-info-grid">
-                                    <?php if ( $languages ) : ?>
-                                        <div class="tpm92-info">
-                                            <h3><?php echo tpm9_icon( 'lang', 20 ); // phpcs:ignore ?><?php echo esc_html( get_theme_mod( 'mde_label_languages', __( 'Languages', 'mde' ) ) ); ?></h3>
-                                            <p><?php echo esc_html( $languages ); ?></p>
-                                        </div>
-                                    <?php endif; ?>
-                                    <?php if ( $important ) : ?>
-                                        <div class="tpm92-info">
-                                            <h3><?php echo tpm9_icon( 'compass', 20 ); // phpcs:ignore ?><?php echo esc_html( get_theme_mod( 'mde_label_bring', __( 'What to bring and know', 'mde' ) ) ); ?></h3>
-                                            <ul><?php foreach ( $important as $x ) : ?><li><?php echo esc_html( $x ); ?></li><?php endforeach; ?></ul>
-                                        </div>
-                                    <?php endif; ?>
-                                    <?php if ( $not_suitable ) : ?>
-                                        <div class="tpm92-info">
-                                            <h3><?php echo tpm9_icon( 'shield', 20 ); // phpcs:ignore ?><?php echo esc_html( get_theme_mod( 'mde_label_not_suitable', __( 'Not suitable for', 'mde' ) ) ); ?></h3>
-                                            <ul><?php foreach ( $not_suitable as $x ) : ?><li><?php echo esc_html( $x ); ?></li><?php endforeach; ?></ul>
-                                        </div>
-                                    <?php endif; ?>
-                                </div>
-                            </section>
-                        <?php endif; ?>
-
-                        <?php if ( $faq ) : ?>
-                            <section id="faq" class="tpm92-section" aria-labelledby="faq-title">
-                                <h2 id="faq-title"><?php echo esc_html( get_theme_mod( 'mde_label_faq', __( 'Frequently asked questions', 'mde' ) ) ); ?></h2>
-                                <div class="tp-accordion tpm92-faq">
-                                    <?php foreach ( $faq as $line ) : ?>
-                                        <?php $p = array_map( 'trim', explode( '|', $line, 2 ) ); ?>
-                                        <details class="tp-accordion__item" name="tpm92-faq">
-                                            <summary><span><?php echo esc_html( $p[0] ); ?></span><?php echo tpm9_icon( 'plus', 20, 'tp-accordion__icon' ); // phpcs:ignore ?></summary>
-                                            <div class="tp-accordion__body tp-prose"><?php echo wp_kses_post( wpautop( $p[1] ?? '' ) ); ?></div>
-                                        </details>
-                                    <?php endforeach; ?>
-                                </div>
-                                <p class="tpm92-ask">
-                                    <?php echo esc_html( get_theme_mod( 'mde_label_have_question', __( 'Have another question?', 'mde' ) ) ); ?>
-                                    <a href="<?php echo esc_url( $contact_url ); ?>"<?php echo $chat_url ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $chat_url ? get_theme_mod( 'mde_label_ask_anything', __( 'Ask us on WhatsApp', 'mde' ) ) : $contact_label ); ?></a>
-                                </p>
-                            </section>
-                        <?php endif; ?>
-
-                        <section id="reviews" class="tpm92-section tpm92-reviews" aria-labelledby="reviews-title">
-                            <h2 id="reviews-title"><?php echo esc_html( get_theme_mod( 'mde_label_customer_reviews', __( 'Traveller reviews', 'mde' ) ) ); ?></h2>
-                            <?php comments_template(); ?>
-                        </section>
+                        <?php
+                        // A saved block layout (Page layouts -> Single tour) places the sections below and
+                        // may add others; without one they print in their built-in order, exactly as before.
+                        if ( '' !== $tpm9_layout ) {
+                            echo $tpm9_layout; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered by WordPress blocks.
+                        } else {
+                            foreach ( array( 'overview', 'itinerary', 'included', 'info', 'faq', 'reviews' ) as $tpm9_part ) {
+                                get_template_part( 'template-parts/tour/section-' . $tpm9_part, null, array( 'ctx' => $tpm9_ctx ) );
+                            }
+                        }
+                        ?>
                     </div>
 
                     <aside class="tpm92-booking-col" id="book" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_ui_booking', __( 'Book this tour', 'mde' ) ) ); ?>">
