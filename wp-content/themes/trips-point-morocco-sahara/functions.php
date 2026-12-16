@@ -67,12 +67,14 @@ foreach ( array(
 }
 unset( $tpm9_file );
 
+// Registers a REST route, so it must load on REST requests too (they are not is_admin()).
+require_once TPM9_THEME_DIR . '/inc/admin/home-panel.php';
+
 if ( is_admin() ) {
     require_once TPM9_THEME_DIR . '/inc/admin/editorial-details.php';
     require_once TPM9_THEME_DIR . '/inc/admin/notices.php';
     require_once TPM9_THEME_DIR . '/inc/admin/dashboard.php';
     require_once TPM9_THEME_DIR . '/inc/admin/website-controls.php';
-    require_once TPM9_THEME_DIR . '/inc/admin/home-panel.php';
     require_once TPM9_THEME_DIR . '/inc/admin/tour-content.php';
     require_once TPM9_THEME_DIR . '/inc/admin/tour-reviews.php';
     require_once TPM9_THEME_DIR . '/inc/admin/tour-review-slots.php';
