@@ -36,6 +36,7 @@ function tpm9_dashboard_tabs() {
     $tabs = array( 'overview' => __( 'Overview', 'mde' ) );
     if ( current_user_can( 'edit_theme_options' ) ) {
         $tabs['website'] = __( 'Website', 'mde' );
+        $tabs['visual']  = __( 'Visual editing', 'mde' );
     }
     $tabs['content'] = __( 'Content', 'mde' );
     if ( tpm9_dashboard_can_see_bookings() || ( tpm9_booking_available() && current_user_can( 'manage_options' ) ) ) {

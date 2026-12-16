@@ -614,6 +614,9 @@ function tpm9_dashboard_screen( $tab = '', $from_pages = false ) {
             case 'website':
                 tpm9_dashboard_website( $from_pages );
                 break;
+            case 'visual':
+                tpm9_dashboard_visual();
+                break;
             case 'content':
                 tpm9_dashboard_content();
                 break;

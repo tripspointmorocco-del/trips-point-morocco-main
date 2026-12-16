@@ -269,7 +269,8 @@ function tpm9_register_layout_post_type() {
 add_action( 'init', 'tpm9_register_layout_post_type' );
 
 /**
- * The saved layout post for a page type, or null. Slug is "layout-{type}".
+ * The live layout post for a page type, or null. A layout is live when it is published;
+ * a draft keeps the owner's work but the page uses its built-in layout.
  */
 function tpm9_layout_post( $type ) {
     if ( ! isset( tpm9_layout_types()[ $type ] ) ) {
@@ -277,13 +278,28 @@ function tpm9_layout_post( $type ) {
     }
     $found = get_posts( array(
         'post_type'        => 'tpm_layout',
-        'name'             => 'layout-' . $type,
         'post_status'      => 'publish',
+        'meta_key'         => '_tpm9_layout_type', // phpcs:ignore WordPress.DB.SlowDBQuery
+        'meta_value'       => $type, // phpcs:ignore WordPress.DB.SlowDBQuery
         'posts_per_page'   => 1,
         'no_found_rows'    => true,
         'suppress_filters' => true,
     ) );
     return $found ? $found[0] : null;
+}
+
+/**
+ * Block markup that reproduces a page type's built-in layout, used as the starting point.
+ */
+function tpm9_layout_default_markup( $type ) {
+    $blocks = array(
+        'blog-listing' => array( 'blog-header', 'blog-page-content', 'blog-posts', 'blog-cta' ),
+        'post'         => array( 'post-article', 'post-related' ),
+        'tour'         => array( 'tour-overview', 'tour-itinerary', 'tour-included', 'tour-info', 'tour-faq', 'tour-reviews' ),
+    );
+    return implode( "\n\n", array_map( static function ( $slug ) {
+        return '<!-- wp:tpm/' . $slug . ' /-->';
+    }, $blocks[ $type ] ?? array() ) );
 }
 
 /**
