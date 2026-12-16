@@ -77,7 +77,6 @@ body .tp-btn--primary { --tp-btn-bg:var(--tp-accent); --tp-btn-fg:var(--tp-on-ac
 body .tp-btn--primary:hover { --tp-btn-bg:var(--tp-accent-hover); }
 
 @media(max-width:480px) {
-  .tp-header .tp-brand .tp-brand__tagline {display:none}
   .tp-header .tp-brand .tp-brand__name {font-size:clamp(.82rem,3.5vw,1rem);line-height:1.15}
   .tp-header .tp-brand .tp-brand__logo {max-width:3rem}
 }
