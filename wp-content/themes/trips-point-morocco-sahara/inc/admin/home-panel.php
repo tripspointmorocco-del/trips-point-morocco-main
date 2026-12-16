@@ -51,10 +51,14 @@ function tpm9_home_panel_schema() {
     }
 
     $story = array(
-        $f( 'mde_story_kicker', __( 'Small label above the title', 'mde' ) ),
-        $f( 'mde_story_title', __( 'Title', 'mde' ) ),
+        $f( 'mde_story_kicker', __( 'Small label above the heading', 'mde' ) ),
+        $f( 'mde_story_heading', __( 'Section heading', 'mde' ) ),
+        $f( 'mde_story_flip', __( 'Put the first photo on the right', 'mde' ), 'toggle', false ),
+        $f( 'mde_story_title', __( 'Row 1 — title', 'mde' ) ),
         $f( 'mde_story_text', __( 'Text', 'mde' ), 'textarea' ),
-        $f( 'mde_story_image', __( 'Photo', 'mde' ), 'image' ),
+        $f( 'mde_story_image', __( 'Row 1 — photo', 'mde' ), 'image' ),
+        $f( 'mde_story_alt', __( 'Row 1 — photo description (alt text)', 'mde' ) ),
+        $f( 'mde_story_mask', __( 'Row 1 — brush shape (1, 2 or 3)', 'mde' ), 'number', 1 ),
         $f( 'mde_story_link_label', __( 'Link label', 'mde' ) ),
         $f( 'mde_story_link_url', __( 'Link address (blank = About page)', 'mde' ), 'url' ),
     );
@@ -72,6 +76,11 @@ function tpm9_home_panel_schema() {
         $story[] = $f( "mde_story_more_{$i}_title", sprintf( __( 'Extra block %d — title (leave title and text empty to hide)', 'mde' ), $i ) );
         /* translators: %d: block number. */
         $story[] = $f( "mde_story_more_{$i}_text", sprintf( __( 'Extra block %d — text (a blank line starts a new paragraph)', 'mde' ), $i ), 'textarea' );
+        $story[] = $f( "mde_story_more_{$i}_alt", sprintf( __( 'Extra block %d — photo description (alt text)', 'mde' ), $i ) );
+        $story[] = $f( "mde_story_more_{$i}_mask", sprintf( __( 'Extra block %d — brush shape (1, 2 or 3)', 'mde' ), $i ), 'number', ( $i % 3 ) + 1 );
+        $story[] = $f( "mde_story_more_{$i}_link_label", sprintf( __( 'Extra block %d — link label (empty hides it)', 'mde' ), $i ) );
+        $story[] = $f( "mde_story_more_{$i}_link_url", sprintf( __( 'Extra block %d — link address', 'mde' ), $i ), 'url' );
+        $story[] = $f( "mde_story_more_{$i}_show", sprintf( __( 'Extra block %d — show this block', 'mde' ), $i ), 'toggle', true );
     }
 
     $why = array(

@@ -247,12 +247,31 @@ function tpm9_customize_register( $wp_customize ) {
 		$wp_customize->add_setting( 'mde_story_stat_'.$i.'_label', array( 'default'=>array('Tour itineraries','Years of experience','Destinations','Starting price')[$i-1], 'sanitize_callback'=>'sanitize_text_field' ) );
 		$wp_customize->add_control( 'mde_story_stat_'.$i.'_label', array( 'label'=>sprintf(__( 'Story stat %d — label', 'mde' ),$i), 'section'=>'mde_home_sections', 'type'=>'text' ) );
 	}
+	// Our story: section heading, layout and per-row photo details.
+	$wp_customize->add_setting( 'mde_story_heading', array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ) );
+	$wp_customize->add_control( 'mde_story_heading', array( 'label' => __( 'Story — section heading', 'mde' ), 'section' => 'mde_home_sections', 'type' => 'text' ) );
+	$wp_customize->add_setting( 'mde_story_flip', array( 'default' => false, 'sanitize_callback' => 'rest_sanitize_boolean' ) );
+	$wp_customize->add_control( 'mde_story_flip', array( 'label' => __( 'Story — put the first photo on the right', 'mde' ), 'section' => 'mde_home_sections', 'type' => 'checkbox' ) );
+	$wp_customize->add_setting( 'mde_story_alt', array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ) );
+	$wp_customize->add_control( 'mde_story_alt', array( 'label' => __( 'Story — photo description (alt text)', 'mde' ), 'section' => 'mde_home_sections', 'type' => 'text' ) );
+	$wp_customize->add_setting( 'mde_story_mask', array( 'default' => 1, 'sanitize_callback' => 'absint' ) );
+	$wp_customize->add_control( 'mde_story_mask', array( 'label' => __( 'Story — brush shape (1, 2 or 3)', 'mde' ), 'section' => 'mde_home_sections', 'type' => 'number', 'input_attrs' => array( 'min' => 1, 'max' => 3 ) ) );
 	// Extra story blocks: more text and photos under the main story. A block shows when it has a title or text.
 	for ( $i=1; $i<=tpm9_story_more_max(); $i++ ) {
 		$wp_customize->add_setting( 'mde_story_more_'.$i.'_image', array( 'sanitize_callback'=>'absint' ) );
 		$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'mde_story_more_'.$i.'_image', array( 'label'=>sprintf( __( 'More story %d — image (optional)', 'mde' ), $i ), 'section'=>'mde_home_sections', 'mime_type'=>'image' ) ) );
 		$wp_customize->add_setting( 'mde_story_more_'.$i.'_title', array( 'default'=>'', 'sanitize_callback'=>'sanitize_text_field' ) );
 		$wp_customize->add_control( 'mde_story_more_'.$i.'_title', array( 'label'=>sprintf( __( 'More story %d — title (leave title and text empty to hide)', 'mde' ), $i ), 'section'=>'mde_home_sections', 'type'=>'text' ) );
+		$wp_customize->add_setting( 'mde_story_more_'.$i.'_alt', array( 'default'=>'', 'sanitize_callback'=>'sanitize_text_field' ) );
+		$wp_customize->add_control( 'mde_story_more_'.$i.'_alt', array( 'label'=>sprintf( __( 'More story %d — photo description (alt text)', 'mde' ), $i ), 'section'=>'mde_home_sections', 'type'=>'text' ) );
+		$wp_customize->add_setting( 'mde_story_more_'.$i.'_mask', array( 'default'=>( $i % 3 ) + 1, 'sanitize_callback'=>'absint' ) );
+		$wp_customize->add_control( 'mde_story_more_'.$i.'_mask', array( 'label'=>sprintf( __( 'More story %d — brush shape (1, 2 or 3)', 'mde' ), $i ), 'section'=>'mde_home_sections', 'type'=>'number', 'input_attrs'=>array( 'min'=>1, 'max'=>3 ) ) );
+		$wp_customize->add_setting( 'mde_story_more_'.$i.'_link_label', array( 'default'=>'', 'sanitize_callback'=>'sanitize_text_field' ) );
+		$wp_customize->add_control( 'mde_story_more_'.$i.'_link_label', array( 'label'=>sprintf( __( 'More story %d — link label (empty hides it)', 'mde' ), $i ), 'section'=>'mde_home_sections', 'type'=>'text' ) );
+		$wp_customize->add_setting( 'mde_story_more_'.$i.'_link_url', array( 'default'=>'', 'sanitize_callback'=>'esc_url_raw' ) );
+		$wp_customize->add_control( 'mde_story_more_'.$i.'_link_url', array( 'label'=>sprintf( __( 'More story %d — link address (blank = Plan your trip page)', 'mde' ), $i ), 'section'=>'mde_home_sections', 'type'=>'url' ) );
+		$wp_customize->add_setting( 'mde_story_more_'.$i.'_show', array( 'default'=>true, 'sanitize_callback'=>'rest_sanitize_boolean' ) );
+		$wp_customize->add_control( 'mde_story_more_'.$i.'_show', array( 'label'=>sprintf( __( 'More story %d — show this block', 'mde' ), $i ), 'section'=>'mde_home_sections', 'type'=>'checkbox' ) );
 		$wp_customize->add_setting( 'mde_story_more_'.$i.'_text', array( 'default'=>'', 'sanitize_callback'=>'sanitize_textarea_field' ) );
 		$wp_customize->add_control( 'mde_story_more_'.$i.'_text', array( 'label'=>sprintf( __( 'More story %d — text (a blank line starts a new paragraph)', 'mde' ), $i ), 'section'=>'mde_home_sections', 'type'=>'textarea' ) );
 	}
