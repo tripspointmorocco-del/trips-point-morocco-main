@@ -763,6 +763,7 @@
    same sand chip. The pop-up calendar stays the browser's own. */
 .tp-field input[type="date"] {
   --tp-date-chip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a717d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E");
+  --tp-date-chip-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E");
   --tp-date-chip-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E");
   position: relative;
   min-height: 2.5rem;
@@ -842,6 +843,32 @@
   .tp-field input[type="date"],
   .tp-field input[type="date"]::-webkit-calendar-picker-indicator {
     transition: none;
+  }
+}
+
+/* Forced colors: icons and highlights use system colours; backgrounds are dropped. */
+@media (forced-colors: active) {
+  .tp-select .tp-icon {
+    border: 1px solid ButtonText;
+    color: ButtonText;
+  }
+
+  .tp-field input[type="date"]::-webkit-calendar-picker-indicator {
+    forced-color-adjust: none;
+    border-radius: 0;
+    background: ButtonText;
+    -webkit-mask: var(--tp-date-chip-mask) center / 0.9375rem no-repeat;
+    mask: var(--tp-date-chip-mask) center / 0.9375rem no-repeat;
+  }
+
+  .tp-select option::checkmark {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .tp-select option:enabled:is(:hover, :focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
   }
 }
 

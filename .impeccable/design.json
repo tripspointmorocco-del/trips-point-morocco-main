@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T13:17:06.516744Z",
+  "title": "Design System: Trips Point Morocco",
+  "extensions": {
+    "colorMeta": {
+      "teal-action": {
+        "role": "primary",
+        "displayName": "Action Teal",
+        "canonical": "#0a717d"
+      },
+      "teal-night": {
+        "role": "primary",
+        "displayName": "Night Teal",
+        "canonical": "#0f3a44"
+      },
+      "gold-accent": {
+        "role": "secondary",
+        "displayName": "Gold",
+        "canonical": "#c99a2e"
+      },
+      "paper-ivory": {
+        "role": "neutral",
+        "displayName": "Ivory Paper",
+        "canonical": "#fcfbf8"
+      },
+      "mist-teal": {
+        "role": "neutral",
+        "displayName": "Mist Teal",
+        "canonical": "#eaf2f3"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Homepage headline only."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading and interface text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-sm",
+        "value": "0 2px 12px rgb(15 45 52 / 0.07)",
+        "purpose": "Cards at rest"
+      },
+      {
+        "name": "shadow",
+        "value": "0 8px 32px rgb(15 45 52 / 0.12)",
+        "purpose": "Floating: dropdowns, sticky bars"
+      },
+      {
+        "name": "shadow-lg",
+        "value": "0 20px 60px rgb(15 45 52 / 0.22)",
+        "purpose": "Hero finder"
+      }
+    ],
+    "motion": [
+      {
+        "name": "fast",
+        "value": "160ms",
+        "purpose": "Hover and press"
+      },
+      {
+        "name": "base",
+        "value": "280ms",
+        "purpose": "Accordion, drawer, picker"
+      },
+      {
+        "name": "slow",
+        "value": "640ms",
+        "purpose": "Hero entrance"
+      },
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Default ease-out"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "720px"
+      },
+      {
+        "name": "archive-bar",
+        "value": "860px"
+      },
+      {
+        "name": "desktop",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action, one per view.",
+      "html": "<button class=\"ds-btn\">Find tours</button>",
+      "css": ".ds-btn{min-height:48px;padding:0 24px;border:1.5px solid transparent;border-radius:8px;background:#0a717d;color:#fff;font:600 13px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.ds-btn:hover{background:#085a64}.ds-btn:focus-visible{outline:3px solid #0a717d;outline-offset:2px}"
+    },
+    {
+      "name": "Select",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "Dropdown with chevron chip.",
+      "html": "<span class=\"ds-select\"><select><option>Recommended</option></select><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></span>",
+      "css": ".ds-select{position:relative;display:block;width:220px}.ds-select select{appearance:none;width:100%;min-height:40px;padding:6px 44px 6px 14px;border:1px solid rgba(58,36,19,.24);border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(15,45,52,.05);color:#0f3a44;font:500 16px 'DM Sans',sans-serif}.ds-select select:hover{border-color:#0a717d}.ds-select svg{position:absolute;top:50%;right:8px;width:24px;height:24px;padding:4px;box-sizing:border-box;border-radius:50%;background:#eaf2f3;color:#0a717d;transform:translateY(-50%);pointer-events:none}"
+    },
+    {
+      "name": "Tab",
+      "kind": "nav",
+      "refersTo": "tab-active",
+      "description": "Uppercase tab with gold underline.",
+      "html": "<a class=\"ds-tab\" href=\"#\">Day trips</a>",
+      "css": ".ds-tab{position:relative;display:inline-block;padding:14px 22px;color:#0a717d;font:600 13px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}.ds-tab::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:3px;border-radius:3px 3px 0 0;background:#c99a2e}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Travel Journal",
+    "overview": "A well-kept field journal from a local team: warm ivory paper, serif headlines in brown ink, teal for everything the visitor can act on, and a little gold.",
+    "keyCharacteristics": [
+      "Serif display voice (Cormorant Garamond) over a clear sans interface (DM Sans).",
+      "Teal does the work; gold decorates; brown only for selected editorial headings.",
+      "Light borders and tonal surfaces at rest; soft shadows only on things that float."
+    ],
+    "rules": [
+      {
+        "name": "The Teal Works, Gold Decorates Rule",
+        "body": "Anything clickable or focused is teal; gold is only ever ornament or the underline of the active tab.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Contrast Rule",
+        "body": "Text uses the -ink tokens, never the bright brand colours.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use --tp-* tokens for every colour, radius, shadow and space.",
+      "Do use the 40px select/date field and its chip for every new dropdown or date control."
+    ],
+    "donts": [
+      "Don't use gold for text.",
+      "Don't re-add the tour price block, Check availability links or the Save button."
+    ]
+  }
+}

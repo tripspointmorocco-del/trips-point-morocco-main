@@ -1147,9 +1147,8 @@ h4 {
   .tp-archive-bar .tp-results .tp-link {
     position: relative;
     flex: none;
-    width: 1.75rem;
-    height: 1.75rem;
-    overflow: hidden;
+    width: 2.25rem;
+    height: 2.25rem;
     border: 1px solid var(--tp-line-strong);
     border-radius: 50%;
     background: var(--tp-surface);
@@ -1168,6 +1167,13 @@ h4 {
     height: 0.875rem;
     background: currentColor;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  /* 44px touch target around the 36px button. */
+  .tp-archive-bar .tp-results .tp-link::after {
+    content: "";
+    position: absolute;
+    inset: -0.3125rem;
   }
 
   .tp-archive-bar .tp-results .tp-link:hover {
@@ -2077,4 +2083,21 @@ h4 {
 /* Forms: warm focus ring and sand borders --------------------------- */
 :focus-visible {
   outline-color: var(--tp-accent);
+}
+
+/* Forced colors (Windows High Contrast): keep tabs, the clear button and focus visible. */
+@media (forced-colors: active) {
+  .tp-tabs__tab::after {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  .tp-tabs__tab[aria-current] {
+    color: Highlight;
+  }
+
+  .tp-archive-bar .tp-results .tp-link::before {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
 }
