@@ -1,15 +1,27 @@
 <?php
 /**
- * Trip details and photos from the current selection or a single tour's category.
+ * Trip details and reviews from the current selection or a single tour's category.
  *
  * @package TripsPoint
  */
 defined( 'ABSPATH' ) || exit;
 
+$review_ids = $args['review_ids'] ?? array();
 $ids   = $args['ids'] ?? array();
 $label = $args['label'] ?? '';
 if ( isset( $args['filters'] ) ) {
     $ids = wp_list_pluck( wp_list_filter( $GLOBALS['wp_query']->posts, array( 'post_password' => '' ) ), 'ID' );
+    // Include matching tours on other result pages, preserving the active filters.
+    if ( $ids && $GLOBALS['wp_query']->max_num_pages > 1 ) {
+        $review_ids = get_posts( array_merge( $GLOBALS['wp_query']->query_vars, array(
+            'fields'           => 'ids',
+            'posts_per_page'   => -1,
+            'nopaging'         => true,
+            'has_password'     => false,
+            'post_status'      => 'publish',
+            'suppress_filters' => false,
+        ) ) );
+    }
     $labels = array();
     foreach ( $args['filters'] as $taxonomy => $slug ) {
         $term = $slug ? get_term_by( 'slug', $slug, $taxonomy ) : false;
@@ -30,11 +42,11 @@ if ( isset( $args['filters'] ) ) {
             continue;
         }
         $label = implode( ' · ', wp_list_pluck( $terms, 'name' ) );
-        $ids = array_merge( $ids, get_posts( array(
+        $review_ids = array_merge( $ids, get_posts( array(
             'post_type'        => 'mde_tour',
             'post_status'      => 'publish',
             'has_password'     => false,
-            'posts_per_page'   => 8,
+            'posts_per_page'   => -1,
             'post__not_in'     => array( $id ),
             'suppress_filters' => false,
             'tax_query'        => array( array(
@@ -43,6 +55,7 @@ if ( isset( $args['filters'] ) ) {
             ) ),
             'fields'           => 'ids',
         ) ) );
+        $ids = array_slice( $review_ids, 0, 9 );
         break;
     }
 }
@@ -80,20 +93,7 @@ get_template_part( 'template-parts/home/why', null, array(
     'items'  => $items,
 ) );
 
-// Take one photo per tour before filling spare slots with additional images.
-$galleries = array_map( 'tpm9_tour_gallery_ids', $ids );
-$photos = array();
-for ( $i = 0; $i < 8; $i++ ) {
-    foreach ( array_column( $galleries, $i ) as $photo ) {
-        if ( ! isset( $photos[ $photo ] ) && wp_attachment_is_image( $photo ) ) {
-            $photos[ $photo ] = $photo;
-            if ( 6 === count( $photos ) ) {
-                break 2;
-            }
-        }
-    }
-}
-get_template_part( 'template-parts/home/gallery', null, array(
-    'images' => $photos,
-    'title'  => sprintf( __( '%s in photos', 'mde' ), $label ),
+get_template_part( 'template-parts/home/reviews', null, array(
+    'tour_ids' => $review_ids ?: $ids,
+    'kicker'   => $label,
 ) );

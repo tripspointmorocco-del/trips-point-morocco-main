@@ -14,7 +14,7 @@ $tpm9_query = array(
     'post_type'        => 'mde_tour',
     'post_status'      => 'publish',
     'has_password'     => false,
-    'posts_per_page'   => ! empty( $args['showcase'] ) ? 3 : 12,
+    'posts_per_page'   => ! empty( $args['showcase'] ) ? 3 : -1,
     'fields'           => 'ids',
     'orderby'          => array( 'menu_order' => 'ASC', 'title' => 'ASC', 'ID' => 'ASC' ),
     'suppress_filters' => false,
@@ -35,7 +35,7 @@ if ( ! $tpm9_tours ) {
     <div class="tp-container">
         <?php tpm9_section_head( array( 'title' => __( 'Tours to compare', 'mde' ), 'id' => 'tp-tour-collection-title' ) ); ?>
         <div class="tp-grid tp-grid--cards">
-            <?php foreach ( $tpm9_tours as $tpm9_tour ) : ?>
+            <?php foreach ( array_slice( $tpm9_tours, 0, 12 ) as $tpm9_tour ) : ?>
                 <?php tpm9_tour_card( $tpm9_tour ); ?>
             <?php endforeach; ?>
         </div>
@@ -44,7 +44,8 @@ if ( ! $tpm9_tours ) {
 <?php
 if ( empty( $args['showcase'] ) ) {
     get_template_part( 'template-parts/tours/category', null, array(
-        'ids'   => $tpm9_tours,
-        'label' => get_the_title(),
+        'ids'        => array_slice( $tpm9_tours, 0, 12 ),
+        'review_ids' => $tpm9_tours,
+        'label'      => get_the_title(),
     ) );
 }
