@@ -92,3 +92,17 @@ li::marker {
   font-size: clamp(2rem, 1.4rem + 2.55vw, 3.125rem);
   overflow-wrap: anywhere;
 }
+
+.tpm9-section-block__placeholder {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px dashed var(--tp-line);
+  border-radius: var(--tp-radius);
+  background: var(--tp-sand-soft);
+}
+
+.tpm9-section-block__placeholder span {
+  color: var(--tp-muted);
+  font-size: 0.875rem;
+}

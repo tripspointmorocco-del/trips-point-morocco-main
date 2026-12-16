@@ -33,7 +33,28 @@ function tpm9_section_block_defs() {
             'description' => $description,
         );
     };
+    $post = static function ( $title, $description ) {
+        return array( 'title' => $title, 'part' => '', 'group' => 'post', 'single' => true, 'description' => $description );
+    };
+    $blog = static function ( $title, $description ) {
+        return array( 'title' => $title, 'part' => '', 'group' => 'blog', 'single' => true, 'description' => $description );
+    };
+    $tour = static function ( $title, $description ) {
+        return array( 'title' => $title, 'part' => '', 'group' => 'tour', 'single' => true, 'description' => $description );
+    };
     return array(
+        'tour-overview'     => $tour( __( 'Tour overview', 'mde' ), __( 'The overview text, highlights and who the tour suits.', 'mde' ) ),
+        'tour-itinerary'    => $tour( __( 'Tour itinerary and map', 'mde' ), __( 'The route map and the day-by-day plan.', 'mde' ) ),
+        'tour-included'     => $tour( __( 'Included and excluded', 'mde' ), __( 'What the price includes and what it does not.', 'mde' ) ),
+        'tour-info'         => $tour( __( 'Good to know', 'mde' ), __( 'Languages, important information and who the tour is not suited to.', 'mde' ) ),
+        'tour-faq'          => $tour( __( 'Tour questions (FAQ)', 'mde' ), __( 'Questions and answers for this tour.', 'mde' ) ),
+        'tour-reviews'      => $tour( __( 'Tour traveller reviews', 'mde' ), __( 'Approved reviews and the review form.', 'mde' ) ),
+        'blog-header'       => $blog( __( 'Blog header and categories', 'mde' ), __( 'The page title, introduction and category chips.', 'mde' ) ),
+        'blog-page-content' => $blog( __( 'Blog page text', 'mde' ), __( 'The text written in the Travel Guide page itself, shown above the posts.', 'mde' ) ),
+        'blog-posts'        => $blog( __( 'Blog posts', 'mde' ), __( 'The featured post, the post grid and the page numbers.', 'mde' ) ),
+        'blog-cta'          => $blog( __( 'Blog call to action', 'mde' ), __( 'The closing title and two buttons.', 'mde' ) ),
+        'post-article'    => $post( __( 'Blog post article', 'mde' ), __( 'The post title, photo, text and call to action. Place other sections before or after it.', 'mde' ) ),
+        'post-related'    => $post( __( 'Related travel guides', 'mde' ), __( 'Three more guides, chosen from the same category.', 'mde' ) ),
         'home-hero'       => $home( 'hero', __( 'Homepage hero', 'mde' ), __( 'Photo slider, headline and buttons.', 'mde' ) ),
         'home-trust'      => $home( 'trust', __( 'Trust bar', 'mde' ), __( 'Four short promises under the hero.', 'mde' ) ),
         'home-tours'      => $home( 'tours', __( 'Tours by category', 'mde' ), __( 'Tour cards grouped in tabs.', 'mde' ) ),
@@ -57,9 +78,114 @@ function tpm9_render_section_block( $slug ) {
     if ( ! isset( $defs[ $slug ] ) ) {
         return '';
     }
+    $part = $defs[ $slug ]['part'];
+    $args = array();
+    if ( 'tour' === $defs[ $slug ]['group'] ) {
+        // Tour blocks print one section of the tour page, from the data single-mde_tour.php prepared.
+        $args = tpm9_tour_layout_flags();
+        if ( ! $args || ! is_singular( 'mde_tour' ) ) {
+            return '';
+        }
+        $part = 'template-parts/tour/section-' . substr( $slug, 5 );
+    } elseif ( 'blog' === $defs[ $slug ]['group'] ) {
+        // Blog blocks only make sense on the listing, with the query landing.php set.
+        $args = tpm9_blog_layout_flags();
+        if ( ! $args ) {
+            return '';
+        }
+        $part = 'template-parts/blog/landing-' . ( 'blog-page-content' === $slug ? 'content' : substr( $slug, 5 ) );
+    } elseif ( 'post' === $defs[ $slug ]['group'] ) {
+        // Post blocks only make sense on a post, with the flags single.php set.
+        if ( ! is_singular( 'post' ) ) {
+            return '';
+        }
+        $part = 'post-article' === $slug ? 'template-parts/blog/post-article' : 'template-parts/blog/post-related';
+        $args = tpm9_post_layout_flags();
+    }
     ob_start();
-    get_template_part( $defs[ $slug ]['part'] );
-    return (string) ob_get_clean();
+    get_template_part( $part, null, $args );
+    $html = trim( (string) ob_get_clean() );
+    if ( '' === $html ) {
+        return '';
+    }
+    // The wrapper lets a section sit full width inside narrow page text (see 15-section-blocks.css).
+    return '<div class="tpm9-section-block tpm9-section-block--' . esc_attr( $slug ) . '">' . $html . '</div>';
+}
+
+/**
+ * Tour data (`ctx`) single-mde_tour.php hands to the tour blocks.
+ */
+function tpm9_tour_layout_flags( $set = null ) {
+    static $flags = array();
+    if ( is_array( $set ) ) {
+        $flags = $set;
+    }
+    return $flags;
+}
+
+/**
+ * Names of every block in a saved layout (children included).
+ *
+ * @return string[]
+ */
+function tpm9_layout_block_names( $type ) {
+    $post = tpm9_layout_post( $type );
+    if ( ! $post ) {
+        return array();
+    }
+    $names = array();
+    $walk  = static function ( $blocks ) use ( &$walk, &$names ) {
+        foreach ( $blocks as $block ) {
+            if ( ! empty( $block['blockName'] ) ) {
+                $names[] = $block['blockName'];
+            }
+            if ( ! empty( $block['innerBlocks'] ) ) {
+                $walk( $block['innerBlocks'] );
+            }
+        }
+    };
+    $walk( parse_blocks( $post->post_content ) );
+    return array_values( array_unique( $names ) );
+}
+
+/**
+ * Keep only the tour tabs whose section is in the saved layout, so the tab bar never links to
+ * a section the owner removed. Unknown anchors are kept.
+ */
+function tpm9_tour_tabs_for_layout( $tabs ) {
+    if ( ! tpm9_layout_post( 'tour' ) ) {
+        return $tabs;
+    }
+    $present = tpm9_layout_block_names( 'tour' );
+    $defs    = tpm9_section_block_defs();
+    foreach ( array_keys( $tabs ) as $anchor ) {
+        if ( isset( $defs[ 'tour-' . $anchor ] ) && ! in_array( 'tpm/tour-' . $anchor, $present, true ) ) {
+            unset( $tabs[ $anchor ] );
+        }
+    }
+    return $tabs;
+}
+
+/**
+ * Values template-parts/blog/landing.php hands to the blog blocks (the query and page).
+ */
+function tpm9_blog_layout_flags( $set = null ) {
+    static $flags = array();
+    if ( is_array( $set ) ) {
+        $flags = $set;
+    }
+    return $flags;
+}
+
+/**
+ * Values single.php hands to the post blocks (for example whether this is a travel guide).
+ */
+function tpm9_post_layout_flags( $set = null ) {
+    static $flags = array();
+    if ( is_array( $set ) ) {
+        $flags = $set;
+    }
+    return $flags;
 }
 
 function tpm9_register_section_blocks() {
@@ -143,7 +269,8 @@ function tpm9_register_layout_post_type() {
 add_action( 'init', 'tpm9_register_layout_post_type' );
 
 /**
- * The saved layout post for a page type, or null. Slug is "layout-{type}".
+ * The live layout post for a page type, or null. A layout is live when it is published;
+ * a draft keeps the owner's work but the page uses its built-in layout.
  */
 function tpm9_layout_post( $type ) {
     if ( ! isset( tpm9_layout_types()[ $type ] ) ) {
@@ -151,13 +278,28 @@ function tpm9_layout_post( $type ) {
     }
     $found = get_posts( array(
         'post_type'        => 'tpm_layout',
-        'name'             => 'layout-' . $type,
         'post_status'      => 'publish',
+        'meta_key'         => '_tpm9_layout_type', // phpcs:ignore WordPress.DB.SlowDBQuery
+        'meta_value'       => $type, // phpcs:ignore WordPress.DB.SlowDBQuery
         'posts_per_page'   => 1,
         'no_found_rows'    => true,
         'suppress_filters' => true,
     ) );
     return $found ? $found[0] : null;
+}
+
+/**
+ * Block markup that reproduces a page type's built-in layout, used as the starting point.
+ */
+function tpm9_layout_default_markup( $type ) {
+    $blocks = array(
+        'blog-listing' => array( 'blog-header', 'blog-page-content', 'blog-posts', 'blog-cta' ),
+        'post'         => array( 'post-article', 'post-related' ),
+        'tour'         => array( 'tour-overview', 'tour-itinerary', 'tour-included', 'tour-info', 'tour-faq', 'tour-reviews' ),
+    );
+    return implode( "\n\n", array_map( static function ( $slug ) {
+        return '<!-- wp:tpm/' . $slug . ' /-->';
+    }, $blocks[ $type ] ?? array() ) );
 }
 
 /**
@@ -195,3 +337,92 @@ function tpm9_section_preview_styles( $settings, $context ) {
     return $settings;
 }
 add_filter( 'block_editor_settings_all', 'tpm9_section_preview_styles', 20, 2 );
+
+/* Homepage: block layout or classic layout ------------------------------------ */
+
+/**
+ * Whether a list of parsed blocks (or any of their children) holds a homepage section block.
+ */
+function tpm9_blocks_have_home_section( $blocks ) {
+    foreach ( (array) $blocks as $block ) {
+        if ( ! empty( $block['blockName'] ) && 0 === strpos( $block['blockName'], 'tpm/home-' ) ) {
+            return true;
+        }
+        if ( ! empty( $block['innerBlocks'] ) && tpm9_blocks_have_home_section( $block['innerBlocks'] ) ) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
+ * True when the front page's own content holds section blocks. Then the homepage prints
+ * that content; otherwise it keeps the classic layout (order and switches from settings).
+ */
+function tpm9_home_uses_blocks( $post = null ) {
+    $post = get_post( $post );
+    return $post && 'page' === $post->post_type && has_blocks( $post->post_content )
+        && tpm9_blocks_have_home_section( parse_blocks( $post->post_content ) );
+}
+
+/**
+ * Block markup that reproduces the classic homepage: same sections, same order, hidden
+ * sections left out.
+ */
+function tpm9_home_build_markup() {
+    $slugs = array();
+    if ( get_theme_mod( 'mde_show_hero', true ) ) {
+        $slugs[] = 'hero';
+    }
+    foreach ( tpm9_home_section_order() as $section ) {
+        if ( 'content' === $section || get_theme_mod( 'mde_show_' . $section, true ) ) {
+            $slugs[] = $section;
+        }
+    }
+    $defs = tpm9_section_block_defs();
+    $out  = array();
+    foreach ( $slugs as $slug ) {
+        if ( isset( $defs[ 'home-' . $slug ] ) ) {
+            $out[] = '<!-- wp:tpm/home-' . $slug . ' /-->';
+        }
+    }
+    return implode( "\n\n", $out );
+}
+
+/**
+ * Switch the front page between block layout and classic layout.
+ *
+ * "build" replaces the page content with section blocks (the old content is kept in a meta
+ * backup and in revisions). "reset" removes the section blocks so the classic layout returns.
+ *
+ * @return string|WP_Error New mode: "blocks" or "classic".
+ */
+function tpm9_home_switch_layout( $action ) {
+    $id   = (int) get_option( 'page_on_front' );
+    $post = $id ? get_post( $id ) : null;
+    if ( ! $post || 'page' !== $post->post_type ) {
+        return new WP_Error( 'tpm9_no_front_page', __( 'Choose a static front page in Settings → Reading first.', 'mde' ), array( 'status' => 400 ) );
+    }
+    if ( 'build' === $action ) {
+        if ( ! tpm9_home_uses_blocks( $post ) && '' !== trim( $post->post_content ) && ! get_post_meta( $id, '_tpm9_content_before_blocks', true ) ) {
+            update_post_meta( $id, '_tpm9_content_before_blocks', wp_slash( $post->post_content ) );
+        }
+        $result = wp_update_post( wp_slash( array( 'ID' => $id, 'post_content' => tpm9_home_build_markup() ) ), true );
+        return is_wp_error( $result ) ? $result : 'blocks';
+    }
+    if ( 'reset' === $action ) {
+        $kept = array();
+        foreach ( parse_blocks( $post->post_content ) as $block ) {
+            if ( ! tpm9_blocks_have_home_section( array( $block ) ) ) {
+                $kept[] = $block;
+            }
+        }
+        $content = serialize_blocks( $kept );
+        if ( '' === trim( $content ) ) {
+            $content = (string) get_post_meta( $id, '_tpm9_content_before_blocks', true );
+        }
+        $result = wp_update_post( wp_slash( array( 'ID' => $id, 'post_content' => $content ) ), true );
+        return is_wp_error( $result ) ? $result : 'classic';
+    }
+    return new WP_Error( 'tpm9_bad_action', __( 'Unknown action.', 'mde' ), array( 'status' => 400 ) );
+}

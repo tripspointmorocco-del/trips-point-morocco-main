@@ -231,6 +231,7 @@ function tpm9_home_panel_register_routes() {
                     'values'   => tpm9_home_panel_values(),
                     'order'    => function_exists( 'tpm9_home_section_order' ) ? tpm9_home_section_order() : array_keys( tpm9_home_panel_sections() ),
                     'sections' => tpm9_home_panel_sections(),
+                    'mode'     => tpm9_home_panel_mode(),
                 ) );
             },
         ),
@@ -265,6 +266,34 @@ function tpm9_home_panel_register_routes() {
     ) );
 }
 add_action( 'rest_api_init', 'tpm9_home_panel_register_routes' );
+
+/**
+ * "blocks" when the Home page holds section blocks, otherwise "classic".
+ */
+function tpm9_home_panel_mode() {
+    return function_exists( 'tpm9_home_uses_blocks' ) && tpm9_home_uses_blocks( (int) get_option( 'page_on_front' ) ) ? 'blocks' : 'classic';
+}
+
+function tpm9_home_panel_register_layout_route() {
+    register_rest_route( 'tpm9/v1', '/home/layout', array(
+        'methods'             => 'POST',
+        'permission_callback' => static function () {
+            $front = (int) get_option( 'page_on_front' );
+            return tpm9_home_panel_can_edit() && $front && current_user_can( 'edit_post', $front );
+        },
+        'args'                => array(
+            'action' => array( 'required' => true, 'type' => 'string', 'enum' => array( 'build', 'reset' ) ),
+        ),
+        'callback'            => static function ( WP_REST_Request $request ) {
+            $mode = tpm9_home_switch_layout( $request->get_param( 'action' ) );
+            if ( is_wp_error( $mode ) ) {
+                return $mode;
+            }
+            return rest_ensure_response( array( 'mode' => $mode ) );
+        },
+    ) );
+}
+add_action( 'rest_api_init', 'tpm9_home_panel_register_layout_route' );
 
 /**
  * Load the panel script on the front page's edit screen only.

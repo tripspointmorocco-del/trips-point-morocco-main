@@ -1489,6 +1489,12 @@
   border-top-color: var(--tp-sand-line);
 }
 
+/* Sections placed by a saved layout sit inside a wrapper, so the rule above cannot see their
+   neighbours. Same divider: only between two sections, not after the "who it suits" note. */
+.tpm9-section-block:has(> .tpm92-section:last-child) + .tpm9-section-block > .tpm92-section:first-child {
+  border-top: 1px solid var(--tp-sand-line);
+}
+
 .tpm92-meta__flag {
   background: var(--tp-sand);
   color: var(--tp-accent);

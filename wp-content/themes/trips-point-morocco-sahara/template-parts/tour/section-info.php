@@ -1,0 +1,44 @@
+<?php
+/**
+ * Single tour section: good to know.
+ *
+ * Markup moved unchanged from single-mde_tour.php. It reads the tour variables that
+ * template prepares (passed as $args['ctx']); keep the `tpm92-` classes and ids, which
+ * assets/js/tour.js uses.
+ *
+ * @package TripsPoint
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+if ( empty( $args['ctx'] ) || ! is_array( $args['ctx'] ) ) {
+    return;
+}
+extract( $args['ctx'], EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract -- Variables prepared by single-mde_tour.php.
+?>
+<?php if ( $has_info ) : ?>
+    <section id="info" class="tpm92-section" aria-labelledby="info-title">
+        <h2 id="info-title"><?php echo esc_html( get_theme_mod( 'mde_label_important', __( 'Good to know', 'mde' ) ) ); ?></h2>
+        <div class="tpm92-info-grid">
+            <?php if ( $languages ) : ?>
+                <div class="tpm92-info">
+                    <h3><?php echo tpm9_icon( 'lang', 20 ); // phpcs:ignore ?><?php echo esc_html( get_theme_mod( 'mde_label_languages', __( 'Languages', 'mde' ) ) ); ?></h3>
+                    <p><?php echo esc_html( $languages ); ?></p>
+                </div>
+            <?php endif; ?>
+            <?php if ( $important ) : ?>
+                <div class="tpm92-info">
+                    <h3><?php echo tpm9_icon( 'compass', 20 ); // phpcs:ignore ?><?php echo esc_html( get_theme_mod( 'mde_label_bring', __( 'What to bring and know', 'mde' ) ) ); ?></h3>
+                    <ul><?php foreach ( $important as $x ) : ?><li><?php echo esc_html( $x ); ?></li><?php endforeach; ?></ul>
+                </div>
+            <?php endif; ?>
+            <?php if ( $not_suitable ) : ?>
+                <div class="tpm92-info">
+                    <h3><?php echo tpm9_icon( 'shield', 20 ); // phpcs:ignore ?><?php echo esc_html( get_theme_mod( 'mde_label_not_suitable', __( 'Not suitable for', 'mde' ) ) ); ?></h3>
+                    <ul><?php foreach ( $not_suitable as $x ) : ?><li><?php echo esc_html( $x ); ?></li><?php endforeach; ?></ul>
+                </div>
+            <?php endif; ?>
+        </div>
+    </section>
+<?php endif; ?>

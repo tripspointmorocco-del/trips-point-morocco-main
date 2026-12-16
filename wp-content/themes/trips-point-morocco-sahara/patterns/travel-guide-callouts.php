@@ -2,7 +2,7 @@
 /**
  * Title: Travel guide callouts
  * Slug: trips-point-morocco-sahara/travel-guide-callouts
- * Categories: text
+ * Categories: text, tpm-sections
  * Post Types: post
  *
  * @package TripsPoint
