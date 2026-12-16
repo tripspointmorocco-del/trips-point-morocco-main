@@ -247,6 +247,15 @@ function tpm9_customize_register( $wp_customize ) {
 		$wp_customize->add_setting( 'mde_story_stat_'.$i.'_label', array( 'default'=>array('Tour itineraries','Years of experience','Destinations','Starting price')[$i-1], 'sanitize_callback'=>'sanitize_text_field' ) );
 		$wp_customize->add_control( 'mde_story_stat_'.$i.'_label', array( 'label'=>sprintf(__( 'Story stat %d — label', 'mde' ),$i), 'section'=>'mde_home_sections', 'type'=>'text' ) );
 	}
+	// Extra story blocks: more text and photos under the main story. A block shows when it has a title or text.
+	for ( $i=1; $i<=tpm9_story_more_max(); $i++ ) {
+		$wp_customize->add_setting( 'mde_story_more_'.$i.'_image', array( 'sanitize_callback'=>'absint' ) );
+		$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'mde_story_more_'.$i.'_image', array( 'label'=>sprintf( __( 'More story %d — image (optional)', 'mde' ), $i ), 'section'=>'mde_home_sections', 'mime_type'=>'image' ) ) );
+		$wp_customize->add_setting( 'mde_story_more_'.$i.'_title', array( 'default'=>'', 'sanitize_callback'=>'sanitize_text_field' ) );
+		$wp_customize->add_control( 'mde_story_more_'.$i.'_title', array( 'label'=>sprintf( __( 'More story %d — title (leave title and text empty to hide)', 'mde' ), $i ), 'section'=>'mde_home_sections', 'type'=>'text' ) );
+		$wp_customize->add_setting( 'mde_story_more_'.$i.'_text', array( 'default'=>'', 'sanitize_callback'=>'sanitize_textarea_field' ) );
+		$wp_customize->add_control( 'mde_story_more_'.$i.'_text', array( 'label'=>sprintf( __( 'More story %d — text (a blank line starts a new paragraph)', 'mde' ), $i ), 'section'=>'mde_home_sections', 'type'=>'textarea' ) );
+	}
 	$wp_customize->add_setting( 'mde_faq_image', array( 'sanitize_callback'=>'absint' ) );
 	$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'mde_faq_image', array( 'label'=>__( 'FAQ side image (optional)', 'mde' ), 'section'=>'mde_home_sections', 'mime_type'=>'image' ) ) );
 

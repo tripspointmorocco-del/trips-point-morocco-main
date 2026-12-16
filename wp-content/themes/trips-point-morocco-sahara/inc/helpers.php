@@ -31,6 +31,13 @@ function tpm9_opt( $key, $default = '' ) {
     return get_theme_mod( 'mde_' . $key, $default );
 }
 
+/**
+ * How many extra story blocks the Customizer offers (each: image, title, text).
+ */
+function tpm9_story_more_max() {
+    return 3;
+}
+
 function tpm9_home_section_order( $value = null ) {
     $sections = array( 'trust', 'tours', 'comparison', 'why', 'story', 'gallery', 'faq', 'reviews', 'blog', 'content', 'final' );
     if ( null === $value ) {

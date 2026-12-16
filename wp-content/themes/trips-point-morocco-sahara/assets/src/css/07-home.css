@@ -396,6 +396,25 @@
   margin-bottom: -0.5rem;
 }
 
+/* Extra story blocks stack under the main one; every second block puts its photo on the right. */
+.tp-story--more {
+  border-top: 1px solid var(--tp-sand-line);
+}
+
+@media (min-width: 900px) {
+  .tp-story--flip .tp-story__media {
+    order: 2;
+  }
+
+  .tp-story--more .tp-story__body {
+    padding-block: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+
+  .tp-story--more.tp-story--no-media {
+    min-height: 0;
+  }
+}
+
 .tp-story__stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
