@@ -583,7 +583,7 @@ function tpm9_taxonomy_select( $args ) {
     $id = $args['id'] ?: 'tp-' . sanitize_key( $args['name'] ) . '-' . wp_unique_id();
     echo '<div class="' . esc_attr( $args['class'] ) . '">';
     echo '<label for="' . esc_attr( $id ) . '">' . esc_html( $args['label'] ) . '</label>';
-    echo '<span class="tp-select"><select id="' . esc_attr( $id ) . '" name="' . esc_attr( $args['name'] ) . '"' . ( $args['autosubmit'] ? ' data-autosubmit' : '' ) . '>';
+    echo '<span class="tp-select"><select id="' . esc_attr( $id ) . '" name="' . esc_attr( $args['name'] ) . '"' . ( $args['autosubmit'] ? ' data-autosubmit' : '' ) . '><button type="button"><selectedcontent></selectedcontent></button>';
     echo '<option value="">' . esc_html( $args['all'] ) . '</option>';
     foreach ( $terms as $term ) {
         echo '<option value="' . esc_attr( $term->slug ) . '"' . selected( $args['selected'], $term->slug, false ) . '>' . esc_html( $term->name ) . '</option>';

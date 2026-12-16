@@ -68,7 +68,7 @@ $tpm9_total     = (int) $tpm9_breakdown['total'];
             <div class="tp-field">
                 <label for="tp-review-rating"><?php echo esc_html( get_theme_mod( 'mde_label_review_rating_filter', __( 'Rating', 'mde' ) ) ); ?></label>
                 <span class="tp-select">
-                    <select id="tp-review-rating" name="review_rating" data-autosubmit>
+                    <select id="tp-review-rating" name="review_rating" data-autosubmit><button type="button"><selectedcontent></selectedcontent></button>
                         <option value=""><?php echo esc_html( get_theme_mod( 'mde_label_all_ratings', __( 'All ratings', 'mde' ) ) ); ?></option>
                         <?php for ( $tpm9_star = 5; $tpm9_star >= 1; $tpm9_star-- ) : ?>
                             <?php $tpm9_n = (int) $tpm9_breakdown['counts'][ $tpm9_star ]; ?>
@@ -82,7 +82,7 @@ $tpm9_total     = (int) $tpm9_breakdown['total'];
                 <div class="tp-field">
                     <label for="tp-review-lang"><?php echo esc_html( get_theme_mod( 'mde_label_review_language', __( 'Language', 'mde' ) ) ); ?></label>
                     <span class="tp-select">
-                        <select id="tp-review-lang" name="review_lang" data-autosubmit>
+                        <select id="tp-review-lang" name="review_lang" data-autosubmit><button type="button"><selectedcontent></selectedcontent></button>
                             <option value=""><?php echo esc_html( get_theme_mod( 'mde_label_all_languages', __( 'All languages', 'mde' ) ) ); ?></option>
                             <?php foreach ( $tpm9_langs as $tpm9_code => $tpm9_n ) : ?>
                                 <option value="<?php echo esc_attr( $tpm9_code ); ?>" <?php selected( $tpm9_filters['lang'], $tpm9_code ); ?>><?php echo esc_html( $tpm9_lang_name[ $tpm9_code ] . ' (' . number_format_i18n( $tpm9_n ) . ')' ); ?></option>
@@ -95,7 +95,7 @@ $tpm9_total     = (int) $tpm9_breakdown['total'];
             <div class="tp-field">
                 <label for="tp-review-sort"><?php echo esc_html( get_theme_mod( 'mde_label_sort_reviews', __( 'Sort reviews', 'mde' ) ) ); ?></label>
                 <span class="tp-select">
-                    <select id="tp-review-sort" name="review_sort" data-autosubmit>
+                    <select id="tp-review-sort" name="review_sort" data-autosubmit><button type="button"><selectedcontent></selectedcontent></button>
                         <option value="recent" <?php selected( $tpm9_sort, 'recent' ); ?>><?php echo esc_html( get_theme_mod( 'mde_label_review_recent', __( 'Most recent', 'mde' ) ) ); ?></option>
                         <option value="highest" <?php selected( $tpm9_sort, 'highest' ); ?>><?php echo esc_html( get_theme_mod( 'mde_label_review_highest', __( 'Highest rated', 'mde' ) ) ); ?></option>
                         <option value="lowest" <?php selected( $tpm9_sort, 'lowest' ); ?>><?php echo esc_html( get_theme_mod( 'mde_label_review_lowest', __( 'Lowest rated', 'mde' ) ) ); ?></option>

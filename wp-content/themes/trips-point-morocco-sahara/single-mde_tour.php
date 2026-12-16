@@ -354,7 +354,7 @@ while ( have_posts() ) :
                                         <div class="tp-field">
                                             <label for="tpm92-language"><?php echo esc_html( get_theme_mod( 'mde_label_language', __( 'Guide language', 'mde' ) ) ); ?></label>
                                             <span class="tp-select">
-                                                <select id="tpm92-language" name="language">
+                                                <select id="tpm92-language" name="language"><button type="button"><selectedcontent></selectedcontent></button>
                                                     <?php foreach ( $lang_options as $lang ) : ?>
                                                         <option value="<?php echo esc_attr( $lang ); ?>"><?php echo esc_html( $lang ); ?></option>
                                                     <?php endforeach; ?>

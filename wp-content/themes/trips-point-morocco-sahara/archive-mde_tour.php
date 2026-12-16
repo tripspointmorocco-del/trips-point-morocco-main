@@ -99,7 +99,7 @@ $tpm9_found       = (int) $GLOBALS['wp_query']->found_posts;
                         <div class="tp-field">
                             <label for="tp-sort"><?php echo esc_html( get_theme_mod( 'mde_label_sort_by', __( 'Sort by', 'mde' ) ) ); ?></label>
                             <span class="tp-select">
-                                <select id="tp-sort" name="sort" data-autosubmit>
+                                <select id="tp-sort" name="sort" data-autosubmit><button type="button"><selectedcontent></selectedcontent></button>
                                     <?php foreach ( $tpm9_sorts as $tpm9_value => $tpm9_label ) : ?>
                                         <option value="<?php echo esc_attr( $tpm9_value ); ?>" <?php selected( $tpm9_sort, $tpm9_value ); ?>><?php echo esc_html( $tpm9_label ); ?></option>
                                     <?php endforeach; ?>
