@@ -1741,6 +1741,7 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
   font-size: 16px;
 }
 #tpm92-booking-form .tp-field :is(input, textarea) { min-height: 48px; }
+#tpm92-booking-form .tp-select { --tp-select-h: 48px; }
 #tpm92-booking-form .tpm92-counter-row { flex-wrap: wrap; gap: 8px; }
 #tpm92-booking-form .tpm92-counter button { width: 44px; height: 44px; }
 #tpm92-booking-form .tpm92-submit { white-space: normal; height: auto; min-height: 48px; }
