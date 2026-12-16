@@ -48,7 +48,7 @@ function tpm9_section_block_defs() {
         'tour-included'     => $tour( __( 'Included and excluded', 'mde' ), __( 'What the price includes and what it does not.', 'mde' ) ),
         'tour-info'         => $tour( __( 'Good to know', 'mde' ), __( 'Languages, important information and who the tour is not suited to.', 'mde' ) ),
         'tour-faq'          => $tour( __( 'Tour questions (FAQ)', 'mde' ), __( 'Questions and answers for this tour.', 'mde' ) ),
-        'tour-reviews'      => $tour( __( 'Tour traveller reviews', 'mde' ), __( 'Approved reviews and the review form.', 'mde' ) ),
+        'tour-traveller-reviews' => $tour( __( 'Tour traveller reviews', 'mde' ), __( 'Approved reviews and the review form.', 'mde' ) ),
         'blog-header'       => $blog( __( 'Blog header and categories', 'mde' ), __( 'The page title, introduction and category chips.', 'mde' ) ),
         'blog-page-content' => $blog( __( 'Blog page text', 'mde' ), __( 'The text written in the Travel Guide page itself, shown above the posts.', 'mde' ) ),
         'blog-posts'        => $blog( __( 'Blog posts', 'mde' ), __( 'The featured post, the post grid and the page numbers.', 'mde' ) ),
@@ -86,7 +86,8 @@ function tpm9_render_section_block( $slug ) {
         if ( ! $args ) {
             return '';
         }
-        $part = 'template-parts/tour/section-' . substr( $slug, 5 );
+        // `tour-traveller-reviews` avoids the theme's older `tpm/tour-reviews` block (a review card grid).
+        $part = 'template-parts/tour/section-' . ( 'tour-traveller-reviews' === $slug ? 'reviews' : substr( $slug, 5 ) );
     } elseif ( 'blog' === $defs[ $slug ]['group'] ) {
         // Blog blocks only make sense on the listing, with the query landing.php set.
         $args = tpm9_blog_layout_flags();
@@ -102,20 +103,11 @@ function tpm9_render_section_block( $slug ) {
         $part = 'post-article' === $slug ? 'template-parts/blog/post-article' : 'template-parts/blog/post-related';
         $args = tpm9_post_layout_flags();
     }
-    $lvl = ob_get_level();
     ob_start();
-    try {
-        get_template_part( $part, null, $args );
-    } catch ( \Throwable $e ) {
-        echo '<!-- tpm9-debug:' . esc_html( $slug ) . ' threw ' . esc_html( get_class( $e ) . ': ' . $e->getMessage() . ' @' . basename( $e->getFile() ) . ':' . $e->getLine() ) . ' -->';
-    }
-    $lvl2 = ob_get_level();
+    get_template_part( $part, null, $args );
     $html = trim( (string) ob_get_clean() );
-    if ( 'tour-reviews' === $slug ) {
-        $html .= '<!-- tpm9-debug:reviews lvl=' . $lvl . '/' . $lvl2 . ' len=' . strlen( $html ) . ' -->';
-    }
     if ( '' === $html ) {
-        return 'tour' === $defs[ $slug ]['group'] ? '<!-- tpm9-debug:' . esc_html( $slug ) . ' empty singular=' . (int) is_singular( 'mde_tour' ) . ' -->' : '';
+        return '';
     }
     // The wrapper lets a section sit full width inside narrow page text (see 15-section-blocks.css).
     return '<div class="tpm9-section-block tpm9-section-block--' . esc_attr( $slug ) . '">' . $html . '</div>';
@@ -168,7 +160,8 @@ function tpm9_tour_tabs_for_layout( $tabs ) {
     $present = tpm9_layout_block_names( 'tour' );
     $defs    = tpm9_section_block_defs();
     foreach ( array_keys( $tabs ) as $anchor ) {
-        if ( isset( $defs[ 'tour-' . $anchor ] ) && ! in_array( 'tpm/tour-' . $anchor, $present, true ) ) {
+        $slug = 'reviews' === $anchor ? 'tour-traveller-reviews' : 'tour-' . $anchor;
+        if ( isset( $defs[ $slug ] ) && ! in_array( 'tpm/' . $slug, $present, true ) ) {
             unset( $tabs[ $anchor ] );
         }
     }
@@ -304,7 +297,7 @@ function tpm9_layout_default_markup( $type ) {
     $blocks = array(
         'blog-listing' => array( 'blog-header', 'blog-page-content', 'blog-posts', 'blog-cta' ),
         'post'         => array( 'post-article', 'post-related' ),
-        'tour'         => array( 'tour-overview', 'tour-itinerary', 'tour-included', 'tour-info', 'tour-faq', 'tour-reviews' ),
+        'tour'         => array( 'tour-overview', 'tour-itinerary', 'tour-included', 'tour-info', 'tour-faq', 'tour-traveller-reviews' ),
     );
     return implode( "\n\n", array_map( static function ( $slug ) {
         return '<!-- wp:tpm/' . $slug . ' /-->';
