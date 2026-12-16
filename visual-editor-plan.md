@@ -88,3 +88,11 @@ Switching on is per page type and reversible (delete the layout to return to the
 
 - Staging site address and a way to deploy the `staging-editor` branch to it.
 - A staging database copy, so the real homepage and tours can be tested.
+
+## Live test notes (2026-12-16)
+
+Run on the live site after the Stage 2–7 merge (homepage build/reorder/reset, blog listing, tour and blog post layouts published briefly, compared with pre-merge snapshots, then returned to the built-in layout).
+
+- **Fixed:** the tour layout's reviews block was named `tpm/tour-reviews`, which the theme already registers (`inc/home-blocks.php`, a review card grid). Registration was skipped and Reviews disappeared from a published layout. The section block is now `tpm/tour-traveller-reviews`. Block names are stored in saved content, so a new section block must not reuse any name in `inc/home-blocks.php` or the `tpm-blocks` plugin's `blocks.json` unless it registers first (it does: init priority 55 vs 900).
+- **Changed:** the tour layout renders inside the content column (same point in the page as the built-in sections) instead of before the page header.
+- **Not run on live:** booking submit, editor-role permissions, PageSpeed, a phone-width browser pass.
