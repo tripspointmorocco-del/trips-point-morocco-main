@@ -64,6 +64,7 @@ foreach ( array(
     'ajax',
     'customizer',
     'design-controls',
+    'design-preview',
     'section-blocks',
     'tour-context',
     'tour-preview',
