@@ -1923,3 +1923,62 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
   .single-mde_tour .tpm92-booking-strip { justify-content: center; text-align: center; gap: .5rem; }
   .tpm92-booking-strip__title { flex-basis: 100%; }
 }
+
+/* Private tour price table */
+.tp-prices-link { margin-top: 1rem; }
+.tp-container.tp-prices {
+  max-width: 52rem;
+  margin-block: clamp(2rem, 4vw, 3.5rem);
+  scroll-margin-top: calc(var(--tp-header-h, 72px) + var(--tp-admin-bar, 0px) + var(--tpm92-tabs-height, 45px));
+}
+.tp-prices__kicker { margin: 0 0 .5rem; }
+.tp-prices h2 {
+  margin: 0;
+  color: var(--tp-heading, var(--tp-night));
+  font: 400 clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem)/1.12 var(--tp-font-display);
+  text-wrap: balance;
+}
+.tp-prices__card {
+  margin-top: 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--tp-sand-line);
+  border-radius: var(--tp-radius);
+  background: var(--tp-surface);
+  box-shadow: var(--tp-shadow-sm, none);
+}
+.tp-prices table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.tp-prices :is(th, td) {
+  padding: .85rem clamp(.75rem, 2.5vw, 1.5rem);
+  border-bottom: 1px solid var(--tp-sand-line);
+  text-align: end;
+  font-size: clamp(.875rem, 2vw, 1rem);
+  overflow-wrap: anywhere;
+}
+.tp-prices :is(th, td):first-child { text-align: start; }
+.tp-prices thead th {
+  border-bottom: 0;
+  background: var(--tp-night);
+  color: var(--tp-surface);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.tp-prices tbody th { font-weight: 600; color: var(--tp-night); }
+.tp-prices tbody td { color: var(--tp-muted); }
+.tp-prices tbody td:last-child { color: var(--tp-night); font-weight: 700; }
+.tp-prices tbody tr:nth-child(even) { background: var(--tp-sand, #f6f1e8); }
+.tp-prices tbody tr:last-child :is(th, td) { border-bottom: 0; }
+.tp-prices__note {
+  margin: .875rem 0 0;
+  color: var(--tp-muted);
+  font-size: .875rem;
+}
+@media (forced-colors: active) {
+  .tp-prices__card { border-color: CanvasText; }
+  .tp-prices thead th { border-bottom: 1px solid CanvasText; }
+}

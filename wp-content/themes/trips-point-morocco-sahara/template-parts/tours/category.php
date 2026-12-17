@@ -35,6 +35,7 @@ if ( isset( $args['filters'] ) ) {
     if ( post_password_required( $id ) ) {
         return;
     }
+    get_template_part( 'template-parts/tours/prices', null, array( 'tour_id' => $id ) );
     get_template_part( 'template-parts/tours/quote', null, array( 'tour_id' => $id ) );
     $ids = array( $id );
     foreach ( array( 'mde_tour_type', 'mde_destination' ) as $taxonomy ) {

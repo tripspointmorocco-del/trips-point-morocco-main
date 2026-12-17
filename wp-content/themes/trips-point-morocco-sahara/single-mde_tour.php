@@ -119,6 +119,7 @@ while ( have_posts() ) :
                             <li class="tpm92-meta__flag"><?php echo esc_html( get_theme_mod( 'mde_label_likely_sellout', __( 'Likely to sell out', 'mde' ) ) ); ?></li>
                         <?php endif; ?>
                     </ul>
+                    <?php get_template_part( 'template-parts/tours/prices', null, array( 'tour_id' => $id, 'link' => true ) ); ?>
                     </div>
                     </div>
                 </div>
