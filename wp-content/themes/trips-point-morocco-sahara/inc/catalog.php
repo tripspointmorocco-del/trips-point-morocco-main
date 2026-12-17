@@ -492,7 +492,86 @@ function tpm9_tour_type_url( $slug ) {
 }
 
 /**
- * /tours/?type=desert-tours is the same list as /tour-type/desert-tours/, which has its own
+ * Tour categories with a short address: term slug => path. /tour-type/<slug>/ is not used
+ * for these; every link built from the term (menus, tabs, sitemap, canonical) gets the short one.
+ *
+ * @return array<string, string>
+ */
+function tpm9_tour_type_short_paths() {
+    return array(
+        'desert-tours'            => 'desert-tours',
+        'private-desert-tours-en' => 'private-desert-tours',
+        'shared-desert-tours-en'  => 'shared-desert-tours',
+        'day-trips-en'            => 'day-trips',
+        'private-day-trips-en'    => 'private-day-trips',
+        'shared-day-trips-en'     => 'shared-day-trips',
+        'trekking'                => 'trekking',
+    );
+}
+
+/**
+ * @param string  $link     Term link.
+ * @param WP_Term $term     Term.
+ * @param string  $taxonomy Taxonomy.
+ * @return string
+ */
+function tpm9_tour_type_short_term_link( $link, $term, $taxonomy ) {
+    $paths = tpm9_tour_type_short_paths();
+    if ( 'mde_tour_type' === $taxonomy && $term instanceof WP_Term && isset( $paths[ $term->slug ] ) ) {
+        return home_url( user_trailingslashit( $paths[ $term->slug ] ) );
+    }
+    return $link;
+}
+add_filter( 'term_link', 'tpm9_tour_type_short_term_link', 10, 3 );
+
+/**
+ * Serve each category (and its pages) at its short address, ahead of any page with that slug.
+ */
+function tpm9_tour_type_short_rewrite() {
+    foreach ( tpm9_tour_type_short_paths() as $slug => $path ) {
+        add_rewrite_rule( '^' . $path . '/page/([0-9]{1,})/?$', 'index.php?mde_tour_type=' . $slug . '&paged=$matches[1]', 'top' );
+        add_rewrite_rule( '^' . $path . '/?$', 'index.php?mde_tour_type=' . $slug, 'top' );
+    }
+}
+add_action( 'init', 'tpm9_tour_type_short_rewrite', 20 );
+
+/** Rewrite rules are stored in the database: refresh them once when this rule set changes. */
+function tpm9_tour_type_short_flush_rules() {
+    $version = md5( wp_json_encode( tpm9_tour_type_short_paths() ) );
+    if ( get_option( 'tpm9_tour_type_short_rules' ) !== $version ) {
+        flush_rewrite_rules( false );
+        update_option( 'tpm9_tour_type_short_rules', $version, true );
+    }
+}
+add_action( 'init', 'tpm9_tour_type_short_flush_rules', 99 );
+
+/**
+ * Old addresses /tour-type/<slug>/ (and their pages) go to the short address with a 301.
+ */
+function tpm9_tour_type_old_url_redirect() {
+    if ( ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true ) ) {
+        return;
+    }
+    $path = tpm9_request_path();
+    foreach ( tpm9_tour_type_short_paths() as $slug => $short ) {
+        $old = '/tour-type/' . $slug . '/';
+        if ( 0 !== strpos( $path, $old ) ) {
+            continue;
+        }
+        $target = home_url( user_trailingslashit( $short ) . substr( $path, strlen( $old ) ) );
+        $query  = (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_QUERY ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        if ( '' !== $query ) {
+            $target .= '?' . $query;
+        }
+        if ( wp_safe_redirect( $target, 301, 'Trips Point Morocco' ) ) {
+            exit;
+        }
+    }
+}
+add_action( 'template_redirect', 'tpm9_tour_type_old_url_redirect', 1 );
+
+/**
+ * /tours/?type=desert-tours is the same list as /desert-tours/, which has its own
  * description and title for search engines: send the bare filter address there. Links that
  * combine the type with other filters (sort, destination) stay as they are.
  */

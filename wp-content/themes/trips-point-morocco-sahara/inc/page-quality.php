@@ -93,7 +93,6 @@ function tpm9_page_placeholder_kind( $post ) {
  */
 function tpm9_empty_page_targets() {
     return array(
-        'desert-tours'                  => 'desert-tours',
         'private-morocco-desert-tours'  => 'private-desert-tours-en',
         'shared-marrakech-desert-tours' => 'shared-desert-tours-en',
         'private-marrakech-day-trips'   => 'day-trips-en',
