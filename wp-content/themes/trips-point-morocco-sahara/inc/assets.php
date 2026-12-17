@@ -308,9 +308,10 @@ function tpm9_ink_on( $hex, array $bgs ) {
 }
 
 /**
- * Print Customizer colours, typography, and radius as CSS custom properties.
+ * Customizer colours, typography, radius and design controls as CSS rules (a string).
+ * The page head prints it, and the block editor loads the same rules, so both agree.
  */
-function tpm9_customize_css() {
+function tpm9_customize_css_text() {
     $css = array();
     foreach ( tpm9_color_settings() as $key => $setting ) {
         $css[ $setting[0] ] = tpm9_color( $key );
@@ -342,11 +343,20 @@ function tpm9_customize_css() {
     $css['--tp-heading-scale'] = number_format( tpm9_sanitize_font_scale( get_theme_mod( 'mde_heading_scale', 100 ) ) / 100, 2, '.', '' );
     $css['--tp-hero-scale'] = number_format( tpm9_sanitize_font_scale( get_theme_mod( 'mde_hero_scale', 100 ) ) / 100, 2, '.', '' );
 
+    $css = array_merge( $css, tpm9_design_root_tokens() );
+
     $out = '';
     foreach ( $css as $prop => $value ) {
         $out .= $prop . ':' . $value . ';';
     }
-    echo '<style id="tpm9-tokens">:root{' . esc_html( $out ) . '}</style>' . "\n";
+    return ':root{' . $out . '}' . tpm9_footer_design_css();
+}
+
+/**
+ * Print the Customizer design tokens in the page head.
+ */
+function tpm9_customize_css() {
+    echo '<style id="tpm9-tokens">' . esc_html( tpm9_customize_css_text() ) . '</style>' . "\n";
 }
 add_action( 'wp_head', 'tpm9_customize_css', 20 );
 add_action( 'admin_head', 'tpm9_customize_css', 20 );
@@ -401,3 +411,13 @@ function tpm9_fallback_favicon() {
     printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( TPM9_THEME_URI . '/assets/images/favicon.svg' ) );
 }
 add_action( 'wp_head', 'tpm9_fallback_favicon', 5 );
+
+/**
+ * Give the block editor canvas the saved design tokens. Without this the editor shows the
+ * theme's built-in colours and sizes whatever the Customizer says.
+ */
+function tpm9_editor_design_tokens( $settings ) {
+    $settings['styles'][] = array( 'css' => tpm9_customize_css_text() );
+    return $settings;
+}
+add_filter( 'block_editor_settings_all', 'tpm9_editor_design_tokens', 15 );

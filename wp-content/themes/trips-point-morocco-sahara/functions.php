@@ -63,6 +63,7 @@ foreach ( array(
     'seo',
     'ajax',
     'customizer',
+    'design-controls',
     'section-blocks',
     'tour-context',
     'tour-preview',

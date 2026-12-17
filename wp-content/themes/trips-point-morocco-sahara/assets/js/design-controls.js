@@ -1,0 +1,41 @@
+/* global wp, TPM9DesignControls */
+/* Contrast warnings under the footer colour controls. They never block a change. */
+(() => {
+  const cfg = TPM9DesignControls;
+  const lum = (hex) => {
+    let h = hex.replace("#", "");
+    if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+    const [r, g, b] = [0, 2, 4].map((i) => {
+      const c = parseInt(h.substr(i, 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const ratio = (a, b) => {
+    const [x, y] = [lum(a), lum(b)];
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  };
+  wp.customize.bind("ready", () => {
+    const api = wp.customize;
+    const note = (id) => {
+      const control = api.control(id);
+      if (!control) return null;
+      let el = control.container.find(".tpm9-contrast-warning");
+      if (!el.length) {
+        el = jQuery('<p class="tpm9-contrast-warning" role="status" style="color:#8a1f11;font-weight:600;margin:.5em 0 0"></p>');
+        control.container.append(el);
+      }
+      return el;
+    };
+    const update = () => {
+      const bg = api("mde_footer_bg")() || cfg.defaults.bg;
+      const accent = api("mde_footer_accent")() || cfg.defaults.accent;
+      const bgNote = note("mde_footer_bg");
+      const accNote = note("mde_footer_accent");
+      if (bgNote) bgNote.text(ratio("#ffffff", bg) < 4.5 ? cfg.text.textLow : "");
+      if (accNote) accNote.text(ratio(accent, bg) < 4.5 ? cfg.text.accentLow : "");
+    };
+    ["mde_footer_bg", "mde_footer_accent"].forEach((id) => api(id, (setting) => setting.bind(update)));
+    update();
+  });
+})();
