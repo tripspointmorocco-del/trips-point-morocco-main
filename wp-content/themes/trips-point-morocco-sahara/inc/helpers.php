@@ -111,6 +111,23 @@ function tpm9_book_url() {
     return tpm9_tours_archive_url();
 }
 
+/**
+ * Destination of the header and drawer "Book now" buttons.
+ *
+ * A custom URL from the Customizer always wins. On a single tour the button jumps to that
+ * tour's booking card (#book); when online booking is paused it opens the contact page, since
+ * the card then only holds an enquiry button. Everywhere else it keeps the tours archive.
+ */
+function tpm9_header_book_url() {
+    if ( tpm9_opt( 'book_url' ) || ! is_singular( 'mde_tour' ) ) {
+        return tpm9_book_url();
+    }
+    if ( tpm9_booking_available() ) {
+        return get_permalink() . '#book';
+    }
+    return tpm9_page_url( 'contact' ) ?: tpm9_book_url();
+}
+
 function tpm9_tour_booking_url( $post_id ) {
     $url = get_post_meta( $post_id, '_mde_booking_url', true );
     if ( $url ) {

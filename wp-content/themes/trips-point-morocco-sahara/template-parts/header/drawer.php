@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         </nav>
         <?php if ( get_theme_mod( 'mde_show_header_booking', true ) ) : ?>
             <div class="tp-drawer__cta">
-                <?php echo tpm9_button( tpm9_opt( 'book_label', __( 'Book now', 'mde' ) ), tpm9_book_url(), 'primary', array( 'class' => 'tp-btn--block', 'size' => 'lg' ) ); // phpcs:ignore ?>
+                <?php echo tpm9_button( tpm9_opt( 'book_label', __( 'Book now', 'mde' ) ), tpm9_header_book_url(), 'primary', array( 'class' => 'tp-btn--block', 'size' => 'lg' ) ); // phpcs:ignore ?>
             </div>
         <?php endif; ?>
         <?php if ( tpm9_language_links() && get_theme_mod( 'mde_show_drawer_language', true ) ) : ?>

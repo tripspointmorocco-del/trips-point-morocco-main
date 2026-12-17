@@ -323,7 +323,7 @@ defined( 'ABSPATH' ) || exit;
 
 <?php endif; ?>
 <?php if ( 'booking' === $part ) : ?>
-                    <aside class="tpm92-booking-col" id="book" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_ui_booking', __( 'Book this tour', 'mde' ) ) ); ?>">
+                    <aside class="tpm92-booking-col" id="book" tabindex="-1" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_ui_booking', __( 'Book this tour', 'mde' ) ) ); ?>">
                         <div class="tpm92-booking-card">
                             <div class="tpm92-price-head"></div>
 

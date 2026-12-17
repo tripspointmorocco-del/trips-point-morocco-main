@@ -197,7 +197,14 @@
     // Same-page anchors close the drawer so the target is visible.
     drawer.addEventListener("click", (e) => {
       const link = e.target.closest("a[href*='#']");
-      if (link && link.pathname === location.pathname) close();
+      if (!link || link.pathname !== location.pathname) return;
+      close();
+      // A closing dialog hands focus back to the menu button: move it to the target instead
+      // (only targets that opt in with tabindex, such as the booking card; no field is focused).
+      const target = link.hash.length > 1 && document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if (target && target.hasAttribute("tabindex")) {
+        drawer.addEventListener("close", () => target.focus({ preventScroll: true }), { once: true });
+      }
     });
     window.matchMedia("(min-width: 1100px)").addEventListener("change", (mq) => {
       if (mq.matches) finishClose();

@@ -1008,6 +1008,11 @@
   scroll-margin-top: calc(var(--tpm92-tabs-height) + 0.75rem);
 }
 
+/* Focusable so the header and sticky-bar "Book" links move focus here; its controls carry the visible focus. */
+.tpm92-booking-col:focus {
+  outline: none;
+}
+
 @media (min-width: 1000px) {
   .tpm92-booking-col {
     order: 2;
