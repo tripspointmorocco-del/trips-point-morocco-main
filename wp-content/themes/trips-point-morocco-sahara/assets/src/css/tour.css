@@ -647,7 +647,8 @@
     width: 50%;
   }
 
-  .tpm92-route__inner--embedded:has(.tpm92-route__maps) {
+  /* The map card inside the itinerary uses the full column, illustrated or uploaded. */
+  .tpm92-route__inner--embedded {
     width: 100%;
   }
 }
