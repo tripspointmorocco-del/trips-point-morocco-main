@@ -934,6 +934,16 @@
   border-style: dashed;
 }
 
+/* "Day 2" label above the first step of each day. */
+.tpm92-timeline__day {
+  margin-block-end: 0.125rem;
+  color: var(--tp-accent-ink);
+  font-size: var(--tp-fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .tpm92-timeline__badge {
   color: var(--tp-gold-ink);
   font-size: var(--tp-fs-xs);
@@ -1029,11 +1039,6 @@
   padding-block-end: 1rem;
   padding-inline-start: calc(var(--tpm92-day-rail) + var(--tpm92-day-gap));
   color: var(--tp-muted);
-}
-
-/* A day's own steps sit inside the day, under its description. */
-.tpm92-day__body .tpm92-timeline {
-  margin-block: 0.75rem 0.25rem;
 }
 
 .tpm92-day__accommodation {

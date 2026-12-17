@@ -124,31 +124,6 @@ function tpm9_timeline_from_route( $route ) {
 }
 
 /**
- * Split a timeline between the days of the itinerary. A step with a day number belongs to that
- * day; a step without one belongs to day 1 when the tour has a single itinerary entry, and
- * otherwise to the general timeline above the days.
- *
- * @param array<int, array<string, string>> $steps     Steps from tpm9_tour_timeline().
- * @param int                               $day_count Number of itinerary entries.
- * @return array{general: array, days: array<int, array>}
- */
-function tpm9_timeline_by_day( $steps, $day_count ) {
-    $out = array( 'general' => array(), 'days' => array() );
-    foreach ( $steps as $step ) {
-        $day = '' !== $step['day'] ? (int) $step['day'] : 0;
-        if ( $day < 1 || $day > $day_count ) {
-            $day = 1 === $day_count ? 1 : 0;
-        }
-        if ( $day ) {
-            $out['days'][ $day ][] = $step;
-        } else {
-            $out['general'][] = $step;
-        }
-    }
-    return $out;
-}
-
-/**
  * The saved timeline of a tour.
  *
  * @param int $id Tour ID.
@@ -170,6 +145,8 @@ function tpm9_render_timeline( $steps ) {
     $travel_title = tpm9_mod( 'mde_tour_timeline_travel' );
     $optional     = tpm9_mod( 'mde_tour_timeline_optional' );
     $last         = count( $steps ) - 1;
+    $day_format   = tpm9_format_mod( 'mde_label_day', __( 'Day %d', 'mde' ) );
+    $shown_day    = '';
     ?>
     <ol class="tpm92-timeline" role="list" aria-label="<?php echo esc_attr( tpm9_mod( 'mde_tour_timeline_label' ) ); ?>">
         <?php foreach ( $steps as $i => $step ) : ?>
@@ -178,10 +155,17 @@ function tpm9_render_timeline( $steps ) {
             $title = '' !== $step['title'] ? $step['title'] : $travel_title;
             // A transfer reads "Minibus (45 minutes)"; a stop keeps its details and time on the second line.
             $meta = array_filter( array( $step['detail'], '' !== $step['duration'] ? '(' . $step['duration'] . ')' : '' ), 'strlen' );
+            // A small "Day 2" label above the first step of each day.
+            $day_label = '';
+            if ( '' !== $step['day'] && $step['day'] !== $shown_day ) {
+                $shown_day = $step['day'];
+                $day_label = sprintf( $day_format, (int) $step['day'] );
+            }
             ?>
             <li class="tpm92-timeline__step tpm92-timeline__step--<?php echo esc_attr( $type ); ?><?php echo $i === $last ? ' is-last' : ''; ?>">
                 <span class="tpm92-timeline__node" aria-hidden="true"><?php echo 'travel' === $type ? tpm9_icon( 'pin', 18 ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
                 <div class="tpm92-timeline__text">
+                    <?php if ( '' !== $day_label ) : ?><span class="tpm92-timeline__day"><?php echo esc_html( $day_label ); ?></span><?php endif; ?>
                     <strong><?php echo esc_html( $title ); ?></strong>
                     <?php if ( 'travel' === $type ) : ?>
                         <?php if ( '' !== $step['duration'] ) : ?><small>(<?php echo esc_html( $step['duration'] ); ?>)</small><?php endif; ?>
@@ -255,7 +239,7 @@ function tpm9_timeline_fields( $post ) {
     wp_nonce_field( 'tpm9_timeline_' . $post->ID, 'tpm9_timeline_nonce' );
     $steps = tpm9_tour_timeline( $post->ID );
     ?>
-    <p class="description"><?php esc_html_e( 'The steps of the trip in order, shown as a timeline in the Itinerary section. Use “Transfer” for the drive between places (its duration is shown in brackets). The timeline stays hidden while there are no steps. Titles of transfers can stay empty to use the default label. Give a step a day number to show it inside that day of the itinerary; steps without a day are shown with the first day on one-day tours, and above the days otherwise.', 'mde' ); ?></p>
+    <p class="description"><?php esc_html_e( 'The steps of the trip in order, shown as a timeline in the Itinerary section. Use “Transfer” for the drive between places (its duration is shown in brackets). The timeline stays hidden while there are no steps. Titles of transfers can stay empty to use the default label. Give the first step of each day a day number (1, 2, 3…) to label where that day starts; steps after it follow the same day until the next number.', 'mde' ); ?></p>
     <div class="tpm9-tl" data-tpm9-timeline>
         <div data-tl-list>
             <?php foreach ( $steps as $step ) { tpm9_timeline_row( $step ); } ?>
