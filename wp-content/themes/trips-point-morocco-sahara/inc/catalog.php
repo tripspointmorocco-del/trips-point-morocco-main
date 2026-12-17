@@ -555,6 +555,22 @@ function tpm9_url_tour_type( $url ) {
  * @return string|null
  */
 function tpm9_menu_tour_type_link( $url ) {
+    // The thin landing pages for these categories only hold a paragraph and an enquiry link:
+    // menus open the populated category page instead (the landing pages themselves stay live).
+    $landing = array(
+        'private-marrakech-day-trips' => 'private-day-trips-en',
+        'shared-marrakech-day-trips'  => 'shared-day-trips-en',
+        'desert-tours'                => 'desert-tours',
+    );
+    $path = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
+    $host = wp_parse_url( $url, PHP_URL_HOST );
+    if ( isset( $landing[ $path ] ) && ( ! $host || wp_parse_url( home_url(), PHP_URL_HOST ) === $host ) && ! wp_parse_url( $url, PHP_URL_QUERY ) ) {
+        $term = get_term_by( 'slug', $landing[ $path ], 'mde_tour_type' );
+        if ( $term && $term->count ) {
+            return tpm9_tour_type_url( $term->slug ) ?: $url;
+        }
+        return $url;
+    }
     $slug = tpm9_url_tour_type( $url );
     if ( null === $slug ) {
         return $url;
@@ -568,6 +584,37 @@ function tpm9_menu_tour_type_link( $url ) {
     wp_parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $query );
     return array( 'type' ) === array_keys( $query ) ? ( tpm9_tour_type_url( $slug ) ?: $url ) : $url;
 }
+
+/**
+ * A menu label that names a category ("Trekking", "Atlas Mountains") but links to one single
+ * tour becomes that tour's name (the part of its title before "|"), so the link says what opens.
+ *
+ * @param string $label Menu label.
+ * @param string $url   Link the label points to.
+ * @return string
+ */
+function tpm9_menu_label( $label, $url ) {
+    if ( ! in_array( strtolower( trim( (string) $label ) ), array( 'trekking', 'atlas mountains' ), true ) ) {
+        return $label;
+    }
+    $id = $url ? url_to_postid( $url ) : 0;
+    if ( ! $id || 'mde_tour' !== get_post_type( $id ) || 'publish' !== get_post_status( $id ) ) {
+        return $label;
+    }
+    $title = trim( explode( '|', html_entity_decode( wp_strip_all_tags( get_the_title( $id ) ), ENT_QUOTES, 'UTF-8' ) )[0] );
+    return '' !== $title ? $title : $label;
+}
+
+// Saved WordPress menus get the same link and label repairs as the built-in fallback menu.
+add_filter( 'nav_menu_link_attributes', static function ( $atts ) {
+    if ( ! empty( $atts['href'] ) ) {
+        $atts['href'] = tpm9_menu_tour_type_link( $atts['href'] ) ?? $atts['href'];
+    }
+    return $atts;
+}, 20 );
+add_filter( 'nav_menu_item_title', static function ( $title, $item ) {
+    return tpm9_menu_label( $title, (string) $item->url );
+}, 20, 2 );
 
 add_filter( 'wp_nav_menu_objects', static function ( $items ) {
     $removed = array();

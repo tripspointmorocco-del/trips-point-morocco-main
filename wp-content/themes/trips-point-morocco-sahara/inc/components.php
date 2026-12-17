@@ -490,10 +490,10 @@ function tpm9_primary_menu( $context = 'desktop' ) {
         foreach ( ! empty( $item['children'] ) ? $item['children'] : array() as $child ) {
             $child_url = tpm9_menu_tour_type_link( tpm9_nav_url( $child['url'], $url ) );
             if ( null !== $child_url ) {
-                $children[] = array( 'label' => $child['label'], 'url' => $child_url );
+                $children[] = array( 'label' => tpm9_menu_label( $child['label'], $child_url ), 'url' => $child_url );
             }
         }
-        $items[] = array( 'label' => $item['label'], 'url' => $url, 'children' => $children );
+        $items[] = array( 'label' => tpm9_menu_label( $item['label'], $url ), 'url' => $url, 'children' => $children );
     }
     // Children first: a sub-page match is more specific than its parent. A
     // child that only repeats its parent's URL (no URL of its own) is skipped.
@@ -558,7 +558,7 @@ function tpm9_footer_menu( $location ) {
     foreach ( tpm9_link_lines( get_theme_mod( $key, $default ) ) as $link ) {
         $url = tpm9_menu_tour_type_link( tpm9_footer_link_url( $link[1], $base ) );
         if ( null !== $url ) {
-            echo '<li><a href="' . esc_url( $url ) . '">' . esc_html( $link[0] ) . '</a></li>';
+            echo '<li><a href="' . esc_url( $url ) . '">' . esc_html( tpm9_menu_label( $link[0], $url ) ) . '</a></li>';
         }
     }
     echo '</ul>';

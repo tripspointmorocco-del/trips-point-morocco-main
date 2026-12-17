@@ -107,7 +107,7 @@ $tpm9_finder = ob_get_clean();
             </p>
         <?php elseif ( ! $tpm9_block_copy ) : ?>
             <div class="tp-hero__actions">
-                <?php echo tpm9_button( tpm9_mod( 'mde_hero_cta' ), get_theme_mod( 'mde_hero_cta_url' ) ?: $tpm9_archive, 'primary', array( 'size' => 'lg' ) ); // phpcs:ignore ?>
+                <?php echo tpm9_button( tpm9_mod( 'mde_hero_cta' ), ( tpm9_menu_tour_type_link( get_theme_mod( 'mde_hero_cta_url' ) ?: $tpm9_archive ) ?: $tpm9_archive ), 'primary', array( 'size' => 'lg' ) ); // phpcs:ignore ?>
                 <?php echo tpm9_button( tpm9_mod( 'mde_hero_cta2' ), $tpm9_cta2_url, 'light', array( 'size' => 'lg' ) ); // phpcs:ignore ?>
             </div>
         <?php endif; ?>
