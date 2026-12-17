@@ -346,8 +346,15 @@ while ( have_posts() ) :
                     <strong><?php echo esc_html( $price_label ); ?></strong>
                 </p>
                 <div class="tpm92-mobile-book__actions">
-                    <?php if ( $chat_url ) : ?>
-                        <a class="tpm92-mobile-book__chat" href="<?php echo esc_url( $chat_url ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_label_ask_whatsapp', __( 'Ask a question on WhatsApp', 'mde' ) ) ); ?>"><?php echo tpm9_icon( 'whatsapp', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+                    <?php if ( $booking ) : ?>
+                        <?php // Jumps to the booking card (#book); the bar hides itself while that card is on screen (tour.js). ?>
+                        <a class="tp-btn tp-btn--primary tp-btn--sm tpm92-mobile-book__cta" href="#book"><span><?php echo esc_html( get_theme_mod( 'mde_label_mobile_book', __( 'Book this tour', 'mde' ) ) ); ?></span></a>
+                        <?php if ( $chat_url ) : ?>
+                            <a class="tpm92-mobile-book__chat" href="<?php echo esc_url( $chat_url ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_label_ask_whatsapp', __( 'Ask a question on WhatsApp', 'mde' ) ) ); ?>"><?php echo tpm9_icon( 'whatsapp', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+                        <?php endif; ?>
+                    <?php elseif ( $contact_url ) : ?>
+                        <?php // Online booking is paused: one enquiry button (WhatsApp or the contact page), no second WhatsApp icon. ?>
+                        <a class="tp-btn tp-btn--primary tp-btn--sm tpm92-mobile-book__cta" href="<?php echo esc_url( $contact_url ); ?>"<?php echo $chat_url ? ' target="_blank" rel="noopener"' : ''; ?>><span><?php echo esc_html( $chat_url ? get_theme_mod( 'mde_label_book_whatsapp', __( 'Book on WhatsApp', 'mde' ) ) : $contact_label ); ?></span></a>
                     <?php endif; ?>
                 </div>
             </div>

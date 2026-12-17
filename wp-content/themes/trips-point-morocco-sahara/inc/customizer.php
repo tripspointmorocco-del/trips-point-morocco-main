@@ -293,7 +293,7 @@ function tpm9_customize_register( $wp_customize ) {
 		'mde_label_info' => array('Info tab','Good to know'),
 		'mde_label_reviews' => array('Reviews','Reviews'),
 		'mde_label_book_tour' => array('Book tour button','Request this booking'),
-		'mde_label_mobile_book' => array('Mobile sticky booking button','Check availability'),
+		'mde_label_mobile_book' => array('Mobile sticky booking button','Book this tour'),
 		'mde_label_date' => array('Date field','Tour date'),
 		'mde_label_language' => array('Language field','Guide language'),
 		'mde_label_adults' => array('Adults','Adults'),

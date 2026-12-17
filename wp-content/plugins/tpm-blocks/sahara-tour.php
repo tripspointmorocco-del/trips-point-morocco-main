@@ -464,7 +464,7 @@ defined( 'ABSPATH' ) || exit;
                     <small><?php echo esc_html( $price > 0 ? get_theme_mod( 'mde_label_from', __( 'From', 'mde' ) ) : '' ); ?></small>
                     <strong><?php echo esc_html( $price_label ); ?></strong>
                 </p>
-                <a class="tp-btn tp-btn--primary" href="#book"><span><?php echo esc_html( get_theme_mod( 'mde_label_mobile_book', __( 'Check availability', 'mde' ) ) ); ?></span></a>
+                <a class="tp-btn tp-btn--primary" href="#book"><span><?php echo esc_html( get_theme_mod( 'mde_label_mobile_book', __( 'Book this tour', 'mde' ) ) ); ?></span></a>
             </div>
 
 <?php endif; ?>
