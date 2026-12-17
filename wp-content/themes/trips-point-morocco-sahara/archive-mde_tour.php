@@ -131,6 +131,8 @@ $tpm9_found       = (int) $GLOBALS['wp_query']->found_posts;
     get_template_part( 'template-parts/tours/category', null, array(
         'filters' => array( 'mde_tour_type' => $tpm9_type, 'mde_destination' => $tpm9_destination ),
     ) );
+    // Closing call to action, shared with the homepage (edited in the same place).
+    get_template_part( 'template-parts/home/final' );
     ?>
 </main>
 <?php
