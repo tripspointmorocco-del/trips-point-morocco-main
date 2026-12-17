@@ -155,6 +155,43 @@ function tpm9_design_responsive_css() {
     return $out;
 }
 
+/**
+ * Component colours: setting => [CSS token, label, description].
+ * Each is optional and ignored unless it reads at 4.5:1 on every background it sits on, so a
+ * price or link can never become hard to read.
+ */
+function tpm9_component_color_settings() {
+    return array(
+        'mde_price_color' => array( '--tp-price-color', __( 'Price colour. Every price.', 'mde' ), __( 'Leave empty to follow the accent colour.', 'mde' ) ),
+        'mde_link_color'  => array( '--tp-link', __( 'Link colour in page and article text', 'mde' ), __( 'Leave empty for the current dark teal. Buttons and menus are not affected.', 'mde' ) ),
+    );
+}
+
+/**
+ * Backgrounds a component colour must read on: page, soft section band and white.
+ *
+ * @return string[]
+ */
+function tpm9_component_color_backgrounds() {
+    return array( tpm9_color( 'mde_color_cream' ), tpm9_color( 'mde_color_sand' ), '#ffffff' );
+}
+
+/**
+ * A saved component colour, or '' if empty, invalid or too faint on any of its backgrounds.
+ */
+function tpm9_component_color( $setting ) {
+    $hex = sanitize_hex_color( (string) get_theme_mod( $setting, '' ) );
+    if ( ! $hex ) {
+        return '';
+    }
+    foreach ( tpm9_component_color_backgrounds() as $bg ) {
+        if ( tpm9_contrast( $hex, $bg ) < 4.5 ) {
+            return '';
+        }
+    }
+    return $hex;
+}
+
 function tpm9_sanitize_max_width( $value ) {
     return max( 1100, min( 1440, absint( $value ) ) );
 }
@@ -186,6 +223,12 @@ function tpm9_design_root_tokens() {
     $factor  = tpm9_section_spacing_choices()[ $spacing ][1];
     if ( 1 !== $factor ) {
         $out['--tp-section'] = 'calc(clamp(4rem, 2.8rem + 4.5vw, 7rem) * ' . $factor . ')';
+    }
+    foreach ( tpm9_component_color_settings() as $setting => $data ) {
+        $hex = tpm9_component_color( $setting );
+        if ( $hex ) {
+            $out[ $data[0] ] = $hex;
+        }
     }
     $pad = tpm9_card_padding_choices()[ tpm9_sanitize_card_padding( get_theme_mod( 'mde_card_padding', 'standard' ) ) ][1];
     if ( 1 !== $pad ) {
@@ -284,6 +327,10 @@ function tpm9_design_controls_register( $wp_customize ) {
         'choices' => wp_list_pluck( tpm9_section_spacing_choices(), 0 ),
     ) );
 
+    foreach ( tpm9_component_color_settings() as $id => $data ) {
+        $wp_customize->add_setting( $id, array( 'default' => '', 'sanitize_callback' => 'sanitize_hex_color' ) );
+        $wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, $id, array( 'label' => $data[1], 'description' => $data[2], 'section' => 'mde_design_controls' ) ) );
+    }
     $wp_customize->add_setting( 'mde_card_padding', array( 'default' => 'standard', 'sanitize_callback' => 'tpm9_sanitize_card_padding' ) );
     $wp_customize->add_control( 'mde_card_padding', array(
         'label' => __( 'Card inner spacing. Tour, blog and call-to-action cards.', 'mde' ),
@@ -365,12 +412,14 @@ function tpm9_design_controls_enqueue() {
             return array( $base . '_tablet', $base . '_phone' );
         }, array_keys( tpm9_override_settings() ) ) );
     wp_localize_script( 'tpm9-design-controls', 'TPM9DesignControls', array(
-        'defaults' => array( 'bg' => '#082b33', 'accent' => '#e3c27a' ),
+        'defaults' => array( 'bg' => '#082b33', 'accent' => '#e3c27a', 'cream' => tpm9_color( 'mde_color_cream' ), 'sand' => tpm9_color( 'mde_color_sand' ) ),
+        'componentColors' => array_keys( tpm9_component_color_settings() ),
         'overrides' => $override_ids,
         'resetLabel' => __( 'Reset tablet and phone overrides', 'mde' ),
         'resetDone'  => __( 'Tablet and phone now follow the desktop design. Publish to keep this.', 'mde' ),
         'text'     => array(
             'textLow'   => __( 'Warning: white footer text on this background is below 4.5:1 contrast and may be hard to read.', 'mde' ),
+            'componentLow' => __( 'This colour is too faint to read on the page background (under 4.5:1) and will be ignored.', 'mde' ),
             'accentLow' => __( 'Warning: this accent on the footer background is below 4.5:1 contrast. Titles and icons may be hard to see.', 'mde' ),
         ),
     ) );

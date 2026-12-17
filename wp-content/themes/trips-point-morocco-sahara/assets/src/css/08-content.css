@@ -29,7 +29,7 @@
 }
 
 .tp-prose a {
-  color: var(--tp-night);
+  color: var(--tp-link, var(--tp-night));
   font-weight: 560;
   text-decoration-color: var(--tp-accent);
   text-decoration-thickness: 2px;

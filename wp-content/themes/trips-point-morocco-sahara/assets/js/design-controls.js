@@ -38,6 +38,20 @@
     ["mde_footer_bg", "mde_footer_accent"].forEach((id) => api(id, (setting) => setting.bind(update)));
     update();
 
+    // Component colours are ignored when they would be hard to read, so say so as it happens.
+    (cfg.componentColors || []).forEach((id) => {
+      const el = note(id);
+      const check = () => {
+        const value = api(id)();
+        const bgs = [api("mde_color_cream")() || cfg.defaults.cream, api("mde_color_sand")() || cfg.defaults.sand, "#ffffff"];
+        const low = value && bgs.some((bg) => ratio(value, bg) < 4.5);
+        if (el) el.text(low ? cfg.text.componentLow : "");
+      };
+      api(id, (setting) => setting.bind(check));
+      ["mde_color_cream", "mde_color_sand"].forEach((dep) => api(dep, (setting) => setting.bind(check)));
+      check();
+    });
+
     // Font weight warnings under the body and heading font controls.
     const fw = window.TPM9FontWarnings;
     if (fw) {

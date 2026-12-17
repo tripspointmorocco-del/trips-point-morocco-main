@@ -1386,7 +1386,7 @@ h4 {
 }
 
 .tp-price__amount {
-  color: var(--tp-accent);
+  color: var(--tp-price-color, var(--tp-accent));
   font-family: var(--tp-font-display);
   font-size: 1.5rem;
   font-weight: 700;
