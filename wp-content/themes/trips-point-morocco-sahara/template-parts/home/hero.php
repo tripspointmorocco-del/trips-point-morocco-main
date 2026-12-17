@@ -9,9 +9,13 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-$tpm9_ids = array();
+$tpm9_ids      = array();
+$tpm9_slot_of = array(); // Attachment ID => slider photo number, for its focal point, phone photo and alt text.
 for ( $tpm9_i = 1; $tpm9_i <= 4; $tpm9_i++ ) {
     $tpm9_ids[] = absint( get_theme_mod( 'mde_hero_slide_' . $tpm9_i . '_image' ) );
+    if ( end( $tpm9_ids ) && ! isset( $tpm9_slot_of[ end( $tpm9_ids ) ] ) ) {
+        $tpm9_slot_of[ end( $tpm9_ids ) ] = $tpm9_i;
+    }
 }
 array_unshift( $tpm9_ids, absint( get_theme_mod( 'mde_hero_image' ) ) );
 $tpm9_ids = array_values( array_unique( array_filter( $tpm9_ids, 'wp_attachment_is_image' ) ) );
@@ -57,13 +61,7 @@ $tpm9_finder = ob_get_clean();
             <?php foreach ( $tpm9_ids as $tpm9_index => $tpm9_id ) : ?>
                 <div class="tp-hero__slide<?php echo 0 === $tpm9_index ? ' is-active' : ''; ?>" data-hero-slide<?php echo 0 === $tpm9_index ? '' : ' aria-hidden="true"'; ?>>
                     <?php
-                    echo wp_get_attachment_image( $tpm9_id, 'mde-hero', false, array(
-                        'class'         => 'tp-hero__img',
-                        'loading'       => 0 === $tpm9_index ? 'eager' : 'lazy',
-                        'fetchpriority' => 0 === $tpm9_index ? 'high' : 'low',
-                        'decoding'      => 'async',
-                        'sizes'         => '100vw',
-                    ) );
+                    echo tpm9_hero_slide_image( $tpm9_id, $tpm9_slot_of[ $tpm9_id ] ?? 0, $tpm9_index ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped attachment markup.
                     ?>
                 </div>
             <?php endforeach; ?>

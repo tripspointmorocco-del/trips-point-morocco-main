@@ -68,6 +68,7 @@ foreach ( array(
     'font-weights',
     'section-blocks',
     'link-refs',
+    'hero-image',
     'tour-context',
     'tour-preview',
     'story',

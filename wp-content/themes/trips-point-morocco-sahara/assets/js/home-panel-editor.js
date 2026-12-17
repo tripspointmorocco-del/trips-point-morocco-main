@@ -7,7 +7,7 @@
 (() => {
   const { registerPlugin } = wp.plugins;
   const { PluginSidebar, PluginSidebarMoreMenuItem } = wp.editor || wp.editPost;
-  const { Button, PanelBody, TextControl, TextareaControl, ToggleControl, Notice, Spinner, SelectControl, ComboboxControl } = wp.components;
+  const { Button, PanelBody, TextControl, TextareaControl, ToggleControl, Notice, Spinner, SelectControl, ComboboxControl, FocalPointPicker } = wp.components;
   const { MediaUpload, MediaUploadCheck } = wp.blockEditor;
   const { useState, useEffect, createElement: h, Fragment } = wp.element;
   const { useSelect, dispatch } = wp.data;
@@ -124,7 +124,28 @@
       ref ? h(Button, { variant: "tertiary", size: "compact", onClick: () => onChange(null), style: { marginTop: 8 } }, __("Reset to default", "mde")) : null);
   }
 
-  function Field({ field, value, onChange }) {
+  /* Focal point: the part of the photo that stays in view when it is cropped (wide screens or phones). */
+  function FocusField({ field, value, onChange, imageId }) {
+    const media = useSelect((select) => (imageId ? select("core").getMedia(imageId) : null), [imageId]);
+    const url = media?.media_details?.sizes?.large?.source_url || media?.source_url;
+    const [x, y] = value ? value.split(",").map((n) => parseInt(n, 10) / 100) : [0.5, 0.5];
+    return h("div", { className: "tpm9-hp__focus" },
+      h("div", { className: "tpm9-hp__label" }, field.label),
+      !url
+        ? h("p", { className: "tpm9-hp__note" }, __("Choose the photo first.", "mde"))
+        : h(Fragment, null,
+          h(FocalPointPicker, {
+            url, value: { x, y },
+            onChange: (point) => onChange(`${Math.round(point.x * 100)},${Math.round(point.y * 100)}`),
+            __nextHasNoMarginBottom: true,
+          }),
+          h("p", { className: "tpm9-hp__note", style: { margin: "8px 0" } }, value
+            ? __("Set.", "mde") + (field.mobile ? " " + __("Phones use this point.", "mde") : "")
+            : (field.mobile ? __("Not set: phones use the point above.", "mde") : __("Not set: the photo is centred as before.", "mde"))),
+          value ? h(Button, { variant: "tertiary", size: "compact", onClick: () => onChange("") }, __("Reset", "mde")) : null));
+  }
+
+  function Field({ field, value, onChange, values }) {
     const common = { label: field.label, value: value ?? "", onChange, __nextHasNoMarginBottom: true };
     switch (field.type) {
       case "textarea":
@@ -139,9 +160,22 @@
         return h(ImageField, { label: field.label, value, onChange });
       case "link":
         return h(LinkField, { field, value, onChange });
+      case "focus":
+        return h(FocusField, { field, value, onChange, imageId: values && values[field.image_field] });
       default:
         return h(TextControl, common);
     }
+  }
+
+  // Runs of consecutive "details" fields (a photo's focal point, phone photo, description) share one collapsed box.
+  function groupFields(fields) {
+    const items = [];
+    fields.forEach((field) => {
+      const last = items[items.length - 1];
+      if (field.details && last && last.details) last.details.push(field);
+      else items.push(field.details ? { details: [field] } : { field });
+    });
+    return items;
   }
 
   function OrderList({ order, sections, onChange }) {
@@ -247,6 +281,9 @@
         .tpm9-hp__order{margin:0;padding:0;list-style:none}
         .tpm9-hp__order li{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #eee}
         .tpm9-hp__note{margin:0 0 16px;font-size:12px;color:#50575e}
+        .tpm9-hp__details{margin:0 0 16px;padding:8px 12px;border:1px solid #ddd;border-radius:2px}
+        .tpm9-hp__details>summary{cursor:pointer;font-size:12px;font-weight:500}
+        .tpm9-hp__details .tpm9-hp__field{margin-top:12px}
       `),
       header,
       status.text ? h("div", { style: { padding: "12px 16px 0" } }, h(Notice, { status: status.type, isDismissible: false }, status.text)) : null,
@@ -260,8 +297,13 @@
             h("div", { className: "tpm9-hp__label" }, __("Order below the hero", "mde")),
             h(OrderList, { order, sections: data.sections, onChange: (next) => { setOrder(next); setOrderChanged(true); } }),
             h("div", { style: { height: 16 } })) : null,
-          group.fields.filter((field) => !(blocksMode && group.id === "layout" && field.id.startsWith("mde_show_"))).map((field) => h("div", { key: field.id, className: "tpm9-hp__field" },
-            h(Field, { field, value: values[field.id], onChange: (value) => setValue(field.id, value) })))))) : null);
+          groupFields(group.fields.filter((field) => !(blocksMode && group.id === "layout" && field.id.startsWith("mde_show_")))).map((item) => item.details
+            ? h("details", { key: item.details[0].id, className: "tpm9-hp__details" },
+              h("summary", null, __("Photo details: focal point, phone photo, description", "mde")),
+              item.details.map((field) => h("div", { key: field.id, className: "tpm9-hp__field" },
+                h(Field, { field, value: values[field.id], values, onChange: (value) => setValue(field.id, value) }))))
+            : h("div", { key: item.field.id, className: "tpm9-hp__field" },
+              h(Field, { field: item.field, value: values[item.field.id], values, onChange: (value) => setValue(item.field.id, value) })))))) : null);
   }
 
   registerPlugin(NAME, {

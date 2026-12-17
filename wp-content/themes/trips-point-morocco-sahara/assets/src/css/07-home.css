@@ -41,11 +41,25 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 60%;
+  object-position: var(--tp-fx, center) var(--tp-fy, 60%);
   transform: scale(1.06);
   transition: transform 9s linear;
 
   filter: brightness(0.85) contrast(1.1);
+}
+
+/* A phone photo is wrapped in <picture>, which has to fill the slide like the image does. */
+.tp-hero__slide picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A separate focal point for phones; without one, phones use the desktop focal point. */
+@media (max-width: 719px) {
+  .tp-hero__img {
+    object-position: var(--tp-mfx, var(--tp-fx, center)) var(--tp-mfy, var(--tp-fy, 60%));
+  }
 }
 
 .tp-hero__slide.is-active .tp-hero__img {

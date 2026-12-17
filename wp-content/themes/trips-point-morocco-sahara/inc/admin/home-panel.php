@@ -57,6 +57,15 @@ function tpm9_home_panel_schema() {
     for ( $i = 1; $i <= 4; $i++ ) {
         /* translators: %d: photo number. */
         $hero[] = $f( "mde_hero_slide_{$i}_image", sprintf( __( 'Slider photo %d', 'mde' ), $i ), 'image' );
+        // Details for this photo, shown under it in a collapsed "Photo details" box.
+        $detail = static function ( $id, $label, $type, $extra = array() ) use ( $f ) {
+            return array_merge( $f( $id, $label, $type ), array( 'details' => true ), $extra );
+        };
+        $hero[] = $detail( "mde_hero_slide_{$i}_focus", __( 'Focal point (what stays in view when the photo is cropped)', 'mde' ), 'focus', array( 'image_field' => "mde_hero_slide_{$i}_image" ) );
+        $hero[] = $detail( "mde_hero_slide_{$i}_focus_m", __( 'Phone focal point (blank = same as above)', 'mde' ), 'focus', array( 'image_field' => "mde_hero_slide_{$i}_image", 'mobile' => true ) );
+        $hero[] = $detail( "mde_hero_slide_{$i}_mobile", __( 'Different photo on phones (optional)', 'mde' ), 'image' );
+        $hero[] = $detail( "mde_hero_slide_{$i}_alt", __( 'Photo description (alt text; blank = the one in the Media Library)', 'mde' ), 'text' );
+        $hero[] = $detail( "mde_hero_slide_{$i}_decor", __( 'Decorative: screen readers skip this photo', 'mde' ), 'toggle' );
     }
 
     $trust = array( $f( 'mde_trust_heading', __( 'Trust bar screen reader heading', 'mde' ) ) );
@@ -206,6 +215,8 @@ function tpm9_home_panel_sanitize( $type, $value ) {
             return sanitize_textarea_field( (string) $value );
         case 'url':
             return esc_url_raw( (string) $value );
+        case 'focus':
+            return function_exists( 'tpm9_sanitize_focus' ) ? tpm9_sanitize_focus( (string) $value ) : '';
         case 'link':
             return function_exists( 'tpm9_link_ref_sanitize' ) ? tpm9_link_ref_sanitize( $value ) : '';
         case 'image':
@@ -233,6 +244,9 @@ function tpm9_home_panel_values() {
                 break;
             case 'image':
                 $values[ $id ] = absint( get_theme_mod( $id, 0 ) );
+                break;
+            case 'focus':
+                $values[ $id ] = function_exists( 'tpm9_sanitize_focus' ) ? tpm9_sanitize_focus( (string) get_theme_mod( $id, '' ) ) : '';
                 break;
             case 'link':
                 $values[ $id ] = function_exists( 'tpm9_link_ref_sanitize' ) ? ( tpm9_link_ref_sanitize( get_theme_mod( $id, '' ) ) ?: null ) : null;
