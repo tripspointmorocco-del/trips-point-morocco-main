@@ -7,7 +7,7 @@
 (() => {
   const { registerPlugin } = wp.plugins;
   const { PluginSidebar, PluginSidebarMoreMenuItem } = wp.editor || wp.editPost;
-  const { Button, PanelBody, TextControl, TextareaControl, ToggleControl, Notice, Spinner } = wp.components;
+  const { Button, PanelBody, TextControl, TextareaControl, ToggleControl, Notice, Spinner, SelectControl, ComboboxControl } = wp.components;
   const { MediaUpload, MediaUploadCheck } = wp.blockEditor;
   const { useState, useEffect, createElement: h, Fragment } = wp.element;
   const { useSelect, dispatch } = wp.data;
@@ -37,6 +37,93 @@
       })));
   }
 
+  // "Booking form" is supported by the link system but has no target on the homepage, so it is not offered here.
+  const LINK_TYPES = [
+    ["page", __("Page", "mde")], ["tour", __("Tour", "mde")], ["category", __("Category", "mde")],
+    ["section", __("Section of this page", "mde")], ["whatsapp", __("WhatsApp", "mde")],
+    ["email", __("Email", "mde")], ["phone", __("Phone", "mde")], ["url", __("Web address", "mde")],
+  ];
+  const SECTIONS = [["tours", __("Tours", "mde")], ["photo-gallery", __("Photo gallery", "mde")]];
+
+  /* A button's destination: chosen by name, saved by ID, so it survives a changed web address. */
+  function LinkField({ field, value, onChange }) {
+    const ref = value || null;
+    const [resolved, setResolved] = useState(null);
+    const [options, setOptions] = useState([]);
+    const [search, setSearch] = useState("");
+
+    useEffect(() => {
+      if (!ref) { setResolved(null); return undefined; }
+      let live = true;
+      apiFetch({ path: "/tpm9/v1/link-resolve", method: "POST", data: { ref } })
+        .then((res) => { if (live) setResolved(res); })
+        .catch(() => { if (live) setResolved(null); });
+      return () => { live = false; };
+    }, [JSON.stringify(ref)]);
+
+    const searchable = ref && ["page", "tour", "category"].includes(ref.type);
+    useEffect(() => {
+      if (!searchable) return undefined;
+      let live = true;
+      const timer = setTimeout(() => {
+        apiFetch({ path: `/tpm9/v1/link-search?type=${ref.type}&q=${encodeURIComponent(search)}` })
+          .then((res) => { if (live) setOptions(res.map((item) => ({ value: item.tax ? `${item.tax}:${item.id}` : String(item.id), label: item.title }))); })
+          .catch(() => { if (live) setOptions([]); });
+      }, 250);
+      return () => { live = false; clearTimeout(timer); };
+    }, [ref && ref.type, search]);
+
+    const setType = (type) => {
+      if (!type) { onChange(null); return; }
+      if (type === "booking" || type === "whatsapp") onChange({ type });
+      else if (type === "section") onChange({ type, value: SECTIONS[0][0] });
+      else onChange({ type, ...(["email", "phone", "url"].includes(type) ? { value: "" } : { id: 0 }) });
+      setSearch("");
+    };
+
+    let picker = null;
+    if (searchable) {
+      const current = ref.type === "category" ? `${ref.tax || ""}:${ref.id || ""}` : String(ref.id || "");
+      picker = h(ComboboxControl, {
+        label: __("Choose by name", "mde"),
+        value: ref.id ? current : null,
+        options,
+        onFilterValueChange: setSearch,
+        onChange: (val) => {
+          if (!val) return;
+          if (ref.type === "category") { const [tax, id] = String(val).split(":"); onChange({ type: "category", tax, id: parseInt(id, 10) }); }
+          else onChange({ type: ref.type, id: parseInt(val, 10) });
+        },
+        __nextHasNoMarginBottom: true,
+      });
+    } else if (ref && ref.type === "section") {
+      picker = h(SelectControl, { label: __("Section", "mde"), value: ref.value, options: SECTIONS.map(([value, label]) => ({ value, label })), onChange: (val) => onChange({ type: "section", value: val }), __nextHasNoMarginBottom: true });
+    } else if (ref && ["email", "phone", "url"].includes(ref.type)) {
+      picker = h(TextControl, { label: ref.type === "email" ? __("Email address", "mde") : ref.type === "phone" ? __("Phone number", "mde") : __("Web address", "mde"), value: ref.value || "", type: ref.type === "url" ? "url" : "text", onChange: (val) => onChange({ type: ref.type, value: val }), __nextHasNoMarginBottom: true });
+    }
+
+    return h("div", { className: "tpm9-hp__link" },
+      h("div", { className: "tpm9-hp__label" }, field.label),
+      h("p", { className: "tpm9-hp__note", style: { marginBottom: 8 } }, ref
+        ? __("Override: this button goes where you choose below.", "mde")
+        : (field.legacy
+          ? __("Default: uses the address saved earlier in the Customizer", "mde") + " (" + field.legacy + ")."
+          : __("Default: ", "mde") + field.built_in + "."),
+      ),
+      h(SelectControl, {
+        label: __("Send visitors to", "mde"), value: ref ? ref.type : "",
+        options: [{ value: "", label: __("Default destination", "mde") }, ...LINK_TYPES.map(([value, label]) => ({ value, label }))],
+        onChange: setType, __nextHasNoMarginBottom: true,
+      }),
+      picker ? h("div", { style: { marginTop: 8 } }, picker) : null,
+      ref && resolved ? (resolved.status === "ok"
+        ? h("p", { className: "tpm9-hp__note", style: { marginTop: 8 } }, __("Goes to: ", "mde"), h("strong", null, resolved.label || resolved.url), resolved.url ? h("span", { style: { display: "block", wordBreak: "break-all" } }, resolved.url) : null)
+        : resolved.status === "missing"
+          ? h(Notice, { status: "warning", isDismissible: false }, resolved.label + " " + __("The button uses its default destination until you fix this.", "mde"))
+          : h("p", { className: "tpm9-hp__note", style: { marginTop: 8 } }, __("Choose a destination.", "mde"))) : null,
+      ref ? h(Button, { variant: "tertiary", size: "compact", onClick: () => onChange(null), style: { marginTop: 8 } }, __("Reset to default", "mde")) : null);
+  }
+
   function Field({ field, value, onChange }) {
     const common = { label: field.label, value: value ?? "", onChange, __nextHasNoMarginBottom: true };
     switch (field.type) {
@@ -50,6 +137,8 @@
         return h(TextControl, { ...common, type: "url" });
       case "image":
         return h(ImageField, { label: field.label, value, onChange });
+      case "link":
+        return h(LinkField, { field, value, onChange });
       default:
         return h(TextControl, common);
     }

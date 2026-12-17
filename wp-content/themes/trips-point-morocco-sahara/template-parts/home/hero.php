@@ -33,7 +33,7 @@ if ( ! empty( $tpm9_block['ids'] ) ) {
 $tpm9_archive  = tpm9_tours_archive_url();
 $tpm9_rating   = tpm9_site_rating();
 $tpm9_interval = max( 3500, min( 12000, absint( $tpm9_block['interval'] ?? get_theme_mod( 'mde_hero_interval', 6500 ) ) ) );
-$tpm9_cta2_url = get_theme_mod( 'mde_hero_cta2_url' ) ?: tpm9_page_url( 'plan-your-trip' );
+$tpm9_cta2_url = tpm9_link_ref_url( 'mde_hero_cta2_ref', get_theme_mod( 'mde_hero_cta2_url' ) ?: tpm9_page_url( 'plan-your-trip' ) );
 
 // Finder fields are rendered into a buffer so the form only appears when it has something to filter.
 ob_start();
@@ -107,7 +107,7 @@ $tpm9_finder = ob_get_clean();
             </p>
         <?php elseif ( ! $tpm9_block_copy ) : ?>
             <div class="tp-hero__actions">
-                <?php echo tpm9_button( tpm9_mod( 'mde_hero_cta' ), ( tpm9_menu_tour_type_link( get_theme_mod( 'mde_hero_cta_url' ) ?: $tpm9_archive ) ?: $tpm9_archive ), 'primary', array( 'size' => 'lg' ) ); // phpcs:ignore ?>
+                <?php echo tpm9_button( tpm9_mod( 'mde_hero_cta' ), ( tpm9_link_ref_url( 'mde_hero_cta_ref' ) ?: tpm9_menu_tour_type_link( get_theme_mod( 'mde_hero_cta_url' ) ?: $tpm9_archive ) ?: $tpm9_archive ), 'primary', array( 'size' => 'lg' ) ); // phpcs:ignore ?>
                 <?php echo tpm9_button( tpm9_mod( 'mde_hero_cta2' ), $tpm9_cta2_url, 'light', array( 'size' => 'lg' ) ); // phpcs:ignore ?>
             </div>
         <?php endif; ?>

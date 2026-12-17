@@ -24,6 +24,14 @@ function tpm9_home_panel_schema() {
     $f = static function ( $id, $label, $type = 'text', $default = null ) {
         return array( 'id' => $id, 'label' => $label, 'type' => $type, 'default' => $default );
     };
+    // A link field saves a reference (page, tour, category...) as an explicit override. Without one,
+    // the older address setting or the built-in destination is used.
+    $link = static function ( $id, $label, $legacy, $built_in ) use ( $f ) {
+        $field                 = $f( $id, $label, 'link' );
+        $field['legacy']       = (string) get_theme_mod( $legacy, '' );
+        $field['built_in']     = $built_in;
+        return $field;
+    };
     $kit = static function ( $prefix, $title ) use ( $f ) {
         return array(
             $f( "mde_{$prefix}_kicker", __( 'Small label above the title', 'mde' ) ),
@@ -38,9 +46,9 @@ function tpm9_home_panel_schema() {
         $f( 'mde_hero_accent', __( 'Second headline line', 'mde' ) ),
         $f( 'mde_hero_subtitle', __( 'Subtitle', 'mde' ), 'textarea' ),
         $f( 'mde_hero_cta', __( 'Main button label', 'mde' ) ),
-        $f( 'mde_hero_cta_url', __( 'Main button link', 'mde' ), 'url' ),
+        $link( 'mde_hero_cta_ref', __( 'Main button link', 'mde' ), 'mde_hero_cta_url', __( 'Browse tours (the tours page)', 'mde' ) ),
         $f( 'mde_hero_cta2', __( 'Second button label', 'mde' ) ),
-        $f( 'mde_hero_cta2_url', __( 'Second button link', 'mde' ), 'url' ),
+        $link( 'mde_hero_cta2_ref', __( 'Second button link', 'mde' ), 'mde_hero_cta2_url', __( 'Plan your trip page', 'mde' ) ),
         $f( 'mde_scroll_label', __( 'Scroll-down label', 'mde' ) ),
         $f( 'mde_home_featured_trips_label', __( 'Hero screen reader label', 'mde' ) ),
         $f( 'mde_hero_finder', __( 'Show the tour finder instead of the two buttons', 'mde' ), 'toggle', false ),
@@ -198,6 +206,8 @@ function tpm9_home_panel_sanitize( $type, $value ) {
             return sanitize_textarea_field( (string) $value );
         case 'url':
             return esc_url_raw( (string) $value );
+        case 'link':
+            return function_exists( 'tpm9_link_ref_sanitize' ) ? tpm9_link_ref_sanitize( $value ) : '';
         case 'image':
         case 'number':
             return absint( $value );
@@ -223,6 +233,9 @@ function tpm9_home_panel_values() {
                 break;
             case 'image':
                 $values[ $id ] = absint( get_theme_mod( $id, 0 ) );
+                break;
+            case 'link':
+                $values[ $id ] = function_exists( 'tpm9_link_ref_sanitize' ) ? ( tpm9_link_ref_sanitize( get_theme_mod( $id, '' ) ) ?: null ) : null;
                 break;
             default:
                 if ( preg_match( '/^mde_story_stat_(\d)_label$/', $id, $m ) ) {

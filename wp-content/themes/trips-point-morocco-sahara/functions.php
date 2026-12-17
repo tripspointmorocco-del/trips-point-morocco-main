@@ -67,6 +67,7 @@ foreach ( array(
     'design-preview',
     'font-weights',
     'section-blocks',
+    'link-refs',
     'tour-context',
     'tour-preview',
     'story',
