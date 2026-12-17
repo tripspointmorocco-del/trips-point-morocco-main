@@ -718,6 +718,18 @@ body.single-post .tp-article__body img { max-width: 100%; height: auto; border-r
   font-weight: 400;
 }
 .tpm-enquiry form p { margin: 0; font-size: 0.9rem; }
+.tpm-enquiry__tour {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--tp-silver);
+  border-radius: 8px;
+  background: #fff;
+}
+.tpm-enquiry__tour a:not(.tp-link) { color: var(--tp-night); }
 
 /* Final look (merged from 10-skin.css) ------------------------------ */
 

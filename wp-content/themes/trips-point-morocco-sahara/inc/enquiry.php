@@ -31,6 +31,37 @@ function tpm9_enquiry_display_number( $chat_url ) {
 }
 
 /**
+ * The tour a visitor came from ("Request a quote" on a tour page links here with ?tour_id=).
+ * Only a published, public tour qualifies; anything else leaves the planner generic.
+ * The ID is public, so no personal data travels in the URL.
+ *
+ * @return array{title:string,url:string}|null
+ */
+function tpm9_enquiry_tour() {
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display, nothing is saved.
+    $id = isset( $_GET['tour_id'] ) ? absint( wp_unslash( $_GET['tour_id'] ) ) : 0;
+    $post = $id ? get_post( $id ) : null;
+    if ( ! $post || 'mde_tour' !== $post->post_type || 'publish' !== $post->post_status || '' !== $post->post_password ) {
+        return null;
+    }
+    return array(
+        'title' => html_entity_decode( wp_strip_all_tags( get_the_title( $post ) ), ENT_QUOTES, 'UTF-8' ),
+        'url'   => get_permalink( $post ),
+    );
+}
+
+// A planner URL with a tour in it is a per-tour variant: keep it out of search results.
+add_filter( 'wp_robots', static function ( $robots ) {
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    if ( is_page( array( 'plan-your-trip', 'trip-planner' ) ) && isset( $_GET['tour_id'] ) ) {
+        $robots['noindex'] = true;
+        $robots['follow']  = true;
+        unset( $robots['index'] );
+    }
+    return $robots;
+} );
+
+/**
  * Render the enquiry form.
  *
  * @param array|string $atts Shortcode attributes.
@@ -51,6 +82,7 @@ function tpm9_enquiry_shortcode( $atts ) {
     }
 
     tpm9_enqueue_script( 'tpm9-enquiry', 'assets/js/enquiry.js' ); // version follows the file
+    $tour = $plan ? tpm9_enquiry_tour() : null;
 
     ob_start();
     ?>
@@ -65,6 +97,13 @@ function tpm9_enquiry_shortcode( $atts ) {
             </p>
         <?php endif; ?>
         <form data-tpm-enquiry action="<?php echo esc_url( $chat ); ?>" method="get">
+            <?php if ( $tour ) : ?>
+                <div class="tpm-enquiry__tour" data-tour-context>
+                    <input type="hidden" data-field="<?php esc_attr_e( 'Tour', 'mde' ); ?>" value="<?php echo esc_attr( $tour['title'] . ' (' . $tour['url'] . ')' ); ?>">
+                    <p><?php esc_html_e( 'Asking about:', 'mde' ); ?> <a href="<?php echo esc_url( $tour['url'] ); ?>"><strong><?php echo esc_html( $tour['title'] ); ?></strong></a></p>
+                    <a class="tp-link" href="<?php echo esc_url( remove_query_arg( 'tour_id' ) ); ?>" data-tour-remove><?php esc_html_e( 'Remove', 'mde' ); ?></a>
+                </div>
+            <?php endif; ?>
             <?php if ( $plan ) : ?>
                 <label><?php esc_html_e( 'Starting city', 'mde' ); ?><input data-field="<?php esc_attr_e( 'Starting city', 'mde' ); ?>" required maxlength="80" placeholder="<?php esc_attr_e( 'Marrakech, Fes…', 'mde' ); ?>"></label>
                 <label><?php esc_html_e( 'Travel dates or trip length', 'mde' ); ?><input data-field="<?php esc_attr_e( 'When', 'mde' ); ?>" required maxlength="80" placeholder="<?php esc_attr_e( '3 days in April', 'mde' ); ?>"></label>
