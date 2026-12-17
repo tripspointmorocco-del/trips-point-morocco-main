@@ -95,6 +95,12 @@ add_action( 'wp_enqueue_scripts', 'tpm9_enqueue', 20 );
  */
 function tpm9_tour_script_data( $id ) {
     $adult       = tpm9_price_number( tpm9_tour_meta( $id, 'price' ) );
+    $by_size     = array();
+    if ( tpm9_group_prices( $id ) ) {
+        for ( $size = 1; $size <= max( 1, (int) tpm9_tour_meta( $id, 'capacity', 12 ) ); $size++ ) {
+            $by_size[ $size ] = tpm9_adult_price( $id, $size );
+        }
+    }
     $msg         = static function ( $key, $default ) {
         return get_theme_mod( $key, $default );
     };
@@ -103,6 +109,8 @@ function tpm9_tour_script_data( $id ) {
         'nonce'         => wp_create_nonce( 'tpmtours3_booking' ),
         'tourId'        => $id,
         'adultPrice'    => $adult,
+        // Price per adult by group size, so the booking total matches the price table.
+        'adultPrices'   => $by_size ? $by_size : new stdClass(),
         'currency'      => strtoupper( (string) tpm9_tour_meta( $id, 'currency', 'EUR' ) ),
         'capacity'      => max( 1, (int) tpm9_tour_meta( $id, 'capacity', 12 ) ),
         'bookingActive' => tpm9_booking_available() ? 1 : 0,

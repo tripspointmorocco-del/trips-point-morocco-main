@@ -59,7 +59,8 @@
   function sync() {
     qa('[data-counter-value="adults"]').forEach((x) => (x.textContent = state.adults));
     qa('[data-hidden-counter="adults"]').forEach((x) => (x.value = state.adults));
-    const sub = state.adults * (+cfg.adultPrice || 0),
+    const unit = +(cfg.adultPrices || {})[state.adults] || +cfg.adultPrice || 0,
+      sub = state.adults * unit,
       disc = Math.max(0, state.discount || 0),
       tot = Math.max(0, sub - disc);
     const lab = q("[data-summary-label]");

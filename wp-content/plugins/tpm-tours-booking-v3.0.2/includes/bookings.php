@@ -61,8 +61,11 @@ function tpmtours3_availability( $tour_id, $date, $guests ) {
 
 function tpmtours3_booking_subtotal( $tour_id, $adults, $children, $infants ) {
     $adult_price = tpmtours3_price_number( get_post_meta( $tour_id, '_mde_price', true ) );
+    // Children keep a share of the standard adult price; only adults get group prices.
+    $base_price  = $adult_price;
+    $adult_price = (float) apply_filters( 'tpmtours3_adult_price', $adult_price, $tour_id, $adults );
     $child_value = get_post_meta( $tour_id, '_mde_child_price', true );
-    $child_price = '' === $child_value ? round( $adult_price * 0.7, 2 ) : tpmtours3_price_number( $child_value );
+    $child_price = '' === $child_value ? round( $base_price * 0.7, 2 ) : tpmtours3_price_number( $child_value );
     $infant_price = tpmtours3_price_number( get_post_meta( $tour_id, '_mde_infant_price', true ) );
     return $adult_price * $adults + $child_price * $children + $infant_price * $infants;
 }

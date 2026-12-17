@@ -82,6 +82,7 @@ if ( is_admin() ) {
     require_once TPM9_THEME_DIR . '/inc/admin/tour-content.php';
     require_once TPM9_THEME_DIR . '/inc/admin/tour-reviews.php';
     require_once TPM9_THEME_DIR . '/inc/admin/tour-review-slots.php';
+    require_once TPM9_THEME_DIR . '/inc/admin/tour-group-prices.php';
     require_once TPM9_THEME_DIR . '/inc/admin/language-links.php';
     require_once TPM9_THEME_DIR . '/inc/admin/migrations.php';
 }

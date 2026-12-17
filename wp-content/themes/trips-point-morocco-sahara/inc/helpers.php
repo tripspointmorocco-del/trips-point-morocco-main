@@ -164,6 +164,55 @@ function tpm9_tour_meta( $id, $key, $default = '' ) {
     return '' !== $value ? $value : $default;
 }
 
+/** Most price rows a tour can have in the tour editor (Private tour prices). */
+const TPM9_GROUP_PRICE_ROWS = 10;
+
+/**
+ * Group prices set in the tour editor, smallest group first.
+ *
+ * @param int $id Tour ID.
+ * @return array<int,array{min:int,max:int,price:float}>
+ */
+function tpm9_group_prices( $id ) {
+    $saved = get_post_meta( $id, '_mde_group_prices', true );
+    $rows  = array();
+    foreach ( is_array( $saved ) ? $saved : array() as $row ) {
+        $min   = isset( $row['min'] ) ? (int) $row['min'] : 0;
+        $max   = isset( $row['max'] ) ? (int) $row['max'] : 0;
+        $price = isset( $row['price'] ) ? (float) $row['price'] : 0;
+        if ( $min >= 1 && $price > 0 ) {
+            $rows[] = array( 'min' => $min, 'max' => max( $min, $max ), 'price' => $price );
+        }
+    }
+    usort( $rows, static function ( $a, $b ) {
+        return $a['min'] <=> $b['min'];
+    } );
+    return $rows;
+}
+
+/**
+ * Price per adult for a group: the row covering that group size, else the nearest
+ * smaller row, else the tour's standard price per adult.
+ *
+ * @param int $id     Tour ID.
+ * @param int $adults Number of adults.
+ * @return float
+ */
+function tpm9_adult_price( $id, $adults ) {
+    $price = tpm9_price_number( tpm9_tour_meta( $id, 'price' ) );
+    foreach ( tpm9_group_prices( $id ) as $row ) {
+        if ( $row['min'] <= $adults ) {
+            $price = $row['price'];
+        }
+    }
+    return (float) $price;
+}
+
+/** Bookings charge adults the group price from the tour editor when one is set. */
+add_filter( 'tpmtours3_adult_price', static function ( $price, $tour_id, $adults ) {
+    return tpm9_group_prices( $tour_id ) ? tpm9_adult_price( $tour_id, (int) $adults ) : $price;
+}, 10, 3 );
+
 /**
  * Title used to spot the same entry published twice ("Tour", "Tour " and "tour" match).
  *
