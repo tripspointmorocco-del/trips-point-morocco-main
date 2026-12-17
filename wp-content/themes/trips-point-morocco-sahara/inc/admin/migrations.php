@@ -47,6 +47,12 @@ function tpm9_migrations() {
             'title' => __( '5. Itinerary timeline: Atlas Mountains day trip', 'mde' ),
             'text'  => __( 'Adds a trip timeline to this tour using only what its text says (departure, viewpoints, village visit, optional walk, lunch, return). No times or place names are invented. Dry run writes nothing; rollback removes it.', 'mde' ),
         ),
+        'tour_timelines' => array(
+            'file'  => 'tour-timelines-from-maps.php',
+            'log'   => 'tpm_tour_timelines_log',
+            'title' => __( '6. Itinerary timeline: every tour with a route map', 'mde' ),
+            'text'  => __( 'Builds the trip timeline of each tour from its own illustrated route map (start, drives, stops, return). Nothing is invented; tours that already have a timeline are skipped (run item 5 first to keep the Atlas one). Dry run lists each tour and its steps; rollback removes the timelines written here.', 'mde' ),
+        ),
     );
 }
 

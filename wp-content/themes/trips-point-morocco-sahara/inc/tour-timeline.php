@@ -68,6 +68,73 @@ function tpm9_timeline_clean( $steps ) {
 }
 
 /**
+ * Timeline steps for a tour, built only from its illustrated route map (the tpm/route-map block
+ * attributes): the first stop starts the trip, the last ends it, the map's destination is the
+ * highlighted stop, and a transfer sits between two stops. No times or places are invented.
+ * With "Day 1", "Day 2"… legs, the stop where a day starts or ends says so.
+ *
+ * @param array $route Route attributes: 'points' (id, name, role) and 'days' (label, stops).
+ * @return array<int, array<string, string>> Steps, or an empty array when the map has no usable route.
+ */
+function tpm9_timeline_from_route( $route ) {
+    if ( ! is_array( $route ) || empty( $route['points'] ) || empty( $route['days'] ) || ! is_array( $route['points'] ) || ! is_array( $route['days'] ) ) {
+        return array();
+    }
+    $points = array();
+    foreach ( $route['points'] as $point ) {
+        if ( is_array( $point ) && ! empty( $point['id'] ) && ! empty( $point['name'] ) ) {
+            $points[ (string) $point['id'] ] = array( 'name' => (string) $point['name'], 'role' => (string) ( $point['role'] ?? '' ) );
+        }
+    }
+    // Flatten the legs; a stop that ends one day and starts the next appears once.
+    $stops = array();
+    foreach ( $route['days'] as $day ) {
+        $label    = is_array( $day ) && isset( $day['label'] ) && is_string( $day['label'] ) ? $day['label'] : '';
+        $numbered = (bool) preg_match( '/^Day\s*\d+$/i', trim( $label ) );
+        $ids      = is_array( $day ) && isset( $day['stops'] ) && is_array( $day['stops'] ) ? array_values( $day['stops'] ) : array();
+        foreach ( $ids as $n => $id ) {
+            if ( ! is_string( $id ) || ! isset( $points[ $id ] ) ) {
+                continue;
+            }
+            $last = $stops ? count( $stops ) - 1 : -1;
+            if ( $last >= 0 && $stops[ $last ]['id'] === $id && 0 === $n ) {
+                $stops[ $last ]['starts'] = $numbered ? trim( $label ) : '';
+                continue;
+            }
+            $stops[] = array(
+                'id'     => $id,
+                'starts' => 0 === $n && $numbered ? trim( $label ) : '',
+                'ends'   => '',
+            );
+        }
+        if ( $numbered && $stops ) {
+            $stops[ count( $stops ) - 1 ]['ends'] = trim( $label );
+        }
+    }
+    if ( count( $stops ) < 2 ) {
+        return array();
+    }
+    $steps = array();
+    $last  = count( $stops ) - 1;
+    foreach ( $stops as $i => $stop ) {
+        $point  = $points[ $stop['id'] ];
+        $detail = array();
+        if ( '' !== $stop['ends'] && $i !== $last ) {
+            $detail[] = sprintf( /* translators: %s: day label, e.g. "Day 1". */ __( 'End of %s', 'mde' ), $stop['ends'] );
+        }
+        if ( '' !== $stop['starts'] ) {
+            $detail[] = sprintf( /* translators: %s: day label, e.g. "Day 2". */ __( 'Start of %s', 'mde' ), $stop['starts'] );
+        }
+        $type = 0 === $i ? 'start' : ( $i === $last ? 'end' : ( 'destination' === $point['role'] ? 'main' : 'stop' ) );
+        if ( $i > 0 ) {
+            $steps[] = array( 'type' => 'travel', 'title' => __( 'Drive', 'mde' ), 'detail' => '', 'duration' => '' );
+        }
+        $steps[] = array( 'type' => $type, 'title' => $point['name'], 'detail' => implode( ', ', $detail ), 'duration' => '' );
+    }
+    return tpm9_timeline_clean( $steps );
+}
+
+/**
  * The saved timeline of a tour.
  *
  * @param int $id Tour ID.
