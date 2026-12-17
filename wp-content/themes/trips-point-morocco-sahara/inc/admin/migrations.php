@@ -41,6 +41,12 @@ function tpm9_migrations() {
             'title' => __( '4. Tour text: Private 3-Day Marrakech to Merzouga', 'mde' ),
             'text'  => __( 'Replaces the sample text on this tour (itinerary, highlights, included, FAQ, group size) with the real three-day route. Price, photos and cancellation terms are not touched. Dry run lists every field it would change.', 'mde' ),
         ),
+        'tour_atlas_tl' => array(
+            'file'  => 'tour-atlas-timeline.php',
+            'log'   => 'tpm_tour_atlas_tl_log',
+            'title' => __( '5. Itinerary timeline: Atlas Mountains day trip', 'mde' ),
+            'text'  => __( 'Adds a trip timeline to this tour using only what its text says (departure, viewpoints, village visit, optional walk, lunch, return). No times or place names are invented. Dry run writes nothing; rollback removes it.', 'mde' ),
+        ),
     );
 }
 
