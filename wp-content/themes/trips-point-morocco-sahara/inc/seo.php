@@ -36,11 +36,33 @@ function tpm9_english_editorial() {
 }
 
 /**
+ * Whether an SEO plugin already prints this page's breadcrumb trail as structured data.
+ * Yoast, SEOPress and AIOSEO do with their schema; Rank Math only when its own graph holds a
+ * BreadcrumbList (its graph is printed in wp_head, before the template shows the trail), so the
+ * live site, whose graph has none, gets the theme's trail instead of no trail.
+ */
+function tpm9_breadcrumb_schema_covered() {
+    if ( defined( 'WPSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' ) || defined( 'AIOSEO_VERSION' ) || class_exists( 'WPSEO_Options' ) ) {
+        return true;
+    }
+    return ! empty( $GLOBALS['tpm9_rank_math_breadcrumbs'] );
+}
+
+add_filter( 'rank_math/json_ld', static function ( $data ) {
+    foreach ( (array) $data as $entity ) {
+        if ( is_array( $entity ) && 'BreadcrumbList' === ( $entity['@type'] ?? '' ) ) {
+            $GLOBALS['tpm9_rank_math_breadcrumbs'] = true;
+        }
+    }
+    return $data;
+}, 100 );
+
+/**
  * Use the same trail that the template displays.
  */
 function tpm9_breadcrumb_schema( $items ) {
     static $emitted = false;
-    if ( $emitted || count( $items ) < 2 || ! is_singular() || is_front_page() || is_preview() || post_password_required() || ! tpm9_english_editorial() || tpm9_seo_plugin_schema() ) {
+    if ( $emitted || count( $items ) < 2 || ! is_singular() || is_front_page() || is_preview() || post_password_required() || ! tpm9_english_editorial() || tpm9_breadcrumb_schema_covered() ) {
         return;
     }
     $list = array();
@@ -200,7 +222,8 @@ function tpm9_tour_schema_data( $id ) {
             '@type' => 'Offer',
             'price' => $price,
             'priceCurrency' => preg_match( '/^[A-Z]{3}$/', $currency ) ? $currency : 'EUR',
-            'url' => tpm9_tour_booking_url( $id ),
+            // The tour page is where it is booked: never point the offer at the tours list.
+            'url' => tpm9_tour_booking_url( $id ) === tpm9_book_url() ? get_permalink( $id ) : tpm9_tour_booking_url( $id ),
         );
 
         // Only claim availability when the tour data actually exposes it.
