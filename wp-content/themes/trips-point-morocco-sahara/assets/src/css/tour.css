@@ -626,10 +626,13 @@
 }
 
 .tpm92-route__layout {
+  grid-template-columns: minmax(0, 1fr);
   padding-block: 0;
 }
 
 .tpm92-route__inner {
+  width: 100%;
+  min-width: 0;
   scroll-margin-top: var(--tpm92-tabs-height);
 }
 
@@ -640,17 +643,6 @@
 
 .tpm92-route__title {
   margin: 0 0 1rem;
-}
-
-@media (min-width: 1000px) {
-  .tpm92-route__inner {
-    width: 50%;
-  }
-
-  /* The map card inside the itinerary uses the full column, illustrated or uploaded. */
-  .tpm92-route__inner--embedded {
-    width: 100%;
-  }
 }
 
 .tpm92-route__card {
@@ -664,7 +656,30 @@
 
 .tpm92-route__card > .tpm-illustrated-route {
   margin: 0;
-  padding: clamp(0.75rem, 3cqi, 1.5rem);
+  padding: clamp(.5rem, 2cqi, 1.25rem);
+  font-family: var(--tp-font);
+  color: var(--tp-ink);
+}
+
+.tpm92-route__card .tpm-route-map-stops summary {
+  display: list-item;
+  min-height: 44px;
+  padding: .75rem .5rem;
+  color: var(--tp-accent-ink);
+}
+
+.tpm92-route__card .tpm-route-map-stops dl {
+  margin: 0;
+  padding-inline: .5rem;
+  overflow-wrap: anywhere;
+}
+
+@container (max-width: 30rem) {
+  .tpm92-route__card .tpm92-route__directions {
+    justify-self: stretch;
+    padding-inline: .75rem;
+    min-height: 44px;
+  }
 }
 
 .tpm92-route__illustration {
@@ -745,12 +760,12 @@
 }
 
 @container (min-width: 34rem) {
-  .tpm92-route__stops {
+  .tpm92-route__stops:not(:has(> li:nth-child(6))) {
     grid-auto-columns: minmax(0, 1fr);
     grid-auto-flow: column;
   }
 
-  .tpm92-route__stops li {
+  .tpm92-route__stops:not(:has(> li:nth-child(6))) li {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
     justify-items: center;
@@ -758,11 +773,11 @@
     line-height: 1.35;
   }
 
-  .tpm92-route__stops li:not(:last-child) {
+  .tpm92-route__stops:not(:has(> li:nth-child(6))) li:not(:last-child) {
     padding-bottom: 0;
   }
 
-  .tpm92-route__stops li:not(:last-child)::before {
+  .tpm92-route__stops:not(:has(> li:nth-child(6))) li:not(:last-child)::before {
     inset-block: calc(var(--tpm92-route-marker) / 2) auto;
     inset-inline-start: calc(50% + var(--tpm92-route-marker) / 2);
     width: calc(100% - var(--tpm92-route-marker));
