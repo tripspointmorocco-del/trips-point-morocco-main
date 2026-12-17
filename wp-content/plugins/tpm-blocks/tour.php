@@ -122,6 +122,7 @@ defined( 'ABSPATH' ) || exit;
 
 <?php endif; ?>
 <?php if ( 'tabs' === $kind ) : ?>
+                        <?php get_template_part( 'template-parts/tours/booking-strip', null, compact( 'id', 'price', 'price_label', 'chat_url' ) ); ?>
                         <nav class="tpm92-tabs" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_ui_tour_sections', __( 'Tour sections', 'trips-point-morocco-native' ) ) ); ?>" data-section-nav>
                             <ul>
                                 <?php foreach ( $tabs as $anchor => $label ) : ?>

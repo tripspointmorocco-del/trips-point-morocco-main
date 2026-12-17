@@ -183,6 +183,7 @@ while ( have_posts() ) :
                 </div>
             <?php endif; ?>
 
+            <?php get_template_part( 'template-parts/tours/booking-strip', null, compact( 'id', 'price', 'price_label', 'chat_url' ) ); ?>
             <nav class="tpm92-tabs" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_ui_tour_sections', __( 'Tour sections', 'mde' ) ) ); ?>" data-section-nav>
                 <ul class="tp-container">
                     <?php foreach ( $tabs as $anchor => $label ) : ?>
