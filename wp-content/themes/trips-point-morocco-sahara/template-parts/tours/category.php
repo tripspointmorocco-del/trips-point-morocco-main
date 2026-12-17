@@ -87,12 +87,15 @@ foreach ( $fields as $key => list( $title, $icon ) ) {
         $items[] = array( 'title' => $title, 'icon' => $icon, 'text' => implode( ' · ', $values ), 'metric' => '' );
     }
 }
-get_template_part( 'template-parts/home/why', null, array(
-    'kicker' => $label,
-    'title'  => __( 'Trips at a glance', 'mde' ),
-    'intro'  => '',
-    'items'  => $items,
-) );
+// A comparison needs at least two tours; for one, the card or the tour page already shows these facts.
+if ( count( $ids ) > 1 ) {
+    get_template_part( 'template-parts/home/why', null, array(
+        'kicker' => $label,
+        'title'  => __( 'Trips at a glance', 'mde' ),
+        'intro'  => '',
+        'items'  => $items,
+    ) );
+}
 
 get_template_part( 'template-parts/home/reviews', null, array(
     'tour_ids' => $review_ids ?: $ids,

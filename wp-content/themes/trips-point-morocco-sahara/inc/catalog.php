@@ -211,10 +211,16 @@ function tpm9_catalog_hero( $type = '', $destination = '' ) {
     $intro_term = $style ?: $place;
     $intro = $intro_term ? trim( wp_strip_all_tags( term_description( $intro_term->term_id, $intro_term->taxonomy ) ) ) : '';
     if ( '' === $intro ) {
-        $intro = $term
+        if ( $term && 1 === (int) $GLOBALS['wp_query']->found_posts ) {
+            // One tour: there is nothing to compare, so do not say so.
             /* translators: %s: archive title. */
-            ? sprintf( __( 'Explore %s. Compare departure points, itineraries and prices to find your trip.', 'mde' ), $title )
-            : get_theme_mod( 'mde_tour_archive_intro', __( 'Filter by destination and travel style, then open a tour to check dates and book.', 'mde' ) );
+            $intro = sprintf( __( '%s: one tour at the moment. Open it for the full itinerary, what is included and the price.', 'mde' ), $title );
+        } else {
+            $intro = $term
+                /* translators: %s: archive title. */
+                ? sprintf( __( 'Explore %s. Compare departure points, itineraries and prices to find your trip.', 'mde' ), $title )
+                : get_theme_mod( 'mde_tour_archive_intro', __( 'Filter by destination and travel style, then open a tour to check dates and book.', 'mde' ) );
+        }
     }
 
     $totals = tpm9_catalog_totals();

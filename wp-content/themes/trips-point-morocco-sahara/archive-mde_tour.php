@@ -79,6 +79,9 @@ $tpm9_found       = (int) $GLOBALS['wp_query']->found_posts;
                         <?php if ( $tpm9_type ) : ?>
                             <input type="hidden" name="type" value="<?php echo esc_attr( $tpm9_type ); ?>">
                         <?php endif; ?>
+                        <?php if ( $tpm9_min_price > 0 ) : ?>
+                            <input type="hidden" name="min_price" value="<?php echo esc_attr( (string) $tpm9_min_price ); ?>">
+                        <?php endif; ?>
                         <?php
                         tpm9_taxonomy_select( array(
                             'name'       => 'destination',
