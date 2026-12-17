@@ -300,7 +300,7 @@ function tpm9_dashboard_content_checks() {
     $no_photo = array();
     $covers = array();
     foreach ( $tours as $id ) {
-        foreach ( array( 'itinerary', 'included', 'faq' ) as $key ) {
+        foreach ( array( 'included', 'faq' ) as $key ) {
             if ( tpm9_lines( tpm9_tour_meta( $id, $key ) ) && ! tpm9_tour_list( $id, $key ) ) {
                 $sample[ $id ] = get_the_title( $id );
             }
@@ -319,7 +319,7 @@ function tpm9_dashboard_content_checks() {
     if ( $sample ) {
         $items[] = array(
             /* translators: %s: tour names. */
-            'label' => sprintf( __( 'Replace the sample itinerary, inclusions or FAQ: %s', 'mde' ), tpm9_dashboard_name_list( $sample ) ),
+            'label' => sprintf( __( 'Replace the sample inclusions or FAQ: %s', 'mde' ), tpm9_dashboard_name_list( $sample ) ),
             'done'  => false,
             'url'   => get_edit_post_link( (int) array_key_first( $sample ), 'url' ),
             'hint'  => __( 'These sections are hidden on the tour page until they hold your real text.', 'mde' ),

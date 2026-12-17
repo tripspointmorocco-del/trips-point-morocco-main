@@ -191,6 +191,16 @@ function tpm9_timeline_box() {
 add_action( 'add_meta_boxes_mde_tour', 'tpm9_timeline_box' );
 
 /**
+ * The timeline replaces the booking plugin's day-by-day "Itinerary" box in the tour editor.
+ * Only the box is hidden: the plugin saves its rows only when the box is submitted, so tours
+ * keep their saved days, and a tour without timeline steps still shows them.
+ */
+function tpm9_hide_plugin_itinerary_box() {
+    remove_meta_box( 'tpmtours3_itinerary', 'mde_tour', 'normal' );
+}
+add_action( 'add_meta_boxes_mde_tour', 'tpm9_hide_plugin_itinerary_box', 99 );
+
+/**
  * One editable step.
  *
  * @param array<string, string> $step Step values (empty for the template row).

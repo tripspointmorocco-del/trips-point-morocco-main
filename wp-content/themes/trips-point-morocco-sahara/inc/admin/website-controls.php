@@ -435,67 +435,6 @@ function tpm9_save_itinerary_maps( $post_id ) {
 }
 add_action( 'save_post_mde_tour', 'tpm9_save_itinerary_maps' );
 
-function tpm9_itinerary_accommodation_box() {
-    add_meta_box( 'tpm9-itinerary-accommodation', __( 'Itinerary - Accommodation', 'mde' ), 'tpm9_itinerary_accommodation_fields', 'mde_tour', 'normal' );
-}
-add_action( 'add_meta_boxes_mde_tour', 'tpm9_itinerary_accommodation_box' );
-
-function tpm9_itinerary_accommodation_fields( $post ) {
-    $days = tpm92_lines( tpm92_meta( $post->ID, 'itinerary' ) );
-    if ( ! $days ) {
-        echo '<p>' . esc_html__( 'Save the itinerary days first to add accommodation to them.', 'mde' ) . '</p>';
-        return;
-    }
-
-    $saved = (array) get_post_meta( $post->ID, '_tpm9_itinerary_accommodation', true );
-    wp_nonce_field( 'tpm9_itinerary_accommodation', 'tpm9_itinerary_accommodation_nonce' );
-    foreach ( $days as $index => $line ) {
-        $number = $index + 1;
-        $title  = trim( explode( '|', $line, 2 )[0] );
-        $prefix = 'tpm9-accommodation-' . $number;
-        $fields = $saved[ $number ] ?? array();
-        ?>
-        <fieldset>
-            <legend><strong><?php echo esc_html( $title ?: sprintf( __( 'Day %d', 'mde' ), $number ) ); ?></strong></legend>
-            <p><label for="<?php echo esc_attr( $prefix . '-description' ); ?>"><?php esc_html_e( 'Accommodation description', 'mde' ); ?></label>
-                <textarea class="widefat" id="<?php echo esc_attr( $prefix . '-description' ); ?>" name="tpm9_accommodation[<?php echo esc_attr( (string) $number ); ?>][description]" rows="2"><?php echo esc_textarea( $fields['description'] ?? '' ); ?></textarea></p>
-            <p><label for="<?php echo esc_attr( $prefix . '-options' ); ?>"><?php esc_html_e( 'Accommodation options, one per line', 'mde' ); ?></label>
-                <textarea class="widefat" id="<?php echo esc_attr( $prefix . '-options' ); ?>" name="tpm9_accommodation[<?php echo esc_attr( (string) $number ); ?>][options]" rows="2" placeholder="<?php esc_attr_e( 'Comfortable desert camp', 'mde' ); ?>"><?php echo esc_textarea( $fields['options'] ?? '' ); ?></textarea></p>
-        </fieldset>
-        <?php
-    }
-}
-
-function tpm9_save_itinerary_accommodation( $post_id ) {
-    $nonce = $_POST['tpm9_itinerary_accommodation_nonce'] ?? '';
-    $input = $_POST['tpm9_accommodation'] ?? null;
-    if ( ! is_string( $nonce ) || ! is_array( $input )
-        || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $nonce ) ), 'tpm9_itinerary_accommodation' )
-        || wp_is_post_autosave( $post_id ) || wp_is_post_revision( $post_id )
-        || ! current_user_can( 'edit_post', $post_id ) ) {
-        return;
-    }
-
-    $saved = array();
-    foreach ( wp_unslash( $input ) as $number => $fields ) {
-        if ( ! is_int( $number ) || $number < 1 || ! is_array( $fields ) ) {
-            continue;
-        }
-        $description = sanitize_textarea_field( $fields['description'] ?? '' );
-        $options     = sanitize_textarea_field( $fields['options'] ?? '' );
-        if ( '' !== $description || '' !== $options ) {
-            $saved[ $number ] = array( 'description' => $description, 'options' => $options );
-        }
-    }
-
-    if ( $saved ) {
-        update_post_meta( $post_id, '_tpm9_itinerary_accommodation', wp_slash( $saved ) );
-    } else {
-        delete_post_meta( $post_id, '_tpm9_itinerary_accommodation' );
-    }
-}
-add_action( 'save_post_mde_tour', 'tpm9_save_itinerary_accommodation' );
-
 /**
  * Use the native media library on the Website tab and in the tour editor.
  */
