@@ -1810,3 +1810,61 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
 @media (min-width: 720px) {
   .tpm92-gallery .tp-chip-btn[data-tpm92-save] { display: none; }
 }
+
+/* Single-tour quote panel */
+.tp-container.tp-tour-quote {
+  margin-block: clamp(2rem, 4vw, 4rem);
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
+  border-radius: var(--tp-radius);
+  background: linear-gradient(115deg, var(--tp-night), var(--tp-accent));
+  color: var(--tp-sand);
+  text-align: center;
+}
+
+.tp-tour-quote h2 {
+  margin: 0;
+  color: var(--tp-surface);
+  font: 500 clamp(1.875rem, 3.2vw, 2.625rem)/1.12 var(--tp-font-display);
+}
+
+.tp-tour-quote p {
+  max-width: 58ch;
+  margin: 1rem auto 1.75rem;
+  line-height: 1.7;
+}
+
+.tp-tour-quote__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.875rem;
+}
+
+.tp-tour-quote__actions .tp-btn {
+  white-space: normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+}
+
+.tp-tour-quote .tp-tour-quote__request {
+  --tp-btn-bg: var(--tp-sand);
+  --tp-btn-fg: var(--tp-night);
+  --tp-btn-bd: var(--tp-sand);
+}
+
+.tp-tour-quote .tp-tour-quote__request:hover {
+  --tp-btn-bg: var(--tp-surface);
+}
+
+.tp-tour-quote .tp-btn:focus-visible {
+  outline: 3px solid var(--tp-surface);
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .tp-tour-quote__actions .tp-btn {
+    width: 100%;
+    padding-inline: 0.75rem;
+  }
+}
