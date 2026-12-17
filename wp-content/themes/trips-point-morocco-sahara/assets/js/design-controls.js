@@ -37,5 +37,16 @@
     };
     ["mde_footer_bg", "mde_footer_accent"].forEach((id) => api(id, (setting) => setting.bind(update)));
     update();
+
+    // One button puts every tablet and phone value back to "same as larger screens".
+    const last = api.control(cfg.overrides[cfg.overrides.length - 1]);
+    if (last) {
+      const wrap = jQuery('<li class="customize-control"><button type="button" class="button"></button><p class="description" role="status" style="margin:.5em 0 0"></p></li>');
+      wrap.find("button").text(cfg.resetLabel).on("click", () => {
+        cfg.overrides.forEach((id) => { if (api(id)) api(id).set("inherit"); });
+        wrap.find(".description").text(cfg.resetDone);
+      });
+      last.container.after(wrap);
+    }
   });
 })();

@@ -349,7 +349,7 @@ function tpm9_customize_css_text() {
     foreach ( $css as $prop => $value ) {
         $out .= $prop . ':' . $value . ';';
     }
-    return ':root{' . $out . '}' . tpm9_footer_design_css();
+    return ':root{' . $out . '}' . tpm9_design_responsive_css() . tpm9_footer_design_css();
 }
 
 /**

@@ -93,6 +93,68 @@ function tpm9_sanitize_card_padding( $value ) {
     return isset( tpm9_card_padding_choices()[ $value ] ) ? $value : 'standard';
 }
 
+/**
+ * Screens that can override the desktop value: key => [label, max width in px].
+ * Phone is read after tablet, so an empty phone value follows tablet, then desktop.
+ */
+function tpm9_override_screens() {
+    return array(
+        'tablet' => array( __( 'Tablet', 'mde' ), 959 ),
+        'phone'  => array( __( 'Phone', 'mde' ), 639 ),
+    );
+}
+
+/**
+ * Settings that can be overridden per screen: base setting => [label, choices callback, token builder].
+ */
+function tpm9_override_settings() {
+    return array(
+        'mde_section_spacing' => array( __( 'Space between sections', 'mde' ), 'tpm9_section_spacing_choices', 'tpm9_section_spacing_token' ),
+        'mde_card_padding'    => array( __( 'Card inner spacing', 'mde' ), 'tpm9_card_padding_choices', 'tpm9_card_padding_token' ),
+    );
+}
+
+function tpm9_section_spacing_token( $key ) {
+    $factor = tpm9_section_spacing_choices()[ $key ][1];
+    return array( '--tp-section', 'calc(clamp(4rem, 2.8rem + 4.5vw, 7rem) * ' . $factor . ')' );
+}
+
+function tpm9_card_padding_token( $key ) {
+    return array( '--tp-card-pad', (string) tpm9_card_padding_choices()[ $key ][1] );
+}
+
+/**
+ * Sanitiser for a per-screen value: a valid choice of the base setting, or 'inherit'.
+ */
+function tpm9_sanitize_override( $value, $setting ) {
+    $base    = preg_replace( '/_(tablet|phone)$/', '', $setting->id );
+    $choices = tpm9_override_settings()[ $base ][1]();
+    return isset( $choices[ $value ] ) ? $value : 'inherit';
+}
+
+/**
+ * Media queries for tablet and phone values that differ from "inherit". '' when none are set.
+ */
+function tpm9_design_responsive_css() {
+    $out = '';
+    foreach ( tpm9_override_screens() as $screen => $data ) {
+        $vars = '';
+        foreach ( tpm9_override_settings() as $base => $setting ) {
+            $key     = (string) get_theme_mod( $base . '_' . $screen, 'inherit' );
+            $choices = $setting[1]();
+            if ( 'inherit' === $key || ! isset( $choices[ $key ] ) ) {
+                continue;
+            }
+            list( $prop, $value ) = $setting[2]( $key );
+            $vars .= $prop . ':' . $value . ';';
+        }
+        if ( $vars ) {
+            $out .= '@media (max-width:' . (int) $data[1] . 'px){:root{' . $vars . '}}';
+        }
+    }
+    return $out;
+}
+
 function tpm9_sanitize_max_width( $value ) {
     return max( 1100, min( 1440, absint( $value ) ) );
 }
@@ -229,6 +291,20 @@ function tpm9_design_controls_register( $wp_customize ) {
         'section' => 'mde_design_controls', 'type' => 'select',
         'choices' => wp_list_pluck( tpm9_card_padding_choices(), 0 ),
     ) );
+    foreach ( tpm9_override_settings() as $base => $setting ) {
+        $choices = array( 'inherit' => __( 'Same as larger screens', 'mde' ) ) + wp_list_pluck( $setting[1](), 0 );
+        foreach ( tpm9_override_screens() as $screen => $data ) {
+            $id = $base . '_' . $screen;
+            $wp_customize->add_setting( $id, array( 'default' => 'inherit', 'sanitize_callback' => 'tpm9_sanitize_override' ) );
+            $wp_customize->add_control( $id, array(
+                /* translators: 1: setting name, 2: screen name (Tablet or Phone). */
+                'label'   => sprintf( __( '%1$s on %2$s', 'mde' ), $setting[0], strtolower( $data[0] ) ),
+                'section' => 'mde_design_controls',
+                'type'    => 'select',
+                'choices' => $choices,
+            ) );
+        }
+    }
     $wp_customize->add_setting( 'mde_shadow', array( 'default' => 'standard', 'sanitize_callback' => 'tpm9_sanitize_shadow' ) );
     $wp_customize->add_control( 'mde_shadow', array(
         'label' => __( 'Card and button shadows. Entire site.', 'mde' ), 'section' => 'mde_design_controls', 'type' => 'select',
@@ -285,8 +361,14 @@ add_action( 'customize_register', 'tpm9_design_controls_register' );
  */
 function tpm9_design_controls_enqueue() {
     wp_enqueue_script( 'tpm9-design-controls', get_theme_file_uri( 'assets/js/design-controls.js' ), array( 'customize-controls' ), tpm9_asset_version( 'assets/js/design-controls.js' ), true );
+    $override_ids = array_merge( array(), ...array_map( static function ( $base ) {
+            return array( $base . '_tablet', $base . '_phone' );
+        }, array_keys( tpm9_override_settings() ) ) );
     wp_localize_script( 'tpm9-design-controls', 'TPM9DesignControls', array(
         'defaults' => array( 'bg' => '#082b33', 'accent' => '#e3c27a' ),
+        'overrides' => $override_ids,
+        'resetLabel' => __( 'Reset tablet and phone overrides', 'mde' ),
+        'resetDone'  => __( 'Tablet and phone now follow the desktop design. Publish to keep this.', 'mde' ),
         'text'     => array(
             'textLow'   => __( 'Warning: white footer text on this background is below 4.5:1 contrast and may be hard to read.', 'mde' ),
             'accentLow' => __( 'Warning: this accent on the footer background is below 4.5:1 contrast. Titles and icons may be hard to see.', 'mde' ),
