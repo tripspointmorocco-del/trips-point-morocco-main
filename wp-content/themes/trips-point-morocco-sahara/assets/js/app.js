@@ -83,7 +83,7 @@
   }
 
   /* Make overflowing article tables reachable by keyboard. -------------- */
-  $$(".tp-article__content table, .is-style-scrollable-table table").forEach((table) => {
+  $$(".tp-article__body table, .tp-article__content table, .is-style-scrollable-table table").forEach((table) => {
     let scroller = table.closest(".wp-block-table, .tp-article__table-wrap");
     if (!scroller) {
       scroller = document.createElement("div");

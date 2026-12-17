@@ -344,3 +344,55 @@ main#primary.tp-guide-index .tp-post-card__body,
     text-transform: none;
   }
 }
+
+/* Guide comparisons appear in both the standard and editorial post layouts. */
+.tp-article__body {
+  min-inline-size: 0;
+}
+
+.tp-article__body :is(.wp-block-table, .tp-article__table-wrap) {
+  max-inline-size: 100%;
+  border-radius: 1rem;
+  background: var(--tp-surface);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.06);
+}
+
+.tp-article__body .tp-article__content > :is(.wp-block-table, .tp-article__table-wrap):is(.alignwide, .alignfull) {
+  max-inline-size: none;
+}
+
+.tp-article__body table {
+  border: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--tp-ink);
+}
+
+.tp-article__body table :is(thead, tfoot) {
+  border: 0;
+}
+
+.tp-article__body table :is(th, td) {
+  min-inline-size: 9rem;
+  padding: 0.875rem clamp(0.875rem, 2vw, 1.25rem);
+  border: 0;
+  border-bottom: 1px solid var(--tp-sand-line);
+  background: var(--tp-surface);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.tp-article__body table thead :is(th, td) {
+  padding-block: 1rem;
+  background: var(--tp-night);
+  color: var(--tp-sand);
+  font: 600 1.0625rem/1.5 var(--tp-font-display);
+}
+
+.tp-article__body table tbody :is(th, td:first-child) {
+  font-weight: 600;
+}
+
+.tp-article__body table :is(tbody, tfoot):last-child tr:last-child > * {
+  border-bottom: 0;
+}
