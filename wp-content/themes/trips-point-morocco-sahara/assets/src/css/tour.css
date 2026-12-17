@@ -1468,7 +1468,7 @@
   padding: 0.75rem var(--tp-gutter) calc(0.75rem + env(safe-area-inset-bottom));
   border-top: 1px solid var(--tp-line);
   background: color-mix(in srgb, var(--tp-paper) 96%, transparent);
-  box-shadow: 0 -10px 30px -20px rgb(23 35 64 / 0.5);
+  box-shadow: 0 -10px 30px -20px color-mix(in srgb, var(--tp-night) 50%, transparent);
   backdrop-filter: blur(12px);
   transition:
     transform var(--tp-base) var(--tp-ease),
@@ -1832,7 +1832,7 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
   background: var(--tp-sand);
   border: 0;
   border-radius: 0 0 12px 12px;
-  box-shadow: 0 8px 18px -4px rgba(15, 58, 68, .36), 0 2px 4px rgba(15, 58, 68, .12);
+  box-shadow: 0 8px 18px -4px color-mix(in srgb, var(--tp-night) 36%, transparent), 0 2px 4px color-mix(in srgb, var(--tp-night) 12%, transparent);
 }
 .single-mde_tour .tpm92-tour .tpm92-tabs > ul.tp-container { background: transparent; margin-block: 0; border: 0; box-shadow: none; border-radius: inherit; }
 .single-mde_tour .tpm92-tabs a { color: var(--tp-night); }

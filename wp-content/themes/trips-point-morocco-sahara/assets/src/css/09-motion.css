@@ -120,7 +120,7 @@
   position: absolute;
   inset: -200px;
   z-index: -1;
-  background: radial-gradient(circle, rgb(234 242 243 / 0.06) 1px, transparent 1px) 0 0 / 80px 80px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--tp-sand) 6%, transparent) 1px, transparent 1px) 0 0 / 80px 80px;
   pointer-events: none;
 }
 

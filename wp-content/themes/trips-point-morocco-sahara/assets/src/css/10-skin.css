@@ -694,7 +694,7 @@ h4 {
 }
 
 .tp-hero::before {
-  background: linear-gradient(135deg, rgb(6 36 43 / 0.84) 0%, rgb(15 58 68 / 0.55) 50%, rgb(84 34 1 / 0.3) 100%);
+  background: linear-gradient(135deg, rgb(6 36 43 / 0.84) 0%, color-mix(in srgb, var(--tp-night) 55%, transparent) 50%, color-mix(in srgb, var(--tp-heading) 30%, transparent) 100%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -732,9 +732,9 @@ h4 {
   gap: 0.5rem;
   margin-bottom: 1.75rem;
   padding: 0.5rem 1.125rem;
-  border: 1px solid rgb(234 242 243 / 0.28);
+  border: 1px solid color-mix(in srgb, var(--tp-sand) 28%, transparent);
   border-radius: 999px;
-  background: rgb(234 242 243 / 0.1);
+  background: color-mix(in srgb, var(--tp-sand) 10%, transparent);
   backdrop-filter: blur(6px);
   font-size: 0.8125rem;
   font-weight: 500;
@@ -778,7 +778,7 @@ h4 {
 .tp-hero__lead {
   max-width: 38rem;
   margin: 1.25rem 0 0;
-  color: rgb(234 242 243 / 0.88);
+  color: color-mix(in srgb, var(--tp-sand) 88%, transparent);
   font-size: calc(1rem * var(--tp-body-scale, 1));
   font-weight: 300;
   line-height: 1.5;
@@ -809,7 +809,7 @@ h4 {
 
 /* Optional finder: a frosted bar instead of a white card. */
 .tp-finder {
-  border: 1px solid rgb(234 242 243 / 0.2);
+  border: 1px solid color-mix(in srgb, var(--tp-sand) 20%, transparent);
   border-radius: 16px;
   background: rgb(255 255 255 / 0.94);
   box-shadow: var(--tp-shadow-lg);
@@ -878,7 +878,7 @@ h4 {
   gap: 0.875rem;
   padding: 1.375rem 2rem;
   border-right: 1px solid rgb(255 255 255 / 0.08);
-  color: rgb(234 242 243 / 0.7);
+  color: color-mix(in srgb, var(--tp-sand) 70%, transparent);
   font-size: 0.71875rem;
   line-height: 1.35;
 }
@@ -898,7 +898,7 @@ h4 {
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 10px;
-  background: rgb(201 154 46 / 0.12);
+  background: color-mix(in srgb, var(--tp-gold) 12%, transparent);
   color: var(--tp-gold);
 }
 
@@ -1443,7 +1443,7 @@ h4 {
 
 @media (min-width: 720px) and (hover: hover) {
   .tp-compare__table tbody tr:hover > * {
-    background: rgb(234 242 243 / 0.35);
+    background: color-mix(in srgb, var(--tp-sand) 35%, transparent);
   }
 }
 
@@ -1478,7 +1478,7 @@ h4 {
 .tp-why__item {
   position: relative;
   padding: 2.25rem 1.5rem 2rem;
-  border: 1px solid rgb(234 242 243 / 0.08);
+  border: 1px solid color-mix(in srgb, var(--tp-sand) 8%, transparent);
   border-radius: 16px;
   background: linear-gradient(160deg, rgb(255 255 255 / 0.08) 0%, rgb(255 255 255 / 0.02) 100%);
   text-align: center;
@@ -1497,7 +1497,7 @@ h4 {
 }
 
 .tp-why__item:hover {
-  border-color: rgb(201 154 46 / 0.25);
+  border-color: color-mix(in srgb, var(--tp-gold) 25%, transparent);
   background-color: rgb(255 255 255 / 0.04);
   transform: translateY(-4px);
 }
@@ -1510,7 +1510,7 @@ h4 {
   width: 3rem;
   height: 3rem;
   margin: 0 auto 1rem;
-  background: rgb(201 154 46 / 0.12);
+  background: color-mix(in srgb, var(--tp-gold) 12%, transparent);
   color: var(--tp-gold-light);
 }
 
@@ -1531,7 +1531,7 @@ h4 {
 }
 
 .tp-why__item p {
-  color: rgb(234 242 243 / 0.62);
+  color: color-mix(in srgb, var(--tp-sand) 62%, transparent);
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.6;
@@ -2063,7 +2063,7 @@ h4 {
   border: 0;
   background: var(--tp-accent);
   color: #fff;
-  box-shadow: 0 4px 16px rgb(10 113 125 / 0.3);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--tp-accent) 30%, transparent);
   transition: opacity 0.3s, transform 0.3s, visibility 0.3s, background-color 0.2s;
 }
 
