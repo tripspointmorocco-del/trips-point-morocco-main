@@ -164,6 +164,22 @@ function tpm9_tour_meta( $id, $key, $default = '' ) {
     return '' !== $value ? $value : $default;
 }
 
+/**
+ * Whether a tour is sold as private: its style says Private, or it sits in a private
+ * tour category and its style does not say Shared.
+ *
+ * @param int $id Tour ID.
+ * @return bool
+ */
+function tpm9_is_private_tour( $id ) {
+    $style = trim( (string) tpm9_tour_meta( $id, 'private_shared' ) );
+    if ( preg_match( '/\bshared\b/i', $style ) ) {
+        return false;
+    }
+    return (bool) preg_match( '/^private\b/i', $style )
+        || has_term( array( 'private-desert-tours', 'private-desert-tours-en', 'private-tours' ), 'mde_tour_type', $id );
+}
+
 /** Most price rows a tour can have in the tour editor (Private tour prices). */
 const TPM9_GROUP_PRICE_ROWS = 10;
 

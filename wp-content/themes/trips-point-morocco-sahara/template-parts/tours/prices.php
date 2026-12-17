@@ -3,10 +3,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $id = (int) $args['tour_id'];
-$style = trim( (string) tpm9_tour_meta( $id, 'private_shared' ) );
-if ( post_password_required( $id ) || preg_match( '/\bshared\b/i', $style )
-    || ( ! preg_match( '/^private\b/i', $style )
-        && ! has_term( array( 'private-desert-tours', 'private-desert-tours-en', 'private-tours' ), 'mde_tour_type', $id ) ) ) {
+if ( post_password_required( $id ) || ! tpm9_is_private_tour( $id ) ) {
     return;
 }
 
