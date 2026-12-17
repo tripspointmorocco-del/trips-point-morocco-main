@@ -632,7 +632,66 @@ function tpm9_customize_register( $wp_customize ) {
 		'description' => __( 'Edit the trip planner and the labels in the WhatsApp draft it creates. Edit the surrounding page content in Pages → Plan Your Trip.', 'mde' ),
 		'panel'       => 'mde_panel',
 	) );
+	$wp_customize->add_section( 'mde_tour_extra_copy', array(
+		'title'       => __( 'Tour Page Text', 'mde' ),
+		'description' => __( 'Shared gallery, itinerary, map, quote, and review text. Edit individual tour content under Tours.', 'mde' ),
+		'panel'       => 'mde_panel',
+	) );
+	$wp_customize->add_section( 'mde_catalog_copy', array(
+		'title'       => __( 'Tours Archive Text', 'mde' ),
+		'description' => __( 'Edit counts, comparisons, and the fallback text for destinations and tour types. The main archive introduction is under Blog, Archives & 404. A destination or tour type description takes priority over its fallback.', 'mde' ),
+		'panel'       => 'mde_panel',
+	) );
 	$copy_fields = array(
+		'mde_tour_extra_copy' => array(
+			'mde_tour_gallery_view_all' => array( __( 'Gallery button ({count} = number of photos)', 'mde' ), 'text' ),
+			'mde_tour_ask_label' => array( __( 'Ask about this tour link', 'mde' ), 'text' ),
+			'mde_tour_fit_heading' => array( __( 'Who this tour suits heading', 'mde' ), 'text' ),
+			'mde_tour_accommodation_heading' => array( __( 'Accommodation heading', 'mde' ), 'text' ),
+			'mde_tour_route_heading' => array( __( 'Route overview heading', 'mde' ), 'text' ),
+			'mde_tour_route_image_alt' => array( __( 'Fallback route illustration alternative text', 'mde' ), 'text' ),
+			'mde_tour_route_list_label' => array( __( 'Route stop list screen reader label', 'mde' ), 'text' ),
+			'mde_tour_route_directions_label' => array( __( 'Google Maps directions button', 'mde' ), 'text' ),
+			'mde_tour_quote_title' => array( __( 'Quote section heading', 'mde' ), 'text' ),
+			'mde_tour_quote_intro' => array( __( 'Quote section message', 'mde' ), 'textarea' ),
+			'mde_tour_quote_label' => array( __( 'Request a quote button', 'mde' ), 'text' ),
+			'mde_tour_quote_whatsapp_label' => array( __( 'Quote WhatsApp button', 'mde' ), 'text' ),
+			'mde_tour_quote_whatsapp_draft' => array( __( 'Quote WhatsApp draft ({tour} = tour name, {url} = tour URL)', 'mde' ), 'textarea' ),
+			'mde_tour_strip_whatsapp_label' => array( __( 'Booking strip WhatsApp button', 'mde' ), 'text' ),
+			'mde_tour_strip_whatsapp_draft' => array( __( 'Booking strip WhatsApp draft ({tour} = tour name, {url} = tour URL)', 'mde' ), 'textarea' ),
+			'mde_tour_details_required' => array( __( 'Booking form message when contact details are missing', 'mde' ), 'text' ),
+			'mde_tour_card_review_one' => array( __( 'Card and tour header review count for one review ({count} = number)', 'mde' ), 'text' ),
+			'mde_tour_card_review_many' => array( __( 'Card and tour header review count for multiple reviews ({count} = number)', 'mde' ), 'text' ),
+			'mde_tour_reviews_navigation' => array( __( 'Review pagination screen reader label', 'mde' ), 'text' ),
+			'mde_ui_scrollable_table' => array( __( 'Scrollable table screen reader label', 'mde' ), 'text' ),
+			'mde_ui_scroll_table_hint' => array( __( 'Scrollable table screen reader hint', 'mde' ), 'text' ),
+			'mde_review_language_en' => array( __( 'Review language — English', 'mde' ), 'text' ),
+			'mde_review_language_fr' => array( __( 'Review language — French', 'mde' ), 'text' ),
+			'mde_review_language_es' => array( __( 'Review language — Spanish', 'mde' ), 'text' ),
+			'mde_review_language_de' => array( __( 'Review language — German', 'mde' ), 'text' ),
+			'mde_review_language_it' => array( __( 'Review language — Italian', 'mde' ), 'text' ),
+			'mde_review_language_nl' => array( __( 'Review language — Dutch', 'mde' ), 'text' ),
+			'mde_review_language_pt' => array( __( 'Review language — Portuguese', 'mde' ), 'text' ),
+			'mde_review_language_ar' => array( __( 'Review language — Arabic', 'mde' ), 'text' ),
+		),
+		'mde_catalog_copy' => array(
+			'mde_catalog_destination_title' => array( __( 'Destination title ({destination} = destination name)', 'mde' ), 'text' ),
+			'mde_catalog_combined_title' => array( __( 'Combined title ({type} = tour type, {destination} = destination name)', 'mde' ), 'text' ),
+			'mde_catalog_term_intro_one' => array( __( 'Fallback category introduction for one result ({title} = archive title)', 'mde' ), 'textarea' ),
+			'mde_catalog_term_intro_many' => array( __( 'Fallback category introduction for zero or multiple results ({title} = archive title)', 'mde' ), 'textarea' ),
+			'mde_catalog_stat_tour_one' => array( __( 'Hero statistic — one tour', 'mde' ), 'text' ),
+			'mde_catalog_stat_tour_many' => array( __( 'Hero statistic — zero or multiple tours', 'mde' ), 'text' ),
+			'mde_catalog_stat_city_one' => array( __( 'Hero statistic — one departure city', 'mde' ), 'text' ),
+			'mde_catalog_stat_city_many' => array( __( 'Hero statistic — multiple departure cities', 'mde' ), 'text' ),
+			'mde_catalog_stat_review_one' => array( __( 'Hero statistic — one review ({count} = number)', 'mde' ), 'text' ),
+			'mde_catalog_stat_review_many' => array( __( 'Hero statistic — multiple reviews ({count} = number)', 'mde' ), 'text' ),
+			'mde_catalog_result_one' => array( __( 'Results count — one tour ({count} = number)', 'mde' ), 'text' ),
+			'mde_catalog_result_many' => array( __( 'Results count — zero or multiple tours ({count} = number)', 'mde' ), 'text' ),
+			'mde_catalog_all_tours_label' => array( __( 'Shared tours section label when no category is selected', 'mde' ), 'text' ),
+			'mde_catalog_glance_title' => array( __( 'Trips at a glance heading', 'mde' ), 'text' ),
+			'mde_catalog_glance_routes' => array( __( 'Trips at a glance — routes label', 'mde' ), 'text' ),
+			'mde_catalog_collection_title' => array( __( 'Tours to compare heading on tour listing pages', 'mde' ), 'text' ),
+		),
 		'mde_commerce_copy' => array(
 			'mde_commerce_shop_title'     => array( __( 'Shop heading', 'mde' ), 'text' ),
 			'mde_commerce_shop_text'      => array( __( 'Shop message', 'mde' ), 'textarea' ),
@@ -666,6 +725,27 @@ function tpm9_customize_register( $wp_customize ) {
 		),
 	);
 	$copy_defaults = tpm9_copy_defaults();
+	$plugin_copy = array(
+		array( 'mde_tour_extra_copy', 'mde_route_map_', 'TripsPoint\\BlockPack\\RouteMap\\copy_fields' ),
+		array( 'mde_booking_responses', 'mde_booking_response_', 'tpmtours3_booking_copy_fields' ),
+	);
+	if ( function_exists( 'tpmtours3_booking_copy_fields' ) ) {
+		$wp_customize->add_section( 'mde_booking_responses', array(
+			'title'       => __( 'Tour Booking Responses', 'mde' ),
+			'description' => __( 'Edit messages visitors see after checking dates, applying a coupon, or submitting a tour booking. Retain any placeholders you want to show.', 'mde' ),
+			'panel'       => 'mde_panel',
+		) );
+	}
+	foreach ( $plugin_copy as list( $section, $prefix, $get_fields ) ) {
+		if ( ! function_exists( $get_fields ) ) {
+			continue;
+		}
+		foreach ( $get_fields() as $key => list( $label, $default ) ) {
+			$id = $prefix . $key;
+			$copy_fields[ $section ][ $id ] = array( $label, 'text' );
+			$copy_defaults[ $id ] = $default;
+		}
+	}
 	foreach ( $copy_fields as $section => $fields ) {
 		foreach ( $fields as $id => list( $label, $type ) ) {
 			$wp_customize->add_setting( $id, array(

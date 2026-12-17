@@ -8,10 +8,10 @@ $points = $map['points'];
 $paths = route_paths( $map['days'], $points );
 ?>
 <figure class="tpm-illustrated-route" aria-labelledby="<?php echo esc_attr( $title_id ); ?>">
-    <figcaption id="<?php echo esc_attr( $title_id ); ?>" class="tpm-route-map-title"><?php esc_html_e( 'Illustrated route map', 'tpm-blocks' ); ?></figcaption>
+    <figcaption id="<?php echo esc_attr( $title_id ); ?>" class="tpm-route-map-title"><?php echo esc_html( copy_text( 'title' ) ); ?></figcaption>
     <div class="tpm-route-map-frame tpm-route-map-<?php echo esc_attr( $map['terrain'] ); ?>">
         <div class="tpm-route-map-key">
-            <ul aria-label="<?php esc_attr_e( 'Map legend', 'tpm-blocks' ); ?>">
+            <ul aria-label="<?php echo esc_attr( copy_text( 'legend' ) ); ?>">
                 <?php foreach ( $map['days'] as $day ) : ?>
                     <li>
                         <svg viewBox="0 0 36 10" width="36" height="10" aria-hidden="true" focusable="false">
@@ -21,8 +21,8 @@ $paths = route_paths( $map['days'], $points );
                     </li>
                 <?php endforeach; ?>
             </ul>
-            <svg class="tpm-route-map-compass" viewBox="0 0 36 50" width="36" height="50" role="img" aria-label="<?php esc_attr_e( 'North', 'tpm-blocks' ); ?>">
-                <text x="18" y="11" text-anchor="middle">N</text>
+            <svg class="tpm-route-map-compass" viewBox="0 0 36 50" width="36" height="50" role="img" aria-label="<?php echo esc_attr( copy_text( 'north' ) ); ?>">
+                <text x="18" y="11" text-anchor="middle"><?php echo esc_html( copy_text( 'north_short' ) ); ?></text>
                 <circle cx="18" cy="33" r="13" fill="none" stroke="currentColor"/>
                 <path d="m18 19 6 22-6-5-6 5Z" fill="currentColor"/>
                 <path d="M18 19v17l6 5Z" fill="#b98159"/>
@@ -65,7 +65,7 @@ $paths = route_paths( $map['days'], $points );
         <?php endif; ?>
     </div>
     <details class="tpm-route-map-stops">
-        <summary><?php esc_html_e( 'Stops by day', 'tpm-blocks' ); ?></summary>
+        <summary><?php echo esc_html( copy_text( 'stops' ) ); ?></summary>
         <?php if ( $map['water'] ) : ?>
             <p><?php echo esc_html( $map['water'] ); ?></p>
         <?php endif; ?>

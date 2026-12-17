@@ -34,7 +34,7 @@ extract( $args['ctx'], EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract --
 
 <?php if ( '' !== $trip_fit ) : ?>
     <section class="tpm92-fit" aria-labelledby="trip-fit-title">
-        <h2 id="trip-fit-title"><?php esc_html_e( 'Who this tour suits', 'mde' ); ?></h2>
+        <h2 id="trip-fit-title"><?php echo esc_html( tpm9_mod( 'mde_tour_fit_heading' ) ); ?></h2>
         <p><?php echo esc_html( $trip_fit ); ?></p>
     </section>
 <?php endif; ?>

@@ -1,6 +1,36 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
+/**
+ * Labels and default text for the public booking responses.
+ */
+function tpmtours3_booking_copy_fields() {
+    return array(
+        'invalid_tour' => array( __( 'Invalid tour', 'tpm-tours' ), __( 'Invalid tour.', 'tpm-tours' ) ),
+        'invalid_date' => array( __( 'Invalid or past date', 'tpm-tours' ), __( 'Choose a valid future date.', 'tpm-tours' ) ),
+        'blocked_date' => array( __( 'Blocked date', 'tpm-tours' ), __( 'This date is not available.', 'tpm-tours' ) ),
+        'capacity' => array( __( 'Not enough places ({count} = places available)', 'tpm-tours' ), __( 'Only {count} places remain for this date.', 'tpm-tours' ) ),
+        'coupon_limit' => array( __( 'Too many coupon attempts', 'tpm-tours' ), __( 'Too many coupon attempts. Please wait and try again.', 'tpm-tours' ) ),
+        'coupon_missing' => array( __( 'Missing coupon', 'tpm-tours' ), __( 'Enter a coupon code.', 'tpm-tours' ) ),
+        'coupon_invalid' => array( __( 'Invalid coupon', 'tpm-tours' ), __( 'The coupon code is not valid.', 'tpm-tours' ) ),
+        'coupon_success' => array( __( 'Coupon applied ({code} = coupon, {percent} = discount number)', 'tpm-tours' ), __( '{code} applied: {percent}% off.', 'tpm-tours' ) ),
+        'busy' => array( __( 'Availability update in progress', 'tpm-tours' ), __( 'Availability is being updated. Please try again.', 'tpm-tours' ) ),
+        'insert_failed' => array( __( 'Could not save the booking', 'tpm-tours' ), __( 'Could not create the booking. Please try again.', 'tpm-tours' ) ),
+        'booking_limit' => array( __( 'Too many booking attempts', 'tpm-tours' ), __( 'Too many booking attempts. Please wait and try again.', 'tpm-tours' ) ),
+        'invalid_request' => array( __( 'Invalid booking request', 'tpm-tours' ), __( 'Invalid request.', 'tpm-tours' ) ),
+        'contact_required' => array( __( 'Required contact details missing', 'tpm-tours' ), __( 'Please complete all required contact fields.', 'tpm-tours' ) ),
+        'checkout' => array( __( 'Booking created with online checkout', 'tpm-tours' ), __( 'Booking created. Continue to secure checkout.', 'tpm-tours' ) ),
+        'pay_later' => array( __( 'Pay-later reservation received', 'tpm-tours' ), __( 'Reservation request received. We will confirm availability and payment steps shortly.', 'tpm-tours' ) ),
+        'request_received' => array( __( 'Booking request received', 'tpm-tours' ), __( 'Booking request received. We will confirm the details shortly.', 'tpm-tours' ) ),
+    );
+}
+
+function tpmtours3_booking_message( $key, $tokens = array() ) {
+    list( , $default ) = tpmtours3_booking_copy_fields()[ $key ];
+    $text = (string) get_theme_mod( 'mde_booking_response_' . $key, null );
+    return strtr( '' === $text ? $default : $text, $tokens );
+}
+
 function tpmtours3_coupon_map() {
     $raw = (string) get_option('tpmtours3_coupon_codes','');
     $out = array();
@@ -45,18 +75,18 @@ function tpmtours3_booking_guest_count( $tour_id, $date ) {
 }
 
 function tpmtours3_availability( $tour_id, $date, $guests ) {
-    if ( ! $tour_id || 'mde_tour' !== get_post_type($tour_id) || 'publish' !== get_post_status( $tour_id ) ) return array(false,0,__('Invalid tour.','tpm-tours'));
+    if ( ! $tour_id || 'mde_tour' !== get_post_type($tour_id) || 'publish' !== get_post_status( $tour_id ) ) return array(false,0,tpmtours3_booking_message( 'invalid_tour' ));
     $today = wp_date('Y-m-d');
     if ( ! preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/D', $date, $parts ) || ! checkdate( (int) $parts[2], (int) $parts[3], (int) $parts[1] ) || $date < $today ) {
-        return array( false, 0, __( 'Choose a valid future date.', 'tpm-tours' ) );
+        return array( false, 0, tpmtours3_booking_message( 'invalid_date' ) );
     }
-    if ( tpmtours3_is_blocked_date($tour_id,$date) ) return array(false,0,__('This date is not available.','tpm-tours'));
+    if ( tpmtours3_is_blocked_date($tour_id,$date) ) return array(false,0,tpmtours3_booking_message( 'blocked_date' ));
     $capacity_meta = get_post_meta( $tour_id, '_mde_capacity', true );
     $capacity = '' === $capacity_meta ? 12 : max( 1, (int) $capacity_meta );
     $used=tpmtours3_booking_guest_count($tour_id,$date);
     $remaining=max(0,$capacity-$used);
-    if($guests>$remaining) return array(false,$remaining,sprintf(__('Only %d places remain for this date.','tpm-tours'),$remaining));
-    return array(true,$remaining,__('Available','tpm-tours'));
+    if($guests>$remaining) return array(false,$remaining,tpmtours3_booking_message( 'capacity', array( '{count}' => $remaining ) ));
+    return array(true,$remaining,get_theme_mod( 'mde_msg_available', __( 'Available', 'tpm-tours' ) ));
 }
 
 function tpmtours3_booking_subtotal( $tour_id, $adults, $children, $infants ) {
@@ -84,14 +114,14 @@ add_action('wp_ajax_nopriv_tpmtours3_check_availability','tpmtours3_check_availa
 
 function tpmtours3_validate_coupon_ajax(){
     check_ajax_referer('tpmtours3_booking','nonce');
-    if(!tpmtours3_rate_limit_ok('coupon',20)) wp_send_json_error(array('message'=>__('Too many coupon attempts. Please wait and try again.','tpm-tours')),429);
+    if(!tpmtours3_rate_limit_ok('coupon',20)) wp_send_json_error(array('message'=>tpmtours3_booking_message( 'coupon_limit' )),429);
     $tour_id=isset($_POST['tour_id'])?absint($_POST['tour_id']):0;
     $adults=max(1,isset($_POST['adults'])?absint($_POST['adults']):1);$children=isset($_POST['children'])?absint($_POST['children']):0;$infants=isset($_POST['infants'])?absint($_POST['infants']):0;
     $code=isset($_POST['coupon'])?strtoupper(sanitize_text_field(wp_unslash($_POST['coupon']))):'';
-    if(!$tour_id||!$code)wp_send_json_error(array('message'=>__('Enter a coupon code.','tpm-tours')),400);
-    $map=tpmtours3_coupon_map();if(!isset($map[$code]))wp_send_json_error(array('message'=>__('The coupon code is not valid.','tpm-tours')),400);
+    if(!$tour_id||!$code)wp_send_json_error(array('message'=>tpmtours3_booking_message( 'coupon_missing' )),400);
+    $map=tpmtours3_coupon_map();if(!isset($map[$code]))wp_send_json_error(array('message'=>tpmtours3_booking_message( 'coupon_invalid' )),400);
     $subtotal=tpmtours3_booking_subtotal($tour_id,$adults,$children,$infants);$discount=round($subtotal*($map[$code]/100),2);$total=max(0,$subtotal-$discount);
-    wp_send_json_success(array('code'=>$code,'percent'=>$map[$code],'discount'=>$discount,'total'=>$total,'message'=>sprintf(__('%s applied: %s%% off.','tpm-tours'),$code,$map[$code])));
+    wp_send_json_success(array('code'=>$code,'percent'=>$map[$code],'discount'=>$discount,'total'=>$total,'message'=>tpmtours3_booking_message( 'coupon_success', array( '{code}' => $code, '{percent}' => $map[$code] ) )));
 }
 add_action('wp_ajax_tpmtours3_validate_coupon','tpmtours3_validate_coupon_ajax');
 add_action('wp_ajax_nopriv_tpmtours3_validate_coupon','tpmtours3_validate_coupon_ajax');
@@ -127,7 +157,7 @@ function tpmtours3_reserve_booking( $tour_id, $date, $guests, $title, $meta ) {
     $lock = hash( 'sha256', DB_NAME . ':' . $wpdb->posts . ':' . $tour_id . ':' . $date );
     $locked = $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, %d)', $lock, 5 ) );
     if ( '1' !== (string) $locked ) {
-        return new WP_Error( 'booking_busy', __( 'Availability is being updated. Please try again.', 'tpm-tours' ), array( 'status' => 503 ) );
+        return new WP_Error( 'booking_busy', tpmtours3_booking_message( 'busy' ), array( 'status' => 503 ) );
     }
 
     try {
@@ -143,7 +173,7 @@ function tpmtours3_reserve_booking( $tour_id, $date, $guests, $title, $meta ) {
             'meta_input'  => $meta,
         ), true );
         if ( ! $booking_id || is_wp_error( $booking_id ) ) {
-            return new WP_Error( 'booking_insert_failed', __( 'Could not create the booking. Please try again.', 'tpm-tours' ), array( 'status' => 500 ) );
+            return new WP_Error( 'booking_insert_failed', tpmtours3_booking_message( 'insert_failed' ), array( 'status' => 500 ) );
         }
 
         return $booking_id;
@@ -154,8 +184,8 @@ function tpmtours3_reserve_booking( $tour_id, $date, $guests, $title, $meta ) {
 
 function tpmtours3_submit_booking_ajax() {
     check_ajax_referer('tpmtours3_booking','nonce');
-    if(!tpmtours3_rate_limit_ok()) wp_send_json_error(array('message'=>__('Too many booking attempts. Please wait and try again.','tpm-tours')),429);
-    if(!empty($_POST['website'])) wp_send_json_error(array('message'=>__('Invalid request.','tpm-tours')),400);
+    if(!tpmtours3_rate_limit_ok()) wp_send_json_error(array('message'=>tpmtours3_booking_message( 'booking_limit' )),429);
+    if(!empty($_POST['website'])) wp_send_json_error(array('message'=>tpmtours3_booking_message( 'invalid_request' )),400);
     $tour_id=isset($_POST['tour_id'])?absint($_POST['tour_id']):0;
     $date=isset($_POST['date'])?sanitize_text_field(wp_unslash($_POST['date'])):'';
     $adults=max(1,isset($_POST['adults'])?absint($_POST['adults']):1);
@@ -182,11 +212,11 @@ function tpmtours3_submit_booking_ajax() {
     $pickup_location=isset($_POST['pickup_location'])?sanitize_text_field(wp_unslash($_POST['pickup_location'])):'';
     $special=isset($_POST['special_requests'])?sanitize_textarea_field(wp_unslash($_POST['special_requests'])):'';
     $coupon=isset($_POST['coupon'])?strtoupper(sanitize_text_field(wp_unslash($_POST['coupon']))):'';
-    if(!$tour_id || 'mde_tour'!==get_post_type($tour_id) || !$name || !$email || !is_email($email) || !$phone){ wp_send_json_error(array('message'=>__('Please complete all required contact fields.','tpm-tours')),400); }
+    if(!$tour_id || 'mde_tour'!==get_post_type($tour_id) || !$name || !$email || !is_email($email) || !$phone){ wp_send_json_error(array('message'=>tpmtours3_booking_message( 'contact_required' )),400); }
 
     $subtotal=tpmtours3_booking_subtotal($tour_id,$adults,$children,$infants);
     $discount=0;
-    if($coupon){$map=tpmtours3_coupon_map();if(isset($map[$coupon])){$discount=round($subtotal*($map[$coupon]/100),2);}else{wp_send_json_error(array('message'=>__('The coupon code is not valid.','tpm-tours')),400);}}
+    if($coupon){$map=tpmtours3_coupon_map();if(isset($map[$coupon])){$discount=round($subtotal*($map[$coupon]/100),2);}else{wp_send_json_error(array('message'=>tpmtours3_booking_message( 'coupon_invalid' )),400);}}
     $total=max(0,$subtotal-$discount);
     $currency=strtoupper((string)get_post_meta($tour_id,'_mde_currency',true)); if(!$currency)$currency='EUR';
     $ref=tpmtours3_booking_reference();
@@ -206,7 +236,7 @@ function tpmtours3_submit_booking_ajax() {
         if($order_id){ update_post_meta($booking_id,'_tpm_wc_order_id',$order_id); $order=wc_get_order($order_id); if($order) $redirect=$order->get_checkout_payment_url(); }
     }
     tpmtours3_send_booking_emails($booking_id);
-    wp_send_json_success(array('reference'=>$ref,'message'=>$redirect?__('Booking created. Continue to secure checkout.','tpm-tours'):('pay_later'===$payment_choice?__('Reservation request received. We will confirm availability and payment steps shortly.','tpm-tours'):__('Booking request received. We will confirm the details shortly.','tpm-tours')),'redirect'=>$redirect));
+    wp_send_json_success(array('reference'=>$ref,'message'=>$redirect?tpmtours3_booking_message( 'checkout' ):('pay_later'===$payment_choice?tpmtours3_booking_message( 'pay_later' ):tpmtours3_booking_message( 'request_received' )),'redirect'=>$redirect));
 }
 add_action('wp_ajax_tpmtours3_submit_booking','tpmtours3_submit_booking_ajax');
 add_action('wp_ajax_nopriv_tpmtours3_submit_booking','tpmtours3_submit_booking_ajax');

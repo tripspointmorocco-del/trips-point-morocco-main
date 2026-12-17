@@ -51,7 +51,7 @@ extract( $args['ctx'], EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract --
                                 <?php echo wp_kses_post( wpautop( $p[1] ?? '' ) ); ?>
                                 <?php if ( '' !== $stay_text || $stay_options ) : ?>
                                     <div class="tpm92-day__accommodation">
-                                        <h3><?php esc_html_e( 'Accommodation', 'mde' ); ?></h3>
+                                        <h3><?php echo esc_html( tpm9_mod( 'mde_tour_accommodation_heading' ) ); ?></h3>
                                         <?php echo wp_kses_post( wpautop( esc_html( $stay_text ) ) ); ?>
                                         <?php if ( $stay_options ) : ?>
                                             <ul class="tpm92-day__stays" role="list">

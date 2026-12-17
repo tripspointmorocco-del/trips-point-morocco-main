@@ -20,12 +20,12 @@ $directions = count( $stops ) >= 2 ? tpm9_tour_directions_url( $stops ) : '';
 ?>
 <?php if ( $embedded ) : ?>
 <div id="route-map" class="tpm92-route__inner tpm92-route__inner--embedded" aria-labelledby="route-map-title">
-    <h3 id="route-map-title" class="tpm92-route__title"><?php esc_html_e( 'Route overview', 'mde' ); ?></h3>
+    <h3 id="route-map-title" class="tpm92-route__title"><?php echo esc_html( tpm9_mod( 'mde_tour_route_heading' ) ); ?></h3>
 <?php else : ?>
 <section id="route-map" class="tp-section tp-section--tight tpm92-route" aria-labelledby="route-map-title">
     <div class="tp-container tpm92-layout tpm92-route__layout">
         <div class="tpm92-route__inner">
-            <h2 id="route-map-title"><?php esc_html_e( 'Route overview', 'mde' ); ?></h2>
+            <h2 id="route-map-title"><?php echo esc_html( tpm9_mod( 'mde_tour_route_heading' ) ); ?></h2>
 <?php endif; ?>
             <div class="tpm92-route__card">
                 <?php echo $illustrated_map; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the route map renderer. ?>
@@ -38,12 +38,12 @@ $directions = count( $stops ) >= 2 ? tpm9_tour_directions_url( $stops ) : '';
                 <?php elseif ( '' === $illustrated_map ) : ?>
                     <img class="tpm92-route__illustration"
                         src="<?php echo esc_url( get_theme_file_uri( 'assets/images/morocco-route-illustration.webp' ) ); ?>"
-                        alt="<?php esc_attr_e( 'Illustration of Morocco\'s Atlantic coast, Atlas Mountains and desert dunes', 'mde' ); ?>"
+                        alt="<?php echo esc_attr( tpm9_mod( 'mde_tour_route_image_alt' ) ); ?>"
                         width="2172" height="724" loading="lazy" decoding="async">
                 <?php endif; ?>
                 <?php if ( $directions ) : ?>
                     <div class="tpm92-route__details">
-                        <ol class="tpm92-route__stops" role="list" aria-label="<?php esc_attr_e( 'Main places in travel order', 'mde' ); ?>">
+                        <ol class="tpm92-route__stops" role="list" aria-label="<?php echo esc_attr( tpm9_mod( 'mde_tour_route_list_label' ) ); ?>">
                             <?php foreach ( $stops as $index => $stop ) : ?>
                                 <li>
                                     <span class="tpm92-route__number" aria-hidden="true"><?php echo esc_html( (string) ( $index + 1 ) ); ?></span>
@@ -53,7 +53,7 @@ $directions = count( $stops ) >= 2 ? tpm9_tour_directions_url( $stops ) : '';
                         </ol>
                         <a class="tp-btn tp-btn--outline tpm92-route__directions" href="<?php echo esc_url( $directions ); ?>">
                             <?php echo tpm9_icon( 'pin', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Theme icon. ?>
-                            <span><?php esc_html_e( 'Open route in Google Maps', 'mde' ); ?></span>
+                            <span><?php echo esc_html( tpm9_mod( 'mde_tour_route_directions_label' ) ); ?></span>
                         </a>
                     </div>
                 <?php endif; ?>

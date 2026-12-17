@@ -120,10 +120,16 @@ $tpm9_total     = (int) $tpm9_breakdown['total'];
             <p class="tp-reviews__more" hidden><button type="button" class="tp-btn tp-btn--outline" data-review-more><?php echo esc_html( get_theme_mod( 'mde_label_more_reviews', __( 'Show more reviews', 'mde' ) ) ); ?></button></p>
         <?php endif; ?>
         <?php
-        the_comments_pagination( array(
+        $tpm9_pagination = array(
             'prev_text' => tpm9_icon( 'previous', 18 ) . '<span class="screen-reader-text">' . esc_html( get_theme_mod( 'mde_ui_older_reviews', __( 'Older reviews', 'mde' ) ) ) . '</span>',
             'next_text' => '<span class="screen-reader-text">' . esc_html( get_theme_mod( 'mde_ui_newer_reviews', __( 'Newer reviews', 'mde' ) ) ) . '</span>' . tpm9_icon( 'next', 18 ),
-        ) );
+        );
+        if ( $tpm9_is_tour ) {
+            $tpm9_nav_label = tpm9_mod( 'mde_tour_reviews_navigation' );
+            $tpm9_pagination['screen_reader_text'] = esc_html( $tpm9_nav_label );
+            $tpm9_pagination['aria_label'] = $tpm9_nav_label;
+        }
+        the_comments_pagination( $tpm9_pagination );
         ?>
     <?php elseif ( $tpm9_is_tour && $tpm9_total > 0 ) : ?>
         <p class="tp-reviews__none-match"><?php echo esc_html( get_theme_mod( 'mde_label_no_matching_reviews', __( 'No reviews match these filters.', 'mde' ) ) ); ?></p>

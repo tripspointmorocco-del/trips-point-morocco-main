@@ -65,12 +65,12 @@ if ( ! $ids ) {
     return;
 }
 
-$label = $label ?: __( 'Morocco tours', 'mde' );
+$label = $label ?: tpm9_mod( 'mde_catalog_all_tours_label' );
 $fields = array(
-    'location'  => array( __( 'Routes', 'mde' ), 'pin' ),
-    'duration'  => array( __( 'Duration', 'mde' ), 'clock' ),
-    'transport' => array( __( 'Transport', 'mde' ), 'car' ),
-    'languages' => array( __( 'Languages', 'mde' ), 'globe' ),
+    'location'  => array( tpm9_mod( 'mde_catalog_glance_routes' ), 'pin' ),
+    'duration'  => array( get_theme_mod( 'mde_label_duration', __( 'Duration', 'mde' ) ), 'clock' ),
+    'transport' => array( get_theme_mod( 'mde_label_transport', __( 'Transport', 'mde' ) ), 'car' ),
+    'languages' => array( get_theme_mod( 'mde_label_languages', __( 'Languages', 'mde' ) ), 'globe' ),
 );
 $items = array();
 foreach ( $fields as $key => list( $title, $icon ) ) {
@@ -92,7 +92,7 @@ foreach ( $fields as $key => list( $title, $icon ) ) {
 if ( count( $ids ) > 1 ) {
     get_template_part( 'template-parts/home/why', null, array(
         'kicker' => $label,
-        'title'  => __( 'Trips at a glance', 'mde' ),
+        'title'  => tpm9_mod( 'mde_catalog_glance_title' ),
         'intro'  => '',
         'items'  => $items,
     ) );

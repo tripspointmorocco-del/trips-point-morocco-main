@@ -66,8 +66,8 @@ $tpm9_found       = (int) $GLOBALS['wp_query']->found_posts;
             <div class="tp-archive-bar">
                 <p class="tp-results" role="status">
                     <?php
-                    /* translators: %s: number of tours. */
-                    echo esc_html( sprintf( _n( '%s tour', '%s tours', $tpm9_found, 'mde' ), number_format_i18n( $tpm9_found ) ) );
+                    $tpm9_result_label = tpm9_mod( 1 === $tpm9_found ? 'mde_catalog_result_one' : 'mde_catalog_result_many' );
+                    echo esc_html( strtr( $tpm9_result_label, array( '{count}' => number_format_i18n( $tpm9_found ) ) ) );
                     ?>
                     <?php if ( $tpm9_active ) : ?>
                         <a class="tp-link" href="<?php echo esc_url( $tpm9_reset ); ?>"><?php echo esc_html( get_theme_mod( 'mde_label_clear_filters', __( 'Clear filters', 'mde' ) ) ); ?></a>

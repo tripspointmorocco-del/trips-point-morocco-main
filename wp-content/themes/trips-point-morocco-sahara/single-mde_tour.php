@@ -161,8 +161,7 @@ while ( have_posts() ) :
                             <?php endforeach; ?>
                             <button class="tpm92-gallery-all" type="button" data-gallery-open>
                                 <?php
-                                /* translators: %d: number of photos. */
-                                echo esc_html( sprintf( _n( 'View %d photo', 'View all %d photos', count( $gallery ), 'mde' ), count( $gallery ) ) );
+                                echo esc_html( strtr( tpm9_mod( 'mde_tour_gallery_view_all' ), array( '{count}' => count( $gallery ) ) ) );
                                 ?>
                             </button>
                         </div>
@@ -312,7 +311,7 @@ while ( have_posts() ) :
                             <?php if ( $chat_url && $booking ) : ?>
                                 <a class="tpm92-whatsapp" href="<?php echo esc_url( $chat_url ); ?>" target="_blank" rel="noopener"><?php echo tpm9_icon( 'whatsapp', 20 ); // phpcs:ignore ?><span><?php echo esc_html( get_theme_mod( 'mde_label_ask_whatsapp', __( 'Ask a question on WhatsApp', 'mde' ) ) ); ?></span></a>
                             <?php elseif ( $booking && ( $has_route || '' !== $trip_fit ) && $contact_url ) : ?>
-                                <a class="tpm92-ask" href="<?php echo esc_url( $contact_url ); ?>"><?php esc_html_e( 'Ask about this tour', 'mde' ); ?></a>
+                                <a class="tpm92-ask" href="<?php echo esc_url( $contact_url ); ?>"><?php echo esc_html( tpm9_mod( 'mde_tour_ask_label' ) ); ?></a>
                             <?php endif; ?>
                         </div>
                     </aside>

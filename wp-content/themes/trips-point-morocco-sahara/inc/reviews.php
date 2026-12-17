@@ -231,14 +231,14 @@ add_action( 'wp_ajax_nopriv_tpm9_review_helpful', 'tpm9_review_helpful_ajax' );
  */
 function tpm9_review_languages() {
     return apply_filters( 'tpm9_review_languages', array(
-        'en' => __( 'English', 'mde' ),
-        'fr' => __( 'French', 'mde' ),
-        'es' => __( 'Spanish', 'mde' ),
-        'de' => __( 'German', 'mde' ),
-        'it' => __( 'Italian', 'mde' ),
-        'nl' => __( 'Dutch', 'mde' ),
-        'pt' => __( 'Portuguese', 'mde' ),
-        'ar' => __( 'Arabic', 'mde' ),
+        'en' => tpm9_mod( 'mde_review_language_en' ),
+        'fr' => tpm9_mod( 'mde_review_language_fr' ),
+        'es' => tpm9_mod( 'mde_review_language_es' ),
+        'de' => tpm9_mod( 'mde_review_language_de' ),
+        'it' => tpm9_mod( 'mde_review_language_it' ),
+        'nl' => tpm9_mod( 'mde_review_language_nl' ),
+        'pt' => tpm9_mod( 'mde_review_language_pt' ),
+        'ar' => tpm9_mod( 'mde_review_language_ar' ),
     ) );
 }
 

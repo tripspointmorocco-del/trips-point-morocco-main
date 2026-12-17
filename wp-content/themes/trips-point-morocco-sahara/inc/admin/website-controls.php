@@ -282,9 +282,14 @@ function tpm9_dashboard_website( $from_pages = false ) {
         array( __( 'Plan Your Trip form', 'mde' ), tpm9_customizer_url( 'mde_plan_form' ), __( 'Edit form text, field labels, and the WhatsApp draft.', 'mde' ) ),
         array( __( 'Shop, Cart, Checkout & My Account', 'mde' ), tpm9_customizer_url( 'mde_commerce_copy' ), __( 'Edit the headings, messages, and buttons shown when WooCommerce is inactive.', 'mde' ) ),
         array( __( 'Blog, archives, and 404', 'mde' ), tpm9_customizer_url( 'mde_page_text' ), __( 'Change listing text, filters, and the page-not-found message.', 'mde' ) ),
+        array( __( 'Tour page text', 'mde' ), tpm9_customizer_url( 'mde_tour_extra_copy' ), __( 'Edit gallery, itinerary, route map, quote, and review text.', 'mde' ) ),
+        array( __( 'Tours archive text', 'mde' ), tpm9_customizer_url( 'mde_catalog_copy' ), __( 'Edit result counts, archive statistics, and category fallback text.', 'mde' ) ),
         array( __( 'Tour labels and booking messages', 'mde' ), tpm9_customizer_url( 'mde_labels' ), __( 'Edit the View prices button and other shared text across tour pages and booking forms.', 'mde' ) ),
         array( __( 'Accessibility and interface messages', 'mde' ), tpm9_customizer_url( 'mde_accessibility' ), __( 'Edit screen reader labels, menu labels, and other interface copy.', 'mde' ) ),
     );
+    if ( function_exists( 'tpmtours3_booking_copy_fields' ) ) {
+        $text_links[] = array( __( 'Tour booking responses', 'mde' ), tpm9_customizer_url( 'mde_booking_responses' ), __( 'Edit availability, coupon, and booking confirmation messages.', 'mde' ) );
+    }
     if ( current_user_can( 'edit_css' ) ) {
         $text_links[] = array( __( 'Additional CSS', 'mde' ), tpm9_customizer_url( 'custom_css' ), __( 'Preview and publish advanced visual changes.', 'mde' ) );
     }

@@ -33,7 +33,7 @@ if ( ! $tpm9_tours ) {
 ?>
 <section class="tp-section tp-section--sand" aria-labelledby="tp-tour-collection-title">
     <div class="tp-container">
-        <?php tpm9_section_head( array( 'title' => __( 'Tours to compare', 'mde' ), 'id' => 'tp-tour-collection-title' ) ); ?>
+        <?php tpm9_section_head( array( 'title' => tpm9_mod( 'mde_catalog_collection_title' ), 'id' => 'tp-tour-collection-title' ) ); ?>
         <div class="tp-grid tp-grid--cards">
             <?php foreach ( array_slice( $tpm9_tours, 0, 12 ) as $tpm9_tour ) : ?>
                 <?php tpm9_tour_card( $tpm9_tour ); ?>

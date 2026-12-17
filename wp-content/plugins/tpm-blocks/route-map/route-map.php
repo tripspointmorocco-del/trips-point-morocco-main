@@ -10,6 +10,27 @@ const SAMPLE_SLUG = 'private-3-day-merzouga';
 const SAMPLE_TITLE = 'Private 3-Day Marrakech to Merzouga Desert Tour';
 const DASHES = array( 'solid' => '', 'dashed' => '9 7', 'dotted' => '1 7', 'dash-dot' => '11 6 1 6' );
 
+function copy_fields() {
+    return array(
+        'title'       => array( __( 'Illustrated map heading', 'tpm-blocks' ), __( 'Illustrated route map', 'tpm-blocks' ) ),
+        'legend'      => array( __( 'Map legend screen reader label', 'tpm-blocks' ), __( 'Map legend', 'tpm-blocks' ) ),
+        'north'       => array( __( 'Compass screen reader label', 'tpm-blocks' ), __( 'North', 'tpm-blocks' ) ),
+        'north_short' => array( __( 'Compass letter for north', 'tpm-blocks' ), __( 'N', 'tpm-blocks' ) ),
+        'stops'       => array( __( 'Stops by day toggle', 'tpm-blocks' ), __( 'Stops by day', 'tpm-blocks' ) ),
+        'day'         => array( __( 'Fallback day label ({count} = day number)', 'tpm-blocks' ), __( 'Day {count}', 'tpm-blocks' ) ),
+        'start'       => array( __( 'Start marker', 'tpm-blocks' ), __( 'START', 'tpm-blocks' ) ),
+        'start_end'   => array( __( 'Combined start and end marker', 'tpm-blocks' ), __( 'START · END', 'tpm-blocks' ) ),
+        'end'         => array( __( 'End marker', 'tpm-blocks' ), __( 'END', 'tpm-blocks' ) ),
+        'destination' => array( __( 'Fallback destination marker', 'tpm-blocks' ), __( 'DESTINATION', 'tpm-blocks' ) ),
+    );
+}
+
+function copy_text( $key, $tokens = array() ) {
+    list( , $default ) = copy_fields()[ $key ];
+    $text = (string) get_theme_mod( 'mde_route_map_' . $key, null );
+    return strtr( '' === $text ? $default : $text, $tokens );
+}
+
 function sample() {
     static $route;
     if ( null === $route ) {
@@ -144,7 +165,7 @@ function normalize( $route ) {
         }
         $pattern = plain_text( $day['pattern'] ?? '' );
         $days[] = array(
-            'label' => plain_text( $day['label'] ?? '' ) ?: sprintf( __( 'Day %d', 'tpm-blocks' ), count( $days ) + 1 ),
+            'label' => plain_text( $day['label'] ?? '' ) ?: copy_text( 'day', array( '{count}' => count( $days ) + 1 ) ),
             'description' => is_string( $day['description'] ?? null ) ? sanitize_textarea_field( $day['description'] ) : '',
             'color' => sanitize_hex_color( plain_text( $day['color'] ?? '' ) ) ?: '#232019',
             'dash' => DASHES[ $pattern ] ?? '',
@@ -167,9 +188,9 @@ function normalize( $route ) {
         $point['y'] = round( 80 + 254 * position( $point['y'], 25 + ( $i % 3 ) * 25 ) / 100, 2 );
         $point['below'] = 'below' === $point['label'] || ( 'above' !== $point['label'] && $i % 2 === 1 );
         $point['tag'] = match ( $point['role'] ) {
-            'start' => $id === $last_stop ? __( 'START · END', 'tpm-blocks' ) : __( 'START', 'tpm-blocks' ),
-            'end' => __( 'END', 'tpm-blocks' ),
-            'destination' => $point['note'] ?: __( 'DESTINATION', 'tpm-blocks' ),
+            'start' => copy_text( $id === $last_stop ? 'start_end' : 'start' ),
+            'end' => copy_text( 'end' ),
+            'destination' => $point['note'] ?: copy_text( 'destination' ),
             default => '',
         };
         $point['detail'] = 'destination' === $point['role'] ? '' : $point['note'];

@@ -171,8 +171,9 @@ function tpm9_rating_html( $average, $count = 0 ) {
     $html .= '<span class="tp-rating__stars" aria-hidden="true" style="--tp-rating:' . esc_attr( (string) round( (float) $average / 5 * 100, 1 ) ) . '%"></span>';
     $html .= '<span class="tp-rating__value" aria-hidden="true">' . esc_html( number_format_i18n( (float) $average, 1 ) ) . '</span>';
     if ( $count ) {
-        /* translators: %s: number of reviews. */
-        $html .= '<span class="tp-rating__count" aria-hidden="true">' . esc_html( sprintf( _n( '(%s review)', '(%s reviews)', (int) $count, 'mde' ), number_format_i18n( (int) $count ) ) ) . '</span>';
+        $count = (int) $count;
+        $count_label = tpm9_mod( 1 === $count ? 'mde_tour_card_review_one' : 'mde_tour_card_review_many' );
+        $html .= '<span class="tp-rating__count" aria-hidden="true">' . esc_html( strtr( $count_label, array( '{count}' => number_format_i18n( $count ) ) ) ) . '</span>';
     }
     return $html . '</span>';
 }

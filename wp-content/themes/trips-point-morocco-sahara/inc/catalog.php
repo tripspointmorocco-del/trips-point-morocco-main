@@ -203,8 +203,10 @@ function tpm9_catalog_hero( $type = '', $destination = '' ) {
     $name  = $style ? $style->name : '';
     $title = $name ? $name : get_theme_mod( 'mde_tour_archive_title', __( 'Tours and experiences', 'mde' ) );
     if ( $place ) {
-        /* translators: %s: destination name. */
-        $title = $name ? $name . ' · ' . $place->name : sprintf( __( '%s Tours', 'mde' ), $place->name );
+        $title = strtr(
+            tpm9_mod( $name ? 'mde_catalog_combined_title' : 'mde_catalog_destination_title' ),
+            array( '{type}' => $name, '{destination}' => $place->name )
+        );
     }
 
     $term  = $place ? $place : $style;
@@ -213,27 +215,26 @@ function tpm9_catalog_hero( $type = '', $destination = '' ) {
     if ( '' === $intro ) {
         if ( $term && 1 === (int) $GLOBALS['wp_query']->found_posts ) {
             // One tour: there is nothing to compare, so do not say so.
-            /* translators: %s: archive title. */
-            $intro = sprintf( __( '%s: one tour at the moment. Open it for the full itinerary, what is included and the price.', 'mde' ), $title );
+            $intro = strtr( tpm9_mod( 'mde_catalog_term_intro_one' ), array( '{title}' => $title ) );
         } else {
             $intro = $term
-                /* translators: %s: archive title. */
-                ? sprintf( __( 'Explore %s. Compare departure points, itineraries and prices to find your trip.', 'mde' ), $title )
+                ? strtr( tpm9_mod( 'mde_catalog_term_intro_many' ), array( '{title}' => $title ) )
                 : get_theme_mod( 'mde_tour_archive_intro', __( 'Filter by destination and travel style, then open a tour to check dates and book.', 'mde' ) );
         }
     }
 
     $totals = tpm9_catalog_totals();
-    $stats  = array( _n( 'Tour', 'Tours', $totals['count'], 'mde' ) => number_format_i18n( $totals['count'] ) );
+    $from  = get_theme_mod( 'mde_label_from', __( 'From', 'mde' ) );
+    $stats = array( array( tpm9_mod( 1 === $totals['count'] ? 'mde_catalog_stat_tour_one' : 'mde_catalog_stat_tour_many' ), number_format_i18n( $totals['count'] ) ) );
     if ( $totals['cities'] ) {
-        $stats[ _n( 'Departure city', 'Departure cities', $totals['cities'], 'mde' ) ] = number_format_i18n( $totals['cities'] );
+        $stats[] = array( tpm9_mod( 1 === $totals['cities'] ? 'mde_catalog_stat_city_one' : 'mde_catalog_stat_city_many' ), number_format_i18n( $totals['cities'] ) );
     }
     if ( $totals['price'] ) {
-        $stats[ __( 'From', 'mde' ) ] = $totals['price'];
+        $stats[] = array( $from, $totals['price'] );
     }
     if ( $totals['votes'] ) {
-        /* translators: %d: number of reviews. */
-        $stats[ sprintf( _n( '%d review', '%d reviews', $totals['votes'], 'mde' ), $totals['votes'] ) ] = number_format_i18n( $totals['average'], 1 ) . ' ★';
+        $reviews_label = tpm9_mod( 1 === $totals['votes'] ? 'mde_catalog_stat_review_one' : 'mde_catalog_stat_review_many' );
+        $stats[] = array( strtr( $reviews_label, array( '{count}' => $totals['votes'] ) ), number_format_i18n( $totals['average'], 1 ) . ' ★' );
     }
 
     $photo = $term ? absint( get_term_meta( $term->term_id, 'tpm_landscape_image', true ) ) : 0;
@@ -244,7 +245,7 @@ function tpm9_catalog_hero( $type = '', $destination = '' ) {
     $label = array_filter( array(
         $name ? $name : get_theme_mod( 'mde_tour_archive_kicker', __( 'Explore Morocco', 'mde' ) ),
         $place ? $place->name : '',
-        $totals['price'] ? __( 'From', 'mde' ) . ' ' . $totals['price'] : '',
+        $totals['price'] ? $from . ' ' . $totals['price'] : '',
     ) );
     ?>
     <header class="tpm-landscape">
@@ -261,10 +262,10 @@ function tpm9_catalog_hero( $type = '', $destination = '' ) {
         ?>
         <div class="tp-container">
             <p class="tpm-label"><span aria-hidden="true">★</span> <?php echo esc_html( implode( ' · ', $label ) ); ?></p>
-            <nav class="tpm-path" aria-label="<?php esc_attr_e( 'Breadcrumb', 'mde' ); ?>"><a href="<?php echo esc_url( tpm9_localized_home_url() ); ?>"><?php echo esc_html( get_theme_mod( 'mde_label_home', __( 'Home', 'mde' ) ) ); ?></a> / <span aria-current="page"><?php echo esc_html( $title ); ?></span></nav>
+            <nav class="tpm-path" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_ui_breadcrumb', __( 'Breadcrumb', 'mde' ) ) ); ?>"><a href="<?php echo esc_url( tpm9_localized_home_url() ); ?>"><?php echo esc_html( get_theme_mod( 'mde_label_home', __( 'Home', 'mde' ) ) ); ?></a> / <span aria-current="page"><?php echo esc_html( $title ); ?></span></nav>
             <h1><?php echo esc_html( $words[0] ); ?><?php if ( ! empty( $words[1] ) ) : ?> <em><?php echo esc_html( $words[1] ); ?></em><?php endif; ?></h1>
             <dl class="tpm-totals">
-                <?php foreach ( $stats as $stat_label => $stat_value ) : ?>
+                <?php foreach ( $stats as list( $stat_label, $stat_value ) ) : ?>
                     <div><dt><?php echo esc_html( $stat_label ); ?></dt><dd><?php echo esc_html( $stat_value ); ?></dd></div>
                 <?php endforeach; ?>
             </dl>
