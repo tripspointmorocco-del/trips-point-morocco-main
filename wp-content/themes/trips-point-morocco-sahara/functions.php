@@ -64,6 +64,8 @@ foreach ( array(
     'ajax',
     'customizer',
     'section-blocks',
+    'tour-context',
+    'tour-preview',
     'story',
     'trust',
 ) as $tpm9_file ) {

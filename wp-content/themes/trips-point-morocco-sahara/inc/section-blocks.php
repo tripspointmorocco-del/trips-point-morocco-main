@@ -218,10 +218,14 @@ function tpm9_register_section_blocks() {
         ) );
         $editor[ $name ] = $settings + array( 'group' => $def['group'] );
     }
+    $tour_samples = is_admin() ? tpm9_tour_preview_samples() : array();
     wp_add_inline_script( $script, 'window.TPM9SectionBlocks = ' . wp_json_encode( array(
         'blocks'     => $editor,
         'panelSlot'  => 'tpm9-home-panel/home',
         'editable'   => array( 'tpm/home-story' => 'story', 'tpm/home-trust' => 'trust' ),
+        'customizeUrl' => current_user_can( 'edit_theme_options' ) ? admin_url( 'customize.php' ) : '',
+        'tourSamples' => $tour_samples,
+        'tourDefault' => tpm9_tour_preview_default( $tour_samples ),
     ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
 }
 add_action( 'init', 'tpm9_register_section_blocks', 55 );
@@ -330,12 +334,16 @@ function tpm9_section_preview_styles( $settings, $context ) {
     if ( 'tpm_layout' !== $post->post_type && ! $is_front ) {
         return $settings;
     }
-    $file = TPM9_THEME_DIR . '/assets/dist/main.min.css';
-    if ( is_readable( $file ) ) {
-        $settings['styles'][] = array(
-            'css'     => (string) file_get_contents( $file ), // phpcs:ignore WordPress.WP.AlternativeFunctions
-            'baseURL' => get_theme_file_uri( 'assets/dist/' ),
-        );
+    // The tour sections' own rules (tpm92-*) live in tour.min.css, so layouts load it too.
+    $sheets = 'tpm_layout' === $post->post_type ? array( 'main.min.css', 'tour.min.css' ) : array( 'main.min.css' );
+    foreach ( $sheets as $sheet ) {
+        $file = TPM9_THEME_DIR . '/assets/dist/' . $sheet;
+        if ( is_readable( $file ) ) {
+            $settings['styles'][] = array(
+                'css'     => (string) file_get_contents( $file ), // phpcs:ignore WordPress.WP.AlternativeFunctions
+                'baseURL' => get_theme_file_uri( 'assets/dist/' ),
+            );
+        }
     }
     return $settings;
 }

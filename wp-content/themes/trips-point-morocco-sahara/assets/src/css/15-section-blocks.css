@@ -14,3 +14,7 @@
   max-width: none;
   margin-inline: calc(50% - 50vw);
 }
+
+/* Layout editor: a tour section previewed with a sample tour (read only). */
+.tpm9-tour-preview { pointer-events: none; }
+.tpm9-tour-preview.is-loading { opacity: .5; transition: opacity .15s; }

@@ -192,7 +192,44 @@ function tpm9_visual_layout_notice() {
     if ( ! $screen || 'tpm_layout' !== $screen->post_type || ! tpm9_visual_can_manage() ) {
         return;
     }
-    wp_enqueue_script( 'tpm9-layout-editor', get_theme_file_uri( 'assets/js/layout-editor.js' ), array( 'wp-data', 'wp-i18n', 'wp-dom-ready', 'wp-notices' ), function_exists( 'tpm9_asset_version' ) ? tpm9_asset_version( 'assets/js/layout-editor.js' ) : TPM9_THEME_VERSION, true );
-    wp_add_inline_script( 'tpm9-layout-editor', 'window.TPM9LayoutEditor = ' . wp_json_encode( array( 'dashboard' => tpm9_dashboard_url( 'visual' ) ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
+    $post = get_post();
+    $type = $post ? (string) get_post_meta( $post->ID, '_tpm9_layout_type', true ) : '';
+    $scopes = array(
+        'tour'         => __( 'Editing: all tours.', 'mde' ),
+        'post'         => __( 'Editing: all blog posts.', 'mde' ),
+        'blog-listing' => __( 'Editing: the Travel Guide listing.', 'mde' ),
+    );
+    wp_enqueue_script( 'tpm9-layout-editor', get_theme_file_uri( 'assets/js/layout-editor.js' ), array( 'wp-data', 'wp-i18n', 'wp-dom-ready', 'wp-notices', 'wp-plugins', 'wp-components', 'wp-element', 'wp-editor', 'wp-edit-post' ), function_exists( 'tpm9_asset_version' ) ? tpm9_asset_version( 'assets/js/layout-editor.js' ) : TPM9_THEME_VERSION, true );
+    $samples = 'tour' === $type && function_exists( 'tpm9_tour_preview_samples' ) ? tpm9_tour_preview_samples() : array();
+    wp_add_inline_script( 'tpm9-layout-editor', 'window.TPM9LayoutEditor = ' . wp_json_encode( array(
+        'dashboard' => tpm9_dashboard_url( 'visual' ),
+        'type'      => $type,
+        'scope'     => $scopes[ $type ] ?? '',
+        'samples'   => $samples,
+    ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
 }
 add_action( 'enqueue_block_editor_assets', 'tpm9_visual_layout_notice' );
+
+/**
+ * On a tour's editor, offer a way back to the layout it was opened from, with the same
+ * section selected. The layout is checked, so the link cannot point at something the user
+ * may not edit.
+ */
+function tpm9_visual_return_notice() {
+    $screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+    if ( ! $screen || 'mde_tour' !== $screen->post_type ) {
+        return;
+    }
+    $layout = isset( $_GET['tpm9_return'] ) ? absint( wp_unslash( $_GET['tpm9_return'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    if ( ! $layout || 'tpm_layout' !== get_post_type( $layout ) || ! current_user_can( 'edit_post', $layout ) ) {
+        return;
+    }
+    $block = isset( $_GET['tpm9_select'] ) && is_string( $_GET['tpm9_select'] ) ? sanitize_text_field( wp_unslash( $_GET['tpm9_select'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    $url   = get_edit_post_link( $layout, 'raw' );
+    if ( preg_match( '#^tpm/[a-z0-9-]+$#', $block ) ) {
+        $url = add_query_arg( 'tpm9_select', rawurlencode( $block ), $url );
+    }
+    $data = wp_json_encode( array( 'url' => $url, 'label' => __( 'Back to the tour layout', 'mde' ), 'text' => __( 'You are editing this tour only. Save it, then go back to the layout.', 'mde' ) ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+    wp_add_inline_script( 'wp-edit-post', '(function(d){wp.domReady(function(){wp.data.dispatch("core/notices").createInfoNotice(d.text,{isDismissible:true,actions:[{label:d.label,url:d.url}]});});})(' . $data . ');', 'after' );
+}
+add_action( 'enqueue_block_editor_assets', 'tpm9_visual_return_notice' );
