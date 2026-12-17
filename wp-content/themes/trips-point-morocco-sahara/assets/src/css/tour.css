@@ -2073,6 +2073,7 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
 
 /* Private tour price table */
 .tp-prices-link { margin-top: 1rem; }
+.tpm92-booking-strip .tp-prices-link { margin-top: 0; }
 .tp-container.tp-prices {
   margin-block: clamp(2.5rem, 5vw, 4.5rem);
   scroll-margin-top: calc(var(--tp-header-h, 72px) + var(--tp-admin-bar, 0px) + var(--tpm92-tabs-height, 45px));
