@@ -48,7 +48,9 @@
 
     const article = guideToc.closest(".tp-article");
     const headings = $$(".tp-article__content h2", article).filter((heading) => heading.textContent.trim());
-    if (headings.length > 1) {
+    // A contents list helps on a long guide; a short one is read in a minute without it.
+    const guideWords = ($(".tp-article__content", article)?.textContent.trim().split(/\s+/).length) || 0;
+    if (headings.length > 1 && guideWords >= 250) {
       const contents = $("ol", guideToc);
       const desktop = window.matchMedia("(min-width: 1200px)");
       const disclosure = $("details", guideToc);

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 get_header();
-$tpm9_guide = ! empty( $args['travel_guide'] );
+$tpm9_guide = ! empty( $args['travel_guide'] ) || tpm9_post_is_guide();
 ?>
 <main id="primary" tabindex="-1" class="tp-main">
     <?php

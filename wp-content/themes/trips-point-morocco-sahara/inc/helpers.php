@@ -112,6 +112,20 @@ function tpm9_book_url() {
 }
 
 /**
+ * Whether a blog post uses the travel-guide layout (byline, last-updated date, contents list,
+ * one closing action). Every post does: the blog is the travel guide, and posts that were never
+ * given the "Travel Guide" template used to show the plain layout with two promo buttons.
+ * Filter `tpm9_post_is_guide` to exclude a post.
+ *
+ * @param WP_Post|int|null $post Post, defaults to the current one.
+ * @return bool
+ */
+function tpm9_post_is_guide( $post = null ) {
+    $post = get_post( $post );
+    return (bool) apply_filters( 'tpm9_post_is_guide', $post && 'post' === $post->post_type, $post );
+}
+
+/**
  * Destination of the header and drawer "Book now" buttons.
  *
  * A custom URL from the Customizer always wins. On a single tour the button jumps to that
