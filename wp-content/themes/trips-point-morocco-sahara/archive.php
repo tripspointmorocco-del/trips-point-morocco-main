@@ -33,7 +33,7 @@ get_header();
                 </div>
                 <?php tpm9_pagination(); ?>
             <?php else : ?>
-                <?php tpm9_empty_state( get_theme_mod( 'mde_archive_no_results', __( 'No articles here yet', 'mde' ) ), '', tpm9_travel_guide_url(), __( 'See all travel guides', 'mde' ) ); ?>
+                <?php tpm9_empty_state( get_theme_mod( 'mde_archive_no_results', __( 'No articles here yet', 'mde' ) ), '', tpm9_travel_guide_url(), tpm9_mod( 'mde_guide_archive_return_label' ) ); ?>
             <?php endif; ?>
         </div>
     </section>

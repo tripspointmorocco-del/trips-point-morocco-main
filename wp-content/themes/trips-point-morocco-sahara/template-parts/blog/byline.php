@@ -22,17 +22,14 @@ $tpm9_bio        = trim( get_the_author_meta( 'description', $tpm9_author ) );
     <div>
         <p>
             <?php
-            printf(
-                /* translators: %s: author link. */
-                esc_html__( 'Written by %s', 'mde' ),
-                '<a href="' . esc_url( get_author_posts_url( $tpm9_author ) ) . '">' . esc_html( get_the_author_meta( 'display_name', $tpm9_author ) ) . '</a>'
-            );
+            $tpm9_author_link = '<a href="' . esc_url( get_author_posts_url( $tpm9_author ) ) . '">' . esc_html( get_the_author_meta( 'display_name', $tpm9_author ) ) . '</a>';
+            echo strtr( esc_html( tpm9_mod( 'mde_guide_written_by' ) ), array( '{author}' => $tpm9_author_link ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template and link are escaped separately.
             ?>
         </p>
         <?php if ( $tpm9_credential ) : ?><p><?php echo esc_html( $tpm9_credential ); ?></p><?php endif; ?>
         <?php if ( $tpm9_bio ) : ?><p><?php echo esc_html( $tpm9_bio ); ?></p><?php endif; ?>
         <?php if ( $tpm9_reviewer ) : ?>
-            <p><?php echo esc_html( sprintf( /* translators: %s: reviewer name. */ __( 'Reviewed by %s', 'mde' ), $tpm9_reviewer ) ); ?></p>
+            <p><?php echo esc_html( strtr( tpm9_mod( 'mde_guide_reviewed_by' ), array( '{reviewer}' => $tpm9_reviewer ) ) ); ?></p>
         <?php endif; ?>
     </div>
 </div>

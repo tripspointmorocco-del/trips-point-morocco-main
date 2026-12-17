@@ -642,7 +642,36 @@ function tpm9_customize_register( $wp_customize ) {
 		'description' => __( 'Edit counts, comparisons, and the fallback text for destinations and tour types. The main archive introduction is under Blog, Archives & 404. A destination or tour type description takes priority over its fallback.', 'mde' ),
 		'panel'       => 'mde_panel',
 	) );
+	$wp_customize->add_section( 'mde_home_extra_copy', array(
+		'title'       => __( 'Homepage Text', 'mde' ),
+		'description' => __( 'Edit the automatic trust bar text and the hero screen reader label. Trust item overrides are under Homepage Sections or in the Homepage panel.', 'mde' ),
+		'panel'       => 'mde_panel',
+	) );
+	$wp_customize->add_section( 'mde_guide_copy', array(
+		'title'       => __( 'Travel Guide Text', 'mde' ),
+		'description' => __( 'Edit shared article labels, bylines, operator details, and listing fallback text. Edit individual guide content in Posts.', 'mde' ),
+		'panel'       => 'mde_panel',
+	) );
 	$copy_fields = array(
+		'mde_home_extra_copy' => array(
+			'mde_home_featured_trips_label' => array( __( 'Hero screen reader label', 'mde' ), 'text' ),
+		) + array_map( static function ( $label ) {
+			return array( $label, 'text' );
+		}, tpm9_trust_fallback_fields() ),
+		'mde_guide_copy' => array(
+			'mde_guide_updated_label'           => array( __( 'Last updated label', 'mde' ), 'text' ),
+			'mde_guide_read_time'               => array( __( 'Reading time ({minutes} = estimated minutes)', 'mde' ), 'text' ),
+			'mde_guide_contents_label'         => array( __( 'Table of contents heading', 'mde' ), 'text' ),
+			'mde_guide_written_by'              => array( __( 'Author byline ({author} = linked author name)', 'mde' ), 'text' ),
+			'mde_guide_reviewed_by'             => array( __( 'Reviewer byline ({reviewer} = reviewer name)', 'mde' ), 'text' ),
+			'mde_guide_operator_label'         => array( __( 'Operator details screen reader label', 'mde' ), 'text' ),
+			'mde_guide_operating_since'        => array( __( 'Operating since ({year} = first year of operation)', 'mde' ), 'text' ),
+			'mde_guide_google_reviews'         => array( __( 'Google reviews link label', 'mde' ), 'text' ),
+			'mde_guide_tripadvisor_reviews'    => array( __( 'Tripadvisor reviews link label', 'mde' ), 'text' ),
+			'mde_guide_write_post_label'       => array( __( 'Empty listing — write a post button for editors', 'mde' ), 'text' ),
+			'mde_guide_archive_return_label'   => array( __( 'Empty archive — back to all guides button', 'mde' ), 'text' ),
+			'mde_guide_category_meta_fallback' => array( __( 'Category search description fallback ({category} = category name)', 'mde' ), 'textarea' ),
+		),
 		'mde_tour_extra_copy' => array(
 			'mde_tour_gallery_view_all' => array( __( 'Gallery button ({count} = number of photos)', 'mde' ), 'text' ),
 			'mde_tour_ask_label' => array( __( 'Ask about this tour link', 'mde' ), 'text' ),

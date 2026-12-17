@@ -42,12 +42,22 @@ function tpm9_home_panel_schema() {
         $f( 'mde_hero_cta2', __( 'Second button label', 'mde' ) ),
         $f( 'mde_hero_cta2_url', __( 'Second button link', 'mde' ), 'url' ),
         $f( 'mde_scroll_label', __( 'Scroll-down label', 'mde' ) ),
+        $f( 'mde_home_featured_trips_label', __( 'Hero screen reader label', 'mde' ) ),
         $f( 'mde_hero_finder', __( 'Show the tour finder instead of the two buttons', 'mde' ), 'toggle', false ),
         $f( 'mde_hero_autoplay', __( 'Autoplay the photo slider', 'mde' ), 'toggle', true ),
     );
     for ( $i = 1; $i <= 4; $i++ ) {
         /* translators: %d: photo number. */
         $hero[] = $f( "mde_hero_slide_{$i}_image", sprintf( __( 'Slider photo %d', 'mde' ), $i ), 'image' );
+    }
+
+    $trust = array( $f( 'mde_trust_heading', __( 'Trust bar screen reader heading', 'mde' ) ) );
+    for ( $i = 1; $i <= 4; $i++ ) {
+        $trust[] = $f( "mde_trust_{$i}_title", sprintf( __( 'Trust item %d — title', 'mde' ), $i ) );
+        $trust[] = $f( "mde_trust_{$i}_text", sprintf( __( 'Trust item %d — text', 'mde' ), $i ) );
+    }
+    foreach ( tpm9_trust_fallback_fields() as $id => $label ) {
+        $trust[] = $f( $id, $label );
     }
 
     $story = array(
@@ -135,6 +145,7 @@ function tpm9_home_panel_schema() {
 
     return array(
         array( 'id' => 'hero', 'title' => __( 'Hero', 'mde' ), 'fields' => $hero ),
+        array( 'id' => 'trust', 'title' => __( 'Trust bar', 'mde' ), 'fields' => $trust ),
         array( 'id' => 'story', 'title' => __( 'Our story (with extra blocks)', 'mde' ), 'fields' => $story ),
         array( 'id' => 'why', 'title' => __( 'Why book direct', 'mde' ), 'fields' => $why ),
         array( 'id' => 'tours', 'title' => __( 'Tours', 'mde' ), 'fields' => $tours ),

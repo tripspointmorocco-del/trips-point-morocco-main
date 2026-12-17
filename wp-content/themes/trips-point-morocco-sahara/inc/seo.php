@@ -368,8 +368,7 @@ function tpm9_category_description( $description ) {
     $term = get_queried_object();
     $text = $term instanceof WP_Term ? trim( wp_strip_all_tags( term_description( $term ) ) ) : '';
     if ( '' === $text && $term instanceof WP_Term ) {
-        /* translators: %s: category name. */
-        $text = sprintf( __( '%s: Morocco travel guides from our team in Marrakech, with routes, timings and what to check before you book.', 'mde' ), $term->name );
+        $text = strtr( tpm9_mod( 'mde_guide_category_meta_fallback' ), array( '{category}' => $term->name ) );
     }
     return wp_html_excerpt( $text, 158, '…' );
 }

@@ -98,12 +98,9 @@ function tpm9_render_home_block( $slug, $attrs, $content ) {
             if ( 'trust' !== $attrs['format'] ) {
                 return tpm9_rating_html( (float) $rating['average'], (int) $rating['count'] );
             }
-            $title = $attrs['fallbackTitle'];
-            $text  = $attrs['fallbackText'];
-            if ( $rating['count'] ) {
-                $title = sprintf( /* translators: %s: average rating. */ __( '%s out of 5', 'mde' ), number_format_i18n( $rating['average'], 1 ) );
-                $text  = sprintf( /* translators: %s: number of reviews. */ _n( 'From %s traveller review', 'From %s traveller reviews', $rating['count'], 'mde' ), number_format_i18n( $rating['count'] ) );
-            }
+            list( $title, $text ) = $rating['count']
+                ? tpm9_trust_rating_copy( $rating )
+                : array( $attrs['fallbackTitle'], $attrs['fallbackText'] );
             return '<span><strong>' . esc_html( $title ) . '</strong>' . esc_html( $text ) . '</span>';
         case 'section':
             if ( 'reviews' === $attrs['requires'] ) {

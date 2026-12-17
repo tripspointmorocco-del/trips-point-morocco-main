@@ -12,16 +12,44 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+function tpm9_trust_fallback_fields() {
+    return array(
+        'mde_trust_no_license'       => __( 'Title when no licence is set', 'mde' ),
+        'mde_trust_no_reviews_title' => __( 'Title when there are no reviews', 'mde' ),
+        'mde_trust_no_reviews_text'  => __( 'Text when there are no reviews', 'mde' ),
+        'mde_trust_rating_title'     => __( 'Rating title ({rating} = average rating)', 'mde' ),
+        'mde_trust_rating_one'       => __( 'Review line for one review ({count} = number of reviews)', 'mde' ),
+        'mde_trust_rating_many'      => __( 'Review line for multiple reviews ({count} = number of reviews)', 'mde' ),
+    );
+}
+
+/**
+ * Shared rating text for the trust bar and the standalone rating block.
+ *
+ * @return array{0:string,1:string} Rating heading and review-count line.
+ */
+function tpm9_trust_rating_copy( $rating ) {
+    $count = (int) $rating['count'];
+    return array(
+        strtr( tpm9_mod( 'mde_trust_rating_title' ), array( '{rating}' => number_format_i18n( (float) $rating['average'], 1 ) ) ),
+        strtr( tpm9_mod( 1 === $count ? 'mde_trust_rating_one' : 'mde_trust_rating_many' ), array( '{count}' => number_format_i18n( $count ) ) ),
+    );
+}
+
 /**
  * @return array{heading:string,items:array<int,array{0:string,1:string,2:string}>} Items are icon, title, text.
  */
 function tpm9_trust_data() {
-    $rating   = tpm9_site_rating();
+    $rating = tpm9_site_rating();
+    list( $rating_title, $rating_text ) = $rating['count']
+        ? tpm9_trust_rating_copy( $rating )
+        : array( tpm9_mod( 'mde_trust_no_reviews_title' ), tpm9_mod( 'mde_trust_no_reviews_text' ) );
+    $copy = tpm9_copy_defaults();
     $defaults = array(
-        array( 'shield', tpm9_opt( 'license' ) ?: __( 'Morocco-based team', 'mde' ), __( 'Planned and supported locally', 'mde' ) ),
-        array( 'star', $rating['count'] ? sprintf( /* translators: %s: average rating */ __( '%s out of 5', 'mde' ), number_format_i18n( (float) $rating['average'], 1 ) ) : __( 'Small groups', 'mde' ), $rating['count'] ? sprintf( /* translators: %s: review count */ _n( 'From %s traveller review', 'From %s traveller reviews', (int) $rating['count'], 'mde' ), number_format_i18n( (int) $rating['count'] ) ) : __( 'Private trips on request', 'mde' ) ),
-        array( 'money', __( 'Clear prices', 'mde' ), __( 'Per person, with inclusions listed', 'mde' ) ),
-        array( 'whatsapp', __( 'Quick answers', 'mde' ), __( 'On WhatsApp and email', 'mde' ) ),
+        array( 'shield', tpm9_opt( 'license' ) ?: tpm9_mod( 'mde_trust_no_license' ), $copy['mde_trust_1_text'] ),
+        array( 'star', $rating_title, $rating_text ),
+        array( 'money', $copy['mde_trust_3_title'], $copy['mde_trust_3_text'] ),
+        array( 'whatsapp', $copy['mde_trust_4_title'], $copy['mde_trust_4_text'] ),
     );
     $items = array();
     foreach ( $defaults as $i => $item ) {
@@ -33,7 +61,7 @@ function tpm9_trust_data() {
         );
     }
     return array(
-        'heading' => (string) get_theme_mod( 'mde_trust_heading', __( 'Why travel with us', 'mde' ) ),
+        'heading' => tpm9_mod( 'mde_trust_heading' ),
         'items'   => $items,
     );
 }

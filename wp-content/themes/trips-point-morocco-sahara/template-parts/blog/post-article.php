@@ -15,6 +15,8 @@ $tpm9_cat     = $tpm9_cats ? $tpm9_cats[0] : null;
 $tpm9_show_cta = ! $tpm9_guide || ( ! post_password_required() && $GLOBALS['page'] >= $GLOBALS['numpages'] );
 $tpm9_editorial = $tpm9_guide && tpm9_english_editorial() && ! post_password_required();
 $tpm9_header = tpm9_page_header_settings( get_post(), get_the_title() );
+$tpm9_read_time = strtr( tpm9_mod( 'mde_guide_read_time' ), array( '{minutes}' => $tpm9_minutes ) );
+$tpm9_contents_label = tpm9_mod( 'mde_guide_contents_label' );
 ?>
 <article <?php post_class( $tpm9_guide ? 'tp-article tp-article--guide' : 'tp-article' ); ?>>
     <header class="<?php echo esc_attr( tpm9_page_header_class( $tpm9_header ) ); ?>">
@@ -36,13 +38,13 @@ $tpm9_header = tpm9_page_header_settings( get_post(), get_the_title() );
                 <span>
                     <?php echo tpm9_icon( 'calendar', 16 ); // phpcs:ignore ?>
                     <?php if ( $tpm9_editorial && get_post_timestamp( get_the_ID(), 'modified' ) > get_post_timestamp() ) : ?>
-                        <?php esc_html_e( 'Last updated', 'mde' ); ?>
+                        <?php echo esc_html( tpm9_mod( 'mde_guide_updated_label' ) ); ?>
                         <time datetime="<?php echo esc_attr( get_the_modified_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_modified_date() ); ?></time>
                     <?php else : ?>
                         <time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
                     <?php endif; ?>
                 </span>
-                <span><?php echo tpm9_icon( 'clock', 16 ); // phpcs:ignore ?><?php echo esc_html( sprintf( /* translators: %d: minutes */ _n( '%d minute read', '%d minute read', $tpm9_minutes, 'mde' ), $tpm9_minutes ) ); ?></span>
+                <span><?php echo tpm9_icon( 'clock', 16 ); // phpcs:ignore ?><?php echo esc_html( $tpm9_read_time ); ?></span>
             </p>
             <?php if ( $tpm9_guide && has_excerpt() ) : ?>
                 <p class="tp-page-header__intro"><?php echo esc_html( get_the_excerpt() ); ?></p>
@@ -62,8 +64,8 @@ $tpm9_header = tpm9_page_header_settings( get_post(), get_the_title() );
         <?php if ( $tpm9_editorial ) : ?>
             <aside class="tp-article__toc" data-guide-toc hidden>
                 <details>
-                    <summary><?php esc_html_e( 'In this guide', 'mde' ); ?></summary>
-                    <nav aria-label="<?php esc_attr_e( 'In this guide', 'mde' ); ?>"><ol></ol></nav>
+                    <summary><?php echo esc_html( $tpm9_contents_label ); ?></summary>
+                    <nav aria-label="<?php echo esc_attr( $tpm9_contents_label ); ?>"><ol></ol></nav>
                 </details>
             </aside>
         <?php endif; ?>

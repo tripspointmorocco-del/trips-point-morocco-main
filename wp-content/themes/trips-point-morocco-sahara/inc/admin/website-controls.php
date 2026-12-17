@@ -281,6 +281,8 @@ function tpm9_dashboard_website( $from_pages = false ) {
         array( __( 'Contact and booking links', 'mde' ), tpm9_customizer_url( 'mde_contact' ), __( 'Update phone, WhatsApp, email, and the booking button.', 'mde' ) ),
         array( __( 'Plan Your Trip form', 'mde' ), tpm9_customizer_url( 'mde_plan_form' ), __( 'Edit form text, field labels, and the WhatsApp draft.', 'mde' ) ),
         array( __( 'Shop, Cart, Checkout & My Account', 'mde' ), tpm9_customizer_url( 'mde_commerce_copy' ), __( 'Edit the headings, messages, and buttons shown when WooCommerce is inactive.', 'mde' ) ),
+        array( __( 'Homepage text', 'mde' ), tpm9_customizer_url( 'mde_home_extra_copy' ), __( 'Edit the trust bar fallback text, rating labels, and hero screen reader label.', 'mde' ) ),
+        array( __( 'Travel Guide text', 'mde' ), tpm9_customizer_url( 'mde_guide_copy' ), __( 'Edit article labels, bylines, review links, and listing fallbacks.', 'mde' ) ),
         array( __( 'Blog, archives, and 404', 'mde' ), tpm9_customizer_url( 'mde_page_text' ), __( 'Change listing text, filters, and the page-not-found message.', 'mde' ) ),
         array( __( 'Tour page text', 'mde' ), tpm9_customizer_url( 'mde_tour_extra_copy' ), __( 'Edit gallery, itinerary, route map, quote, and review text.', 'mde' ) ),
         array( __( 'Tours archive text', 'mde' ), tpm9_customizer_url( 'mde_catalog_copy' ), __( 'Edit result counts, archive statistics, and category fallback text.', 'mde' ) ),

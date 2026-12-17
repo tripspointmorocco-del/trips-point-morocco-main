@@ -51,7 +51,7 @@ $tpm9_fields += (int) tpm9_taxonomy_select( array(
 ) );
 $tpm9_finder = ob_get_clean();
 ?>
-<section class="tp-hero" data-hero-slider data-autoplay="<?php echo $tpm9_autoplay ? '1' : '0'; ?>" data-interval="<?php echo esc_attr( (string) $tpm9_interval ); ?>" <?php if ( $tpm9_block_copy ) : ?>aria-label="<?php esc_attr_e( 'Featured trips', 'mde' ); ?>"<?php else : ?>aria-labelledby="tp-hero-title"<?php endif; ?>>
+<section class="tp-hero" data-hero-slider data-autoplay="<?php echo $tpm9_autoplay ? '1' : '0'; ?>" data-interval="<?php echo esc_attr( (string) $tpm9_interval ); ?>" <?php if ( $tpm9_block_copy ) : ?>aria-label="<?php echo esc_attr( tpm9_mod( 'mde_home_featured_trips_label' ) ); ?>"<?php else : ?>aria-labelledby="tp-hero-title"<?php endif; ?>>
     <div class="tp-hero__slides" <?php echo count( $tpm9_ids ) > 1 ? 'aria-roledescription="' . esc_attr( get_theme_mod( 'mde_ui_carousel', __( 'carousel', 'mde' ) ) ) . '" role="group" aria-label="' . esc_attr( get_theme_mod( 'mde_ui_featured_photos', __( 'Featured photos', 'mde' ) ) ) . '"' : ''; ?>>
         <?php if ( $tpm9_ids ) : ?>
             <?php foreach ( $tpm9_ids as $tpm9_index => $tpm9_id ) : ?>

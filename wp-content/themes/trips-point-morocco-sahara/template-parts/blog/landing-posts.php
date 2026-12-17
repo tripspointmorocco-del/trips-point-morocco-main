@@ -55,7 +55,7 @@ $tpm9_first  = 1 === $tpm9_paged && $tpm9_posts ? array_shift( $tpm9_posts ) : n
 <?php else : ?>
     <section class="tp-section tp-section--paper">
         <div class="tp-container">
-            <?php tpm9_empty_state( get_theme_mod( 'mde_blog_empty_title', __( 'No travel guides yet', 'mde' ) ), get_theme_mod( 'mde_blog_empty_text', __( 'Published posts appear here automatically.', 'mde' ) ), current_user_can( 'edit_posts' ) ? admin_url( 'post-new.php' ) : '', __( 'Write a post', 'mde' ) ); ?>
+            <?php tpm9_empty_state( get_theme_mod( 'mde_blog_empty_title', __( 'No travel guides yet', 'mde' ) ), get_theme_mod( 'mde_blog_empty_text', __( 'Published posts appear here automatically.', 'mde' ) ), current_user_can( 'edit_posts' ) ? admin_url( 'post-new.php' ) : '', tpm9_mod( 'mde_guide_write_post_label' ) ); ?>
         </div>
     </section>
 <?php endif; ?>
