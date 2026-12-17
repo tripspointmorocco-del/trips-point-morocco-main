@@ -565,6 +565,9 @@ function tpm9_customize_register( $wp_customize ) {
 		'mde_tour_archive_kicker' => array( 'Tour archive kicker', 'Explore Morocco', 'text' ),
 		'mde_tour_archive_title' => array( 'Tour archive title', 'Tours and experiences', 'text' ),
 		'mde_tour_archive_intro' => array( 'Tour archive intro', 'Filter by destination and travel style, then open a tour to check dates and book.', 'textarea' ),
+		'mde_tour_archive_intro_kicker' => array( 'Tour archive introduction small label (empty = none)', '', 'text' ),
+		'mde_tour_archive_intro_heading' => array( 'Tour archive introduction heading (empty = none)', '', 'text' ),
+		'mde_label_quick_answer' => array( 'Quick answer card label', 'Quick answer', 'text' ),
 		'mde_404_kicker' => array( '404 page small label', 'Error 404', 'text' ),
 		'mde_label_browse_tours' => array( '404 and empty search — tours button', 'Browse tours', 'text' ),
 		'mde_search_results_title' => array( 'Search results title (%s = search words)', 'Results for “%s”', 'text' ),
@@ -578,6 +581,13 @@ function tpm9_customize_register( $wp_customize ) {
 		$wp_customize->add_setting( $id, array( 'default'=>$data[1], 'sanitize_callback'=> 'textarea' === $data[2] ? 'sanitize_textarea_field' : 'sanitize_text_field' ) );
 		$wp_customize->add_control( $id, array( 'label'=>$data[0], 'section'=>'mde_page_text', 'type'=>$data[2] ) );
 	}
+	$wp_customize->add_setting( 'mde_tour_archive_quick_answer', array( 'default' => '', 'sanitize_callback' => 'tpm9_quick_answer_kses' ) );
+	$wp_customize->add_control( 'mde_tour_archive_quick_answer', array(
+		'label'       => __( 'Tour archive Quick answer (empty = none)', 'mde' ),
+		'description' => __( 'Short factual summary in a card under the introduction. Bold, italics and links are allowed.', 'mde' ),
+		'section'     => 'mde_page_text',
+		'type'        => 'textarea',
+	) );
 	foreach ( array(
 		'mde_blog_cta_primary_url' => array( 'Blog CTA primary button URL (blank = tours archive)', '' ),
 		'mde_blog_cta_secondary_url' => array( 'Blog CTA secondary button URL (blank = contact page)', '' ),

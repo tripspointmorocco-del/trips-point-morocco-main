@@ -265,11 +265,130 @@ function tpm9_catalog_hero( $type = '', $destination = '' ) {
         </div>
         <a class="tpm-down" href="#tour-results"><?php echo esc_html( get_theme_mod( 'mde_scroll_label', __( 'Scroll', 'mde' ) ) ); ?></a>
     </header>
+    <?php
+    tpm9_catalog_intro( $intro_term, $intro );
+}
+
+/**
+ * Editorial introduction under the archive hero: small label, optional heading, the
+ * description as a lead paragraph, and an optional "Quick answer" card. On a tour type or
+ * destination the texts come from the term (Tours → Tour types / Destinations → Edit); on
+ * the main tours archive from the Customizer (Page text). Empty parts are left out.
+ *
+ * @param WP_Term|false $term  Term whose introduction is shown, or false on the main archive.
+ * @param string        $intro Lead paragraph (term description or archive intro).
+ */
+function tpm9_catalog_intro( $term, $intro ) {
+    if ( $term ) {
+        $kicker  = trim( (string) get_term_meta( $term->term_id, 'tpm_intro_kicker', true ) );
+        $heading = trim( (string) get_term_meta( $term->term_id, 'tpm_intro_heading', true ) );
+        $answer  = (string) get_term_meta( $term->term_id, 'tpm_quick_answer', true );
+    } else {
+        $kicker  = trim( (string) get_theme_mod( 'mde_tour_archive_intro_kicker', '' ) );
+        $heading = trim( (string) get_theme_mod( 'mde_tour_archive_intro_heading', '' ) );
+        $answer  = (string) get_theme_mod( 'mde_tour_archive_quick_answer', '' );
+    }
+    $answer = trim( tpm9_quick_answer_kses( $answer ) );
+    $lead   = wp_trim_words( wp_strip_all_tags( $intro ), 35 );
+    ?>
     <div class="tpm-tour-intro">
-        <p><?php echo esc_html( wp_trim_words( wp_strip_all_tags( $intro ), 35 ) ); ?></p>
+        <div class="tp-container">
+            <?php if ( '' !== $kicker ) : ?>
+                <p class="tp-kicker tpm-tour-intro__kicker"><?php echo esc_html( $kicker ); ?></p>
+            <?php endif; ?>
+            <?php if ( '' !== $heading ) : ?>
+                <h2 class="tpm-tour-intro__title"><?php echo esc_html( $heading ); ?></h2>
+            <?php endif; ?>
+            <?php if ( '' !== $lead ) : ?>
+                <p class="tpm-tour-intro__lead"><?php echo esc_html( $lead ); ?></p>
+            <?php endif; ?>
+            <?php if ( '' !== $answer ) : ?>
+                <aside class="tpm-quick-answer" aria-labelledby="tpm-quick-answer-label">
+                    <p class="tpm-quick-answer__label" id="tpm-quick-answer-label"><?php echo esc_html( get_theme_mod( 'mde_label_quick_answer', __( 'Quick answer', 'mde' ) ) ); ?></p>
+                    <p class="tpm-quick-answer__text"><?php echo $answer; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- filtered by tpm9_quick_answer_kses(). ?></p>
+                </aside>
+            <?php endif; ?>
+        </div>
     </div>
     <?php
 }
+
+/**
+ * The few tags a Quick answer may use: bold, italics and links.
+ *
+ * @param string $html Raw text.
+ * @return string
+ */
+function tpm9_quick_answer_kses( $html ) {
+    return wp_kses( (string) $html, array(
+        'strong' => array(),
+        'b'      => array(),
+        'em'     => array(),
+        'i'      => array(),
+        'a'      => array( 'href' => array() ),
+    ) );
+}
+
+/* Introduction fields on tour types and destinations ---------------------- */
+
+/**
+ * Fields on the term edit screen for the archive introduction.
+ *
+ * @param WP_Term $term Term being edited.
+ */
+function tpm9_catalog_term_intro_fields( $term ) {
+    $kicker  = (string) get_term_meta( $term->term_id, 'tpm_intro_kicker', true );
+    $heading = (string) get_term_meta( $term->term_id, 'tpm_intro_heading', true );
+    $answer  = (string) get_term_meta( $term->term_id, 'tpm_quick_answer', true );
+    wp_nonce_field( 'tpm_intro_' . $term->term_id, 'tpm_intro_check' );
+    ?>
+    <tr class="form-field">
+        <th scope="row"><label for="tpm-intro-kicker"><?php esc_html_e( 'Introduction — small label', 'mde' ); ?></label></th>
+        <td><input type="text" id="tpm-intro-kicker" name="tpm_intro_kicker" maxlength="80" value="<?php echo esc_attr( $kicker ); ?>">
+            <p class="description"><?php esc_html_e( 'Shown in small capitals above the introduction heading. Empty = none (the photo above already shows the page name).', 'mde' ); ?></p></td>
+    </tr>
+    <tr class="form-field">
+        <th scope="row"><label for="tpm-intro-heading"><?php esc_html_e( 'Introduction — heading', 'mde' ); ?></label></th>
+        <td><input type="text" id="tpm-intro-heading" name="tpm_intro_heading" maxlength="160" value="<?php echo esc_attr( $heading ); ?>">
+            <p class="description"><?php esc_html_e( 'Large heading under the photo. The paragraph below it is the Description field. Empty = no heading.', 'mde' ); ?></p></td>
+    </tr>
+    <tr class="form-field">
+        <th scope="row"><label for="tpm-quick-answer"><?php esc_html_e( 'Quick answer', 'mde' ); ?></label></th>
+        <td><textarea id="tpm-quick-answer" name="tpm_quick_answer" rows="4"><?php echo esc_textarea( $answer ); ?></textarea>
+            <p class="description"><?php esc_html_e( 'Short factual summary in a card (prices, what is included, departures). Use only facts that are true for every tour here. Allowed: <strong>bold</strong>, <em>italics</em>, <a href="…">links</a>. Empty = no card.', 'mde' ); ?></p></td>
+    </tr>
+    <?php
+}
+
+/**
+ * Save the introduction fields of a term.
+ *
+ * @param int $term_id Term ID.
+ */
+function tpm9_catalog_term_intro_save( $term_id ) {
+    if ( ! isset( $_POST['tpm_intro_check'] ) || ! current_user_can( 'edit_term', $term_id ) ||
+        ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['tpm_intro_check'] ) ), 'tpm_intro_' . $term_id ) ) {
+        return;
+    }
+    $fields = array(
+        'tpm_intro_kicker'  => isset( $_POST['tpm_intro_kicker'] ) ? sanitize_text_field( wp_unslash( $_POST['tpm_intro_kicker'] ) ) : '',
+        'tpm_intro_heading' => isset( $_POST['tpm_intro_heading'] ) ? sanitize_text_field( wp_unslash( $_POST['tpm_intro_heading'] ) ) : '',
+        'tpm_quick_answer'  => isset( $_POST['tpm_quick_answer'] ) ? trim( tpm9_quick_answer_kses( wp_unslash( $_POST['tpm_quick_answer'] ) ) ) : '', // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- filtered by tpm9_quick_answer_kses().
+    );
+    foreach ( $fields as $key => $value ) {
+        if ( '' === $value ) {
+            delete_term_meta( $term_id, $key );
+        } else {
+            update_term_meta( $term_id, $key, wp_slash( $value ) );
+        }
+    }
+}
+
+foreach ( array( 'mde_tour_type', 'mde_destination' ) as $tpm9_intro_tax ) {
+    add_action( $tpm9_intro_tax . '_edit_form_fields', 'tpm9_catalog_term_intro_fields', 20 );
+    add_action( 'edited_' . $tpm9_intro_tax, 'tpm9_catalog_term_intro_save' );
+}
+unset( $tpm9_intro_tax );
 
 /* Hero image field on tour types and destinations -------------------------- */
 

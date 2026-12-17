@@ -2071,33 +2071,93 @@ h4 {
   }
 }
 
-/* Tour archive introduction, shared by the catalog plugin and theme. */
+/* Tour archive introduction ---------------------------------------------
+   Editorial block under the archive hero: small gold label, light display heading,
+   muted lead paragraph and an optional "Quick answer" card. Left-aligned on the
+   page grid; every part is optional (inc/catalog.php, tpm9_catalog_intro()). */
 .tpm-tour-intro {
+  padding-block: clamp(2.5rem, 1.75rem + 3vw, 4.5rem) 0;
   background: var(--tp-paper);
-  color: var(--tp-night);
-  padding: clamp(var(--tp-space-5), 3vw, var(--tp-space-7)) var(--tp-gutter);
-  text-align: center;
-  border-bottom: 1px solid var(--tp-line);
+  color: var(--tp-ink);
 }
 
-.tpm-tour-intro p {
-  max-width: 56ch;
-  margin: 0 auto;
-  font: 600 var(--tp-fs-xl)/1.38 var(--tp-font-display);
+.tpm-tour-intro__kicker {
+  margin: 0 0 0.75rem;
+}
+
+.tpm-tour-intro__title {
+  max-width: 100%;
+  margin: 0;
+  color: var(--tp-heading);
+  font-family: var(--tp-font-display);
+  font-size: calc(clamp(2rem, 1.35rem + 2.9vw, 3.5rem) * var(--tp-heading-scale, 1));
+  font-weight: 300;
+  font-stretch: normal;
+  line-height: 1.1;
+  letter-spacing: 0;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
-/* An eight-point star between two fine gold rules. */
-.tpm-tour-intro::before {
-  content: "";
-  display: block;
-  width: 8rem;
-  height: var(--tp-space-4);
-  margin: 0 auto var(--tp-space-3);
-  background: var(--tp-gold);
-  clip-path: polygon(0 47%, 44% 47%, 45.6% 32%, 45.6% 15%, 48.2% 15%, 50% 0,
-    51.8% 15%, 54.4% 15%, 54.4% 32%, 56% 47%, 100% 47%, 100% 53%,
-    56% 53%, 54.4% 68%, 54.4% 85%, 51.8% 85%, 50% 100%, 48.2% 85%,
-    45.6% 85%, 45.6% 68%, 44% 53%, 0 53%);
+.tpm-tour-intro__lead,
+.tpm-tour-intro > p {
+  max-width: 60ch;
+  margin: 1.25rem 0 0;
+  color: var(--tp-muted);
+  font-size: calc(clamp(1rem, 0.95rem + 0.25vw, 1.125rem) * var(--tp-body-scale, 1));
+  font-weight: 300;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.tpm-tour-intro__kicker + .tpm-tour-intro__lead,
+.tpm-tour-intro__lead:first-child {
+  margin-top: 0;
+}
+
+/* Quick answer: a white card with a teal rule on its leading edge. */
+.tpm-quick-answer {
+  max-width: 62rem;
+  margin-top: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+  padding: clamp(1.25rem, 1rem + 1.2vw, 1.75rem) clamp(1.25rem, 1rem + 1.6vw, 2.25rem);
+  border: 1px solid var(--tp-sand-line);
+  border-left: 4px solid var(--tp-accent);
+  border-radius: var(--tp-radius);
+  background: var(--tp-surface);
+  box-shadow: var(--tp-shadow-sm);
+}
+
+.tpm-quick-answer__label {
+  margin: 0 0 0.625rem;
+  color: var(--tp-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.tpm-quick-answer__text {
+  margin: 0;
+  color: var(--tp-ink);
+  font-size: calc(1rem * var(--tp-body-scale, 1));
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.tpm-quick-answer__text :is(strong, b) {
+  color: var(--tp-night);
+  font-weight: 700;
+}
+
+.tpm-quick-answer__text a {
+  color: var(--tp-accent);
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+@media (forced-colors: active) {
+  .tpm-quick-answer {
+    border-left-color: Highlight;
+  }
 }
