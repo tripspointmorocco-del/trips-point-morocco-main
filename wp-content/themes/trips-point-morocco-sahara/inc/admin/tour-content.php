@@ -127,7 +127,7 @@ function tpm9_tour_content_screen() {
                     <th scope="col"><?php esc_html_e( 'Tour', 'mde' ); ?></th>
                     <th scope="col"><?php esc_html_e( 'Illustrated map', 'mde' ); ?></th>
                     <th scope="col"><?php esc_html_e( 'Prepared copy', 'mde' ); ?></th>
-                    <th scope="col"><?php esc_html_e( 'Published reviews / goal', 'mde' ); ?></th>
+                    <th scope="col"><?php esc_html_e( 'Published reviews', 'mde' ); ?></th>
                 </tr></thead>
                 <tbody>
                 <?php foreach ( $tours as $tour ) :
@@ -151,7 +151,7 @@ function tpm9_tour_content_screen() {
                         </th>
                         <td><?php echo esc_html( $existing_map ? __( 'Saved', 'mde' ) : ( $has_map ? __( 'Ready', 'mde' ) : '—' ) ); ?></td>
                         <td><?php echo esc_html( $copy_applied ? __( 'Applied', 'mde' ) : ( $has_copy ? __( 'Ready', 'mde' ) : '—' ) ); ?></td>
-                        <td><a href="<?php echo esc_url( add_query_arg( 'p', $tour->ID, admin_url( 'edit-comments.php' ) ) ); ?>"><?php echo esc_html( number_format_i18n( $rating['count'] ) . ' / 4' ); ?></a></td>
+                        <td><a href="<?php echo esc_url( add_query_arg( 'p', $tour->ID, admin_url( 'edit-comments.php' ) ) ); ?>"><?php echo esc_html( number_format_i18n( $rating['count'] ) ); ?></a></td>
                     </tr>
                 <?php endforeach; ?>
                 <?php if ( ! $tours ) : ?>

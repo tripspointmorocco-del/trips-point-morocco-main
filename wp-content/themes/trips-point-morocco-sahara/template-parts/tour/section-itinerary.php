@@ -28,11 +28,12 @@ extract( $args['ctx'], EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract --
         <?php if ( $has_route || $map_images || '' !== $itinerary_map ) : ?>
             <?php get_template_part( 'template-parts/tour-route', null, array( 'stops' => $route_stops, 'images' => $map_images, 'illustrated_map' => $itinerary_map, 'embedded' => true ) ); ?>
         <?php endif; ?>
-        <?php if ( ! empty( $timeline ) ) : ?>
+        <?php $timeline_by_day = tpm9_timeline_by_day( empty( $timeline ) ? array() : $timeline, count( $itinerary ) ); ?>
+        <?php if ( $timeline_by_day['general'] ) : ?>
             <div class="tpm92-timeline-wrap">
                 <?php $timeline_heading = tpm9_mod( 'mde_tour_timeline_heading' ); ?>
                 <?php if ( '' !== $timeline_heading ) : ?><h3 class="tpm92-timeline-title"><?php echo esc_html( $timeline_heading ); ?></h3><?php endif; ?>
-                <?php tpm9_render_timeline( $timeline ); ?>
+                <?php tpm9_render_timeline( $timeline_by_day['general'] ); ?>
             </div>
         <?php endif; ?>
         <?php if ( $itinerary ) : ?>
@@ -56,6 +57,9 @@ extract( $args['ctx'], EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract --
                             </summary>
                             <div class="tpm92-day__body">
                                 <?php echo wp_kses_post( wpautop( $p[1] ?? '' ) ); ?>
+                                <?php if ( ! empty( $timeline_by_day['days'][ $i + 1 ] ) ) : ?>
+                                    <?php tpm9_render_timeline( $timeline_by_day['days'][ $i + 1 ] ); ?>
+                                <?php endif; ?>
                                 <?php if ( '' !== $stay_text || $stay_options ) : ?>
                                     <div class="tpm92-day__accommodation">
                                         <h3><?php echo esc_html( tpm9_mod( 'mde_tour_accommodation_heading' ) ); ?></h3>

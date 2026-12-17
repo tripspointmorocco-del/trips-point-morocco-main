@@ -52,6 +52,9 @@ function tpm9_timeline_clean( $steps ) {
         }
         $type = isset( $step['type'] ) && is_string( $step['type'] ) && isset( $types[ $step['type'] ] ) ? $step['type'] : 'stop';
         $row  = array( 'type' => $type );
+        // Optional day number: the step is shown inside that day of the itinerary.
+        $day        = isset( $step['day'] ) && is_scalar( $step['day'] ) ? (int) preg_replace( '/\D/', '', (string) $step['day'] ) : 0;
+        $row['day'] = $day >= 1 && $day <= 30 ? (string) $day : '';
         foreach ( array( 'title', 'detail', 'duration' ) as $field ) {
             $value        = isset( $step[ $field ] ) && is_scalar( $step[ $field ] ) ? sanitize_text_field( (string) $step[ $field ] ) : '';
             $row[ $field ] = function_exists( 'mb_substr' ) ? mb_substr( $value, 0, 200 ) : substr( $value, 0, 200 );
@@ -86,11 +89,12 @@ function tpm9_timeline_from_route( $route ) {
             $points[ (string) $point['id'] ] = array( 'name' => (string) $point['name'], 'role' => (string) ( $point['role'] ?? '' ) );
         }
     }
-    // Flatten the legs; a stop that ends one day and starts the next appears once.
+    // Flatten the legs; a stop that ends one day and starts the next appears once, under the day it ends.
     $stops = array();
     foreach ( $route['days'] as $day ) {
         $label    = is_array( $day ) && isset( $day['label'] ) && is_string( $day['label'] ) ? $day['label'] : '';
-        $numbered = (bool) preg_match( '/^Day\s*\d+$/i', trim( $label ) );
+        $numbered = (bool) preg_match( '/^Day\s*(\d+)$/i', trim( $label ), $match );
+        $number   = $numbered ? (string) (int) $match[1] : '';
         $ids      = is_array( $day ) && isset( $day['stops'] ) && is_array( $day['stops'] ) ? array_values( $day['stops'] ) : array();
         foreach ( $ids as $n => $id ) {
             if ( ! is_string( $id ) || ! isset( $points[ $id ] ) ) {
@@ -98,17 +102,9 @@ function tpm9_timeline_from_route( $route ) {
             }
             $last = $stops ? count( $stops ) - 1 : -1;
             if ( $last >= 0 && $stops[ $last ]['id'] === $id && 0 === $n ) {
-                $stops[ $last ]['starts'] = $numbered ? trim( $label ) : '';
                 continue;
             }
-            $stops[] = array(
-                'id'     => $id,
-                'starts' => 0 === $n && $numbered ? trim( $label ) : '',
-                'ends'   => '',
-            );
-        }
-        if ( $numbered && $stops ) {
-            $stops[ count( $stops ) - 1 ]['ends'] = trim( $label );
+            $stops[] = array( 'id' => $id, 'day' => $number );
         }
     }
     if ( count( $stops ) < 2 ) {
@@ -117,21 +113,39 @@ function tpm9_timeline_from_route( $route ) {
     $steps = array();
     $last  = count( $stops ) - 1;
     foreach ( $stops as $i => $stop ) {
-        $point  = $points[ $stop['id'] ];
-        $detail = array();
-        if ( '' !== $stop['ends'] && $i !== $last ) {
-            $detail[] = sprintf( /* translators: %s: day label, e.g. "Day 1". */ __( 'End of %s', 'mde' ), $stop['ends'] );
-        }
-        if ( '' !== $stop['starts'] ) {
-            $detail[] = sprintf( /* translators: %s: day label, e.g. "Day 2". */ __( 'Start of %s', 'mde' ), $stop['starts'] );
-        }
-        $type = 0 === $i ? 'start' : ( $i === $last ? 'end' : ( 'destination' === $point['role'] ? 'main' : 'stop' ) );
+        $point = $points[ $stop['id'] ];
+        $type  = 0 === $i ? 'start' : ( $i === $last ? 'end' : ( 'destination' === $point['role'] ? 'main' : 'stop' ) );
         if ( $i > 0 ) {
-            $steps[] = array( 'type' => 'travel', 'title' => __( 'Drive', 'mde' ), 'detail' => '', 'duration' => '' );
+            $steps[] = array( 'type' => 'travel', 'title' => __( 'Drive', 'mde' ), 'detail' => '', 'duration' => '', 'day' => $stop['day'] );
         }
-        $steps[] = array( 'type' => $type, 'title' => $point['name'], 'detail' => implode( ', ', $detail ), 'duration' => '' );
+        $steps[] = array( 'type' => $type, 'title' => $point['name'], 'detail' => '', 'duration' => '', 'day' => $stop['day'] );
     }
     return tpm9_timeline_clean( $steps );
+}
+
+/**
+ * Split a timeline between the days of the itinerary. A step with a day number belongs to that
+ * day; a step without one belongs to day 1 when the tour has a single itinerary entry, and
+ * otherwise to the general timeline above the days.
+ *
+ * @param array<int, array<string, string>> $steps     Steps from tpm9_tour_timeline().
+ * @param int                               $day_count Number of itinerary entries.
+ * @return array{general: array, days: array<int, array>}
+ */
+function tpm9_timeline_by_day( $steps, $day_count ) {
+    $out = array( 'general' => array(), 'days' => array() );
+    foreach ( $steps as $step ) {
+        $day = '' !== $step['day'] ? (int) $step['day'] : 0;
+        if ( $day < 1 || $day > $day_count ) {
+            $day = 1 === $day_count ? 1 : 0;
+        }
+        if ( $day ) {
+            $out['days'][ $day ][] = $step;
+        } else {
+            $out['general'][] = $step;
+        }
+    }
+    return $out;
 }
 
 /**
@@ -198,7 +212,7 @@ add_action( 'add_meta_boxes_mde_tour', 'tpm9_timeline_box' );
  * @param array<string, string> $step Step values (empty for the template row).
  */
 function tpm9_timeline_row( $step ) {
-    $step = wp_parse_args( $step, array( 'type' => 'stop', 'title' => '', 'detail' => '', 'duration' => '' ) );
+    $step = wp_parse_args( $step, array( 'type' => 'stop', 'title' => '', 'detail' => '', 'duration' => '', 'day' => '' ) );
     ?>
     <div class="tpm9-tl-row" data-tl-row>
         <label>
@@ -221,6 +235,10 @@ function tpm9_timeline_row( $step ) {
             <span><?php esc_html_e( 'Duration', 'mde' ); ?></span>
             <input type="text" name="tpm9_timeline_duration[]" value="<?php echo esc_attr( $step['duration'] ); ?>" maxlength="200" placeholder="<?php esc_attr_e( '45 minutes', 'mde' ); ?>">
         </label>
+        <label>
+            <span><?php esc_html_e( 'Day', 'mde' ); ?></span>
+            <input type="number" name="tpm9_timeline_day[]" value="<?php echo esc_attr( $step['day'] ); ?>" min="1" max="30" placeholder="–">
+        </label>
         <span class="tpm9-tl-actions">
             <button type="button" class="button" data-tl-up aria-label="<?php esc_attr_e( 'Move step up', 'mde' ); ?>">↑</button>
             <button type="button" class="button" data-tl-down aria-label="<?php esc_attr_e( 'Move step down', 'mde' ); ?>">↓</button>
@@ -237,7 +255,7 @@ function tpm9_timeline_fields( $post ) {
     wp_nonce_field( 'tpm9_timeline_' . $post->ID, 'tpm9_timeline_nonce' );
     $steps = tpm9_tour_timeline( $post->ID );
     ?>
-    <p class="description"><?php esc_html_e( 'The steps of the trip in order, shown as a timeline in the Itinerary section. Use “Transfer” for the drive between places (its duration is shown in brackets). The timeline stays hidden while there are no steps. Titles of transfers can stay empty to use the default label.', 'mde' ); ?></p>
+    <p class="description"><?php esc_html_e( 'The steps of the trip in order, shown as a timeline in the Itinerary section. Use “Transfer” for the drive between places (its duration is shown in brackets). The timeline stays hidden while there are no steps. Titles of transfers can stay empty to use the default label. Give a step a day number to show it inside that day of the itinerary; steps without a day are shown with the first day on one-day tours, and above the days otherwise.', 'mde' ); ?></p>
     <div class="tpm9-tl" data-tpm9-timeline>
         <div data-tl-list>
             <?php foreach ( $steps as $step ) { tpm9_timeline_row( $step ); } ?>
@@ -260,7 +278,7 @@ function tpm9_timeline_save( $post_id ) {
         return;
     }
     $columns = array();
-    foreach ( array( 'type', 'title', 'detail', 'duration' ) as $field ) {
+    foreach ( array( 'type', 'title', 'detail', 'duration', 'day' ) as $field ) {
         $raw = isset( $_POST[ 'tpm9_timeline_' . $field ] ) ? wp_unslash( $_POST[ 'tpm9_timeline_' . $field ] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitised in tpm9_timeline_clean().
         $columns[ $field ] = is_array( $raw ) ? array_values( $raw ) : array();
     }
@@ -271,6 +289,7 @@ function tpm9_timeline_save( $post_id ) {
             'title'    => $columns['title'][ $i ] ?? '',
             'detail'   => $columns['detail'][ $i ] ?? '',
             'duration' => $columns['duration'][ $i ] ?? '',
+            'day'      => $columns['day'][ $i ] ?? '',
         );
     }
     $steps = tpm9_timeline_clean( $steps );
@@ -289,7 +308,7 @@ function tpm9_timeline_admin_assets( $hook ) {
     }
     wp_enqueue_script( 'tpm9-timeline-editor', get_theme_file_uri( 'assets/js/tour-timeline-editor.js' ), array(), tpm9_asset_version( 'assets/js/tour-timeline-editor.js' ), true );
     wp_add_inline_style( 'wp-admin', '
-        .tpm9-tl-row{display:grid;grid-template-columns:minmax(10rem,1.1fr) minmax(8rem,1.2fr) minmax(8rem,1.6fr) minmax(6rem,.8fr) auto;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid #dcdcde}
+        .tpm9-tl-row{display:grid;grid-template-columns:minmax(10rem,1.1fr) minmax(8rem,1.2fr) minmax(8rem,1.6fr) minmax(6rem,.8fr) 4.5rem auto;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid #dcdcde}
         .tpm9-tl-row label{display:grid;gap:2px;font-size:12px}
         .tpm9-tl-row input,.tpm9-tl-row select{width:100%;max-width:none}
         .tpm9-tl-actions{display:flex;gap:4px}

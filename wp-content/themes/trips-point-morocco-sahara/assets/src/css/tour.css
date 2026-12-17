@@ -1031,6 +1031,11 @@
   color: var(--tp-muted);
 }
 
+/* A day's own steps sit inside the day, under its description. */
+.tpm92-day__body .tpm92-timeline {
+  margin-block: 0.75rem 0.25rem;
+}
+
 .tpm92-day__accommodation {
   display: grid;
   gap: 0.5rem;
