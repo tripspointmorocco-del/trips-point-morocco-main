@@ -35,92 +35,98 @@ function tpm9_first_tour_image_id( $offset = 0 ) {
 }
 
 /**
- * Related-tour IDs: one shuffled ID list cached in a transient so the same
- * "You may also like" set stays stable across requests instead of using
- * `orderby => rand` (which is expensive and changes every page load).
+ * Number of days a tour lasts, from its duration text ("3 Days / 2 Nights" is 3; "Full day" is 1).
+ *
+ * @param int $id Tour ID.
+ * @return int 0 when the text gives no number.
+ */
+function tpm9_tour_days( $id ) {
+    $text = strtolower( (string) tpm9_tour_meta( $id, 'duration' ) );
+    if ( preg_match( '/(\d+)\s*-?\s*days?/', $text, $match ) ) {
+        return (int) $match[1];
+    }
+    return preg_match( '/\b(?:full|half)[ -]day\b|\bday trip\b/', $text ) ? 1 : 0;
+}
+
+/**
+ * Related-tour IDs for "You may also like": published, public tours other than the current one,
+ * ranked by how close they are to it, then by the site's own tour order. Each shared tour type
+ * counts 3, each shared destination 2, the same length in days 2 (one day apart 1) and the same
+ * departure city 1. The result is cached until a tour or review changes (tpm9_catalog_generation()).
+ *
+ * @param int $exclude_id Tour to leave out (the current one).
+ * @param int $limit      How many IDs to return.
+ * @return int[]
  */
 function tpm9_related_tour_ids( $exclude_id = 0, $limit = 3 ) {
     $exclude_id = absint( $exclude_id );
     $limit      = max( 1, min( 12, (int) $limit ) );
-    $cache_key  = 'tpm9_related_tour_ids';
+    $cache_key  = 'tpm9_related_' . md5( tpm9_catalog_generation() . '|' . $exclude_id . '|' . $limit );
 
-    $ids = get_transient( $cache_key );
-    if ( ! is_array( $ids ) || ! $ids ) {
-        $ids = get_posts( array(
-            'post_type'      => 'mde_tour',
-            'post_status'    => 'publish',
-            'posts_per_page' => 100,
-            'fields'         => 'ids',
-            'orderby'        => 'menu_order date',
-            'order'          => 'ASC',
-            'no_found_rows'  => true,
-        ) );
-        if ( $ids ) {
-            shuffle( $ids );
-            set_transient( $cache_key, $ids, WEEK_IN_SECONDS );
-        }
+    $cached = get_transient( $cache_key );
+    if ( is_array( $cached ) ) {
+        return $cached;
     }
 
-    $ids = array_values( array_unique( array_filter( array_map( 'absint', (array) $ids ) ) ) );
-    $ids = array_values( array_diff( $ids, array( $exclude_id ) ) );
-
-    // Prefer tours that share a destination or tour type with the current one:
-    // that is the "travelers also booked" pattern instead of a random set.
-    $shared = array();
-    if ( $exclude_id ) {
-        $tax_query = array( 'relation' => 'OR' );
-        foreach ( array( 'mde_destination', 'mde_tour_type' ) as $taxonomy ) {
-            if ( ! taxonomy_exists( $taxonomy ) ) {
-                continue;
-            }
-            $terms = get_the_terms( $exclude_id, $taxonomy );
-            if ( $terms && ! is_wp_error( $terms ) ) {
-                $tax_query[] = array(
-                    'taxonomy' => $taxonomy,
-                    'field'    => 'term_id',
-                    'terms'    => wp_list_pluck( $terms, 'term_id' ),
-                );
-            }
-        }
-        if ( count( $tax_query ) > 1 ) {
-            $shared = get_posts( array(
-                'post_type'      => 'mde_tour',
-                'post_status'    => 'publish',
-                'posts_per_page' => $limit,
-                'fields'         => 'ids',
-                'orderby'        => 'menu_order date',
-                'order'          => 'ASC',
-                'no_found_rows'  => true,
-                'post__not_in'   => array( $exclude_id ),
-                'tax_query'      => $tax_query,
-            ) );
-        }
-    }
-
-    $ordered = array_merge( array_map( 'absint', (array) $shared ), $ids );
-    $ordered = array_values( array_unique( $ordered ) );
-    if ( count( $ordered ) >= $limit ) {
-        return array_slice( $ordered, 0, $limit );
-    }
-
-    // Cache was too small: top up with the newest tours so a small site still
-    // shows related content.
-    $extra = get_posts( array(
+    $ids = get_posts( array(
         'post_type'      => 'mde_tour',
         'post_status'    => 'publish',
-        'posts_per_page' => $limit,
+        'has_password'   => false,
+        'posts_per_page' => 100,
         'fields'         => 'ids',
-        'orderby'        => 'date',
-        'order'          => 'DESC',
+        'orderby'        => 'menu_order date',
+        'order'          => 'ASC',
         'no_found_rows'  => true,
-        'post__not_in'   => array_merge( array( $exclude_id ), $ordered ),
+        'post__not_in'   => $exclude_id ? array( $exclude_id ) : array(),
     ) );
-    $ordered = array_merge( $ordered, array_map( 'absint', (array) $extra ) );
+    $ids = array_values( array_unique( array_map( 'absint', $ids ) ) );
 
-    return array_slice( array_values( array_unique( $ordered ) ), 0, $limit );
+    if ( $exclude_id && count( $ids ) > 1 ) {
+        update_object_term_cache( array_merge( $ids, array( $exclude_id ) ), 'mde_tour' );
+        update_meta_cache( 'post', array_merge( $ids, array( $exclude_id ) ) );
+        $weights = array( 'mde_tour_type' => 3, 'mde_destination' => 2 );
+        $terms_of = static function ( $id, $taxonomy ) {
+            $terms = taxonomy_exists( $taxonomy ) ? get_the_terms( $id, $taxonomy ) : false;
+            return $terms && ! is_wp_error( $terms ) ? wp_list_pluck( $terms, 'term_id' ) : array();
+        };
+        $city_of = static function ( $id ) {
+            $parts = preg_split( '/\s*(?:→|->|–| to )\s*/iu', html_entity_decode( (string) tpm9_tour_meta( $id, 'location' ), ENT_QUOTES, 'UTF-8' ) );
+            return count( $parts ) > 1 ? strtolower( trim( $parts[0] ) ) : '';
+        };
+        $mine = array(
+            'tax'  => array(),
+            'days' => tpm9_tour_days( $exclude_id ),
+            'city' => $city_of( $exclude_id ),
+        );
+        foreach ( array_keys( $weights ) as $taxonomy ) {
+            $mine['tax'][ $taxonomy ] = $terms_of( $exclude_id, $taxonomy );
+        }
+        $score = array();
+        foreach ( $ids as $id ) {
+            $points = 0;
+            foreach ( $weights as $taxonomy => $weight ) {
+                $points += $weight * count( array_intersect( $mine['tax'][ $taxonomy ], $terms_of( $id, $taxonomy ) ) );
+            }
+            $days = tpm9_tour_days( $id );
+            if ( $mine['days'] && $days ) {
+                $points += max( 0, 2 - abs( $mine['days'] - $days ) );
+            }
+            if ( '' !== $mine['city'] && $mine['city'] === $city_of( $id ) ) {
+                ++$points;
+            }
+            $score[ $id ] = $points;
+        }
+        // Stable: equal scores keep the site's tour order.
+        $order = array_flip( $ids );
+        usort( $ids, static function ( $a, $b ) use ( $score, $order ) {
+            return $score[ $b ] <=> $score[ $a ] ?: $order[ $a ] <=> $order[ $b ];
+        } );
+    }
+
+    $ids = array_slice( $ids, 0, $limit );
+    set_transient( $cache_key, $ids, DAY_IN_SECONDS );
+    return $ids;
 }
-add_action( 'save_post_mde_tour', static function () { delete_transient( 'tpm9_related_tour_ids' ); } );
-add_action( 'trashed_post', static function () { delete_transient( 'tpm9_related_tour_ids' ); } );
 
 /**
  * Meeting-point map for the tour detail page.
