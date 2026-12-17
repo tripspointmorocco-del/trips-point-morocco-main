@@ -237,7 +237,7 @@ body:not(.home) #primary .tp-post-card {
 }
 body:not(.home) #primary .tp-post-card__media { aspect-ratio: 16 / 10; height: auto; overflow: hidden; }
 body:not(.home) #primary .tp-post-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-body:not(.home) #primary .tp-post-card__body { flex: 1; padding: 20px; }
+body:not(.home) #primary .tp-post-card__body { flex: 1; padding: calc(20px * var(--tp-card-pad, 1)); }
 body:not(.home) #primary .tp-post-card__meta { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 0 0 10px; font-size: 12px; line-height: 1.5; }
 body:not(.home) #primary .tp-post-card__title { margin: 0 0 10px; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.35; overflow-wrap: anywhere; }
 body:not(.home) #primary .tp-post-card__excerpt { margin: 0; font-size: 14px; line-height: 1.65; }
@@ -248,7 +248,7 @@ body:not(.home) #primary .tp-post-card__excerpt { margin: 0; font-size: 14px; li
 
 @media (max-width: 560px) {
   body:not(.home) #primary .tp-grid--cards:has(> .tp-post-card) { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  body:not(.home) #primary .tp-post-card__body { padding: 16px; }
+  body:not(.home) #primary .tp-post-card__body { padding: calc(16px * var(--tp-card-pad, 1)); }
 }
 
 /* Travel guide index */
@@ -326,7 +326,7 @@ main#primary.tp-guide-index .tp-post-card__body,
   }
 
   #primary.tp-main.tp-guide-index article.tp-post-card--featured .tp-post-card__body {
-    padding: clamp(1.5rem, 3vw, 3rem);
+    padding: calc(clamp(1.5rem, 3vw, 3rem) * var(--tp-card-pad, 1));
     justify-content: center;
   }
 }

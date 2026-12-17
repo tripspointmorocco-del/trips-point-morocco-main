@@ -78,6 +78,21 @@ function tpm9_focus_color() {
     return tpm9_contrast( $hex, tpm9_color( 'mde_color_cream' ) ) >= 3 ? $hex : '';
 }
 
+/**
+ * Card padding: key => [label, multiplier of the built-in padding].
+ */
+function tpm9_card_padding_choices() {
+    return array(
+        'compact'  => array( __( 'Compact', 'mde' ), 0.8 ),
+        'standard' => array( __( 'Standard (current)', 'mde' ), 1 ),
+        'roomy'    => array( __( 'Roomy', 'mde' ), 1.25 ),
+    );
+}
+
+function tpm9_sanitize_card_padding( $value ) {
+    return isset( tpm9_card_padding_choices()[ $value ] ) ? $value : 'standard';
+}
+
 function tpm9_sanitize_max_width( $value ) {
     return max( 1100, min( 1440, absint( $value ) ) );
 }
@@ -109,6 +124,10 @@ function tpm9_design_root_tokens() {
     $factor  = tpm9_section_spacing_choices()[ $spacing ][1];
     if ( 1 !== $factor ) {
         $out['--tp-section'] = 'calc(clamp(4rem, 2.8rem + 4.5vw, 7rem) * ' . $factor . ')';
+    }
+    $pad = tpm9_card_padding_choices()[ tpm9_sanitize_card_padding( get_theme_mod( 'mde_card_padding', 'standard' ) ) ][1];
+    if ( 1 !== $pad ) {
+        $out['--tp-card-pad'] = (string) $pad;
     }
     $shadow = tpm9_sanitize_shadow( get_theme_mod( 'mde_shadow', 'standard' ) );
     if ( 'standard' !== $shadow ) {
@@ -203,6 +222,13 @@ function tpm9_design_controls_register( $wp_customize ) {
         'choices' => wp_list_pluck( tpm9_section_spacing_choices(), 0 ),
     ) );
 
+    $wp_customize->add_setting( 'mde_card_padding', array( 'default' => 'standard', 'sanitize_callback' => 'tpm9_sanitize_card_padding' ) );
+    $wp_customize->add_control( 'mde_card_padding', array(
+        'label' => __( 'Card inner spacing. Tour, blog and call-to-action cards.', 'mde' ),
+        'description' => __( 'The booking card keeps its own spacing.', 'mde' ),
+        'section' => 'mde_design_controls', 'type' => 'select',
+        'choices' => wp_list_pluck( tpm9_card_padding_choices(), 0 ),
+    ) );
     $wp_customize->add_setting( 'mde_shadow', array( 'default' => 'standard', 'sanitize_callback' => 'tpm9_sanitize_shadow' ) );
     $wp_customize->add_control( 'mde_shadow', array(
         'label' => __( 'Card and button shadows. Entire site.', 'mde' ), 'section' => 'mde_design_controls', 'type' => 'select',

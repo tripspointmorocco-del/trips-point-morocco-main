@@ -221,7 +221,7 @@
 .tp-cta-card {
   display: grid;
   gap: 0.875rem;
-  padding: 1.75rem;
+  padding: calc(1.75rem * var(--tp-card-pad, 1));
   border-radius: var(--tp-radius-lg);
   background: var(--tp-sand-soft);
 }

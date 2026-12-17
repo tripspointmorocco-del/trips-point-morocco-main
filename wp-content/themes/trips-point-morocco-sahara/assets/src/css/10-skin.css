@@ -1307,7 +1307,7 @@ h4 {
 
 .tp-tour-card__body {
   gap: 0.5rem;
-  padding: 1.25rem;
+  padding: calc(1.25rem * var(--tp-card-pad, 1));
 }
 
 .tp-tour-card__meta,
@@ -1737,7 +1737,7 @@ h4 {
 
 .tp-post-card__body {
   gap: 0.5rem;
-  padding: 1.25rem;
+  padding: calc(1.25rem * var(--tp-card-pad, 1));
 }
 
 .tp-post-card__cat {
