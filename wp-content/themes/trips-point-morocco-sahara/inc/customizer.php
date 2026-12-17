@@ -413,6 +413,7 @@ function tpm9_customize_register( $wp_customize ) {
 		'mde_msg_coupon_invalid' => array('Booking status — coupon invalid','Invalid coupon.'),
 		'mde_msg_link_copied' => array('Booking status — link copied','Link copied'),
 		'mde_label_price_on_request' => array('Price on request (tours without a price)','Price on request'),
+		'mde_label_view_prices' => array( __( 'Private tour prices — button label', 'mde' ), tpm9_copy_defaults()['mde_label_view_prices'] ),
 		'mde_label_prices_kicker' => array('Private tour prices — small label','Tour price'),
 		'mde_label_prices_title' => array('Private tour prices — heading (put *stars* around a word to show it in italics)','Tour *pricing*'),
 		'mde_label_prices_lead' => array('Private tour prices — line under the heading','Price per person for your group size.'),
@@ -619,6 +620,60 @@ function tpm9_customize_register( $wp_customize ) {
 		$cb = array( 'url' => 'esc_url_raw', 'email' => 'sanitize_email', 'number' => 'absint' )[ $data[2] ] ?? 'sanitize_text_field';
 		$wp_customize->add_setting( $id, array( 'default' => $data[1], 'sanitize_callback' => $cb ) );
 		$wp_customize->add_control( $id, array( 'label' => $data[0], 'section' => 'mde_contact', 'type' => $data[2] ) );
+	}
+
+	$wp_customize->add_section( 'mde_commerce_copy', array(
+		'title'       => __( 'Shop, Cart, Checkout & My Account', 'mde' ),
+		'description' => __( 'These messages appear on the four pages when WooCommerce is inactive. The two buttons share their labels across all four pages.', 'mde' ),
+		'panel'       => 'mde_panel',
+	) );
+	$wp_customize->add_section( 'mde_plan_form', array(
+		'title'       => __( 'Plan Your Trip Form', 'mde' ),
+		'description' => __( 'Edit the trip planner and the labels in the WhatsApp draft it creates. Edit the surrounding page content in Pages → Plan Your Trip.', 'mde' ),
+		'panel'       => 'mde_panel',
+	) );
+	$copy_fields = array(
+		'mde_commerce_copy' => array(
+			'mde_commerce_shop_title'     => array( __( 'Shop heading', 'mde' ), 'text' ),
+			'mde_commerce_shop_text'      => array( __( 'Shop message', 'mde' ), 'textarea' ),
+			'mde_commerce_cart_title'     => array( __( 'Cart heading', 'mde' ), 'text' ),
+			'mde_commerce_cart_text'      => array( __( 'Cart message', 'mde' ), 'textarea' ),
+			'mde_commerce_checkout_title' => array( __( 'Checkout heading', 'mde' ), 'text' ),
+			'mde_commerce_checkout_text'  => array( __( 'Checkout message', 'mde' ), 'textarea' ),
+			'mde_commerce_account_title'  => array( __( 'My Account heading', 'mde' ), 'text' ),
+			'mde_commerce_account_text'   => array( __( 'My Account message', 'mde' ), 'textarea' ),
+			'mde_commerce_browse_label'   => array( __( 'Shared Browse tours button label', 'mde' ), 'text' ),
+			'mde_commerce_contact_label'  => array( __( 'Shared Contact us button label', 'mde' ), 'text' ),
+		),
+		'mde_plan_form' => array(
+			'mde_plan_form_title'                  => array( __( 'Form heading', 'mde' ), 'text' ),
+			'mde_plan_form_intro'                  => array( __( 'Introduction', 'mde' ), 'textarea' ),
+			'mde_plan_form_city_label'             => array( __( 'Starting city field label', 'mde' ), 'text' ),
+			'mde_plan_form_city_placeholder'       => array( __( 'Starting city example', 'mde' ), 'text' ),
+			'mde_plan_form_dates_label'            => array( __( 'Travel dates field label', 'mde' ), 'text' ),
+			'mde_plan_form_dates_placeholder'      => array( __( 'Travel dates example', 'mde' ), 'text' ),
+			'mde_plan_form_travellers_label'       => array( __( 'Travellers field label', 'mde' ), 'text' ),
+			'mde_plan_form_message_label'          => array( __( 'Places and preferences field label', 'mde' ), 'text' ),
+			'mde_plan_form_tour_intro'             => array( __( 'Selected-tour prompt', 'mde' ), 'text' ),
+			'mde_plan_form_tour_remove'            => array( __( 'Remove selected tour link label', 'mde' ), 'text' ),
+			'mde_plan_form_whatsapp_note'          => array( __( 'Message above the WhatsApp button', 'mde' ), 'textarea' ),
+			'mde_plan_form_submit'                 => array( __( 'WhatsApp button label', 'mde' ), 'text' ),
+			'mde_plan_form_email_intro'            => array( __( 'Email message when WhatsApp is unavailable', 'mde' ), 'textarea' ),
+			'mde_plan_form_tour_draft'             => array( __( 'WhatsApp draft label for the selected tour', 'mde' ), 'text' ),
+			'mde_plan_form_city_draft'             => array( __( 'WhatsApp draft label for the starting city', 'mde' ), 'text' ),
+			'mde_plan_form_dates_draft'            => array( __( 'WhatsApp draft label for the travel dates', 'mde' ), 'text' ),
+			'mde_plan_form_travellers_draft'       => array( __( 'WhatsApp draft label for the number of travellers', 'mde' ), 'text' ),
+		),
+	);
+	$copy_defaults = tpm9_copy_defaults();
+	foreach ( $copy_fields as $section => $fields ) {
+		foreach ( $fields as $id => list( $label, $type ) ) {
+			$wp_customize->add_setting( $id, array(
+				'default'           => $copy_defaults[ $id ],
+				'sanitize_callback' => 'textarea' === $type ? 'sanitize_textarea_field' : 'sanitize_text_field',
+			) );
+			$wp_customize->add_control( $id, array( 'label' => $label, 'section' => $section, 'type' => $type ) );
+		}
 	}
 
 	$wp_customize->add_section( 'mde_footer', array( 'title' => __( 'Footer & Social', 'mde' ), 'panel' => 'mde_panel' ) );

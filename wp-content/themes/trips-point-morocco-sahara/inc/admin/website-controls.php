@@ -279,8 +279,10 @@ function tpm9_dashboard_website( $from_pages = false ) {
     ) );
     $text_links = array(
         array( __( 'Contact and booking links', 'mde' ), tpm9_customizer_url( 'mde_contact' ), __( 'Update phone, WhatsApp, email, and the booking button.', 'mde' ) ),
+        array( __( 'Plan Your Trip form', 'mde' ), tpm9_customizer_url( 'mde_plan_form' ), __( 'Edit form text, field labels, and the WhatsApp draft.', 'mde' ) ),
+        array( __( 'Shop, Cart, Checkout & My Account', 'mde' ), tpm9_customizer_url( 'mde_commerce_copy' ), __( 'Edit the headings, messages, and buttons shown when WooCommerce is inactive.', 'mde' ) ),
         array( __( 'Blog, archives, and 404', 'mde' ), tpm9_customizer_url( 'mde_page_text' ), __( 'Change listing text, filters, and the page-not-found message.', 'mde' ) ),
-        array( __( 'Tour labels and booking messages', 'mde' ), tpm9_customizer_url( 'mde_labels' ), __( 'Edit shared text across tour pages and booking forms.', 'mde' ) ),
+        array( __( 'Tour labels and booking messages', 'mde' ), tpm9_customizer_url( 'mde_labels' ), __( 'Edit the View prices button and other shared text across tour pages and booking forms.', 'mde' ) ),
         array( __( 'Accessibility and interface messages', 'mde' ), tpm9_customizer_url( 'mde_accessibility' ), __( 'Edit screen reader labels, menu labels, and other interface copy.', 'mde' ) ),
     );
     if ( current_user_can( 'edit_css' ) ) {

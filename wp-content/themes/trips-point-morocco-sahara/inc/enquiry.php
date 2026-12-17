@@ -71,12 +71,13 @@ function tpm9_enquiry_shortcode( $atts ) {
     $atts = shortcode_atts( array( 'type' => 'contact' ), $atts, 'tpm_enquiry' );
     $plan = 'plan' === $atts['type'];
     $chat = tpm9_whatsapp_chat_url();
-    $title = $plan ? __( 'Build your Morocco itinerary', 'mde' ) : __( 'Talk to our team', 'mde' );
+    $title = $plan ? tpm9_mod( 'mde_plan_form_title' ) : __( 'Talk to our team', 'mde' );
 
     if ( ! $chat ) {
         $email = tpm9_email();
+        $intro = $plan ? tpm9_mod( 'mde_plan_form_email_intro' ) : __( 'Write to us and we will reply with availability, prices and the next steps.', 'mde' );
         return '<div class="tpm-enquiry"><h2>' . esc_html( $title ) . '</h2><p>'
-            . esc_html__( 'Write to us and we will reply with availability, prices and the next steps.', 'mde' )
+            . esc_html( $intro )
             . ( $email ? ' <a href="' . esc_url( 'mailto:' . $email ) . '">' . esc_html( $email ) . '</a>' : '' )
             . '</p></div>';
     }
@@ -89,7 +90,7 @@ function tpm9_enquiry_shortcode( $atts ) {
     <div class="tpm-enquiry">
         <h2><?php echo esc_html( $title ); ?></h2>
         <?php if ( $plan ) : ?>
-            <p><?php esc_html_e( 'Tell us where you want to start and how many days you have. Include the places you would like to visit, your pace and any accommodation preferences.', 'mde' ); ?></p>
+            <p><?php echo esc_html( tpm9_mod( 'mde_plan_form_intro' ) ); ?></p>
         <?php else : ?>
             <p>
                 <?php esc_html_e( 'Ask about a tour, pickup location, availability or cancellation terms. Reach Trips Point Morocco on WhatsApp at', 'mde' ); ?>
@@ -99,19 +100,19 @@ function tpm9_enquiry_shortcode( $atts ) {
         <form data-tpm-enquiry action="<?php echo esc_url( $chat ); ?>" method="get">
             <?php if ( $tour ) : ?>
                 <div class="tpm-enquiry__tour" data-tour-context>
-                    <input type="hidden" data-field="<?php esc_attr_e( 'Tour', 'mde' ); ?>" value="<?php echo esc_attr( $tour['title'] . ' (' . $tour['url'] . ')' ); ?>">
-                    <p><?php esc_html_e( 'Asking about:', 'mde' ); ?> <a href="<?php echo esc_url( $tour['url'] ); ?>"><strong><?php echo esc_html( $tour['title'] ); ?></strong></a></p>
-                    <a class="tp-link" href="<?php echo esc_url( remove_query_arg( 'tour_id' ) ); ?>" data-tour-remove><?php esc_html_e( 'Remove', 'mde' ); ?></a>
+                    <input type="hidden" data-field="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_tour_draft' ) ); ?>" value="<?php echo esc_attr( $tour['title'] . ' (' . $tour['url'] . ')' ); ?>">
+                    <p><?php echo esc_html( tpm9_mod( 'mde_plan_form_tour_intro' ) ); ?> <a href="<?php echo esc_url( $tour['url'] ); ?>"><strong><?php echo esc_html( $tour['title'] ); ?></strong></a></p>
+                    <a class="tp-link" href="<?php echo esc_url( remove_query_arg( 'tour_id' ) ); ?>" data-tour-remove><?php echo esc_html( tpm9_mod( 'mde_plan_form_tour_remove' ) ); ?></a>
                 </div>
             <?php endif; ?>
             <?php if ( $plan ) : ?>
-                <label><?php esc_html_e( 'Starting city', 'mde' ); ?><input data-field="<?php esc_attr_e( 'Starting city', 'mde' ); ?>" required maxlength="80" placeholder="<?php esc_attr_e( 'Marrakech, Fes…', 'mde' ); ?>"></label>
-                <label><?php esc_html_e( 'Travel dates or trip length', 'mde' ); ?><input data-field="<?php esc_attr_e( 'When', 'mde' ); ?>" required maxlength="80" placeholder="<?php esc_attr_e( '3 days in April', 'mde' ); ?>"></label>
-                <label><?php esc_html_e( 'Travellers', 'mde' ); ?><input data-field="<?php esc_attr_e( 'Travellers', 'mde' ); ?>" required type="number" min="1" value="2"></label>
+                <label><?php echo esc_html( tpm9_mod( 'mde_plan_form_city_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_city_draft' ) ); ?>" required maxlength="80" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_city_placeholder' ) ); ?>"></label>
+                <label><?php echo esc_html( tpm9_mod( 'mde_plan_form_dates_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_dates_draft' ) ); ?>" required maxlength="80" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_dates_placeholder' ) ); ?>"></label>
+                <label><?php echo esc_html( tpm9_mod( 'mde_plan_form_travellers_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_travellers_draft' ) ); ?>" required type="number" min="1" value="2"></label>
             <?php endif; ?>
-            <label><?php echo esc_html( $plan ? __( 'Places and preferences', 'mde' ) : __( 'Your question', 'mde' ) ); ?><textarea name="text" rows="4" maxlength="800" required></textarea></label>
-            <p><?php esc_html_e( 'WhatsApp will open with your draft. Review it and press Send there. This does not confirm a booking.', 'mde' ); ?></p>
-            <button type="submit" class="tp-btn tp-btn--primary"><?php esc_html_e( 'Continue to WhatsApp', 'mde' ); ?></button>
+            <label><?php echo esc_html( $plan ? tpm9_mod( 'mde_plan_form_message_label' ) : __( 'Your question', 'mde' ) ); ?><textarea name="text" rows="4" maxlength="800" required></textarea></label>
+            <p><?php echo esc_html( $plan ? tpm9_mod( 'mde_plan_form_whatsapp_note' ) : __( 'WhatsApp will open with your draft. Review it and press Send there. This does not confirm a booking.', 'mde' ) ); ?></p>
+            <button type="submit" class="tp-btn tp-btn--primary"><?php echo esc_html( $plan ? tpm9_mod( 'mde_plan_form_submit' ) : __( 'Continue to WhatsApp', 'mde' ) ); ?></button>
         </form>
     </div>
     <?php

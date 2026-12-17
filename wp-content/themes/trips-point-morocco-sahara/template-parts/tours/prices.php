@@ -9,7 +9,7 @@ if ( post_password_required( $id ) || ! tpm9_is_private_tour( $id ) ) {
 
 if ( ! empty( $args['link'] ) ) {
     ?>
-    <a class="tp-btn tp-btn--primary tp-btn--sm tp-prices-link" href="#tour-prices"><?php esc_html_e( 'View prices', 'mde' ); ?></a>
+    <a class="tp-btn tp-btn--primary tp-btn--sm tp-prices-link" href="#tour-prices"><?php echo esc_html( tpm9_mod( 'mde_label_view_prices' ) ); ?></a>
     <?php
     return;
 }
