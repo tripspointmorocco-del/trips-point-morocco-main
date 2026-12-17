@@ -125,12 +125,12 @@ h4 {
 .tp-btn {
   min-height: 3rem;
   padding: 0.875rem 1.25rem;
-  border-radius: 8px;
+  border-radius: var(--tp-btn-radius, 8px);
   font-family: var(--tp-font);
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: var(--tp-btn-tracking, 0.08em);
+  text-transform: var(--tp-btn-case, uppercase);
   transition: background-color var(--tp-transition), color var(--tp-transition), border-color var(--tp-transition), transform var(--tp-transition), box-shadow var(--tp-transition);
 }
 

@@ -27,6 +27,57 @@ function tpm9_section_spacing_choices() {
     );
 }
 
+/**
+ * Shadow strength: key => [label, multiplier of the built-in shadow opacity; null = none].
+ */
+function tpm9_shadow_choices() {
+    return array(
+        'none'     => array( __( 'None', 'mde' ), null ),
+        'soft'     => array( __( 'Soft', 'mde' ), 0.5 ),
+        'standard' => array( __( 'Standard (current)', 'mde' ), 1 ),
+        'strong'   => array( __( 'Strong', 'mde' ), 1.6 ),
+    );
+}
+
+/**
+ * Button shapes: key => [label, radius].
+ */
+function tpm9_button_shape_choices() {
+    return array(
+        'standard' => array( __( 'Standard (current)', 'mde' ), '8px' ),
+        'pill'     => array( __( 'Pill', 'mde' ), '999px' ),
+        'square'   => array( __( 'Square', 'mde' ), '2px' ),
+    );
+}
+
+function tpm9_sanitize_shadow( $value ) {
+    return isset( tpm9_shadow_choices()[ $value ] ) ? $value : 'standard';
+}
+
+function tpm9_sanitize_button_shape( $value ) {
+    return isset( tpm9_button_shape_choices()[ $value ] ) ? $value : 'standard';
+}
+
+function tpm9_sanitize_button_case( $value ) {
+    return 'normal' === $value ? 'normal' : 'uppercase';
+}
+
+function tpm9_sanitize_focus_width( $value ) {
+    return max( 2, min( 5, absint( $value ) ) );
+}
+
+/**
+ * The saved focus colour, or '' when none is set or it is too faint to see against the page.
+ * Keyboard users depend on the ring, so a colour under 3:1 on the page background is ignored.
+ */
+function tpm9_focus_color() {
+    $hex = sanitize_hex_color( (string) get_theme_mod( 'mde_focus_color', '' ) );
+    if ( ! $hex || ! function_exists( 'tpm9_contrast' ) || ! function_exists( 'tpm9_color' ) ) {
+        return $hex ?: '';
+    }
+    return tpm9_contrast( $hex, tpm9_color( 'mde_color_cream' ) ) >= 3 ? $hex : '';
+}
+
 function tpm9_sanitize_max_width( $value ) {
     return max( 1100, min( 1440, absint( $value ) ) );
 }
@@ -58,6 +109,35 @@ function tpm9_design_root_tokens() {
     $factor  = tpm9_section_spacing_choices()[ $spacing ][1];
     if ( 1 !== $factor ) {
         $out['--tp-section'] = 'calc(clamp(4rem, 2.8rem + 4.5vw, 7rem) * ' . $factor . ')';
+    }
+    $shadow = tpm9_sanitize_shadow( get_theme_mod( 'mde_shadow', 'standard' ) );
+    if ( 'standard' !== $shadow ) {
+        $f = tpm9_shadow_choices()[ $shadow ][1];
+        if ( null === $f ) {
+            $out['--tp-shadow-sm'] = 'none';
+            $out['--tp-shadow']    = 'none';
+            $out['--tp-shadow-lg'] = 'none';
+        } else {
+            $out['--tp-shadow-sm'] = '0 2px 12px rgb(15 45 52 / ' . round( 0.07 * $f, 3 ) . ')';
+            $out['--tp-shadow']    = '0 8px 32px rgb(15 45 52 / ' . round( 0.12 * $f, 3 ) . ')';
+            $out['--tp-shadow-lg'] = '0 20px 60px rgb(15 45 52 / ' . round( 0.22 * $f, 3 ) . ')';
+        }
+    }
+    $shape = tpm9_sanitize_button_shape( get_theme_mod( 'mde_button_shape', 'standard' ) );
+    if ( 'standard' !== $shape ) {
+        $out['--tp-btn-radius'] = tpm9_button_shape_choices()[ $shape ][1];
+    }
+    if ( 'normal' === tpm9_sanitize_button_case( get_theme_mod( 'mde_button_case', 'uppercase' ) ) ) {
+        $out['--tp-btn-case']     = 'none';
+        $out['--tp-btn-tracking'] = '0.01em';
+    }
+    $focus = tpm9_focus_color();
+    if ( $focus ) {
+        $out['--tp-focus'] = $focus;
+    }
+    $focus_w = tpm9_sanitize_focus_width( get_theme_mod( 'mde_focus_width', 3 ) );
+    if ( 3 !== $focus_w ) {
+        $out['--tp-focus-width'] = $focus_w . 'px';
     }
     return $out;
 }
@@ -121,6 +201,33 @@ function tpm9_design_controls_register( $wp_customize ) {
     $wp_customize->add_control( 'mde_section_spacing', array(
         'label' => __( 'Space between page sections. Entire site.', 'mde' ), 'section' => 'mde_design_controls', 'type' => 'select',
         'choices' => wp_list_pluck( tpm9_section_spacing_choices(), 0 ),
+    ) );
+
+    $wp_customize->add_setting( 'mde_shadow', array( 'default' => 'standard', 'sanitize_callback' => 'tpm9_sanitize_shadow' ) );
+    $wp_customize->add_control( 'mde_shadow', array(
+        'label' => __( 'Card and button shadows. Entire site.', 'mde' ), 'section' => 'mde_design_controls', 'type' => 'select',
+        'choices' => wp_list_pluck( tpm9_shadow_choices(), 0 ),
+    ) );
+    $wp_customize->add_setting( 'mde_button_shape', array( 'default' => 'standard', 'sanitize_callback' => 'tpm9_sanitize_button_shape' ) );
+    $wp_customize->add_control( 'mde_button_shape', array(
+        'label' => __( 'Button shape. All buttons.', 'mde' ), 'section' => 'mde_design_controls', 'type' => 'select',
+        'choices' => wp_list_pluck( tpm9_button_shape_choices(), 0 ),
+    ) );
+    $wp_customize->add_setting( 'mde_button_case', array( 'default' => 'uppercase', 'sanitize_callback' => 'tpm9_sanitize_button_case' ) );
+    $wp_customize->add_control( 'mde_button_case', array(
+        'label' => __( 'Button text. All buttons.', 'mde' ), 'section' => 'mde_design_controls', 'type' => 'select',
+        'choices' => array( 'uppercase' => __( 'UPPERCASE (current)', 'mde' ), 'normal' => __( 'Normal case', 'mde' ) ),
+    ) );
+    $wp_customize->add_setting( 'mde_focus_color', array( 'default' => '', 'sanitize_callback' => 'sanitize_hex_color' ) );
+    $wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'mde_focus_color', array(
+        'label' => __( 'Keyboard focus ring colour. Entire site.', 'mde' ),
+        'description' => __( 'Leave empty to follow the accent colour. A colour that is too faint on the page background (under 3:1) is ignored so keyboard users can always see where they are.', 'mde' ),
+        'section' => 'mde_design_controls',
+    ) ) );
+    $wp_customize->add_setting( 'mde_focus_width', array( 'default' => 3, 'sanitize_callback' => 'tpm9_sanitize_focus_width' ) );
+    $wp_customize->add_control( 'mde_focus_width', array(
+        'label' => __( 'Keyboard focus ring thickness (px)', 'mde' ), 'section' => 'mde_design_controls', 'type' => 'number',
+        'input_attrs' => array( 'min' => 2, 'max' => 5, 'step' => 1 ),
     ) );
 
     $colors = array(
