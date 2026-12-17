@@ -52,7 +52,8 @@ while ( have_posts() ) :
     $highlights    = tpm92_lines( tpm92_meta( $id, 'highlights' ) );
     $itinerary     = tpm9_tour_list( $id, 'itinerary' );
     $accommodation = $itinerary ? (array) get_post_meta( $id, '_tpm9_itinerary_accommodation', true ) : array();
-    $has_itinerary = $itinerary || $map_images || $has_route || '' !== $itinerary_map;
+    $timeline      = tpm9_tour_timeline( $id );
+    $has_itinerary = $itinerary || $timeline || $map_images || $has_route || '' !== $itinerary_map;
     $included      = tpm9_tour_list( $id, 'included' );
     $excluded      = tpm9_tour_list( $id, 'excluded' );
     $important     = tpm92_lines( tpm92_meta( $id, 'important_info' ) );

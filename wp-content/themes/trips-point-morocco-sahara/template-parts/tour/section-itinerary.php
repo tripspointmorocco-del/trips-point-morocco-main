@@ -28,6 +28,13 @@ extract( $args['ctx'], EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract --
         <?php if ( $has_route || $map_images || '' !== $itinerary_map ) : ?>
             <?php get_template_part( 'template-parts/tour-route', null, array( 'stops' => $route_stops, 'images' => $map_images, 'illustrated_map' => $itinerary_map, 'embedded' => true ) ); ?>
         <?php endif; ?>
+        <?php if ( ! empty( $timeline ) ) : ?>
+            <div class="tpm92-timeline-wrap">
+                <?php $timeline_heading = tpm9_mod( 'mde_tour_timeline_heading' ); ?>
+                <?php if ( '' !== $timeline_heading ) : ?><h3 class="tpm92-timeline-title"><?php echo esc_html( $timeline_heading ); ?></h3><?php endif; ?>
+                <?php tpm9_render_timeline( $timeline ); ?>
+            </div>
+        <?php endif; ?>
         <?php if ( $itinerary ) : ?>
             <ol class="tpm92-itinerary" role="list">
                 <?php foreach ( $itinerary as $i => $line ) : ?>

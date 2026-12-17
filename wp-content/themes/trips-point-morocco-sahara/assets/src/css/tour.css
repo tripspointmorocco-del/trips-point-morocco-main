@@ -799,6 +799,148 @@
   }
 }
 
+/* Trip timeline: pickup, transfers, stops, return (dotted rail) ---------- */
+.tpm92-timeline-wrap {
+  margin-block-end: 2rem;
+}
+
+.tpm92-timeline-title {
+  margin: 0 0 0.75rem;
+  color: var(--tp-night);
+  font: 700 var(--tp-fs-base) / 1.4 var(--tp-font);
+}
+
+.tpm92-timeline {
+  --tl-rail: 2.25rem;
+  --tl-pad: 0.5rem;
+  /* Centre of a step's first line: markers and the dotted line meet here. */
+  --tl-center: calc(var(--tl-pad) + 0.8rem);
+  --tl-color: var(--tp-accent);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpm92-timeline__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--tl-rail) minmax(0, 1fr);
+  column-gap: 0.75rem;
+  margin: 0;
+  padding-block: var(--tl-pad);
+}
+
+/* The dotted line runs from this marker's centre to the next marker's centre. */
+.tpm92-timeline__step:not(.is-last)::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--tl-center) calc(var(--tl-center) * -1);
+  inset-inline-start: calc((var(--tl-rail) - 2px) / 2);
+  border-inline-start: 2px dotted color-mix(in srgb, var(--tl-color) 70%, transparent);
+  pointer-events: none;
+}
+
+.tpm92-timeline__node {
+  position: relative;
+  z-index: 1;
+  align-self: start;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin-block-start: calc(var(--tl-center) - var(--tl-pad) - 0.5625rem);
+  border: 2px solid var(--tp-silver);
+  border-radius: 50%;
+  background: var(--tp-surface, #fff);
+}
+
+.tpm92-timeline__text {
+  display: grid;
+  gap: 0.125rem;
+  justify-items: start;
+  min-inline-size: 0;
+  padding-block-start: 0.125rem;
+  overflow-wrap: anywhere;
+}
+
+.tpm92-timeline__text strong {
+  color: var(--tp-night);
+  font-weight: 680;
+  line-height: 1.5;
+}
+
+.tpm92-timeline__text small {
+  color: var(--tp-muted);
+  font-size: var(--tp-fs-sm);
+  line-height: 1.45;
+}
+
+/* Start and end: large filled marker, as the trip's two anchors. */
+.tpm92-timeline__step--start .tpm92-timeline__node,
+.tpm92-timeline__step--end .tpm92-timeline__node {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin-block-start: calc(var(--tl-center) - var(--tl-pad) - 0.75rem);
+  border-color: var(--tl-color);
+  background: var(--tl-color);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tl-color) 18%, transparent);
+}
+
+.tpm92-timeline__step--start .tpm92-timeline__text strong,
+.tpm92-timeline__step--end .tpm92-timeline__text strong {
+  font-size: var(--tp-fs-base);
+}
+
+/* Main stop: dark filled marker with a ring. */
+.tpm92-timeline__step--main .tpm92-timeline__node {
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+  margin-block-start: calc(var(--tl-center) - var(--tl-pad) - 0.6875rem);
+  border-color: var(--tp-night);
+  background: var(--tp-night);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tp-night) 14%, transparent);
+}
+
+.tpm92-timeline__step--main .tpm92-timeline__text strong {
+  font-size: var(--tp-fs-lg, 1.125rem);
+}
+
+/* Transfer: an outlined pin between places, with smaller muted text. */
+.tpm92-timeline__step--travel .tpm92-timeline__node {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin-block-start: calc(var(--tl-center) - var(--tl-pad) - 0.75rem);
+  border: 0;
+  border-radius: 0;
+  color: var(--tp-muted);
+}
+
+.tpm92-timeline__step--travel .tpm92-timeline__text strong {
+  color: var(--tp-ink);
+  font-weight: 500;
+}
+
+/* Optional stop: indented off the rail, smaller marker, badge. */
+.tpm92-timeline__step--optional {
+  padding-inline-start: 1.75rem;
+}
+
+.tpm92-timeline__step--optional .tpm92-timeline__node {
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-block-start: calc(var(--tl-center) - var(--tl-pad) - 0.5rem);
+  border-style: dashed;
+}
+
+.tpm92-timeline__badge {
+  color: var(--tp-gold-ink);
+  font-size: var(--tp-fs-xs);
+  font-style: normal;
+  font-weight: 600;
+}
+
 /* Itinerary timeline ------------------------------------------------ */
 .tpm92-itinerary {
   --tpm92-day-rail: 2.125rem;

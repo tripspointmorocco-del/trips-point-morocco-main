@@ -50,6 +50,7 @@ foreach ( array(
     'visual-editor',
     'tour-title-block',
     'tour-planning-block',
+    'tour-timeline',
     'page-header-block',
     'reviews',
     'tours',
