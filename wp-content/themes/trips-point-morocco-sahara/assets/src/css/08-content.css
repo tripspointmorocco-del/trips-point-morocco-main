@@ -368,7 +368,7 @@
 .tp-review-summary__score > strong {
   color: var(--tp-night);
   font-size: var(--tp-fs-3xl);
-  font-weight: 820;
+  font-weight: 700;
   font-stretch: var(--tp-wide);
   line-height: 1;
 }

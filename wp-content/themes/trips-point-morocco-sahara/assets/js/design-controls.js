@@ -38,6 +38,20 @@
     ["mde_footer_bg", "mde_footer_accent"].forEach((id) => api(id, (setting) => setting.bind(update)));
     update();
 
+    // Font weight warnings under the body and heading font controls.
+    const fw = window.TPM9FontWarnings;
+    if (fw) {
+      fw.controls.forEach((id) => {
+        const control = api.control(id);
+        if (!control) return;
+        const el = jQuery('<p class="tpm9-font-warning" role="status" style="color:#8a1f11;font-weight:600;margin:.5em 0 0"></p>');
+        control.container.append(el);
+        const show = () => el.text(fw.warnings[api(id)()] || "");
+        api(id, (setting) => setting.bind(show));
+        show();
+      });
+    }
+
     // One button puts every tablet and phone value back to "same as larger screens".
     const last = api.control(cfg.overrides[cfg.overrides.length - 1]);
     if (last) {

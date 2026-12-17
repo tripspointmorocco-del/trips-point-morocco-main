@@ -65,6 +65,7 @@ foreach ( array(
     'customizer',
     'design-controls',
     'design-preview',
+    'font-weights',
     'section-blocks',
     'tour-context',
     'tour-preview',
