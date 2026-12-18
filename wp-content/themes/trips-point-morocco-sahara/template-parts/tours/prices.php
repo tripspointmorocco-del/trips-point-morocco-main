@@ -34,7 +34,7 @@ $lead  = get_theme_mod( 'mde_label_prices_lead', __( 'Price per person for your 
     <?php endif; ?>
     <?php if ( $rows ) : ?>
         <div class="tp-prices__card" role="region" tabindex="0" aria-labelledby="tour-prices-title">
-            <table style="--tp-price-rows: <?php echo count( $rows ) + 1; ?>">
+            <table>
                 <tr>
                     <th scope="row"><?php echo esc_html( get_theme_mod( 'mde_label_prices_participants', __( 'Participants', 'mde' ) ) ); ?></th>
                     <?php foreach ( $rows as $row ) : ?>
