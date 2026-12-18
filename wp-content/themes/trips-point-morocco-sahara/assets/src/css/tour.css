@@ -551,6 +551,17 @@
   scroll-margin-top: var(--tpm92-tabs-height);
 }
 
+.tpm92-section:where(#overview) {
+  background: var(--tp-sand-soft);
+  border-radius: var(--tp-radius-lg);
+  padding-inline: clamp(1rem, 2.5vw, 2rem);
+}
+
+#overview .tpm92-highlights {
+  background: var(--tp-sand);
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
 .tpm92-section + .tpm92-section {
   border-top: 1px solid var(--tp-line);
 }
