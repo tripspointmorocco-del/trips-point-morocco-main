@@ -23,7 +23,7 @@ $tpm9_wa_sub   = trim( (string) get_theme_mod( 'mde_whatsapp_subtitle', __( 'Cha
         </button>
     <?php endif; ?>
     <?php if ( $tpm9_wa && get_theme_mod( 'mde_show_floating_whatsapp', true ) && ! is_singular( 'mde_tour' ) ) : ?>
-        <a class="tp-wa-float" href="<?php echo esc_url( $tpm9_wa ); ?>" target="_blank" rel="noopener">
+        <a class="tp-wa-float" aria-label="<?php echo esc_attr( trim( $tpm9_wa_label . ' ' . $tpm9_wa_sub ) ); ?>" href="<?php echo esc_url( $tpm9_wa ); ?>" target="_blank" rel="noopener">
             <span class="tp-wa-float__icon"><?php echo tpm9_icon( 'whatsapp', 26 ); // phpcs:ignore ?></span>
             <span class="tp-wa-float__text"><strong><?php echo esc_html( $tpm9_wa_label ); ?></strong><?php if ( $tpm9_wa_sub ) : ?><small><?php echo esc_html( $tpm9_wa_sub ); ?></small><?php endif; ?></span>
         </a>

@@ -16,23 +16,25 @@
 
   /* Header: solid background and compact height once the page scrolls. ---- */
   const header = $("[data-header]");
-  if (header) {
+  const backTop = $("[data-backtop]");
+  if (header || backTop) {
+    if (backTop) backTop.hidden = false;
     let ticking = false;
     const sync = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 12);
       ticking = false;
+      // Read once before either control changes layout.
+      const y = window.scrollY;
+      header?.classList.toggle("is-scrolled", y > 12);
+      backTop?.classList.toggle("is-visible", y > 640);
     };
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(sync);
-        }
-      },
-      { passive: true },
-    );
-    sync();
+    const schedule = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(sync);
+    };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("pageshow", schedule);
+    if (document.readyState === "complete") schedule();
   }
 
   /* Guide contents and sticky-header offset. ---------------------------- */
@@ -537,12 +539,7 @@
   }
 
   /* Back to top. ------------------------------------------------------- */
-  const backTop = $("[data-backtop]");
   if (backTop) {
-    backTop.hidden = false;
-    const sync = () => backTop.classList.toggle("is-visible", window.scrollY > 640);
-    window.addEventListener("scroll", sync, { passive: true });
-    sync();
     backTop.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
       $("#primary")?.focus({ preventScroll: true });

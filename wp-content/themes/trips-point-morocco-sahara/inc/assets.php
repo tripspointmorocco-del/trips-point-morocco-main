@@ -50,9 +50,13 @@ function tpm9_enqueue_script( $handle, $relative ) {
  * Front-end styles and scripts.
  */
 function tpm9_enqueue() {
-    tpm9_enqueue_style( 'tpm9-main', 'assets/dist/main.min.css' );
+    $home_bundle = is_front_page() && ! tpm9_catalog_plugin_active()
+        && is_readable( TPM9_THEME_DIR . '/assets/dist/home.min.css' );
+    tpm9_enqueue_style( 'tpm9-main', $home_bundle ? 'assets/dist/home.min.css' : 'assets/dist/main.min.css' );
 
-    tpm9_enqueue_script( 'tpm9-app', 'assets/js/app.js' );
+    $app = ! ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) && is_readable( TPM9_THEME_DIR . '/assets/dist/app.min.js' )
+        ? 'assets/dist/app.min.js' : 'assets/js/app.js';
+    tpm9_enqueue_script( 'tpm9-app', $app );
     wp_localize_script( 'tpm9-app', 'TPM9App', array(
         'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
         'nonce'        => wp_create_nonce( 'tpm9_helpful' ),
@@ -79,7 +83,7 @@ function tpm9_enqueue() {
         wp_dequeue_script( 'tpm92-mobile-tabs' );
     }
 
-    tpm9_enqueue_catalog_assets();
+    tpm9_enqueue_catalog_assets( $home_bundle );
 
     if ( is_singular() && comments_open() && get_option( 'thread_comments' ) && ! is_singular( 'mde_tour' ) ) {
         wp_enqueue_script( 'comment-reply' );

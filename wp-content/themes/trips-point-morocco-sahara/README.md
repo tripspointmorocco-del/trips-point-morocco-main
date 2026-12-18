@@ -28,13 +28,14 @@ tools/                   build.mjs, lint-php.mjs
 ## Development
 
 ```
-npm run build      # build assets/dist from assets/src/css
+npm ci             # install the pinned build tools locally
+npm run build      # build CSS bundles and minify assets/js/app.js
 npm run watch      # rebuild on change
 npm run lint:php   # php -l on every file
 npm run check:js
 ```
 
-No npm install is needed: the tools use Node built-ins only.
+Deploy the built files in `assets/dist` with the theme. WordPress does not need Node or npm on the server. Set `SCRIPT_DEBUG` during development to use the original app.js.
 
 ## Editing tours
 

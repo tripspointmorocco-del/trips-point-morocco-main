@@ -92,11 +92,13 @@ function tpm9_tour_count() {
     return (int) $count;
 }
 
-function tpm9_enqueue_catalog_assets() {
+function tpm9_enqueue_catalog_assets( $bundled = false ) {
     if ( tpm9_catalog_plugin_active() ) {
         return;
     }
-    tpm9_enqueue_style( 'tpm9-catalog', 'assets/dist/catalog.min.css', array( 'tpm9-main' ) );
+    if ( ! $bundled ) {
+        tpm9_enqueue_style( 'tpm9-catalog', 'assets/dist/catalog.min.css', array( 'tpm9-main' ) );
+    }
     $key = 'tpm9_cover_' . md5( tpm9_catalog_generation() . '|' . get_theme_mod( 'mde_hero_image' ) );
     $src = get_transient( $key );
     if ( ! $src ) {
@@ -110,7 +112,7 @@ function tpm9_enqueue_catalog_assets() {
         }
         set_transient( $key, $src, DAY_IN_SECONDS );
     }
-    wp_add_inline_style( 'tpm9-catalog', 'body .tp-page-header:not(.tp-page-header--image),.tpm-landscape{background-image:url("' . esc_url_raw( $src ) . '")}' );
+    wp_add_inline_style( $bundled ? 'tpm9-main' : 'tpm9-catalog', 'body .tp-page-header:not(.tp-page-header--image),.tpm-landscape{background-image:url("' . esc_url_raw( $src ) . '")}' );
     tpm9_enqueue_script( 'tpm9-catalog', 'assets/js/catalog.js' );
 }
 

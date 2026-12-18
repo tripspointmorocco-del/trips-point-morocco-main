@@ -112,6 +112,50 @@ function tpm9_media_fallback() {
 }
 
 /**
+ * Offer a pre-encoded source only for an exact match with the local WP thumbnail.
+ * Changing the attachment, crop or thumbnail restores WordPress's own image.
+ */
+function tpm9_optimized_source( $id, $size ) {
+    static $sources = array();
+    $key = $id . ':' . $size;
+    if ( isset( $sources[ $key ] ) ) {
+        return $sources[ $key ];
+    }
+    $sources[ $key ] = '';
+    $meta = wp_get_attachment_metadata( $id );
+    $file = $meta['sizes'][ $size ]['file'] ?? '';
+    $logo = 'medium' === $size;
+    if ( $logo ? 'Trips-Point-Morocco-travel-logo-300x270.png' !== $file : 0 !== strpos( $file, 'Ouzoud-Falls_' ) ) {
+        return '';
+    }
+    $original = get_attached_file( $id );
+    if ( ! $original || wp_is_stream( $original ) ) {
+        return '';
+    }
+    $path = dirname( $original ) . '/' . wp_basename( $file );
+    if ( ! is_file( $path ) || ! is_readable( $path ) ) {
+        return '';
+    }
+    $prefix = 'assets/images/responsive/' . substr( hash_file( 'sha256', $path ), 0, 20 ) . '-';
+    $format = $logo ? 'webp' : 'avif';
+    $srcset = array();
+    foreach ( $logo ? array( 150, 300 ) : array( 720 ) as $width ) {
+        $asset = $prefix . $width . '.' . $format;
+        if ( ! is_readable( TPM9_THEME_DIR . '/' . $asset ) ) {
+            return '';
+        }
+        $srcset[] = get_theme_file_uri( $asset ) . ' ' . $width . 'w';
+    }
+    $sources[ $key ] = sprintf(
+        '<source type="image/%s" srcset="%s" sizes="%s">',
+        $format,
+        esc_attr( implode( ', ', $srcset ) ),
+        $logo ? '(max-width: 719px) 74px, 140px' : '(min-width: 1100px) 380px, (min-width: 700px) 45vw, 92vw'
+    );
+    return $sources[ $key ];
+}
+
+/**
  * Site logo or wordmark linking home.
  *
  * @param string $class Wrapper classes.
@@ -130,13 +174,16 @@ function tpm9_branding( $class = 'tp-brand', $show_tagline = false ) {
         // Optional simpler mark for phones (Customizer → Site Identity → Logo on phones).
         $small_id = absint( get_theme_mod( 'mde_logo_small', 0 ) );
         $small    = $small_id ? wp_get_attachment_image_src( $small_id, 'medium' ) : false;
+        $optimized = tpm9_optimized_source( get_theme_mod( 'custom_logo' ), 'medium' );
         if ( $logo && $small ) {
             $logo = sprintf(
                 '<picture class="tp-brand__picture"><source media="(max-width: 719px)" srcset="%1$s"%2$s>%3$s</picture>',
                 esc_url( $small[0] ),
                 $small[1] && $small[2] ? sprintf( ' width="%d" height="%d"', (int) $small[1], (int) $small[2] ) : '',
-                $logo
+                $optimized . $logo
             );
+        } elseif ( $logo && $optimized ) {
+            $logo = '<picture class="tp-brand__picture tp-brand__picture--optimized">' . $optimized . $logo . '</picture>';
         }
         echo $logo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from wp_get_attachment_image() and escaped values.
 
@@ -209,12 +256,19 @@ function tpm9_tour_card( $post_id, $args = array() ) {
         <div class="tp-tour-card__media">
             <?php
             if ( has_post_thumbnail( $post_id ) ) {
+                $source = tpm9_optimized_source( get_post_thumbnail_id( $post_id ), 'mde-card' );
+                if ( $source ) {
+                    echo '<picture>' . $source; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped source.
+                }
                 echo get_the_post_thumbnail( $post_id, 'mde-card', array(
                     'loading'  => 'lazy',
                     'decoding' => 'async',
                     'alt'      => '',
                     'sizes'    => '(min-width: 1100px) 380px, (min-width: 700px) 45vw, 92vw',
                 ) );
+                if ( $source ) {
+                    echo '</picture>';
+                }
             } else {
                 echo tpm9_media_fallback(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup.
             }

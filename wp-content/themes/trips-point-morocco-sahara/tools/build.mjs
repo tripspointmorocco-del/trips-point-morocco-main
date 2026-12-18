@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build the theme stylesheets. No dependencies: run `node tools/build.mjs`
+ * Build theme styles and frontend JS. Run `npm ci` then `node tools/build.mjs`
  * (or `npm run build`) from the theme folder.
  *
  *   assets/src/css/0*.css  ->  assets/dist/main.min.css   (every page)
@@ -10,6 +10,7 @@
  *
  * `--watch` rebuilds when a source file changes.
  */
+import { minify_sync } from 'terser';
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, watch } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -52,9 +53,13 @@ const banner = '/*! Trips Point theme | built by tools/build.mjs from assets/src
 
 function build() {
   mkdirSync(out, { recursive: true });
+  const app = readFileSync(join(root, 'assets/js/app.js'), 'utf8');
+  writeFileSync(join(out, 'app.min.js'), minify_sync(app, { compress: false }).code + '\n');
   const parts = readdirSync(src).filter((f) => /^\d\d-.*\.css$/.test(f)).sort();
   const bundles = {
     'main.min.css': parts,
+    // Preserve the cascade of main followed by catalog on the homepage.
+    'home.min.css': [...parts.filter((f) => f !== '12-travel-guide.css'), 'catalog.css'],
     'tour.min.css': ['tour.css'],
     'catalog.min.css': ['catalog.css'],
     'admin.min.css': ['admin.css'],
@@ -70,9 +75,9 @@ function build() {
 build();
 
 if (process.argv.includes('--watch')) {
-  console.log('Watching assets/src/css …');
+  console.log('Watching assets/src/css and assets/js/app.js …');
   let t;
-  watch(src, () => {
+  const rebuild = () => {
     clearTimeout(t);
     t = setTimeout(() => {
       try {
@@ -81,5 +86,7 @@ if (process.argv.includes('--watch')) {
         console.error(e.message);
       }
     }, 80);
-  });
+  };
+  watch(src, rebuild);
+  watch(join(root, 'assets/js/app.js'), rebuild);
 }

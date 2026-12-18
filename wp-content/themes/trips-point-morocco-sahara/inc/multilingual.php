@@ -233,7 +233,7 @@ function tpm9_language_switcher( $context = 'header' ) {
         }
     }
     /* translators: %s: current language name. */
-    $button_label = sprintf( tpm9_format_mod( 'mde_ui_change_language', __( 'Change language, current: %s', 'mde' ) ), $current['name'] );
+    $button_label = $current['code'] . ' — ' . sprintf( tpm9_format_mod( 'mde_ui_change_language', __( 'Change language, current: %s', 'mde' ) ), $current['name'] );
 
     // The same disclosure everywhere: one button for the current language, the others in its menu.
     echo '<details class="tp-lang tp-lang--' . esc_attr( $context ) . '" data-no-translation data-dismissable>';

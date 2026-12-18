@@ -100,7 +100,8 @@
 
 @media (max-width: 599px) {
   .tp-brand__logo,
-  .tp-brand__logo:has(+ :is(.tp-brand__name, .tp-brand__text)) {
+  .tp-brand__logo:has(+ :is(.tp-brand__name, .tp-brand__text)),
+  .tp-brand__picture--optimized:has(+ :is(.tp-brand__name, .tp-brand__text)) > .tp-brand__logo {
     max-height: 38px;
     max-width: 120px;
   }
