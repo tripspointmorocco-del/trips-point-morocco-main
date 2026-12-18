@@ -30,11 +30,20 @@ extract( $args['ctx'], EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract --
             <?php get_template_part( 'template-parts/tour-route', null, array( 'stops' => $route_stops, 'images' => $map_images, 'illustrated_map' => $itinerary_map, 'embedded' => true ) ); ?>
         <?php endif; ?>
         <?php if ( $use_timeline ) : ?>
-            <div class="tpm92-timeline-wrap">
+            <details class="tpm92-timeline-wrap" open>
                 <?php $timeline_heading = tpm9_mod( 'mde_tour_timeline_heading' ); ?>
-                <?php if ( '' !== $timeline_heading ) : ?><h3 class="tpm92-timeline-title"><?php echo esc_html( $timeline_heading ); ?></h3><?php endif; ?>
+                <summary class="tpm92-timeline-summary">
+                    <h3 class="tpm92-timeline-title">
+                        <?php if ( '' !== $timeline_heading ) : ?><span><?php echo esc_html( $timeline_heading ); ?></span><?php endif; ?>
+                        <span class="tpm92-timeline-toggle">
+                            <span class="tpm92-timeline-toggle__expand"><?php echo esc_html( tpm9_mod( 'mde_tour_timeline_expand' ) ); ?></span>
+                            <span class="tpm92-timeline-toggle__collapse"><?php echo esc_html( tpm9_mod( 'mde_tour_timeline_collapse' ) ); ?></span>
+                            <?php echo tpm9_icon( 'chevron', 20, 'tpm92-timeline-toggle__icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                        </span>
+                    </h3>
+                </summary>
                 <?php tpm9_render_timeline( $timeline ); ?>
-            </div>
+            </details>
         <?php endif; ?>
         <?php if ( $itinerary && ! $use_timeline ) : ?>
             <ol class="tpm92-itinerary" role="list">

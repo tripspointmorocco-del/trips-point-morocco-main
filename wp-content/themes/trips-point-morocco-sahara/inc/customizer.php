@@ -678,6 +678,8 @@ function tpm9_customize_register( $wp_customize ) {
 			'mde_tour_fit_heading' => array( __( 'Who this tour suits heading', 'mde' ), 'text' ),
 			'mde_tour_accommodation_heading' => array( __( 'Accommodation heading', 'mde' ), 'text' ),
 			'mde_tour_timeline_heading' => array( __( 'Itinerary timeline heading (empty hides it)', 'mde' ), 'text' ),
+			'mde_tour_timeline_expand' => array( __( 'Itinerary timeline expand button', 'mde' ), 'text' ),
+			'mde_tour_timeline_collapse' => array( __( 'Itinerary timeline collapse button', 'mde' ), 'text' ),
 			'mde_tour_timeline_label' => array( __( 'Itinerary timeline screen reader label', 'mde' ), 'text' ),
 			'mde_tour_timeline_travel' => array( __( 'Timeline transfer step name when left empty', 'mde' ), 'text' ),
 			'mde_tour_timeline_optional' => array( __( 'Timeline optional stop badge', 'mde' ), 'text' ),

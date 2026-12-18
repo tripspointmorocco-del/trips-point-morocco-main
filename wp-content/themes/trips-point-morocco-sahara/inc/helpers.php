@@ -663,6 +663,8 @@ function tpm9_copy_defaults() {
         'mde_tour_fit_heading' => __( 'Who this tour suits', 'mde' ),
         'mde_tour_accommodation_heading' => __( 'Accommodation', 'mde' ),
         'mde_tour_timeline_heading' => __( 'Trip timeline', 'mde' ),
+        'mde_tour_timeline_expand' => __( 'Expand timeline', 'mde' ),
+        'mde_tour_timeline_collapse' => __( 'Collapse timeline', 'mde' ),
         'mde_tour_timeline_label' => __( 'Trip steps in order', 'mde' ),
         'mde_tour_timeline_travel' => __( 'Transfer', 'mde' ),
         'mde_tour_timeline_optional' => __( 'Optional', 'mde' ),
