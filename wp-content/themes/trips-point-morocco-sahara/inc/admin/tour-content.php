@@ -65,11 +65,10 @@ function tpm9_tour_content_map( $library, $slug ) {
         }
     }
 
-    $summary = __( 'Illustrated route with major stops. Confirm your exact itinerary before departure.', 'mde' );
     return array(
         'terrain' => $route['terrain'],
         'water'   => $route['water'] ?? '',
-        'summary' => isset( $route['note'] ) ? $summary . ' ' . $route['note'] : $summary,
+        'summary' => $route['note'] ?? '',
         'points'  => array_values( $points ),
         'days'    => $days,
     );

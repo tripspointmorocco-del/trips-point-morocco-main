@@ -16,17 +16,17 @@ if ( empty( $args['ctx'] ) || ! is_array( $args['ctx'] ) ) {
     return;
 }
 extract( $args['ctx'], EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract -- Variables prepared by single-mde_tour.php.
-?>
-<?php if ( $has_itinerary ) : ?>
+$has_map = $has_route || $map_images || '' !== $itinerary_map;
+if ( $has_itinerary ) : ?>
     <section id="itinerary" class="tpm92-section" aria-labelledby="itinerary-title">
         <div class="tpm92-section-title">
-            <h2 id="itinerary-title"><?php echo esc_html( get_theme_mod( 'mde_label_itinerary', __( 'Itinerary', 'mde' ) ) ); ?></h2>
+            <h2 id="itinerary-title"<?php if ( $has_map ) : ?> class="screen-reader-text"<?php endif; ?>><?php echo esc_html( get_theme_mod( 'mde_label_itinerary', __( 'Itinerary', 'mde' ) ) ); ?></h2>
             <?php $use_timeline = ! empty( $timeline ); // The timeline replaces the day-by-day list; the list stays only for tours without one. ?>
             <?php if ( ! $use_timeline && count( $itinerary ) > 1 ) : ?>
                 <button type="button" class="tp-link" data-itinerary-toggle><?php echo esc_html( get_theme_mod( 'mde_label_expand_all', __( 'Expand all', 'mde' ) ) ); ?></button>
             <?php endif; ?>
         </div>
-        <?php if ( $has_route || $map_images || '' !== $itinerary_map ) : ?>
+        <?php if ( $has_map ) : ?>
             <?php get_template_part( 'template-parts/tour-route', null, array( 'stops' => $route_stops, 'images' => $map_images, 'illustrated_map' => $itinerary_map, 'embedded' => true ) ); ?>
         <?php endif; ?>
         <?php if ( $use_timeline ) : ?>

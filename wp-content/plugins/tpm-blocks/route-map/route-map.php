@@ -197,13 +197,19 @@ function normalize( $route ) {
         ++$i;
     }
     unset( $point );
+    // Older imported maps stored this boilerplate before any route-specific note.
+    $summary = trim( plain_text( $route['summary'] ?? '' ) );
+    $prefix  = 'Illustrated route with major stops. Confirm your exact itinerary before departure.';
+    if ( 0 === strpos( $summary, $prefix ) ) {
+        $summary = ltrim( substr( $summary, strlen( $prefix ) ) );
+    }
     $terrain = $route['terrain'] ?? 'desert';
     return array(
         'points' => $points,
         'days' => $days,
         'terrain' => in_array( $terrain, array( 'mountains', 'desert', 'coast' ), true ) ? $terrain : 'desert',
         'water' => plain_text( $route['water'] ?? '' ),
-        'summary' => plain_text( $route['summary'] ?? '' ),
+        'summary' => $summary,
     );
 }
 
