@@ -18,26 +18,11 @@ body:has([data-guide-toc]) .tp-header {
     background: var(--tp-surface);
     backdrop-filter: none;
   }
-
-  body:has([data-guide-toc]) .tp-header__book.tp-btn {
-    min-height: 44px;
-  }
 }
 
 @media (max-width: 600px) {
   html:has(.tp-article--guide) {
     --tp-admin-bar: 0px;
-  }
-}
-
-@media (min-width: 375px) and (max-width: 559px) {
-  body:has(.tp-article--guide) .tp-header__inner {
-    gap: 0.5rem;
-  }
-
-  body:has(.tp-article--guide) .tp-header__book {
-    display: inline-flex;
-    margin-inline-start: 0;
   }
 }
 
