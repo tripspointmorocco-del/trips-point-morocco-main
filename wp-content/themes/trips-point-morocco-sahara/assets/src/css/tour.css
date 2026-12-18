@@ -1250,11 +1250,6 @@ a.tpm92-timeline__link:hover {
   gap: 1.5rem 2.5rem;
 }
 
-/* Info cards keep their own height instead of stretching to the tallest in the row. */
-.tpm92-info-grid {
-  align-items: start;
-}
-
 @media (min-width: 640px) {
   .tpm92-inclusions,
   .tpm92-info-grid {
