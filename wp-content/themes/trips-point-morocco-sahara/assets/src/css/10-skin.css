@@ -943,14 +943,14 @@ h4 {
   }
 }
 
-/* Tablet: the archive tabs stay on one line, scrolling if a site adds more types. */
-@media (min-width: 720px) and (max-width: 1023px) {
-  .tp-tabs--archive {
+/* Tablet: every tab row stays on one line, scrolling if a site adds more types. */
+@media (min-width: 720px) and (width < 1100px) {
+  .tp-tabs {
     flex-wrap: nowrap;
     justify-content: safe center;
   }
 
-  .tp-tabs--archive .tp-tabs__tab {
+  .tp-tabs__tab {
     padding-inline: 1rem;
     white-space: nowrap;
   }

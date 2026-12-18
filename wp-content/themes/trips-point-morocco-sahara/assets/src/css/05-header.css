@@ -272,6 +272,13 @@
   }
 }
 
+/* Tablet: the drawer toggle and the page's own booking button are enough. */
+@media (min-width: 720px) and (width < 1100px) {
+  .tp-header__book {
+    display: none;
+  }
+}
+
 /* Guide pages give the brand and drawer toggle the full mobile header space. */
 @media (width < 1100px) {
   .tp-header--travel-guide .tp-header__book {
