@@ -21,6 +21,11 @@
   padding-block: clamp(1.5rem, 1rem + 2vw, 2.5rem) clamp(1.25rem, 1rem + 1vw, 2rem);
 }
 
+/* Keep the tour breadcrumb schema without a visible navigation row. */
+.tpm92-head .tp-breadcrumbs {
+  display: none;
+}
+
 .tpm92-head > .tp-container,
 .tpm92-gallery {
   width: min(100%, var(--tpm92-frame-width, 80%));
@@ -557,10 +562,6 @@
 
   .tpm92-head > .tp-container {
     width: calc(100% - 2rem);
-  }
-
-  .tpm92-head .tp-breadcrumbs ol {
-    margin-bottom: 0.625rem;
   }
 
   .tpm92-title {
