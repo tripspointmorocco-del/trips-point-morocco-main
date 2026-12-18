@@ -2164,7 +2164,7 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
   margin: 0 auto;
   padding: .5rem clamp(.75rem, 2vw, 1.5rem);
   border-top: 1px solid rgb(255 255 255 / .18);
-  background: var(--tp-night);
+  background: #0f3a44cf;
   color: var(--tp-sand);
   font: 600 clamp(.9375rem, .85rem + .4vw, 1.0625rem)/1.2 var(--tp-font-display);
   overflow-wrap: anywhere;
