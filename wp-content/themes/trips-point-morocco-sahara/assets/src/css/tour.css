@@ -2163,49 +2163,50 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .75rem 1.5rem;
+  gap: .4rem 1rem;
   width: min(100%, var(--tpm92-frame-width, 80%));
   margin: 0 auto;
-  padding: .875rem clamp(1rem, 2vw, 2rem);
+  padding: .5rem clamp(.75rem, 2vw, 1.5rem);
   border-top: 1px solid rgb(255 255 255 / .18);
   background: var(--tp-night);
   color: var(--tp-sand);
-  font: 600 1.25rem/1.25 var(--tp-font-display);
+  font: 600 clamp(.9375rem, .85rem + .4vw, 1.0625rem)/1.2 var(--tp-font-display);
   overflow-wrap: anywhere;
 }
 
-.tpm92-booking-strip__title { flex: 1 1 16rem; }
+.tpm92-booking-strip__title { flex: 1 1 14rem; }
 .tpm92-booking-strip__price { color: var(--tp-gold-light); }
-.tpm92-booking-strip__price strong { font-size: 1.2em; }
+.tpm92-booking-strip__price strong { font-size: 1.1em; }
 
 .tpm92-booking-strip__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: .625rem;
+  gap: .4rem;
 }
 
 .tpm92-booking-strip .tp-btn {
-  min-height: 44px;
-  padding-inline: 1rem;
-  font: 700 .8125rem/1.25 var(--tp-font);
+  min-height: 36px;
+  padding: .35rem .8rem;
+  font: 700 .72rem/1.2 var(--tp-font);
   text-transform: uppercase;
-  letter-spacing: .045em;
+  letter-spacing: .04em;
   white-space: normal;
 }
 
 .tpm92-booking-strip .tp-btn:focus-visible {
   outline: 2px solid var(--tp-sand);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 @media (max-width: 1080px) {
   .tpm92-booking-strip__actions { width: 100%; }
-  .tpm92-booking-strip .tp-btn { flex: 1 1 7rem; padding-inline: .45rem; }
+  .tpm92-booking-strip .tp-btn { flex: 1 1 6rem; padding-inline: .4rem; }
 }
 
 @media (max-width: 640px) {
-  .single-mde_tour .tpm92-booking-strip { justify-content: center; text-align: center; gap: .5rem; }
+  .single-mde_tour .tpm92-booking-strip { justify-content: center; text-align: center; gap: .25rem .75rem; padding-block: .4rem; }
   .tpm92-booking-strip__title { flex-basis: 100%; }
+  .tpm92-booking-strip .tp-btn { flex-basis: calc(50% - .4rem); min-height: 34px; font-size: .68rem; letter-spacing: .02em; }
 }
 
 /* Private tour price table */
