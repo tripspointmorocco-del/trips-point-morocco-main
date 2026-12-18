@@ -31,9 +31,19 @@ extract( $args['ctx'], EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract --
         <?php endif; ?>
         <?php if ( $use_timeline ) : ?>
             <div class="tpm92-timeline-wrap">
-                <?php $timeline_heading = tpm9_mod( 'mde_tour_timeline_heading' ); ?>
-                <?php if ( '' !== $timeline_heading ) : ?><h3 class="tpm92-timeline-title"><?php echo esc_html( $timeline_heading ); ?></h3><?php endif; ?>
-                <?php tpm9_render_timeline( $timeline ); ?>
+                <?php
+                $timeline_heading = tpm9_mod( 'mde_tour_timeline_heading' );
+                $timeline_id = wp_unique_id( 'tpm92-timeline-' );
+                ?>
+                <div class="tpm92-timeline-summary">
+                    <?php if ( '' !== $timeline_heading ) : ?><h3 class="tpm92-timeline-title"><?php echo esc_html( $timeline_heading ); ?></h3><?php endif; ?>
+                    <button type="button" class="tpm92-timeline-toggle" aria-expanded="true" aria-controls="<?php echo esc_attr( $timeline_id ); ?>" data-timeline-toggle hidden>
+                        <span class="tpm92-timeline-toggle__expand"><?php echo esc_html( tpm9_mod( 'mde_tour_timeline_expand' ) ); ?></span>
+                        <span class="tpm92-timeline-toggle__collapse"><?php echo esc_html( tpm9_mod( 'mde_tour_timeline_collapse' ) ); ?></span>
+                        <?php echo tpm9_icon( 'chevron', 20, 'tpm92-timeline-toggle__icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                    </button>
+                </div>
+                <?php tpm9_render_timeline( $timeline, $timeline_id ); ?>
             </div>
         <?php endif; ?>
         <?php if ( $itinerary && ! $use_timeline ) : ?>

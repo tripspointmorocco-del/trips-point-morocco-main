@@ -820,10 +820,52 @@
   margin-block-end: 2rem;
 }
 
+.tpm92-timeline-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 0;
+  margin-block-end: 0.5rem;
+  border-block-end: 1px solid var(--tp-line);
+}
+
+.tpm92-timeline-summary:not(:has(> :not([hidden]))) {
+  display: none;
+}
+
 .tpm92-timeline-title {
-  margin: 0 0 0.75rem;
+  margin: 0;
   color: var(--tp-night);
   font: 700 var(--tp-fs-base) / 1.4 var(--tp-font);
+}
+
+.tpm92-timeline-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-inline-start: auto;
+  min-block-size: 2.75rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--tp-accent-ink);
+  font-size: var(--tp-fs-sm);
+  font-weight: 600;
+}
+
+.tpm92-timeline-toggle[aria-expanded="true"] .tpm92-timeline-toggle__expand,
+.tpm92-timeline-toggle[aria-expanded="false"] .tpm92-timeline-toggle__collapse {
+  display: none;
+}
+
+.tpm92-timeline-toggle__icon {
+  transition: transform var(--tp-base) var(--tp-ease);
+}
+
+.tpm92-timeline-toggle[aria-expanded="true"] .tpm92-timeline-toggle__icon {
+  transform: rotate(180deg);
 }
 
 .tpm92-timeline {
@@ -893,6 +935,38 @@
   line-height: 1.45;
 }
 
+.tpm92-timeline__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-inline-size: 100%;
+  margin-block-start: 0.5rem;
+}
+
+.tpm92-timeline__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--tp-accent-ink);
+  border-radius: var(--tp-radius-sm);
+  color: var(--tp-night);
+  font-size: var(--tp-fs-sm);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.tpm92-timeline__link .tp-icon {
+  color: var(--tp-accent-ink);
+}
+
+a.tpm92-timeline__link:hover {
+  background: color-mix(in srgb, var(--tp-accent) 10%, transparent);
+  color: var(--tp-night);
+}
+
 /* Start and end: large filled marker, as the trip's two anchors. */
 .tpm92-timeline__step--start .tpm92-timeline__node,
 .tpm92-timeline__step--end .tpm92-timeline__node {
@@ -907,6 +981,48 @@
 .tpm92-timeline__step--start .tpm92-timeline__text strong,
 .tpm92-timeline__step--end .tpm92-timeline__text strong {
   font-size: var(--tp-fs-base);
+}
+
+/* A start step is a button that folds the steps after it. */
+.tpm92-timeline__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  margin-block: -0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.tpm92-timeline__toggle:focus-visible {
+  outline: 2px solid var(--tp-accent-ink);
+  outline-offset: 2px;
+  border-radius: var(--tp-radius-sm);
+}
+
+.tpm92-timeline__chevron {
+  flex: none;
+  color: var(--tp-accent-ink);
+  transition: transform 0.2s ease;
+}
+
+.tpm92-timeline__toggle[aria-expanded="false"] .tpm92-timeline__chevron {
+  transform: rotate(-90deg);
+}
+
+.tpm92-timeline__step.is-folded {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tpm92-timeline__chevron {
+    transition: none;
+  }
 }
 
 /* Main stop: dark filled marker with a ring. */

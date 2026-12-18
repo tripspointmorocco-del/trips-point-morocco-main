@@ -1,6 +1,5 @@
 /* ==========================================================================
-   Trips Point admin dashboard (wp-admin). Loaded on the Trips Point screen
-   and the WordPress Dashboard only.
+   Trips Point admin dashboard and itinerary timeline editor (wp-admin).
    ========================================================================== */
 
 .tpd {
@@ -488,4 +487,83 @@ a.tpd-tile:focus {
 
 .tpd-widget-foot {
   margin: 0.75rem 0 0 !important;
+}
+
+/* Tour editor: itinerary steps and their accommodation links. */
+.tpm9-tl-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1.1fr) minmax(0, 1.2fr) minmax(0, 1.6fr) minmax(0, 0.8fr) 4.5rem auto;
+  gap: 8px;
+  align-items: end;
+  padding: 10px 0;
+  border-bottom: 1px solid #dcdcde;
+}
+
+.tpm9-tl-row label {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.tpm9-tl-row input,
+.tpm9-tl-row select {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+
+.tpm9-tl-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.tpm9-tl-links {
+  grid-column: 1 / -1;
+  padding: 10px;
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
+}
+
+.tpm9-tl-links summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tpm9-tl-links[open] summary {
+  margin-bottom: 10px;
+}
+
+.tpm9-tl-link-row {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 0.8fr) minmax(0, 1fr) minmax(0, 1.4fr) auto;
+  align-items: end;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tpm9-tl-links .description {
+  margin-bottom: 0;
+}
+
+@media (max-width: 1100px) {
+  .tpm9-tl-row,
+  .tpm9-tl-link-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tpm9-tl-actions {
+    grid-column: 1 / -1;
+  }
+
+  .tpm9-tl-link-row > button {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .tpm9-tl-row,
+  .tpm9-tl-link-row {
+    grid-template-columns: 1fr;
+  }
 }
