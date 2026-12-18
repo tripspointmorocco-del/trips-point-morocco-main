@@ -2273,9 +2273,6 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
   letter-spacing: .06em;
 }
 .tp-prices th[scope="row"] {
-  position: sticky;
-  inset-inline-start: 0;
-  z-index: 1;
   padding-inline: clamp(1rem, 3vw, 3rem);
   font-size: .8125rem;
   font-weight: 700;
@@ -2289,10 +2286,10 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
   color: var(--tp-heading);
   font-size: 1.0625rem;
 }
-.tp-prices tr:first-child > .is-best { background: color-mix(in srgb, var(--tp-gold) 27%, var(--tp-surface)); color: var(--tp-night); }
+.tp-prices tr:first-child > .is-best { background: color-mix(in srgb, var(--tp-accent) 22%, var(--tp-surface)); color: var(--tp-night); }
 .tp-prices tr:last-child > .is-best {
-  background: color-mix(in srgb, var(--tp-gold) 12%, var(--tp-surface));
-  color: var(--tp-heading);
+  background: color-mix(in srgb, var(--tp-accent) 10%, var(--tp-surface));
+  color: var(--tp-night);
   font-weight: 700;
 }
 .tp-prices__note {
