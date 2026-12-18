@@ -98,10 +98,12 @@ if ( count( $ids ) > 1 ) {
     ) );
 }
 
-get_template_part( 'template-parts/home/reviews', null, array(
-    'tour_ids' => $review_ids ?: $ids,
-    'kicker'   => $label,
-) );
+if ( empty( $args['tour_id'] ) ) {
+    get_template_part( 'template-parts/home/reviews', null, array(
+        'tour_ids' => $review_ids ?: $ids,
+        'kicker'   => $label,
+    ) );
+}
 
 // Individual tours already show their own questions beside the itinerary.
 if ( empty( $args['tour_id'] ) || ! tpm9_tour_list( $args['tour_id'], 'faq' ) ) {
