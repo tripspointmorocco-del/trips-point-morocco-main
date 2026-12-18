@@ -1282,7 +1282,7 @@ a.tpm92-timeline__link:hover {
 .tpm92-info p,
 .tpm92-info ul {
   color: var(--tp-muted);
-  font-size: var(--tp-fs-sm);
+  font-size: var(--tp-fs-base);
 }
 
 .tpm92-info ul {
