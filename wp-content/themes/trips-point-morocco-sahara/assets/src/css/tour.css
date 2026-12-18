@@ -557,9 +557,13 @@
   padding-inline: clamp(1rem, 2.5vw, 2rem);
 }
 
-/* Keep the section title in the display face and use the body face throughout the copy. */
-#overview :is(.tpm92-prose, .tpm92-highlights) :is(h2, h3, h4, h5, h6, p, li, a, span, strong, em) {
+/* Headings use the display face, as in "Good to know"; the copy uses the body face. */
+#overview :is(.tpm92-prose, .tpm92-highlights) :is(p, li, a, span, strong, em) {
   font-family: var(--tp-font);
+}
+
+#overview :is(.tpm92-prose, .tpm92-highlights) :is(h2, h3, h4, h5, h6) {
+  font-family: var(--tp-font-display);
 }
 
 #overview :is(.tpm92-prose, .tp-checklist) :is(p, li) {
