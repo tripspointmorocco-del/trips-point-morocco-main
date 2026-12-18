@@ -173,3 +173,43 @@
     display: inline-block;
     margin-inline-start: .35em;
 }
+
+.tpm-route-map-key .tpm-route-map-logo {
+    flex: none;
+    width: clamp(52px, 15cqi, 80px);
+    height: auto;
+    max-height: 64px;
+    object-fit: contain;
+    margin-inline-end: auto;
+}
+
+.tpm-route-map-scroll {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+}
+
+.tpm-route-map-scroll:focus-visible {
+    outline: 2px solid var(--tp-accent, #176d6b);
+    outline-offset: -2px;
+}
+
+.tpm-illustrated-route .tpm-route-map-hint {
+    display: none;
+    margin: .5rem;
+    color: #624620;
+    font-size: .8125rem;
+    text-align: center;
+}
+
+@media (max-width: 719px) {
+    @container route-map (width < 600px) {
+        .tpm-route-map-scroll .tpm-route-map-art {
+            min-width: 600px;
+            max-width: none;
+        }
+
+        .tpm-illustrated-route .tpm-route-map-hint {
+            display: block;
+        }
+    }
+}

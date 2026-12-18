@@ -662,7 +662,7 @@ function tpm9_copy_defaults() {
         'mde_tour_ask_label' => __( 'Ask about this tour', 'mde' ),
         'mde_tour_fit_heading' => __( 'Who this tour suits', 'mde' ),
         'mde_tour_accommodation_heading' => __( 'Accommodation', 'mde' ),
-        'mde_tour_timeline_heading' => __( 'Trip timeline', 'mde' ),
+        'mde_tour_timeline_heading' => __( 'Itinerary', 'mde' ),
         'mde_tour_timeline_expand' => __( 'Show all steps', 'mde' ),
         'mde_tour_timeline_collapse' => __( 'Show main stops', 'mde' ),
         'mde_tour_timeline_label' => __( 'Trip steps in order', 'mde' ),

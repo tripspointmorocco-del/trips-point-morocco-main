@@ -3,14 +3,20 @@ namespace TripsPoint\BlockPack\RouteMap;
 
 defined( 'ABSPATH' ) || exit;
 
-$title_id = wp_unique_id( 'tpm-route-map-' );
+$is_tour = is_singular( TOUR_TYPES );
+$logo_id = $is_tour ? (int) get_theme_mod( 'custom_logo' ) : 0;
 $points = $map['points'];
 $paths = route_paths( $map['days'], $points );
 ?>
-<figure class="tpm-illustrated-route" aria-labelledby="<?php echo esc_attr( $title_id ); ?>">
-    <figcaption id="<?php echo esc_attr( $title_id ); ?>" class="tpm-route-map-title"><?php echo esc_html( copy_text( 'title' ) ); ?></figcaption>
+<figure class="tpm-illustrated-route" aria-label="<?php echo esc_attr( copy_text( 'title' ) ); ?>">
+    <?php if ( ! $is_tour ) : ?>
+        <figcaption class="tpm-route-map-title"><?php echo esc_html( copy_text( 'title' ) ); ?></figcaption>
+    <?php endif; ?>
     <div class="tpm-route-map-frame tpm-route-map-<?php echo esc_attr( $map['terrain'] ); ?>">
         <div class="tpm-route-map-key">
+            <?php if ( $logo_id ) : ?>
+                <?php echo wp_get_attachment_image( $logo_id, 'medium', false, array( 'class' => 'tpm-route-map-logo', 'alt' => '', 'sizes' => '80px' ) ); ?>
+            <?php endif; ?>
             <ul aria-label="<?php echo esc_attr( copy_text( 'legend' ) ); ?>">
                 <?php foreach ( $map['days'] as $day ) : ?>
                     <li>
@@ -28,6 +34,9 @@ $paths = route_paths( $map['days'], $points );
                 <path d="M18 19v17l6 5Z" fill="#b98159"/>
             </svg>
         </div>
+        <?php if ( $is_tour ) : ?>
+            <div class="tpm-route-map-scroll" role="region" aria-label="<?php echo esc_attr( copy_text( 'title' ) ); ?>" tabindex="0">
+        <?php endif; ?>
         <?php // The route list below provides the illustration's text equivalent. ?>
         <svg class="tpm-route-map-art" viewBox="0 0 960 390" aria-hidden="true" focusable="false">
             <?php require __DIR__ . '/terrain.php'; ?>
@@ -60,6 +69,10 @@ $paths = route_paths( $map['days'], $points );
                 </text>
             <?php endforeach; ?>
         </svg>
+        <?php if ( $is_tour ) : ?>
+            </div>
+            <p class="tpm-route-map-hint"><?php esc_html_e( 'Scroll sideways to explore the map', 'tpm-blocks' ); ?></p>
+        <?php endif; ?>
         <?php if ( $map['summary'] ) : ?>
             <div class="tpm-route-map-summary"><?php echo esc_html( $map['summary'] ); ?></div>
         <?php endif; ?>

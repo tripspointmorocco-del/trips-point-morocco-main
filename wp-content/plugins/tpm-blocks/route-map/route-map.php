@@ -40,7 +40,7 @@ function sample() {
 }
 
 add_action( 'init', static function () {
-    wp_register_style( STYLE, plugins_url( 'style.css', __FILE__ ), array(), '1.0.4' );
+    wp_register_style( STYLE, plugins_url( 'style.css', __FILE__ ), array(), '1.0.5' );
     register_block_type( __DIR__, array(
         'render_callback' => static fn( $attributes ) => render( $attributes['route'] ?? array() ),
     ) );
