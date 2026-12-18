@@ -2200,9 +2200,11 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
 }
 
 @media (max-width: 640px) {
-  .single-mde_tour .tpm92-booking-strip { justify-content: center; text-align: center; gap: .25rem .75rem; padding-block: .4rem; }
+  .single-mde_tour .tpm92-booking-strip { justify-content: center; text-align: center; gap: .125rem .75rem; padding-block: .3rem; font-size: .875rem; }
   .tpm92-booking-strip__title { flex-basis: 100%; }
-  .tpm92-booking-strip .tp-btn { flex-basis: calc(50% - .4rem); min-height: 34px; font-size: .68rem; letter-spacing: .02em; }
+  .tpm92-booking-strip__actions { flex-wrap: nowrap; gap: .3rem; margin-top: .125rem; }
+  .tpm92-booking-strip .tp-btn { flex: 1 1 0; min-width: 0; min-height: 30px; padding: .25rem .3rem; font-size: .64rem; letter-spacing: .02em; }
+  .tpm92-booking-strip .tp-btn .tp-icon { inline-size: 1rem; block-size: 1rem; }
 }
 
 /* Private tour price table */
