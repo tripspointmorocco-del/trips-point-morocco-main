@@ -135,25 +135,31 @@
     });
     const controlled = groups.filter((g) => g.steps.some(isSecondary));
 
+    // The start and end steps of a group both open and close it.
     controlled.forEach((group, g) => {
-      const title = group.start && q(".tpm92-timeline__text > strong", group.start);
-      if (!title) return;
       const ids = group.steps.filter(isSecondary).map((step, n) => (step.id = step.id || `tpm92-tl-${listIndex}-${g}-${n}`));
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "tpm92-timeline__toggle";
-      button.setAttribute("aria-controls", ids.join(" "));
-      title.replaceWith(button);
-      button.append(title);
-      button.insertAdjacentHTML(
-        "beforeend",
-        '<svg class="tpm92-timeline__chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      );
-      group.button = button;
-      button.addEventListener("click", () => {
-        group.expanded = !group.expanded;
-        render();
-      });
+      group.buttons = [];
+      group.steps
+        .filter((step) => step.classList.contains("tpm92-timeline__step--start") || step.classList.contains("tpm92-timeline__step--end"))
+        .forEach((step) => {
+          const title = q(".tpm92-timeline__text > strong", step);
+          if (!title) return;
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "tpm92-timeline__toggle";
+          button.setAttribute("aria-controls", ids.join(" "));
+          title.replaceWith(button);
+          button.append(title);
+          button.insertAdjacentHTML(
+            "beforeend",
+            '<svg class="tpm92-timeline__chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+          );
+          group.buttons.push(button);
+          button.addEventListener("click", () => {
+            group.expanded = !group.expanded;
+            render();
+          });
+        });
     });
 
     function render() {
@@ -170,7 +176,7 @@
           }
           lastVisible = step;
         });
-        group.button?.setAttribute("aria-expanded", String(group.expanded));
+        group.buttons?.forEach((button) => button.setAttribute("aria-expanded", String(group.expanded)));
       });
       lastVisible?.classList.add("is-last");
       toggle.setAttribute("aria-expanded", String(controlled.every((g) => g.expanded)));
