@@ -31,7 +31,7 @@ extract( $args['ctx'], EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract --
         </div>
         <p class="tpm92-ask">
             <?php echo esc_html( get_theme_mod( 'mde_label_have_question', __( 'Have another question?', 'mde' ) ) ); ?>
-            <a href="<?php echo esc_url( $contact_url ); ?>"<?php echo $chat_url ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $chat_url ? get_theme_mod( 'mde_label_ask_anything', __( 'Ask us on WhatsApp', 'mde' ) ) : $contact_label ); ?></a>
+            <a href="<?php echo esc_url( tpm9_destination( 'tour_faq', $contact_url ) ); ?>"<?php echo $chat_url ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $chat_url ? get_theme_mod( 'mde_label_ask_anything', __( 'Ask us on WhatsApp', 'mde' ) ) : $contact_label ); ?></a>
         </p>
     </section>
 <?php endif; ?>

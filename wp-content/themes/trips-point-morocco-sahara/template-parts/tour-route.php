@@ -16,7 +16,7 @@ $stops      = $args['stops'];
 $images     = $args['images'] ?? array();
 $illustrated_map = $args['illustrated_map'] ?? '';
 $embedded   = ! empty( $args['embedded'] );
-$directions = count( $stops ) >= 2 ? tpm9_tour_directions_url( $stops ) : '';
+$directions = tpm9_destination( 'directions', count( $stops ) >= 2 ? tpm9_tour_directions_url( $stops ) : '' );
 ?>
 <?php if ( $embedded ) : ?>
 <div id="route-map" class="tpm92-route__inner tpm92-route__inner--embedded" aria-labelledby="route-map-title">

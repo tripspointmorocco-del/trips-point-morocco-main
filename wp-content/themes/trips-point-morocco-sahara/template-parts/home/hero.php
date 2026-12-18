@@ -114,7 +114,7 @@ $tpm9_finder = ob_get_clean();
     </div>
 
     <?php if ( '' !== trim( $tpm9_scroll ) ) : ?>
-        <a class="tp-hero__scroll" href="#tours">
+        <a class="tp-hero__scroll" href="<?php echo esc_url( tpm9_destination( 'home_scroll', '#tours' ) ); ?>">
             <span><?php echo esc_html( $tpm9_scroll ); ?></span>
             <span class="tp-hero__scroll-arrow" aria-hidden="true"></span>
         </a>

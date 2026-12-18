@@ -11,7 +11,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
-$tpm9_wa       = tpm9_whatsapp_chat_url();
+$tpm9_wa       = tpm9_destination( 'floating', tpm9_whatsapp_chat_url() );
 $tpm9_wa_label = trim( (string) get_theme_mod( 'mde_whatsapp_label', __( 'WhatsApp', 'mde' ) ) ) ?: __( 'WhatsApp', 'mde' );
 $tpm9_wa_sub   = trim( (string) get_theme_mod( 'mde_whatsapp_subtitle', __( 'Chat with us', 'mde' ) ) );
 ?>

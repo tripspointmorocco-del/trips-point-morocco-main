@@ -71,7 +71,7 @@ $paths = route_paths( $map['days'], $points );
         </svg>
         <?php if ( $is_tour ) : ?>
             </div>
-            <p class="tpm-route-map-hint"><?php esc_html_e( 'Scroll sideways to explore the map', 'tpm-blocks' ); ?></p>
+            <p class="tpm-route-map-hint"><?php echo esc_html( copy_text( 'scroll_hint' ) ); ?></p>
         <?php endif; ?>
         <?php if ( $map['summary'] ) : ?>
             <div class="tpm-route-map-summary"><?php echo esc_html( $map['summary'] ); ?></div>

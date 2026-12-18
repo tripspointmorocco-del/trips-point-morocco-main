@@ -28,7 +28,7 @@ while ( have_posts() ) :
         $itinerary_map = \TripsPoint\BlockPack\RouteMap\render( $map_attrs['route'] ?? array() );
     }
     $booking       = tpm9_booking_available();
-    $chat_url      = tpm9_whatsapp_chat_url();
+    $chat_url      = tpm9_destination( 'tour_chat', tpm9_whatsapp_chat_url() );
     $contact_url   = $chat_url ?: tpm9_page_url( 'contact' );
     $contact_label = get_theme_mod( 'mde_label_contact_team', __( 'Contact us', 'mde' ) );
     $currency      = strtoupper( (string) tpm92_meta( $id, 'currency', 'EUR' ) );
@@ -349,7 +349,7 @@ while ( have_posts() ) :
                 <div class="tpm92-mobile-book__actions">
                     <?php if ( $booking ) : ?>
                         <?php // Jumps to the booking card (#book); the bar hides itself while that card is on screen (tour.js). ?>
-                        <a class="tp-btn tp-btn--primary tp-btn--sm tpm92-mobile-book__cta" href="#book"><span><?php echo esc_html( get_theme_mod( 'mde_label_mobile_book', __( 'Book this tour', 'mde' ) ) ); ?></span></a>
+                        <a class="tp-btn tp-btn--primary tp-btn--sm tpm92-mobile-book__cta" href="<?php echo esc_url( tpm9_destination( 'mobile_book', '#book' ) ); ?>"><span><?php echo esc_html( get_theme_mod( 'mde_label_mobile_book', __( 'Book this tour', 'mde' ) ) ); ?></span></a>
                         <?php if ( $chat_url ) : ?>
                             <a class="tpm92-mobile-book__chat" href="<?php echo esc_url( $chat_url ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_label_ask_whatsapp', __( 'Ask a question on WhatsApp', 'mde' ) ) ); ?>"><?php echo tpm9_icon( 'whatsapp', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
                         <?php endif; ?>

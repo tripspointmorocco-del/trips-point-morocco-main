@@ -65,7 +65,7 @@ $tpm9_name  = $tpm9_inner ? wp_unique_id( 'tp-home-faq-' ) : 'tp-home-faq';
             if ( $tpm9_image ) {
                 echo '<div class="tp-split__media">' . wp_get_attachment_image( $tpm9_image, 'mde-card', false, array( 'loading' => 'lazy', 'decoding' => 'async' ) ) . '</div>';
             }
-            $tpm9_wa = tpm9_whatsapp_chat_url();
+            $tpm9_wa = tpm9_destination( 'faq_chat', tpm9_whatsapp_chat_url() );
             if ( $tpm9_wa ) {
                 echo '<p class="tp-split__more">' . esc_html( get_theme_mod( 'mde_faq_more_text', __( 'Something else on your mind?', 'mde' ) ) ) . ' <a href="' . esc_url( $tpm9_wa ) . '" target="_blank" rel="noopener">' . esc_html( get_theme_mod( 'mde_faq_more_link', __( 'Ask us on WhatsApp', 'mde' ) ) ) . '</a></p>';
             }

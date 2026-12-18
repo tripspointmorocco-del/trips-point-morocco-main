@@ -270,7 +270,7 @@ function tpm9_catalog_hero( $type = '', $destination = '' ) {
                 <?php endforeach; ?>
             </dl>
         </div>
-        <a class="tpm-down" href="#tour-results"><?php echo esc_html( get_theme_mod( 'mde_scroll_label', __( 'Scroll', 'mde' ) ) ); ?></a>
+        <a class="tpm-down" href="<?php echo esc_url( tpm9_destination( 'catalog_down', '#tour-results' ) ); ?>"><?php echo esc_html( get_theme_mod( 'mde_scroll_label', __( 'Scroll', 'mde' ) ) ); ?></a>
     </header>
     <?php
     tpm9_catalog_intro( $intro_term, $intro );
@@ -364,6 +364,13 @@ function tpm9_catalog_term_intro_fields( $term ) {
         <td><textarea id="tpm-quick-answer" name="tpm_quick_answer" rows="4"><?php echo esc_textarea( $answer ); ?></textarea>
             <p class="description"><?php esc_html_e( 'Short factual summary in a card (prices, what is included, departures). Use only facts that are true for every tour here. Allowed: <strong>bold</strong>, <em>italics</em>, <a href="…">links</a>. Empty = no card.', 'mde' ); ?></p></td>
     </tr>
+    <?php if ( 'mde_tour_type' === $term->taxonomy ) : ?>
+        <tr class="form-field">
+            <th scope="row"><label for="tpm-discover"><?php esc_html_e( 'Homepage — See all link', 'mde' ); ?></label></th>
+            <td><input id="tpm-discover" type="text" name="tpm_discover_url" value="<?php echo esc_attr( get_term_meta( $term->term_id, 'tpm_discover_url', true ) ); ?>">
+                <p class="description"><?php esc_html_e( 'Only affects the button for this tab. Leave blank to open the category archive.', 'mde' ); ?></p></td>
+        </tr>
+    <?php endif; ?>
     <?php
 }
 
@@ -376,6 +383,15 @@ function tpm9_catalog_term_intro_save( $term_id ) {
     if ( ! isset( $_POST['tpm_intro_check'] ) || ! current_user_can( 'edit_term', $term_id ) ||
         ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['tpm_intro_check'] ) ), 'tpm_intro_' . $term_id ) ) {
         return;
+    }
+    if ( isset( $_POST['tpm_discover_url'] ) && is_string( $_POST['tpm_discover_url'] ) ) {
+        $raw = trim( wp_unslash( $_POST['tpm_discover_url'] ) );
+        $url = tpm9_clean_destination( $raw );
+        if ( '' === $raw ) {
+            delete_term_meta( $term_id, 'tpm_discover_url' );
+        } elseif ( $url ) {
+            update_term_meta( $term_id, 'tpm_discover_url', $url );
+        }
     }
     $fields = array(
         'tpm_intro_kicker'  => isset( $_POST['tpm_intro_kicker'] ) ? sanitize_text_field( wp_unslash( $_POST['tpm_intro_kicker'] ) ) : '',

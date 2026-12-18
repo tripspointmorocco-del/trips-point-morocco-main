@@ -26,7 +26,7 @@ if ( ! $tpm9_posts ) {
             'title'  => tpm9_mod( 'mde_blog_title' ),
             'intro'  => tpm9_mod( 'mde_blog_intro' ),
             'id'     => 'tp-blog-title',
-            'aside'  => tpm9_button( get_theme_mod( 'mde_blog_all_label', __( 'All travel guides', 'mde' ) ), tpm9_travel_guide_url(), 'text', array( 'icon' => 'arrow-right' ) ),
+            'aside'  => tpm9_button( get_theme_mod( 'mde_blog_all_label', __( 'All travel guides', 'mde' ) ), tpm9_destination( 'home_guides', tpm9_travel_guide_url() ), 'text', array( 'icon' => 'arrow-right' ) ),
         ) );
         ?>
         <div class="tp-grid tp-grid--cards" data-reveal-group>

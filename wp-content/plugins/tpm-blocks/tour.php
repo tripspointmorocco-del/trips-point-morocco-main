@@ -1,6 +1,6 @@
 <?php
 defined( 'ABSPATH' ) || exit;
-    $chat_url      = tpm9_whatsapp_chat_url();
+    $chat_url      = function_exists( 'tpm9_destination' ) ? tpm9_destination( 'tour_chat', tpm9_whatsapp_chat_url() ) : tpm9_whatsapp_chat_url();
     $contact_url   = $chat_url ?: tpm9_page_url( 'contact' );
     $contact_label = get_theme_mod( 'mde_label_contact_team', __( 'Contact us', 'trips-point-morocco-native' ) );
     $currency      = strtoupper( (string) tpm92_meta( $id, 'currency', 'EUR' ) );
@@ -263,7 +263,7 @@ defined( 'ABSPATH' ) || exit;
                                 </div>
                                 <p class="tpm92-ask">
                                     <?php echo esc_html( get_theme_mod( 'mde_label_have_question', __( 'Have another question?', 'trips-point-morocco-native' ) ) ); ?>
-                                    <a href="<?php echo esc_url( $contact_url ); ?>"<?php echo $chat_url ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $chat_url ? get_theme_mod( 'mde_label_ask_anything', __( 'Ask us on WhatsApp', 'trips-point-morocco-native' ) ) : $contact_label ); ?></a>
+                                    <a href="<?php echo esc_url( function_exists( 'tpm9_destination' ) ? tpm9_destination( 'tour_faq', $contact_url ) : $contact_url ); ?>"<?php echo $chat_url ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $chat_url ? get_theme_mod( 'mde_label_ask_anything', __( 'Ask us on WhatsApp', 'trips-point-morocco-native' ) ) : $contact_label ); ?></a>
                                 </p>
                             </section>
                         <?php endif; ?>
@@ -324,7 +324,7 @@ defined( 'ABSPATH' ) || exit;
                     <small><?php echo esc_html( $price > 0 ? get_theme_mod( 'mde_label_from', __( 'From', 'trips-point-morocco-native' ) ) : '' ); ?></small>
                     <strong><?php echo esc_html( $price_label ); ?></strong>
                 </p>
-                <a class="tp-btn tp-btn--primary" href="#book"><span><?php echo esc_html( tpm_native_inquiry_label( 'heading' ) ); ?></span></a>
+                <a class="tp-btn tp-btn--primary" href="<?php echo esc_url( function_exists( 'tpm9_destination' ) ? tpm9_destination( 'mobile_book', '#book' ) : '#book' ); ?>"><span><?php echo esc_html( tpm_native_inquiry_label( 'heading' ) ); ?></span></a>
             </div>
 
 <?php endif; ?>

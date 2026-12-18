@@ -38,7 +38,7 @@ $tpm9_title = is_search()
                 </div>
                 <?php tpm9_pagination(); ?>
             <?php else : ?>
-                <?php tpm9_empty_state( get_theme_mod( 'mde_search_empty_title', __( 'Nothing found', 'mde' ) ), is_search() ? get_theme_mod( 'mde_search_empty_text', __( 'Try a different word, or browse all tours.', 'mde' ) ) : '', tpm9_tours_archive_url(), get_theme_mod( 'mde_label_browse_tours', __( 'Browse tours', 'mde' ) ) ); ?>
+                <?php tpm9_empty_state( get_theme_mod( 'mde_search_empty_title', __( 'Nothing found', 'mde' ) ), is_search() ? get_theme_mod( 'mde_search_empty_text', __( 'Try a different word, or browse all tours.', 'mde' ) ) : '', tpm9_destination( 'search', tpm9_tours_archive_url() ), get_theme_mod( 'mde_label_browse_tours', __( 'Browse tours', 'mde' ) ) ); ?>
             <?php endif; ?>
         </div>
     </section>

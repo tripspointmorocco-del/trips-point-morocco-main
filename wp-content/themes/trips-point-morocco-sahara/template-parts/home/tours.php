@@ -46,7 +46,11 @@ $tpm9_label_for = static function ( $term ) use ( $tpm9_override, $tpm9_format )
     return '' !== $tpm9_override ? $tpm9_override : strtr( $tpm9_format, array( '%s' => $term->name, '%1$s' => $term->name, '%%' => '%' ) );
 };
 $tpm9_first   = $tpm9_tabs ? $tpm9_tabs[0] : null;
-$tpm9_all_url = $tpm9_first ? ( tpm9_tour_type_url( $tpm9_first->slug ) ?: add_query_arg( 'type', $tpm9_first->slug, $tpm9_archive ) ) : $tpm9_archive;
+$tpm9_discover_url = static function ( $term ) use ( $tpm9_archive ) {
+    $custom = tpm9_clean_destination( get_term_meta( $term->term_id, 'tpm_discover_url', true ) );
+    return $custom ?: ( tpm9_tour_type_url( $term->slug ) ?: add_query_arg( 'type', $term->slug, $tpm9_archive ) );
+};
+$tpm9_all_url = $tpm9_first ? $tpm9_discover_url( $tpm9_first ) : $tpm9_archive;
 $tpm9_all_lbl = $tpm9_first ? $tpm9_label_for( $tpm9_first ) : ( $tpm9_override ?: get_theme_mod( 'mde_label_discover_all_tours', __( 'See all tours', 'mde' ) ) );
 
 if ( ! $tpm9_ids && ! current_user_can( 'edit_posts' ) ) {
@@ -73,7 +77,7 @@ if ( ! $tpm9_ids && ! current_user_can( 'edit_posts' ) ) {
         <?php if ( count( $tpm9_tabs ) > 1 && $tpm9_ids ) : ?>
             <div class="tp-tabs" role="group" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_label_filter_type', __( 'Tour type', 'mde' ) ) ); ?>" data-tour-filter>
                 <?php foreach ( $tpm9_tabs as $tpm9_i => $tpm9_term ) : ?>
-                    <button type="button" class="tp-tabs__tab" aria-pressed="<?php echo 0 === $tpm9_i ? 'true' : 'false'; ?>" data-filter="<?php echo esc_attr( $tpm9_term->slug ); ?>" data-archive-url="<?php echo esc_url( tpm9_tour_type_url( $tpm9_term->slug ) ?: add_query_arg( 'type', $tpm9_term->slug, $tpm9_archive ) ); ?>" data-archive-label="<?php echo esc_attr( $tpm9_label_for( $tpm9_term ) ); ?>"><?php echo esc_html( $tpm9_term->name ); ?></button>
+                    <button type="button" class="tp-tabs__tab" aria-pressed="<?php echo 0 === $tpm9_i ? 'true' : 'false'; ?>" data-filter="<?php echo esc_attr( $tpm9_term->slug ); ?>" data-archive-url="<?php echo esc_url( $tpm9_discover_url( $tpm9_term ) ); ?>" data-archive-label="<?php echo esc_attr( $tpm9_label_for( $tpm9_term ) ); ?>"><?php echo esc_html( $tpm9_term->name ); ?></button>
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>

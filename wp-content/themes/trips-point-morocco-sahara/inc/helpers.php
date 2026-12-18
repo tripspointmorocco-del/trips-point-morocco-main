@@ -128,11 +128,15 @@ function tpm9_post_is_guide( $post = null ) {
 /**
  * Destination of the header and drawer "Book now" buttons.
  *
- * A custom URL from the Customizer always wins. On a single tour the button jumps to that
+ * A tour-specific header link takes priority over the shared Customizer URL. On a single tour the button jumps to that
  * tour's booking card (#book); when online booking is paused it opens the contact page, since
  * the card then only holds an enquiry button. Everywhere else it keeps the tours archive.
  */
 function tpm9_header_book_url() {
+    $override = tpm9_destination( 'header_book', '' );
+    if ( $override ) {
+        return $override;
+    }
     if ( tpm9_opt( 'book_url' ) || ! is_singular( 'mde_tour' ) ) {
         return tpm9_book_url();
     }

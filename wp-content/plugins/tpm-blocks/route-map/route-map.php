@@ -13,6 +13,7 @@ const DASHES = array( 'solid' => '', 'dashed' => '9 7', 'dotted' => '1 7', 'dash
 function copy_fields() {
     return array(
         'title'       => array( __( 'Illustrated map heading', 'tpm-blocks' ), __( 'Illustrated route map', 'tpm-blocks' ) ),
+        'scroll_hint' => array( __( 'Mobile map scrolling hint', 'tpm-blocks' ), __( 'Scroll sideways to explore the map', 'tpm-blocks' ) ),
         'legend'      => array( __( 'Map legend screen reader label', 'tpm-blocks' ), __( 'Map legend', 'tpm-blocks' ) ),
         'north'       => array( __( 'Compass screen reader label', 'tpm-blocks' ), __( 'North', 'tpm-blocks' ) ),
         'north_short' => array( __( 'Compass letter for north', 'tpm-blocks' ), __( 'N', 'tpm-blocks' ) ),
