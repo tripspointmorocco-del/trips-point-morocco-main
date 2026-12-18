@@ -114,65 +114,74 @@
       : cfg.messages?.expandAll || "Expand all";
   });
   // Keep the main itinerary stops visible whilst folding away secondary steps.
-  qa("[data-timeline-toggle]").forEach((toggle) => {
+  // The toggle above the list opens or closes every group; each "start" step
+  // opens or closes the secondary steps that follow it, up to the next start.
+  qa("[data-timeline-toggle]").forEach((toggle, listIndex) => {
     const list = document.getElementById(toggle.getAttribute("aria-controls"));
     if (!list) return;
     const steps = qa(".tpm92-timeline__step", list);
-    const secondaryCount = steps.filter((step) => step.hasAttribute("data-timeline-secondary")).length;
+    const isSecondary = (step) => step.hasAttribute("data-timeline-secondary");
+    const secondaryCount = steps.filter(isSecondary).length;
     if (!secondaryCount || secondaryCount === steps.length) return;
 
-    function setExpanded(expanded) {
-      let visibleDay = "", lastVisible = null;
-      steps.forEach((step) => {
-        step.hidden = !expanded && step.hasAttribute("data-timeline-secondary");
-        step.classList.remove("is-last");
-        if (step.hidden) return;
-        const day = q("[data-timeline-day]", step);
-        if (day) {
-          day.hidden = day.dataset.timelineDay === visibleDay;
-          visibleDay = day.dataset.timelineDay;
-        }
-        lastVisible = step;
-      });
-      lastVisible?.classList.add("is-last");
-      toggle.setAttribute("aria-expanded", String(expanded));
-    }
-
-    setExpanded(false);
-    toggle.hidden = false;
-    toggle.addEventListener("click", () => setExpanded(toggle.getAttribute("aria-expanded") !== "true"));
-  });
-  // Each "start" step folds the steps that follow it, up to the next start step.
-  qa(".tpm92-timeline").forEach((list, listIndex) => {
-    const steps = qa(".tpm92-timeline__step", list);
-    steps.forEach((start, i) => {
-      if (!start.classList.contains("tpm92-timeline__step--start")) return;
-      const group = [];
-      for (let j = i + 1; j < steps.length; j++) {
-        if (steps[j].classList.contains("tpm92-timeline__step--start")) break;
-        group.push(steps[j]);
+    let current = { start: null, steps: [], expanded: false };
+    const groups = [current];
+    steps.forEach((step) => {
+      if (step.classList.contains("tpm92-timeline__step--start")) {
+        current = { start: step, steps: [], expanded: false };
+        groups.push(current);
       }
-      const title = q(".tpm92-timeline__text > strong", start);
-      if (!group.length || !title) return;
-      group.forEach((step, n) => {
-        step.id = step.id || `tpm92-tl-${listIndex}-${i}-${n}`;
-      });
+      current.steps.push(step);
+    });
+    const controlled = groups.filter((g) => g.steps.some(isSecondary));
+
+    controlled.forEach((group, g) => {
+      const title = group.start && q(".tpm92-timeline__text > strong", group.start);
+      if (!title) return;
+      const ids = group.steps.filter(isSecondary).map((step, n) => (step.id = step.id || `tpm92-tl-${listIndex}-${g}-${n}`));
       const button = document.createElement("button");
       button.type = "button";
       button.className = "tpm92-timeline__toggle";
-      button.setAttribute("aria-expanded", "true");
-      button.setAttribute("aria-controls", group.map((step) => step.id).join(" "));
+      button.setAttribute("aria-controls", ids.join(" "));
       title.replaceWith(button);
       button.append(title);
       button.insertAdjacentHTML(
         "beforeend",
         '<svg class="tpm92-timeline__chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       );
+      group.button = button;
       button.addEventListener("click", () => {
-        const fold = button.getAttribute("aria-expanded") === "true";
-        button.setAttribute("aria-expanded", String(!fold));
-        group.forEach((step) => step.classList.toggle("is-folded", fold));
+        group.expanded = !group.expanded;
+        render();
       });
+    });
+
+    function render() {
+      let visibleDay = "", lastVisible = null;
+      groups.forEach((group) => {
+        group.steps.forEach((step) => {
+          step.hidden = !group.expanded && isSecondary(step);
+          step.classList.remove("is-last");
+          if (step.hidden) return;
+          const day = q("[data-timeline-day]", step);
+          if (day) {
+            day.hidden = day.dataset.timelineDay === visibleDay;
+            visibleDay = day.dataset.timelineDay;
+          }
+          lastVisible = step;
+        });
+        group.button?.setAttribute("aria-expanded", String(group.expanded));
+      });
+      lastVisible?.classList.add("is-last");
+      toggle.setAttribute("aria-expanded", String(controlled.every((g) => g.expanded)));
+    }
+
+    render();
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      const open = !controlled.every((g) => g.expanded);
+      controlled.forEach((g) => (g.expanded = open));
+      render();
     });
   });
   qa(".tpm92-faq details").forEach((d) =>

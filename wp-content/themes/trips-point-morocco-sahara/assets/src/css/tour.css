@@ -983,7 +983,7 @@ a.tpm92-timeline__link:hover {
   font-size: var(--tp-fs-base);
 }
 
-/* A start step is a button that folds the steps after it. */
+/* A start step is a button that shows or hides the secondary steps after it. */
 .tpm92-timeline__toggle {
   display: inline-flex;
   align-items: center;
@@ -1013,15 +1013,6 @@ a.tpm92-timeline__link:hover {
 
 .tpm92-timeline__toggle[aria-expanded="false"] .tpm92-timeline__chevron {
   transform: rotate(-90deg);
-}
-
-.tpm92-timeline__step.is-folded {
-  display: none;
-}
-
-/* No dotted line from a start step when nothing visible follows it. */
-.tpm92-timeline__step--start:not(:has(~ .tpm92-timeline__step:not(.is-folded):not([hidden])))::before {
-  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
