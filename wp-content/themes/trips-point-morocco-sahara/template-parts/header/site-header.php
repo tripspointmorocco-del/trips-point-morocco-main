@@ -12,8 +12,11 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 $tpm9_show_book = (bool) get_theme_mod( 'mde_show_header_booking', true );
+$tpm9_is_guide = is_home() || is_category() || is_tag()
+    || is_page( array( 'travel-guide', 'blog', 'blogs' ) ) || is_page_template( 'page-blog.php' )
+    || ( is_singular( 'post' ) && tpm9_post_is_guide( get_queried_object() ) );
 ?>
-<header class="tp-header<?php echo is_front_page() && get_theme_mod( 'mde_show_hero', true ) ? ' tp-header--overlay' : ''; ?>" data-header>
+<header class="tp-header<?php echo is_front_page() && get_theme_mod( 'mde_show_hero', true ) ? ' tp-header--overlay' : ''; ?><?php echo $tpm9_is_guide ? ' tp-header--travel-guide' : ''; ?>" data-header>
     <div class="tp-container tp-header__inner">
         <?php tpm9_branding( 'tp-brand', true ); ?>
 
