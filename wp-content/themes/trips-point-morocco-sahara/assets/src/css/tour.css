@@ -1019,6 +1019,11 @@ a.tpm92-timeline__link:hover {
   display: none;
 }
 
+/* No dotted line from a start step when nothing visible follows it. */
+.tpm92-timeline__step--start:not(:has(~ .tpm92-timeline__step:not(.is-folded):not([hidden])))::before {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tpm92-timeline__chevron {
     transition: none;
