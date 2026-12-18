@@ -189,8 +189,9 @@ function tpm9_tour_timeline( $id ) {
  * Print the timeline.
  *
  * @param array $steps Steps from tpm9_tour_timeline().
+ * @param string $list_id Optional ID for the main-stops toggle.
  */
-function tpm9_render_timeline( $steps ) {
+function tpm9_render_timeline( $steps, $list_id = '' ) {
     if ( ! $steps ) {
         return;
     }
@@ -200,24 +201,26 @@ function tpm9_render_timeline( $steps ) {
     $day_format   = tpm9_format_mod( 'mde_label_day', __( 'Day %d', 'mde' ) );
     $shown_day    = '';
     ?>
-    <ol class="tpm92-timeline" role="list" aria-label="<?php echo esc_attr( tpm9_mod( 'mde_tour_timeline_label' ) ); ?>">
+    <ol class="tpm92-timeline"<?php if ( $list_id ) : ?> id="<?php echo esc_attr( $list_id ); ?>"<?php endif; ?> role="list" aria-label="<?php echo esc_attr( tpm9_mod( 'mde_tour_timeline_label' ) ); ?>">
         <?php foreach ( $steps as $i => $step ) : ?>
             <?php
             $type  = $step['type'];
             $title = '' !== $step['title'] ? $step['title'] : $travel_title;
             // A transfer reads "Minibus (45 minutes)"; a stop keeps its details and time on the second line.
             $meta = array_filter( array( $step['detail'], '' !== $step['duration'] ? '(' . $step['duration'] . ')' : '' ), 'strlen' );
-            // A small "Day 2" label above the first step of each day.
-            $day_label = '';
-            if ( '' !== $step['day'] && $step['day'] !== $shown_day ) {
+            // Each step carries its day's label so it can move to the first visible
+            // step when transfers and other secondary stops are hidden.
+            $starts_day = '' !== $step['day'] && $step['day'] !== $shown_day;
+            if ( $starts_day ) {
                 $shown_day = $step['day'];
-                $day_label = sprintf( $day_format, (int) $step['day'] );
             }
+            $day_label = '' !== $shown_day ? sprintf( $day_format, (int) $shown_day ) : '';
+            $secondary = in_array( $type, array( 'travel', 'stop', 'optional' ), true );
             ?>
-            <li class="tpm92-timeline__step tpm92-timeline__step--<?php echo esc_attr( $type ); ?><?php echo $i === $last ? ' is-last' : ''; ?>">
+            <li class="tpm92-timeline__step tpm92-timeline__step--<?php echo esc_attr( $type ); ?><?php echo $i === $last ? ' is-last' : ''; ?>"<?php if ( $secondary ) : ?> data-timeline-secondary<?php endif; ?>>
                 <span class="tpm92-timeline__node" aria-hidden="true"><?php echo 'travel' === $type ? tpm9_icon( 'pin', 18 ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
                 <div class="tpm92-timeline__text">
-                    <?php if ( '' !== $day_label ) : ?><span class="tpm92-timeline__day"><?php echo esc_html( $day_label ); ?></span><?php endif; ?>
+                    <?php if ( '' !== $day_label ) : ?><span class="tpm92-timeline__day" data-timeline-day="<?php echo esc_attr( $shown_day ); ?>"<?php echo $starts_day ? '' : ' hidden'; ?>><?php echo esc_html( $day_label ); ?></span><?php endif; ?>
                     <strong><?php echo esc_html( $title ); ?></strong>
                     <?php if ( 'travel' === $type ) : ?>
                         <?php if ( '' !== $step['duration'] ) : ?><small>(<?php echo esc_html( $step['duration'] ); ?>)</small><?php endif; ?>
@@ -354,6 +357,7 @@ function tpm9_timeline_fields( $post ) {
     $steps = tpm9_tour_timeline( $post->ID );
     ?>
     <p class="description"><?php esc_html_e( 'The steps of the trip in order, shown as a timeline in the Itinerary section. Use “Transfer” for the drive between places (its duration is shown in brackets). The timeline stays hidden while there are no steps. Titles of transfers can stay empty to use the default label. Give the first step of each day a day number (1, 2, 3…) to label where that day starts; steps after it follow the same day until the next number.', 'mde' ); ?></p>
+    <p class="description"><?php esc_html_e( 'Start, main stops and return stay visible when visitors view the shortened timeline. Choose “Main stop” for any place that should always be visible.', 'mde' ); ?></p>
     <div class="tpm9-tl" data-tpm9-timeline>
         <input type="hidden" name="tpm9_timeline_links_present" value="1">
         <div data-tl-list>

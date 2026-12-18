@@ -113,6 +113,35 @@
       ? cfg.messages?.collapseAll || "Collapse all"
       : cfg.messages?.expandAll || "Expand all";
   });
+  // Keep the main itinerary stops visible whilst folding away secondary steps.
+  qa("[data-timeline-toggle]").forEach((toggle) => {
+    const list = document.getElementById(toggle.getAttribute("aria-controls"));
+    if (!list) return;
+    const steps = qa(".tpm92-timeline__step", list);
+    const secondaryCount = steps.filter((step) => step.hasAttribute("data-timeline-secondary")).length;
+    if (!secondaryCount || secondaryCount === steps.length) return;
+
+    function setExpanded(expanded) {
+      let visibleDay = "", lastVisible = null;
+      steps.forEach((step) => {
+        step.hidden = !expanded && step.hasAttribute("data-timeline-secondary");
+        step.classList.remove("is-last");
+        if (step.hidden) return;
+        const day = q("[data-timeline-day]", step);
+        if (day) {
+          day.hidden = day.dataset.timelineDay === visibleDay;
+          visibleDay = day.dataset.timelineDay;
+        }
+        lastVisible = step;
+      });
+      lastVisible?.classList.add("is-last");
+      toggle.setAttribute("aria-expanded", String(expanded));
+    }
+
+    setExpanded(false);
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => setExpanded(toggle.getAttribute("aria-expanded") !== "true"));
+  });
   qa(".tpm92-faq details").forEach((d) =>
     d.addEventListener("toggle", () => {
       if (!d.open) return;
