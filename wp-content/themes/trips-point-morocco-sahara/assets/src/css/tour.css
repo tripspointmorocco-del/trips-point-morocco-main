@@ -557,6 +557,16 @@
   padding-inline: clamp(1rem, 2.5vw, 2rem);
 }
 
+/* Keep the section title in the display face and use the body face throughout the copy. */
+#overview :is(.tpm92-prose, .tpm92-highlights) :is(h2, h3, h4, h5, h6, p, li, a, span, strong, em) {
+  font-family: var(--tp-font);
+}
+
+#overview :is(.tpm92-prose, .tp-checklist) :is(p, li) {
+  font-size: calc(var(--tp-fs-base) * var(--tp-body-scale, 1));
+  line-height: 1.7;
+}
+
 #overview .tpm92-highlights {
   background: var(--tp-sand);
   padding: clamp(1rem, 2vw, 1.5rem);
