@@ -193,3 +193,124 @@ function tpm9_hero_editable_markup() {
     );
     return serialize_blocks( array( $block ) );
 }
+
+/**
+ * The comparison table markup. One source for the template part and the editable block, so the
+ * two cannot drift. The cells carry data-label for the phone card layout.
+ *
+ * @param array<int,array<int,string>> $rows Rows: feature, then one value per column.
+ * @param string[]                     $cols Column headings.
+ */
+function tpm9_comparison_table_html( $rows, $cols ) {
+    $html  = '<div class="tp-compare"><table class="tp-compare__table">';
+    $html .= '<caption class="screen-reader-text">' . esc_html( tpm9_mod( 'mde_comparison_title' ) ) . '</caption>';
+    $html .= '<thead><tr><th scope="col">' . esc_html( get_theme_mod( 'mde_comparison_feature_label', __( 'Compare', 'mde' ) ) ) . '</th>';
+    foreach ( $cols as $col ) {
+        $html .= '<th scope="col">' . esc_html( $col ) . '</th>';
+    }
+    $html .= '</tr></thead><tbody>';
+    foreach ( $rows as $row ) {
+        $html .= '<tr><th scope="row">' . esc_html( $row[0] ?? '' ) . '</th>';
+        for ( $c = 1; $c <= 3; $c++ ) {
+            $html .= '<td data-label="' . esc_attr( $cols[ $c - 1 ] ?? '' ) . '">' . esc_html( $row[ $c ] ?? '' ) . '</td>';
+        }
+        $html .= '</tr>';
+    }
+    return $html . '</tbody></table></div>';
+}
+
+/**
+ * Section heading blocks (kicker, title, intro) in the same wrapper tpm9_section_head() prints.
+ */
+function tpm9_head_blocks( $kicker, $title, $intro, $anchor, $extra_class = '' ) {
+    $text = array();
+    if ( '' !== trim( (string) $kicker ) ) {
+        $text[] = tpm9_blk_para( 'tp-kicker', esc_html( trim( $kicker ) ) );
+    }
+    if ( '' !== trim( (string) $title ) ) {
+        $text[] = tpm9_blk_heading( 2, 'tp-section-head__title', esc_html( trim( $title ) ), $anchor );
+    }
+    if ( '' !== trim( (string) $intro ) ) {
+        $text[] = tpm9_blk_para( 'tp-section-head__intro', esc_html( trim( $intro ) ) );
+    }
+    if ( ! $text ) {
+        return null;
+    }
+    return tpm9_blk_group( array( 'tagName' => 'header', 'className' => trim( 'tp-section-head tp-section-head--start ' . $extra_class ) ), 'header',
+        array( tpm9_blk_group( array( 'className' => 'tp-section-head__text' ), 'div', $text ) ) );
+}
+
+/**
+ * Desert comparison: heading blocks plus the table in an HTML block (edit the cells there; the
+ * table keeps its phone card layout).
+ */
+function tpm9_comparison_editable_markup() {
+    $rows = tpm9_ref_comparison_rows();
+    if ( ! $rows ) {
+        return '';
+    }
+    $cols = array(
+        get_theme_mod( 'mde_compare_col_1', 'Merzouga' ),
+        get_theme_mod( 'mde_compare_col_2', 'Zagora' ),
+        get_theme_mod( 'mde_compare_col_3', 'Erg Chigaga' ),
+    );
+    $inner = array();
+    $head  = tpm9_head_blocks( tpm9_mod( 'mde_comparison_kicker' ), tpm9_mod( 'mde_comparison_title' ), tpm9_mod( 'mde_comparison_intro' ), 'tp-compare-title' );
+    if ( $head ) {
+        $inner[] = $head;
+    }
+    $inner[] = tpm9_blk_leaf( 'core/html', array(), tpm9_comparison_table_html( $rows, $cols ) );
+
+    return serialize_blocks( array(
+        tpm9_blk_group( array( 'tagName' => 'section', 'className' => 'tp-section tp-section--sand' ), 'section', array(
+            tpm9_blk_group( array( 'className' => 'tp-container' ), 'div', $inner ),
+        ) ),
+    ) );
+}
+
+/**
+ * Photo gallery: a heading and a gallery block with one image block per photo.
+ */
+function tpm9_gallery_editable_markup() {
+    $ids = tpm9_home_gallery_ids();
+    if ( ! $ids ) {
+        return '';
+    }
+    $images = array();
+    foreach ( $ids as $id ) {
+        $url = wp_get_attachment_image_url( $id, 'medium_large' );
+        if ( ! $url ) {
+            continue;
+        }
+        $alt      = trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
+        $images[] = tpm9_blk_leaf( 'core/image', array( 'id' => (int) $id, 'sizeSlug' => 'medium_large', 'linkDestination' => 'none' ),
+            '<figure class="wp-block-image size-medium_large"><img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '" class="wp-image-' . (int) $id . '"/></figure>' );
+    }
+    if ( ! $images ) {
+        return '';
+    }
+    $open    = '<figure class="wp-block-gallery has-nested-images columns-default tp-home-gallery">';
+    $content = array( $open );
+    foreach ( $images as $unused ) {
+        $content[] = null;
+    }
+    $content[] = '</figure>';
+    $gallery   = array(
+        'blockName'    => 'core/gallery',
+        'attrs'        => array( 'linkTo' => 'none', 'imageCrop' => false, 'className' => 'tp-home-gallery' ),
+        'innerBlocks'  => $images,
+        'innerHTML'    => $open . '</figure>',
+        'innerContent' => $content,
+    );
+    $title = trim( (string) tpm9_mod( 'mde_home_gallery_title' ) ) ?: __( 'Photo gallery', 'mde' );
+
+    return serialize_blocks( array(
+        tpm9_blk_group( array( 'tagName' => 'section', 'className' => 'tp-section tp-section--paper', 'anchor' => 'photo-gallery' ), 'section', array(
+            tpm9_blk_group( array( 'className' => 'tp-container' ), 'div', array(
+                tpm9_blk_group( array( 'tagName' => 'header', 'className' => 'tp-section-head' ), 'header',
+                    array( tpm9_blk_heading( 2, 'tp-section-head__title', esc_html( $title ), 'tp-home-gallery-title' ) ) ),
+                $gallery,
+            ) ),
+        ) ),
+    ) );
+}

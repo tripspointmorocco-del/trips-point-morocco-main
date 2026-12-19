@@ -243,7 +243,7 @@ function tpm9_register_section_blocks() {
     wp_add_inline_script( $script, 'window.TPM9SectionBlocks = ' . wp_json_encode( array(
         'blocks'     => $editor,
         'panelSlot'  => 'tpm9-home-panel/home',
-        'editable'   => array( 'tpm/home-story' => 'story', 'tpm/home-trust' => 'trust', 'tpm/home-why' => 'why', 'tpm/home-final' => 'final', 'tpm/home-hero' => 'hero' ),
+        'editable'   => array( 'tpm/home-story' => 'story', 'tpm/home-trust' => 'trust', 'tpm/home-why' => 'why', 'tpm/home-final' => 'final', 'tpm/home-hero' => 'hero', 'tpm/home-comparison' => 'comparison', 'tpm/home-gallery' => 'gallery' ),
     ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
 }
 add_action( 'init', 'tpm9_register_section_blocks', 55 );
