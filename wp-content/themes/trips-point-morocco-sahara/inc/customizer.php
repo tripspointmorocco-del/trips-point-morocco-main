@@ -23,6 +23,13 @@ function tpm9_customize_register( $wp_customize ) {
 	$wp_customize->add_setting( 'mde_radius', array( 'default' => 12, 'sanitize_callback' => 'absint' ) );
 	$wp_customize->add_control( 'mde_radius', array( 'label' => __( 'Corner radius for cards and buttons (px)', 'mde' ), 'section' => 'mde_brand', 'type' => 'number', 'input_attrs' => array( 'min' => 0, 'max' => 28 ) ) );
 
+	$wp_customize->add_setting( 'mde_button_shape', array( 'default' => 'rounded', 'sanitize_callback' => 'tpm9_sanitize_button_shape' ) );
+	$wp_customize->add_control( 'mde_button_shape', array( 'label' => __( 'Button shape', 'mde' ), 'section' => 'mde_brand', 'type' => 'select', 'choices' => tpm9_button_shapes() ) );
+	$wp_customize->add_setting( 'mde_section_space', array( 'default' => 100, 'sanitize_callback' => 'tpm9_sanitize_section_space' ) );
+	$wp_customize->add_control( 'mde_section_space', array( 'label' => __( 'Space between sections (%)', 'mde' ), 'description' => __( '100 is the current spacing. Lower is tighter, higher is airier.', 'mde' ), 'section' => 'mde_brand', 'type' => 'number', 'input_attrs' => array( 'min' => 60, 'max' => 160, 'step' => 5 ) ) );
+	$wp_customize->add_setting( 'mde_page_width', array( 'default' => 1240, 'sanitize_callback' => 'tpm9_sanitize_page_width' ) );
+	$wp_customize->add_control( 'mde_page_width', array( 'label' => __( 'Page width on large screens (px)', 'mde' ), 'section' => 'mde_brand', 'type' => 'number', 'input_attrs' => array( 'min' => 1000, 'max' => 1600, 'step' => 20 ) ) );
+
 	$wp_customize->add_section( 'mde_typography', array( 'title' => __( 'Typography', 'mde' ), 'panel' => 'mde_panel' ) );
 	$fonts = wp_list_pluck( tpm9_font_choices(), 0 );
 	foreach ( array(
