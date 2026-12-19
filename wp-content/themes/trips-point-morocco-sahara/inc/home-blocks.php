@@ -46,6 +46,9 @@ function tpm9_register_home_blocks() {
         'tour-reviews' => array( __( 'Tour reviews', 'mde' ), array(
             'count' => array( 'type' => 'integer', 'default' => 3 ),
         ) ),
+        'latest-guides' => array( __( 'Latest travel guides', 'mde' ), array(
+            'count' => array( 'type' => 'integer', 'default' => 3 ),
+        ) ),
         'faq' => array( __( 'Tour FAQs', 'mde' ), array(
             'count' => array( 'type' => 'integer', 'default' => 7 ),
         ) ),
@@ -114,6 +117,22 @@ function tpm9_render_home_block( $slug, $attrs, $content ) {
             $part = 'hero';
             $args = array( 'block' => $attrs + array( 'content' => $content ) );
             break;
+        case 'latest-guides':
+            $posts = get_posts( array(
+                'numberposts'         => max( 1, min( 12, absint( $attrs['count'] ?? 3 ) ) ),
+                'post_status'         => 'publish',
+                'ignore_sticky_posts' => true,
+            ) );
+            if ( ! $posts ) {
+                return '';
+            }
+            ob_start();
+            echo '<div class="tp-grid tp-grid--cards" data-reveal-group>';
+            foreach ( $posts as $post ) {
+                tpm9_post_card( $post );
+            }
+            echo '</div>';
+            return (string) ob_get_clean();
         case 'tour-explorer':
             $part = 'tours';
             $args = array( 'inner_only' => true, 'count' => $attrs['perTab'] );

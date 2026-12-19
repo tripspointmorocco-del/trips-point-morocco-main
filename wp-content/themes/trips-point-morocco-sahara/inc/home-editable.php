@@ -453,3 +453,59 @@ function tpm9_faq_editable_markup() {
         ) ),
     ) );
 }
+
+/**
+ * Tours by category: heading, optional note and section anchor become blocks. The tabs, the tour
+ * cards and the two buttons stay live in the Tour explorer block, so they keep filtering and keep
+ * following your tours.
+ */
+function tpm9_tours_editable_markup() {
+    $inner = array();
+    $head  = tpm9_head_blocks( tpm9_mod( 'mde_tours_kicker' ), tpm9_mod( 'mde_tours_title' ), tpm9_mod( 'mde_tours_intro' ), 'tp-tours-title' );
+    if ( $head ) {
+        $inner[] = $head;
+    }
+    $glance = trim( (string) get_theme_mod( 'mde_glance_text', '' ) );
+    if ( $glance && get_theme_mod( 'mde_show_glance', true ) ) {
+        $inner[] = tpm9_blk_group( array( 'className' => 'tp-note' ), 'div', tpm9_blk_paragraphs( $glance ) );
+    }
+    $inner[] = array(
+        'blockName'    => 'tpm/tour-explorer',
+        'attrs'        => array( 'perTab' => tpm9_display_count( 'mde_home_tour_count', 3 ) ),
+        'innerBlocks'  => array(),
+        'innerHTML'    => '',
+        'innerContent' => array(),
+    );
+
+    return serialize_blocks( array(
+        tpm9_blk_group( array( 'tagName' => 'section', 'className' => 'tp-section tp-section--paper', 'anchor' => 'tours' ), 'section', array(
+            tpm9_blk_group( array( 'className' => 'tp-container' ), 'div', $inner ),
+        ) ),
+    ) );
+}
+
+/**
+ * Travel guides: heading and "All travel guides" button become blocks. The post cards stay live in
+ * the Latest travel guides block, so new posts keep appearing.
+ */
+function tpm9_blog_editable_markup() {
+    $head  = tpm9_head_blocks( tpm9_mod( 'mde_blog_kicker' ), tpm9_mod( 'mde_blog_title' ), tpm9_mod( 'mde_blog_intro' ), 'tp-blog-title', '',
+        tpm9_button( get_theme_mod( 'mde_blog_all_label', __( 'All travel guides', 'mde' ) ), tpm9_destination( 'home_guides', tpm9_travel_guide_url() ), 'text', array( 'icon' => 'arrow-right' ) ) );
+    $inner = array();
+    if ( $head ) {
+        $inner[] = $head;
+    }
+    $inner[] = array(
+        'blockName'    => 'tpm/latest-guides',
+        'attrs'        => array( 'count' => tpm9_display_count( 'mde_home_post_count', 3 ) ),
+        'innerBlocks'  => array(),
+        'innerHTML'    => '',
+        'innerContent' => array(),
+    );
+
+    return serialize_blocks( array(
+        tpm9_blk_group( array( 'tagName' => 'section', 'className' => 'tp-section tp-section--paper' ), 'section', array(
+            tpm9_blk_group( array( 'className' => 'tp-container' ), 'div', $inner ),
+        ) ),
+    ) );
+}
