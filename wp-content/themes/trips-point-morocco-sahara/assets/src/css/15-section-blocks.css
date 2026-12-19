@@ -38,3 +38,106 @@
   outline: 1px dashed currentcolor;
   outline-offset: -1px;
 }
+
+/* Announcement bar and popup ------------------------------------------- */
+.tp-announce {
+  background: var(--tp-ink);
+  color: #fff;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  overflow: hidden;
+  max-height: 6rem;
+  transition: max-height var(--tp-base) var(--tp-ease);
+}
+
+.tp-announce[hidden],
+.tp-header.is-scrolled .tp-announce {
+  display: none;
+}
+
+.tp-announce__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding-block: 0.4rem;
+}
+
+.tp-announce__text {
+  flex: 1;
+  text-align: center;
+}
+
+.tp-announce__text p {
+  margin: 0;
+}
+
+.tp-announce__text a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.tp-announce__close {
+  flex: none;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  margin-block: -0.4rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tp-popup {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: 2rem 1.5rem 1.5rem;
+  border: 0;
+  border-radius: var(--tp-radius-lg);
+  background: var(--tp-surface);
+  color: var(--tp-ink);
+  box-shadow: var(--tp-shadow-lg);
+}
+
+.tp-popup::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+
+.tp-popup__close {
+  position: absolute;
+  top: 0.25rem;
+  inset-inline-end: 0.25rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tp-popup__body > :first-child {
+  margin-top: 0;
+}
+
+.tp-popup__body > :last-child {
+  margin-bottom: 0;
+}
+
+.tp-popup__body .wp-block-button__link {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--tp-radius-sm);
+  background: var(--tp-ink);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}

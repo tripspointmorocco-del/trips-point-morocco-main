@@ -274,6 +274,8 @@ function tpm9_layout_types() {
         'post'         => __( 'Blog post', 'mde' ),
         'header'       => __( 'Header', 'mde' ),
         'footer'       => __( 'Footer', 'mde' ),
+        'announcement' => __( 'Announcement bar', 'mde' ),
+        'popup'        => __( 'Popup', 'mde' ),
     );
 }
 
@@ -321,6 +323,9 @@ function tpm9_layout_post( $type ) {
 function tpm9_layout_default_markup( $type ) {
     if ( 'footer' === $type && function_exists( 'tpm9_footer_editable_markup' ) ) {
         return tpm9_footer_editable_markup();
+    }
+    if ( in_array( $type, array( 'announcement', 'popup' ), true ) && function_exists( 'tpm9_notice_default_markup' ) ) {
+        return tpm9_notice_default_markup( $type );
     }
     $blocks = array(
         'header'       => array( 'site-brand', 'primary-menu', 'header-actions' ),

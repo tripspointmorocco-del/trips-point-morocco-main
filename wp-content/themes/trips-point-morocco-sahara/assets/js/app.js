@@ -601,4 +601,45 @@
       btn.hidden = true;
     }
   });
+  /* Announcement bar and popup (Visual editing layouts). ------------------ */
+  const remembered = (key) => {
+    try { return localStorage.getItem(key); } catch (_e) { return null; }
+  };
+  const remember = (key, value) => {
+    try { localStorage.setItem(key, value); } catch (_e) { /* private mode */ }
+  };
+
+  $$("[data-announce]").forEach((bar) => {
+    $("[data-announce-close]", bar)?.addEventListener("click", () => {
+      bar.hidden = true;
+      remember(bar.dataset.key, "1");
+    });
+  });
+
+  const popup = $("[data-popup]");
+  if (popup && typeof popup.showModal === "function") {
+    const days = Number(popup.dataset.days) || 0;
+    const seen = Number(remembered(popup.dataset.key)) || 0;
+    const due = !seen || (days > 0 && Date.now() - seen > days * 864e5);
+    const close = () => {
+      if (popup.open) popup.close();
+    };
+    popup.addEventListener("close", () => {
+      document.documentElement.classList.remove("has-modal");
+      remember(popup.dataset.key, String(Date.now()));
+    });
+    $("[data-popup-close]", popup)?.addEventListener("click", close);
+    popup.addEventListener("click", (e) => {
+      if (e.target === popup) close();
+    });
+    if (due) {
+      window.setTimeout(() => {
+        // Never open over the mobile menu or the tour photo viewer.
+        if ($("dialog[open]")) return;
+        popup.showModal();
+        document.documentElement.classList.add("has-modal");
+      }, Math.max(0, Number(popup.dataset.delay) || 0) * 1000);
+    }
+  }
+
 })();
