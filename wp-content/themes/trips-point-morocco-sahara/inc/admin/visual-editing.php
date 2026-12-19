@@ -122,6 +122,13 @@ function tpm9_visual_items() {
         'edit'   => admin_url( 'edit.php?post_type=page' ),
         'action' => __( 'Choose a page', 'mde' ),
     );
+    $items[] = array(
+        'label'  => __( 'Site design', 'mde' ),
+        'text'   => __( 'Colours, fonts, text sizes, corner radius, button shape, page width and space between sections, for the whole site at once. Opens the live preview.', 'mde' ),
+        'state'  => 'always',
+        'edit'   => function_exists( 'tpm9_customizer_url' ) ? tpm9_customizer_url( 'mde_brand' ) : admin_url( 'customize.php' ),
+        'action' => __( 'Change the look', 'mde' ),
+    );
     foreach ( array(
         'blog-listing' => __( 'The Travel Guide listing: header, posts and closing call to action. Reorder or remove them, or add other sections.', 'mde' ),
         'post'         => __( 'The layout every blog post shares: place sections before or after the article, or remove the related guides. Each post\'s own text is edited in the post.', 'mde' ),

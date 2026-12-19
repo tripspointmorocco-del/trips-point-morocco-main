@@ -94,7 +94,7 @@ h4 {
 
 /* Sections ----------------------------------------------------------- */
 .tp-section {
-  padding-block: clamp(3.5rem, 2.5rem + 4vw, 5rem);
+  padding-block: calc(clamp(3.5rem, 2.5rem + 4vw, 5rem) * var(--tp-space-scale, 1));
 }
 
 .tp-section--paper {
@@ -125,7 +125,7 @@ h4 {
 .tp-btn {
   min-height: 3rem;
   padding: 0.875rem 1.25rem;
-  border-radius: 8px;
+  border-radius: var(--tp-btn-radius, 8px);
   font-family: var(--tp-font);
   font-size: 0.8125rem;
   font-weight: 600;

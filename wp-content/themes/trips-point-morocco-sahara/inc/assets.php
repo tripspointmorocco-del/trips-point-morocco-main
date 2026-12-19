@@ -195,6 +195,36 @@ function tpm9_sanitize_font_scale( $value ) {
     return is_numeric( $value ) ? max( 80, min( 140, (int) $value ) ) : 100;
 }
 
+/* Layout controls ---------------------------------------------------------- */
+
+function tpm9_button_shapes() {
+    return array(
+        'rounded' => __( 'Rounded (current)', 'mde' ),
+        'square'  => __( 'Square', 'mde' ),
+        'pill'    => __( 'Pill', 'mde' ),
+    );
+}
+
+function tpm9_button_shapes_css() {
+    return array( 'rounded' => '8px', 'square' => '0', 'pill' => '999px' );
+}
+
+function tpm9_sanitize_button_shape( $value ) {
+    return is_string( $value ) && isset( tpm9_button_shapes()[ $value ] ) ? $value : 'rounded';
+}
+
+function tpm9_button_shape() {
+    return tpm9_sanitize_button_shape( get_theme_mod( 'mde_button_shape', 'rounded' ) );
+}
+
+function tpm9_sanitize_section_space( $value ) {
+    return is_numeric( $value ) ? max( 60, min( 160, (int) $value ) ) : 100;
+}
+
+function tpm9_sanitize_page_width( $value ) {
+    return is_numeric( $value ) ? max( 1000, min( 1600, (int) $value ) ) : 1240;
+}
+
 /* Colour tokens ------------------------------------------------------------ */
 
 /**
@@ -314,7 +344,7 @@ function tpm9_ink_on( $hex, array $bgs ) {
 /**
  * Print Customizer colours, typography, and radius as CSS custom properties.
  */
-function tpm9_customize_css() {
+function tpm9_token_declarations() {
     $css = array();
     foreach ( tpm9_color_settings() as $key => $setting ) {
         $css[ $setting[0] ] = tpm9_color( $key );
@@ -333,6 +363,18 @@ function tpm9_customize_css() {
     $css['--tp-gold']      = $css['--tp-star'];
     $css['--tp-gold-ink']  = tpm9_ink_on( $css['--tp-star'], $light );
     $css['--tp-radius']     = max( 0, min( 28, absint( get_theme_mod( 'mde_radius', 12 ) ) ) ) . 'px';
+    $shape = tpm9_button_shape();
+    if ( 'rounded' !== $shape ) {
+        $css['--tp-btn-radius'] = tpm9_button_shapes_css()[ $shape ];
+    }
+    $space = tpm9_sanitize_section_space( get_theme_mod( 'mde_section_space', 100 ) );
+    if ( 100 !== $space ) {
+        $css['--tp-space-scale'] = number_format( $space / 100, 2, '.', '' );
+    }
+    $width = tpm9_sanitize_page_width( get_theme_mod( 'mde_page_width', 1240 ) );
+    if ( 1240 !== $width ) {
+        $css['--tp-max'] = $width . 'px';
+    }
     $fonts = tpm9_font_choices();
     $body = tpm9_selected_font( 'mde_body_font', 'dm-sans' );
     $headings = tpm9_selected_font( 'mde_heading_font', 'cormorant' );
@@ -350,8 +392,17 @@ function tpm9_customize_css() {
     foreach ( $css as $prop => $value ) {
         $out .= $prop . ':' . $value . ';';
     }
-    echo '<style id="tpm9-tokens">:root{' . esc_html( $out ) . '}</style>' . "\n";
+    return $out;
 }
+
+function tpm9_customize_css() {
+    echo '<style id="tpm9-tokens">:root{' . esc_html( tpm9_token_declarations() ) . '}</style>' . "\n";
+}
+function tpm9_editor_tokens( $settings ) {
+    $settings['styles'][] = array( 'css' => ':root{' . tpm9_token_declarations() . '}' );
+    return $settings;
+}
+add_filter( 'block_editor_settings_all', 'tpm9_editor_tokens' );
 add_action( 'wp_head', 'tpm9_customize_css', 20 );
 add_action( 'admin_head', 'tpm9_customize_css', 20 );
 
