@@ -509,3 +509,167 @@ function tpm9_blog_editable_markup() {
         ) ),
     ) );
 }
+
+/* Header and footer layouts ------------------------------------------------------ */
+
+/**
+ * The live Header layout rendered, or '' for the built-in header. The menu button (inside the
+ * Header buttons block) is always present, so a layout can never lock visitors out of the mobile menu.
+ */
+function tpm9_header_layout_html() {
+    $post = tpm9_layout_post( 'header' );
+    if ( ! $post || ! has_blocks( $post->post_content ) ) {
+        return '';
+    }
+    $content = $post->post_content;
+    if ( false === strpos( $content, 'wp:tpm/header-actions' ) ) {
+        $content .= "\n\n<!-- wp:tpm/header-actions /-->";
+    }
+    return do_blocks( $content );
+}
+
+/**
+ * Links of a footer column as label/URL pairs: the assigned menu, else the Customizer fallback
+ * lines (the same sources tpm9_footer_menu() prints).
+ *
+ * @return array<int,array{0:string,1:string}>
+ */
+function tpm9_footer_link_items( $location ) {
+    $out       = array();
+    $locations = get_nav_menu_locations();
+    if ( has_nav_menu( $location ) && ! empty( $locations[ $location ] ) ) {
+        foreach ( (array) wp_get_nav_menu_items( $locations[ $location ] ) as $item ) {
+            if ( 0 === (int) $item->menu_item_parent ) {
+                $out[] = array( $item->title, $item->url );
+            }
+        }
+        return $out;
+    }
+    $fallbacks = array(
+        'footer_tours' => array( 'mde_footer_tours_links', "All Desert Tours|\nPrivate Sahara Tours|\nShared Group Desert Tours|", tpm9_book_url() ),
+        'footer_trips' => array( 'mde_footer_trips_links', "All Day Trips|\nAtlas Mountains|\nEssaouira|", tpm9_book_url() ),
+        'footer_links' => array( 'mde_footer_links_links', "About Us|about\nContact Us|contact\nTravel Guide|travel-guide", home_url( '/' ) ),
+    );
+    if ( isset( $fallbacks[ $location ] ) ) {
+        list( $key, $default, $base ) = $fallbacks[ $location ];
+        foreach ( tpm9_link_lines( get_theme_mod( $key, $default ) ) as $link ) {
+            $url = tpm9_menu_tour_type_link( tpm9_footer_link_url( $link[1], $base ) );
+            if ( null !== $url ) {
+                $out[] = array( tpm9_menu_label( $link[0], $url ), $url );
+            }
+        }
+    }
+    return $out;
+}
+
+/**
+ * A list block of links (class tp-footer__links or tp-footer__legal).
+ */
+function tpm9_blk_link_list( $class, $items ) {
+    if ( ! $items ) {
+        return null;
+    }
+    $open    = '<ul class="wp-block-list ' . esc_attr( $class ) . '">';
+    $content = array( $open );
+    $inner   = array();
+    foreach ( $items as $item ) {
+        $inner[]   = tpm9_blk_leaf( 'core/list-item', array(), '<li><a href="' . esc_url( $item[1] ) . '">' . esc_html( $item[0] ) . '</a></li>' );
+        $content[] = null;
+    }
+    $content[] = '</ul>';
+    return array(
+        'blockName'    => 'core/list',
+        'attrs'        => array( 'className' => $class ),
+        'innerBlocks'  => $inner,
+        'innerHTML'    => $open . '</ul>',
+        'innerContent' => $content,
+    );
+}
+
+/**
+ * The footer as ordinary blocks: the same classes as site-footer.php. The logo and the language
+ * switcher stay live blocks; text and links become blocks you edit on the page.
+ */
+function tpm9_footer_editable_markup() {
+    $address = (string) tpm9_opt( 'address' );
+    $phone   = trim( (string) tpm9_opt( 'phone' ) );
+    $email   = sanitize_email( (string) tpm9_opt( 'email' ) );
+
+    $brand = array(
+        array( 'blockName' => 'tpm/site-brand', 'attrs' => array( 'light' => true ), 'innerBlocks' => array(), 'innerHTML' => '', 'innerContent' => array() ),
+    );
+    $about = tpm9_blk_paragraphs( tpm9_mod( 'mde_footer_about' ) );
+    if ( $about ) {
+        $brand[] = tpm9_blk_group( array( 'className' => 'tp-footer__about' ), 'div', $about );
+    }
+    if ( $address || preg_replace( '/\D+/', '', $phone ) || $email ) {
+        $html = '<ul class="tp-footer__contact">';
+        if ( $address ) {
+            $html .= '<li>' . tpm9_icon( 'pin', 18 ) . '<span>' . esc_html( $address ) . '</span></li>';
+        }
+        if ( preg_replace( '/\D+/', '', $phone ) ) {
+            $html .= '<li>' . tpm9_icon( 'phone', 18 ) . '<a href="' . esc_url( 'tel:' . preg_replace( '/[^+0-9]/', '', $phone ) ) . '">' . esc_html( $phone ) . '</a></li>';
+        }
+        if ( $email ) {
+            $html .= '<li>' . tpm9_icon( 'mail', 18 ) . '<a href="' . esc_url( 'mailto:' . $email ) . '">' . esc_html( $email ) . '</a></li>';
+        }
+        $brand[] = tpm9_blk_leaf( 'core/html', array(), $html . '</ul>' );
+    }
+    $social = '';
+    foreach ( array( 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'tripadvisor' => 'Tripadvisor' ) as $key => $label ) {
+        $url = esc_url( (string) tpm9_opt( $key ) );
+        if ( $url ) {
+            $social .= '<li><a href="' . $url . '" target="_blank" rel="noopener">' . tpm9_icon( $key, 20 ) . '<span class="screen-reader-text">' . esc_html( $label ) . '</span></a></li>';
+        }
+    }
+    if ( '' !== $social ) {
+        $brand[] = tpm9_blk_leaf( 'core/html', array(), '<ul class="tp-footer__social">' . $social . '</ul>' );
+    }
+
+    $grid = array( tpm9_blk_group( array( 'className' => 'tp-footer__brand' ), 'div', $brand ) );
+    $cols = array(
+        'footer_tours' => get_theme_mod( 'mde_footer_tours_title', __( 'Desert tours', 'mde' ) ),
+        'footer_trips' => get_theme_mod( 'mde_footer_trips_title', __( 'Day trips', 'mde' ) ),
+        'footer_links' => get_theme_mod( 'mde_footer_info_title', __( 'Help and info', 'mde' ) ),
+    );
+    foreach ( $cols as $location => $title ) {
+        $col  = array( tpm9_blk_heading( 2, 'tp-footer__title', esc_html( $title ) ) );
+        $list = tpm9_blk_link_list( 'tp-footer__links', tpm9_footer_link_items( $location ) );
+        if ( $list ) {
+            $col[] = $list;
+        }
+        if ( 'footer_links' === $location && tpm9_language_links() && get_theme_mod( 'mde_show_footer_language', true ) ) {
+            $col[] = tpm9_blk_group( array( 'className' => 'tp-footer__lang' ), 'div', array(
+                tpm9_blk_heading( 2, 'tp-footer__title', esc_html( get_theme_mod( 'mde_ui_language', __( 'Language', 'mde' ) ) ) ),
+                array( 'blockName' => 'tpm/language-switcher', 'attrs' => array(), 'innerBlocks' => array(), 'innerHTML' => '', 'innerContent' => array() ),
+            ) );
+        }
+        $grid[] = tpm9_blk_group( array( 'className' => 'tp-footer__col' ), 'div', $col );
+    }
+
+    $copy = '&copy; ' . esc_html( wp_date( 'Y' ) . ' ' . get_bloginfo( 'name' ) ) . '. ' . esc_html( get_theme_mod( 'mde_footer_rights', __( 'All rights reserved.', 'mde' ) ) );
+    if ( tpm9_opt( 'license' ) ) {
+        $copy .= ' <span class="tp-footer__license">' . esc_html( tpm9_opt( 'license' ) ) . '</span>';
+    }
+    $bottom = array( tpm9_blk_para( 'tp-footer__copy', $copy ) );
+    $legal  = array();
+    $locs   = get_nav_menu_locations();
+    if ( has_nav_menu( 'footer_legal' ) && ! empty( $locs['footer_legal'] ) ) {
+        foreach ( (array) wp_get_nav_menu_items( $locs['footer_legal'] ) as $item ) {
+            if ( 0 === (int) $item->menu_item_parent ) {
+                $legal[] = array( $item->title, $item->url );
+            }
+        }
+    }
+    $legal_list = tpm9_blk_link_list( 'tp-footer__legal', $legal );
+    if ( $legal_list ) {
+        $bottom[] = $legal_list;
+    }
+
+    return serialize_blocks( array(
+        tpm9_blk_group( array( 'tagName' => 'footer', 'className' => 'tp-footer' ), 'footer', array(
+            tpm9_blk_group( array( 'className' => 'tp-container tp-footer__grid' ), 'div', $grid ),
+            tpm9_blk_group( array( 'className' => 'tp-container tp-footer__bottom' ), 'div', $bottom ),
+        ) ),
+    ) );
+}

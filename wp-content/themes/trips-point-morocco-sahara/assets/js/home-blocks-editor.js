@@ -13,6 +13,7 @@
     size: [RangeControl, __("Icon size", "mde"), { min: 1, max: 128 }],
     perTab: [RangeControl, __("Tours per tab", "mde"), { min: 1, max: 12 }],
     count: [RangeControl, __("Items to show", "mde"), { min: 1, max: 12 }],
+    light: [ToggleControl, __("Light logo (for dark backgrounds)", "mde")],
     interval: [RangeControl, __("Slide interval (ms)", "mde"), { min: 3500, max: 12000, step: 500 }],
     autoplay: [ToggleControl, __("Autoplay slideshow", "mde")],
     finder: [ToggleControl, __("Show the tour finder", "mde")],

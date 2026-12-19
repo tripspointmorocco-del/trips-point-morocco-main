@@ -126,6 +126,8 @@ function tpm9_visual_items() {
         'blog-listing' => __( 'The Travel Guide listing: header, posts and closing call to action. Reorder or remove them, or add other sections.', 'mde' ),
         'post'         => __( 'The layout every blog post shares: place sections before or after the article, or remove the related guides. Each post\'s own text is edited in the post.', 'mde' ),
         'tour'         => __( 'The sections every tour page shares: overview, itinerary, included, good to know, FAQ and reviews. The booking card stays in place. Each tour\'s own text is edited in the tour.', 'mde' ),
+        'header'       => __( 'The bar at the top of every page: logo, main menu and the language, Book now and menu buttons. Reorder them or add your own blocks between. The menu button always stays. Menu links are edited in Appearance → Menus.', 'mde' ),
+        'footer'       => __( 'The footer on every page, as ordinary blocks: about text, contact, link columns and the legal line. The logo and language switcher stay live. The floating WhatsApp button is not part of it.', 'mde' ),
     ) as $type => $text ) {
         $items[] = array(
             'label'  => tpm9_layout_types()[ $type ],

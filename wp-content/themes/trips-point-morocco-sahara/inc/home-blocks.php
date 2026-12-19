@@ -46,6 +46,12 @@ function tpm9_register_home_blocks() {
         'tour-reviews' => array( __( 'Tour reviews', 'mde' ), array(
             'count' => array( 'type' => 'integer', 'default' => 3 ),
         ) ),
+        'site-brand' => array( __( 'Site logo and name', 'mde' ), array(
+            'light' => array( 'type' => 'boolean', 'default' => false ),
+        ) ),
+        'primary-menu' => array( __( 'Main menu', 'mde' ), array() ),
+        'header-actions' => array( __( 'Header buttons (language, book now, menu button)', 'mde' ), array() ),
+        'language-switcher' => array( __( 'Language switcher', 'mde' ), array() ),
         'latest-guides' => array( __( 'Latest travel guides', 'mde' ), array(
             'count' => array( 'type' => 'integer', 'default' => 3 ),
         ) ),
@@ -117,6 +123,24 @@ function tpm9_render_home_block( $slug, $attrs, $content ) {
             $part = 'hero';
             $args = array( 'block' => $attrs + array( 'content' => $content ) );
             break;
+        case 'site-brand':
+            ob_start();
+            tpm9_branding( ! empty( $attrs['light'] ) ? 'tp-brand tp-brand--light' : 'tp-brand', empty( $attrs['light'] ) );
+            return (string) ob_get_clean();
+        case 'primary-menu':
+            ob_start();
+            echo '<nav class="tp-header__nav" aria-label="' . esc_attr( get_theme_mod( 'mde_ui_primary_menu', __( 'Primary menu', 'mde' ) ) ) . '">';
+            tpm9_primary_menu( 'desktop' );
+            echo '</nav>';
+            return (string) ob_get_clean();
+        case 'header-actions':
+            ob_start();
+            get_template_part( 'template-parts/header/actions' );
+            return (string) ob_get_clean();
+        case 'language-switcher':
+            ob_start();
+            tpm9_language_switcher( 'footer' );
+            return (string) ob_get_clean();
         case 'latest-guides':
             $posts = get_posts( array(
                 'numberposts'         => max( 1, min( 12, absint( $attrs['count'] ?? 3 ) ) ),
