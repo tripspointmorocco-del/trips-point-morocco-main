@@ -29,28 +29,6 @@ $tpm9_cols = array(
             'id'     => 'tp-compare-title',
         ) );
         ?>
-        <div class="tp-compare">
-            <table class="tp-compare__table">
-                <caption class="screen-reader-text"><?php echo esc_html( tpm9_mod( 'mde_comparison_title' ) ); ?></caption>
-                <thead>
-                    <tr>
-                        <th scope="col"><?php echo esc_html( get_theme_mod( 'mde_comparison_feature_label', __( 'Compare', 'mde' ) ) ); ?></th>
-                        <?php foreach ( $tpm9_cols as $tpm9_col ) : ?>
-                            <th scope="col"><?php echo esc_html( $tpm9_col ); ?></th>
-                        <?php endforeach; ?>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ( $tpm9_rows as $tpm9_row ) : ?>
-                        <tr>
-                            <th scope="row"><?php echo esc_html( $tpm9_row[0] ?? '' ); ?></th>
-                            <?php for ( $tpm9_c = 1; $tpm9_c <= 3; $tpm9_c++ ) : ?>
-                                <td data-label="<?php echo esc_attr( $tpm9_cols[ $tpm9_c - 1 ] ); ?>"><?php echo esc_html( $tpm9_row[ $tpm9_c ] ?? '' ); ?></td>
-                            <?php endfor; ?>
-                        </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
-        </div>
+        <?php echo tpm9_comparison_table_html( $tpm9_rows, $tpm9_cols ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>
     </div>
 </section>

@@ -457,6 +457,29 @@
   border-radius: var(--tp-radius);
 }
 
+/* Gallery converted to a gallery block: same grid. The :not(#a) matches the specificity of the
+   block library's own rules, which would otherwise win. */
+.wp-block-gallery.has-nested-images.tp-home-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.wp-block-gallery.has-nested-images.tp-home-gallery figure.wp-block-image:not(#a) {
+  width: auto;
+  margin: 0;
+}
+
+.wp-block-gallery.has-nested-images.tp-home-gallery figure.wp-block-image:not(#a) img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--tp-radius);
+}
+
 /* Homepage tour cards: duration/route as a small pill, no card badge; story
    figures read "14 tour itineraries". Moved from Customizer → Additional CSS (December 2026). */
 .home #tours .tp-tour-card__badge { display: none; }
