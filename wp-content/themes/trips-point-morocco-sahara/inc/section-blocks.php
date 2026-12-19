@@ -221,7 +221,7 @@ function tpm9_register_section_blocks() {
     wp_add_inline_script( $script, 'window.TPM9SectionBlocks = ' . wp_json_encode( array(
         'blocks'     => $editor,
         'panelSlot'  => 'tpm9-home-panel/home',
-        'editable'   => array( 'tpm/home-story' => 'story', 'tpm/home-trust' => 'trust' ),
+        'editable'   => array( 'tpm/home-story' => 'story', 'tpm/home-trust' => 'trust', 'tpm/home-why' => 'why', 'tpm/home-final' => 'final', 'tpm/home-hero' => 'hero' ),
     ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
 }
 add_action( 'init', 'tpm9_register_section_blocks', 55 );
@@ -348,7 +348,7 @@ add_filter( 'block_editor_settings_all', 'tpm9_section_preview_styles', 20, 2 );
  */
 function tpm9_blocks_have_home_section( $blocks ) {
     foreach ( (array) $blocks as $block ) {
-        if ( ! empty( $block['blockName'] ) && 0 === strpos( $block['blockName'], 'tpm/home-' ) ) {
+        if ( ! empty( $block['blockName'] ) && ( 0 === strpos( $block['blockName'], 'tpm/home-' ) || 'tpm/hero' === $block['blockName'] ) ) {
             return true;
         }
         if ( ! empty( $block['innerBlocks'] ) && tpm9_blocks_have_home_section( $block['innerBlocks'] ) ) {

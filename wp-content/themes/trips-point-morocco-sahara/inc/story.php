@@ -186,6 +186,9 @@ function tpm9_story_register_routes() {
             $builders = array(
                 'story' => 'tpm9_story_editable_markup',
                 'trust' => 'tpm9_trust_editable_markup',
+                'why'   => 'tpm9_why_editable_markup',
+                'final' => 'tpm9_final_editable_markup',
+                'hero'  => 'tpm9_hero_editable_markup',
             );
             if ( ! isset( $builders[ $request['section'] ] ) || ! is_callable( $builders[ $request['section'] ] ) ) {
                 return new WP_Error( 'tpm9_unknown_section', __( 'This section cannot be converted yet.', 'mde' ), array( 'status' => 404 ) );
