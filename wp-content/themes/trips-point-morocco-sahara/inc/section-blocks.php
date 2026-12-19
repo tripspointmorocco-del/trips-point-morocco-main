@@ -73,7 +73,7 @@ function tpm9_section_block_defs() {
 /**
  * Render one section block through its template part.
  */
-function tpm9_render_section_block( $slug ) {
+function tpm9_render_section_block( $slug, $attrs = array() ) {
     $defs = tpm9_section_block_defs();
     if ( ! isset( $defs[ $slug ] ) ) {
         return '';
@@ -110,7 +110,19 @@ function tpm9_render_section_block( $slug ) {
         return '';
     }
     // The wrapper lets a section sit full width inside narrow page text (see 15-section-blocks.css).
-    return '<div class="tpm9-section-block tpm9-section-block--' . esc_attr( $slug ) . '">' . $html . '</div>';
+    // It also carries the editor's colour, spacing and show/hide choices; with none chosen it is unchanged.
+    $classes = 'tpm9-section-block tpm9-section-block--' . $slug;
+    if ( ! empty( $attrs['hideMobile'] ) ) {
+        $classes .= ' tpm9-hide-mobile';
+    }
+    if ( ! empty( $attrs['hideDesktop'] ) ) {
+        $classes .= ' tpm9-hide-desktop';
+    }
+    if ( ! empty( $attrs['backgroundColor'] ) || ! empty( $attrs['textColor'] ) || ! empty( $attrs['style'] ) ) {
+        $classes .= ' tpm9-section-block--styled';
+    }
+    $wrapper = function_exists( 'get_block_wrapper_attributes' ) ? get_block_wrapper_attributes( array( 'class' => $classes ) ) : 'class="' . esc_attr( $classes ) . '"';
+    return '<div ' . $wrapper . '>' . $html . '</div>';
 }
 
 /**
@@ -207,13 +219,23 @@ function tpm9_register_section_blocks() {
             'title'       => $def['title'],
             'description' => $def['description'],
             'category'    => 'tpm-sections',
-            'attributes'  => array(),
-            'supports'    => array( 'html' => false, 'multiple' => ! $def['single'], 'customClassName' => false, 'reusable' => false ),
+            'attributes'  => array(
+                'hideMobile'  => array( 'type' => 'boolean', 'default' => false ),
+                'hideDesktop' => array( 'type' => 'boolean', 'default' => false ),
+            ),
+            'supports'    => array(
+                'html'            => false,
+                'multiple'        => ! $def['single'],
+                'customClassName' => false,
+                'reusable'        => false,
+                'color'           => array( 'background' => true, 'text' => true, 'link' => false ),
+                'spacing'         => array( 'padding' => true, 'margin' => true ),
+            ),
         );
         register_block_type( $name, $settings + array(
             'editor_script'   => $script,
-            'render_callback' => static function () use ( $slug ) {
-                return tpm9_render_section_block( $slug );
+            'render_callback' => static function ( $attrs ) use ( $slug ) {
+                return tpm9_render_section_block( $slug, (array) $attrs );
             },
         ) );
         $editor[ $name ] = $settings + array( 'group' => $def['group'] );
