@@ -536,6 +536,44 @@
   padding: 0 3.5rem 1.5rem 0;
 }
 
+/* Accordion made of core Details blocks: the plus icon and body spacing the template part draws. */
+.tp-accordion__item.wp-block-details > summary::after {
+  content: "";
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  color: var(--tp-accent);
+  background-color: var(--tp-sand);
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 0.75rem 2px, 2px 0.75rem;
+  transition: transform var(--tp-transition), background-color var(--tp-transition), color var(--tp-transition);
+}
+
+.tp-section--sand .tp-accordion__item.wp-block-details > summary::after {
+  background-color: var(--tp-paper);
+}
+
+.tp-accordion__item.wp-block-details[open] > summary::after {
+  transform: rotate(45deg);
+  color: #fff;
+  background-color: var(--tp-accent);
+}
+
+.tp-accordion__item.wp-block-details > :not(summary) {
+  margin: 0 0 0.75rem;
+  padding-right: 3.5rem;
+  color: var(--tp-muted);
+  font-size: 0.90625rem;
+  line-height: 1.75;
+}
+
+.tp-accordion__item.wp-block-details > :last-child {
+  margin-bottom: 1.5rem;
+}
+
 .tp-accordion__item::details-content {
   block-size: 0;
   overflow: clip;
