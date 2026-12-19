@@ -272,6 +272,8 @@ function tpm9_layout_types() {
         'blog-listing' => __( 'Blog listing', 'mde' ),
         'tour'         => __( 'Single tour', 'mde' ),
         'post'         => __( 'Blog post', 'mde' ),
+        'header'       => __( 'Header', 'mde' ),
+        'footer'       => __( 'Footer', 'mde' ),
     );
 }
 
@@ -317,7 +319,11 @@ function tpm9_layout_post( $type ) {
  * Block markup that reproduces a page type's built-in layout, used as the starting point.
  */
 function tpm9_layout_default_markup( $type ) {
+    if ( 'footer' === $type && function_exists( 'tpm9_footer_editable_markup' ) ) {
+        return tpm9_footer_editable_markup();
+    }
     $blocks = array(
+        'header'       => array( 'site-brand', 'primary-menu', 'header-actions' ),
         'blog-listing' => array( 'blog-header', 'blog-page-content', 'blog-posts', 'blog-cta' ),
         'post'         => array( 'post-article', 'post-related' ),
         'tour'         => array( 'tour-overview', 'tour-itinerary', 'tour-included', 'tour-info', 'tour-faq', 'tour-traveller-reviews' ),
