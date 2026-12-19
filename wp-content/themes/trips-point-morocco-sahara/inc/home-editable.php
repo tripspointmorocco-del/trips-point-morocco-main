@@ -222,7 +222,7 @@ function tpm9_comparison_table_html( $rows, $cols ) {
 /**
  * Section heading blocks (kicker, title, intro) in the same wrapper tpm9_section_head() prints.
  */
-function tpm9_head_blocks( $kicker, $title, $intro, $anchor, $extra_class = '' ) {
+function tpm9_head_blocks( $kicker, $title, $intro, $anchor, $extra_class = '', $aside_html = '' ) {
     $text = array();
     if ( '' !== trim( (string) $kicker ) ) {
         $text[] = tpm9_blk_para( 'tp-kicker', esc_html( trim( $kicker ) ) );
@@ -236,8 +236,11 @@ function tpm9_head_blocks( $kicker, $title, $intro, $anchor, $extra_class = '' )
     if ( ! $text ) {
         return null;
     }
-    return tpm9_blk_group( array( 'tagName' => 'header', 'className' => trim( 'tp-section-head tp-section-head--start ' . $extra_class ) ), 'header',
-        array( tpm9_blk_group( array( 'className' => 'tp-section-head__text' ), 'div', $text ) ) );
+    $parts = array( tpm9_blk_group( array( 'className' => 'tp-section-head__text' ), 'div', $text ) );
+    if ( '' !== trim( (string) $aside_html ) ) {
+        $parts[] = tpm9_blk_group( array( 'className' => 'tp-section-head__aside' ), 'div', array( tpm9_blk_leaf( 'core/html', array(), $aside_html ) ) );
+    }
+    return tpm9_blk_group( array( 'tagName' => 'header', 'className' => trim( 'tp-section-head tp-section-head--start ' . $extra_class ) ), 'header', $parts );
 }
 
 /**
@@ -310,6 +313,142 @@ function tpm9_gallery_editable_markup() {
                 tpm9_blk_group( array( 'tagName' => 'header', 'className' => 'tp-section-head' ), 'header',
                     array( tpm9_blk_heading( 2, 'tp-section-head__title', esc_html( $title ), 'tp-home-gallery-title' ) ) ),
                 $gallery,
+            ) ),
+        ) ),
+    ) );
+}
+
+/**
+ * Paragraphs from plain answer text: blank lines split paragraphs, safe inline HTML is kept.
+ *
+ * @return array<int,array> Paragraph blocks.
+ */
+function tpm9_blk_paragraphs( $text ) {
+    $out = array();
+    foreach ( preg_split( '/\R{2,}/', trim( (string) $text ), -1, PREG_SPLIT_NO_EMPTY ) as $chunk ) {
+        $html  = str_replace( array( "\r\n", "\r", "\n" ), '<br>', wp_kses_post( trim( $chunk ) ) );
+        $out[] = tpm9_blk_leaf( 'core/paragraph', array(), '<p>' . $html . '</p>' );
+    }
+    return $out;
+}
+
+/**
+ * Traveller reviews: the latest approved reviews copied into quote blocks. After converting, the
+ * reviews are fixed text on the page and no longer update when new reviews are approved.
+ */
+function tpm9_reviews_editable_markup() {
+    if ( ! post_type_exists( 'mde_tour' ) ) {
+        return '';
+    }
+    $reviews = get_comments( array(
+        'status'    => 'approve',
+        'number'    => tpm9_display_count( 'mde_home_review_count', 3 ),
+        'post_type' => 'mde_tour',
+        'meta_key'  => 'mde_rating', // phpcs:ignore WordPress.DB.SlowDBQuery
+    ) );
+    if ( ! $reviews ) {
+        return '';
+    }
+    $cards = array();
+    foreach ( $reviews as $review ) {
+        $stars   = max( 1, min( 5, (int) get_comment_meta( $review->comment_ID, 'mde_rating', true ) ) );
+        $quote_p = tpm9_blk_leaf( 'core/paragraph', array(), '<p>' . esc_html( wp_trim_words( $review->comment_content, 42 ) ) . '</p>' );
+        $quote   = array(
+            'blockName'    => 'core/quote',
+            'attrs'        => array(),
+            'innerBlocks'  => array( $quote_p ),
+            'innerHTML'    => '<blockquote class="wp-block-quote"></blockquote>',
+            'innerContent' => array( '<blockquote class="wp-block-quote">', null, '</blockquote>' ),
+        );
+        $caption = '<figcaption><span class="tp-quote__avatar" aria-hidden="true">' . esc_html( mb_strtoupper( mb_substr( $review->comment_author, 0, 1 ) ) ) . '</span>'
+            . '<span><strong>' . esc_html( $review->comment_author ) . '</strong><a href="' . esc_url( get_permalink( $review->comment_post_ID ) ) . '">' . esc_html( get_the_title( $review->comment_post_ID ) ) . '</a></span></figcaption>';
+        $cards[] = tpm9_blk_group( array( 'className' => 'tp-quote' ), 'div', array(
+            tpm9_blk_leaf( 'core/html', array(), tpm9_rating_html( $stars ) ),
+            $quote,
+            tpm9_blk_leaf( 'core/html', array(), $caption ),
+        ) );
+    }
+
+    $rating = tpm9_site_rating();
+    $head   = tpm9_head_blocks( tpm9_mod( 'mde_reviews_kicker' ), tpm9_mod( 'mde_reviews_title' ), tpm9_mod( 'mde_reviews_intro' ), 'tp-reviews-title',
+        '', tpm9_rating_html( (float) $rating['average'], (int) $rating['count'] ) );
+    $inner  = array();
+    if ( $head ) {
+        $inner[] = $head;
+    }
+    $inner[] = tpm9_blk_group( array( 'className' => 'tp-grid tp-grid--cards' ), 'div', $cards );
+
+    return serialize_blocks( array(
+        tpm9_blk_group( array( 'tagName' => 'section', 'className' => 'tp-section tp-section--paper' ), 'section', array(
+            tpm9_blk_group( array( 'className' => 'tp-container' ), 'div', $inner ),
+        ) ),
+    ) );
+}
+
+/**
+ * FAQ: the general questions copied into details (accordion) blocks. After converting, the
+ * questions are typed on the page and no longer follow the FAQ list in the dashboard.
+ */
+function tpm9_faq_editable_markup() {
+    if ( ! post_type_exists( 'mde_faq' ) ) {
+        return '';
+    }
+    $count = tpm9_display_count( 'mde_home_faq_count', 7 );
+    $faqs  = get_posts( array(
+        'post_type'    => 'mde_faq',
+        'numberposts'  => $count + 12,
+        'post_status'  => 'publish',
+        'has_password' => false,
+        'orderby'      => 'menu_order title',
+        'order'        => 'ASC',
+    ) );
+    $faqs = array_slice( tpm9_unique_by_title( $faqs ), 0, $count );
+    if ( ! $faqs ) {
+        return '';
+    }
+    $items = array();
+    foreach ( $faqs as $faq ) {
+        $open  = '<details class="wp-block-details tp-accordion__item" name="tp-home-faq"><summary>' . esc_html( $faq->post_title ) . '</summary>';
+        $body  = tpm9_blk_paragraphs( $faq->post_content );
+        $cont  = array( $open );
+        foreach ( $body as $unused ) {
+            $cont[] = null;
+        }
+        $cont[]  = '</details>';
+        $items[] = array(
+            'blockName'    => 'core/details',
+            'attrs'        => array( 'name' => 'tp-home-faq', 'className' => 'tp-accordion__item' ),
+            'innerBlocks'  => $body,
+            'innerHTML'    => $open . '</details>',
+            'innerContent' => $cont,
+        );
+    }
+
+    $aside = array();
+    $head  = tpm9_head_blocks( tpm9_mod( 'mde_faq_kicker' ), tpm9_mod( 'mde_faq_title' ), tpm9_mod( 'mde_faq_intro' ), 'tp-faq-title' );
+    if ( $head ) {
+        $aside[] = $head;
+    }
+    $image = absint( get_theme_mod( 'mde_faq_image' ) );
+    $url   = $image ? wp_get_attachment_image_url( $image, 'mde-card' ) : '';
+    if ( $url ) {
+        $alt     = trim( (string) get_post_meta( $image, '_wp_attachment_image_alt', true ) );
+        $aside[] = tpm9_blk_group( array( 'className' => 'tp-split__media' ), 'div', array(
+            tpm9_blk_leaf( 'core/image', array( 'id' => $image, 'sizeSlug' => 'mde-card', 'linkDestination' => 'none' ),
+                '<figure class="wp-block-image size-mde-card"><img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '" class="wp-image-' . $image . '"/></figure>' ),
+        ) );
+    }
+    $wa = tpm9_destination( 'faq_chat', tpm9_whatsapp_chat_url() );
+    if ( $wa ) {
+        $aside[] = tpm9_blk_para( 'tp-split__more', esc_html( get_theme_mod( 'mde_faq_more_text', __( 'Something else on your mind?', 'mde' ) ) )
+            . ' <a href="' . esc_url( $wa ) . '" target="_blank" rel="noopener">' . esc_html( get_theme_mod( 'mde_faq_more_link', __( 'Ask us on WhatsApp', 'mde' ) ) ) . '</a>' );
+    }
+
+    return serialize_blocks( array(
+        tpm9_blk_group( array( 'tagName' => 'section', 'className' => 'tp-section tp-section--sand' ), 'section', array(
+            tpm9_blk_group( array( 'className' => 'tp-container tp-split' ), 'div', array(
+                tpm9_blk_group( array( 'className' => 'tp-split__aside' ), 'div', $aside ),
+                tpm9_blk_group( array( 'className' => 'tp-accordion' ), 'div', $items ),
             ) ),
         ) ),
     ) );
