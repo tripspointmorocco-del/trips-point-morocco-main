@@ -15,6 +15,9 @@ if ( '' !== $tpm9_footer_layout ) {
     get_template_part( 'template-parts/footer/site-footer' );
 }
 get_template_part( 'template-parts/footer/floating-actions' );
+if ( function_exists( 'tpm9_render_popup' ) ) {
+    tpm9_render_popup();
+}
 wp_footer();
 ?>
 </body>
