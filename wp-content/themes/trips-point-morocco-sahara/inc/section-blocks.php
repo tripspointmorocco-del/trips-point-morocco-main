@@ -438,6 +438,28 @@ function tpm9_home_uses_blocks( $post = null ) {
 }
 
 /**
+ * The homepage of every language: the front page plus its Polylang translations.
+ *
+ * @return int[] Page IDs, the main one first.
+ */
+function tpm9_home_front_ids() {
+    $front = (int) get_option( 'page_on_front' );
+    if ( ! $front ) {
+        return array();
+    }
+    $ids = array( $front );
+    if ( function_exists( 'pll_get_post' ) ) {
+        foreach ( array_keys( tpm9_layout_langs() ) as $slug ) {
+            $translated = (int) pll_get_post( $front, $slug );
+            if ( $translated && ! in_array( $translated, $ids, true ) ) {
+                $ids[] = $translated;
+            }
+        }
+    }
+    return $ids;
+}
+
+/**
  * Block markup that reproduces the classic homepage: same sections, same order, hidden
  * sections left out.
  */
@@ -469,8 +491,11 @@ function tpm9_home_build_markup() {
  *
  * @return string|WP_Error New mode: "blocks" or "classic".
  */
-function tpm9_home_switch_layout( $action ) {
-    $id   = (int) get_option( 'page_on_front' );
+function tpm9_home_switch_layout( $action, $id = 0 ) {
+    $id = $id ? (int) $id : (int) get_option( 'page_on_front' );
+    if ( $id && ! in_array( $id, tpm9_home_front_ids(), true ) ) {
+        return new WP_Error( 'tpm9_not_home', __( 'That page is not a homepage.', 'mde' ), array( 'status' => 400 ) );
+    }
     $post = $id ? get_post( $id ) : null;
     if ( ! $post || 'page' !== $post->post_type ) {
         return new WP_Error( 'tpm9_no_front_page', __( 'Choose a static front page in Settings → Reading first.', 'mde' ), array( 'status' => 400 ) );

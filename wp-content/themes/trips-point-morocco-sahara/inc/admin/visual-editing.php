@@ -136,6 +136,19 @@ function tpm9_visual_items() {
         'edit'   => $front ? get_edit_post_link( $front, 'raw' ) : admin_url( 'options-reading.php' ),
         'action' => $front ? __( 'Edit the homepage', 'mde' ) : __( 'Open reading settings', 'mde' ),
     );
+    if ( $front && function_exists( 'tpm9_home_front_ids' ) ) {
+        $names = tpm9_layout_langs();
+        foreach ( array_slice( tpm9_home_front_ids(), 1 ) as $page_id ) {
+            $slug     = function_exists( 'pll_get_post_language' ) ? (string) pll_get_post_language( $page_id ) : '';
+            $items[]  = array(
+                'label'  => sprintf( /* translators: %s: language name. */ __( 'Homepage (%s)', 'mde' ), $names[ $slug ] ?? $slug ),
+                'text'   => __( 'This language has its own homepage page. Open it to build it from blocks and translate each section.', 'mde' ),
+                'state'  => tpm9_home_uses_blocks( $page_id ) ? 'live' : 'builtin',
+                'edit'   => get_edit_post_link( $page_id, 'raw' ),
+                'action' => __( 'Edit the homepage', 'mde' ),
+            );
+        }
+    }
     $items[] = array(
         'label'  => __( 'Single pages', 'mde' ),
         'text'   => __( 'Every page is edited in the block editor. Use the + button, then the "Trips Point sections" patterns and blocks.', 'mde' ),
