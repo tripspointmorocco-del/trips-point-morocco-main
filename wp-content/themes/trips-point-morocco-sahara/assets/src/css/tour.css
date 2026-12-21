@@ -2265,7 +2265,6 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
   border: 1px solid var(--tp-sand-line);
   border-radius: var(--tp-radius);
   background: var(--tp-surface);
-  box-shadow: var(--tp-shadow-sm, none);
 }
 .tp-prices__card:focus-visible { outline: 2px solid var(--tp-accent); outline-offset: 3px; }
 .tp-prices table {
@@ -2280,31 +2279,35 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
   white-space: nowrap;
 }
 .tp-prices tr:first-child > * {
-  background: var(--tp-sand);
+  background: color-mix(in srgb, var(--tp-sand) 60%, var(--tp-surface));
   color: var(--tp-night);
-  font-size: .875rem;
-  font-weight: 700;
-  letter-spacing: .06em;
-}
-.tp-prices th[scope="row"] {
-  padding-inline: clamp(1rem, 3vw, 3rem);
-  font-size: .8125rem;
-  font-weight: 700;
+  font-size: .75rem;
+  font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
 }
-.tp-prices th[scope="row"] { border-inline-end: 1px solid var(--tp-sand-line); }
+.tp-prices th[scope="row"] {
+  padding-inline: clamp(1rem, 3vw, 3rem);
+  color: var(--tp-muted);
+  font-size: .6875rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.tp-prices :is(th, td) + :is(th, td) { border-inline-start: 1px solid color-mix(in srgb, var(--tp-sand-line) 55%, transparent); }
 .tp-prices tr:last-child > * { background: var(--tp-surface); border-top: 1px solid var(--tp-sand-line); }
 .tp-prices tr:last-child th[scope="row"] { color: var(--tp-night); }
 .tp-prices td {
   color: var(--tp-heading);
   font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: .02em;
 }
-.tp-prices tr:first-child > .is-best { background: color-mix(in srgb, var(--tp-accent) 22%, var(--tp-surface)); color: var(--tp-night); }
+.tp-prices tr:first-child > .is-best { background: color-mix(in srgb, var(--tp-accent) 14%, var(--tp-surface)); color: var(--tp-night); }
 .tp-prices tr:last-child > .is-best {
   background: color-mix(in srgb, var(--tp-accent) 10%, var(--tp-surface));
   color: var(--tp-night);
-  font-weight: 700;
+  font-weight: 600;
 }
 .tp-prices__note {
   margin: .875rem 0 0;
