@@ -78,6 +78,13 @@ $tpm9_columns = array(
         <?php
         if ( has_nav_menu( 'footer_legal' ) ) {
             wp_nav_menu( array( 'theme_location' => 'footer_legal', 'container' => false, 'depth' => 1, 'menu_class' => 'tp-footer__legal' ) );
+        } elseif ( function_exists( 'tpm9_footer_legal_items' ) && tpm9_footer_legal_items() ) {
+            // No legal menu assigned: link the Terms and Privacy pages.
+            echo '<ul class="tp-footer__legal">';
+            foreach ( tpm9_footer_legal_items() as $tpm9_legal ) {
+                echo '<li><a href="' . esc_url( $tpm9_legal[1] ) . '">' . esc_html( $tpm9_legal[0] ) . '</a></li>';
+            }
+            echo '</ul>';
         }
         ?>
     </div>
