@@ -517,7 +517,7 @@ function tpm9_footer_link_items( $location ) {
 
 /**
  * Links for the footer's legal line: the Footer — Legal menu when one is assigned, otherwise
- * the Terms and Conditions and Privacy Policy pages (when they are published).
+ * the Terms and Conditions, Refund Policy and Privacy Policy pages (when they are published).
  *
  * @return array<int,array{0:string,1:string}> Label / URL pairs.
  */
@@ -537,6 +537,11 @@ function tpm9_footer_legal_items() {
     if ( $terms && 'publish' === $terms->post_status ) {
         $id    = function_exists( 'pll_get_post' ) ? ( (int) pll_get_post( $terms->ID ) ?: $terms->ID ) : $terms->ID;
         $out[] = array( __( 'Terms and Conditions', 'mde' ), get_permalink( $id ) );
+    }
+    $refund = get_page_by_path( 'refund-policy', OBJECT, 'page' );
+    if ( $refund && 'publish' === $refund->post_status ) {
+        $id    = function_exists( 'pll_get_post' ) ? ( (int) pll_get_post( $refund->ID ) ?: $refund->ID ) : $refund->ID;
+        $out[] = array( __( 'Refund Policy', 'mde' ), get_permalink( $id ) );
     }
     $privacy = (int) get_option( 'wp_page_for_privacy_policy' );
     if ( ! $privacy ) {

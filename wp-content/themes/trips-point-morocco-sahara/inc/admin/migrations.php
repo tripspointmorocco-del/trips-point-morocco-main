@@ -65,6 +65,12 @@ function tpm9_migrations() {
             'title' => __( '11. Remove the homepage gallery', 'mde' ),
             'text'  => __( 'The gallery section was deleted from the theme. This removes its saved copy from the homepage (and its translations) if the homepage was converted to blocks. Dry run changes nothing; rollback restores the old content.', 'mde' ),
         ),
+        'refund_page' => array(
+            'file'  => 'page-refund.php',
+            'log'   => 'tpm_refund_page_log',
+            'title' => __( '12. Refund Policy page', 'mde' ),
+            'text'  => __( 'Creates a published Refund Policy page at /refund-policy/ that restates the cancellation rules already in the Terms (free up to 48 hours before departure, deposit kept after that, full refund when we change or cancel the tour). It states no refund timing. Dry run changes nothing; rollback removes the page it created. Run after item 7.', 'mde' ),
+        ),
         'tour_p3m' => array(
             'file'  => 'tour-private-3-day-merzouga.php',
             'log'   => 'tpm_tour_p3m_log',
