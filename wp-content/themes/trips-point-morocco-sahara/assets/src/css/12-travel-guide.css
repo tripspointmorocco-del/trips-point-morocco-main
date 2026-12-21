@@ -398,3 +398,18 @@ main#primary.tp-guide-index .tp-post-card__body,
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
+
+/* Guide header: the details box is light, so its text is dark; the author link stays white on the photo. */
+.tp-article__trust,
+.tp-article__trust a {
+  color: var(--tp-ink);
+}
+
+.tp-article__trust a {
+  font-weight: 600;
+}
+
+.single-post .tp-page-header .tp-article__byline a {
+  color: inherit;
+  font-weight: 600;
+}
