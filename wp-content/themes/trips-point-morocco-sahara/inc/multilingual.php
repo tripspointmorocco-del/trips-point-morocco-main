@@ -105,6 +105,33 @@ function tpm9_subdomain_languages() {
 function tpm9_language_items() {
     $items = array();
 
+    // Custom links (Settings → Language links) win over any translation plugin: when at least one
+    // language has an address there, the switcher is exactly that list and nothing else.
+    $custom = array_values( array_filter( tpm9_subdomain_languages(), static function ( $row ) {
+        return '' !== $row['url'];
+    } ) );
+    if ( $custom ) {
+        $home = wp_parse_url( (string) get_option( 'home' ) );
+        $main = strtolower( preg_replace( '/^www\./', '', (string) ( $home['host'] ?? '' ) ) );
+        $host = strtolower( preg_replace( '/^www\./', '', (string) preg_replace( '/:\d+$/', '', isset( $_SERVER['HTTP_HOST'] ) ? wp_unslash( $_SERVER['HTTP_HOST'] ) : '' ) ) );
+        $items[] = array(
+            'code'    => 'EN',
+            'name'    => 'English',
+            'url'     => ( ! empty( $home['scheme'] ) ? $home['scheme'] : 'https' ) . '://' . $main . '/',
+            'current' => '' === $host || $host === $main,
+        );
+        foreach ( $custom as $row ) {
+            $row_host = strtolower( (string) wp_parse_url( $row['url'], PHP_URL_HOST ) );
+            $items[]  = array(
+                'code'    => strtoupper( $row['code'] ),
+                'name'    => $row['label'],
+                'url'     => $row['url'],
+                'current' => '' !== $row_host && $row_host === $host,
+            );
+        }
+        return $items;
+    }
+
     // Polylang: stays on the current translated page whenever a translation exists.
     if ( function_exists( 'pll_the_languages' ) ) {
         $langs = pll_the_languages( array( 'raw' => 1, 'hide_if_empty' => 0, 'hide_if_no_translation' => 0 ) );
