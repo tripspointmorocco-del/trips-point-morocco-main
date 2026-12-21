@@ -381,3 +381,20 @@ main#primary.tp-guide-index .tp-post-card__body,
 .tp-article__body table :is(tbody, tfoot):last-child tr:last-child > * {
   border-bottom: 0;
 }
+
+/* Travel guide links: no underline, the accent colour marks them. Underline returns on hover and keyboard focus. */
+.tp-guide-index .tp-prose a:not(.wp-block-button__link):not(.tp-btn),
+.single-post .tp-prose a:not(.wp-block-button__link):not(.tp-btn),
+.single-post .tp-article__byline a {
+  color: var(--tp-accent-ink);
+  text-decoration: none;
+}
+
+.tp-guide-index .tp-prose a:not(.wp-block-button__link):not(.tp-btn):is(:hover, :focus-visible),
+.single-post .tp-prose a:not(.wp-block-button__link):not(.tp-btn):is(:hover, :focus-visible),
+.single-post .tp-article__byline a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
