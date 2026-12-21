@@ -35,6 +35,12 @@ function tpm9_migrations() {
             'title' => __( '3. Homepage photo', 'mde' ),
             'text'  => __( 'Puts the Sahara camel-caravan photo under the "Sahara is calling" headline in place of the waterfall.', 'mde' ),
         ),
+        'pages' => array(
+            'file'  => 'pages-about-terms-checkout.php',
+            'log'   => 'tpm_pages_log',
+            'title' => __( '7. About, Terms and Conditions and Checkout pages', 'mde' ),
+            'text'  => __( 'Writes finished content into these three pages in the theme\'s own styles: the About text kept as written plus how booking works, the Terms (online deposit, balance in cash, free cancellation up to 48 hours before departure) and a step-by-step Checkout page. Each page\'s old content is saved first. Dry run changes nothing; rollback restores the old content. Have the Terms read by someone who knows Moroccan law.', 'mde' ),
+        ),
         'tour_p3m' => array(
             'file'  => 'tour-private-3-day-merzouga.php',
             'log'   => 'tpm_tour_p3m_log',
