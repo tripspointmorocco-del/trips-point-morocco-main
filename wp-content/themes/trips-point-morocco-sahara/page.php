@@ -36,7 +36,7 @@ get_header();
             <?php endif; ?>
             <div class="tp-container tp-container--narrow tp-prose">
                 <?php
-                if ( $tpm9_commerce_page && $tpm9_show_content ) {
+                if ( $tpm9_commerce_page && $tpm9_show_content && '' === trim( wp_strip_all_tags( get_the_content() ) ) ) {
                     get_template_part( 'template-parts/commerce/inactive', null, array( 'page' => $tpm9_commerce_page ) );
                 } else {
                     the_content();
