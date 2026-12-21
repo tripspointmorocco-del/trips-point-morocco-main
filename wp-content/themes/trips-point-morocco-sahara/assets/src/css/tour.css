@@ -2276,7 +2276,7 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
   text-align: center;
 }
 .tp-prices :is(th, td) {
-  padding: 1.25rem clamp(.75rem, 1.6vw, 1.5rem);
+  padding: 1.09375rem clamp(.75rem, 1.6vw, 1.5rem);
   white-space: nowrap;
 }
 .tp-prices tr:first-child > * {
@@ -2318,7 +2318,7 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
     scrollbar-width: none;
   }
   .tp-prices__card::-webkit-scrollbar { display: none; }
-  .tp-prices :is(th, td) { padding: .95rem .875rem; }
+  .tp-prices :is(th, td) { padding: .79375rem .875rem; }
   .tp-prices th[scope="row"] {
     padding-inline: .75rem;
     font-size: .75rem;
