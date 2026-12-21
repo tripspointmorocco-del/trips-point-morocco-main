@@ -39,7 +39,7 @@ function tpm9_story_more_max() {
 }
 
 function tpm9_home_section_order( $value = null ) {
-    $sections = array( 'trust', 'tours', 'comparison', 'why', 'story', 'gallery', 'faq', 'reviews', 'blog', 'content', 'final' );
+    $sections = array( 'trust', 'tours', 'comparison', 'why', 'story', 'faq', 'reviews', 'blog', 'content', 'final' );
     if ( null === $value ) {
         $value = get_theme_mod( 'mde_home_section_order', implode( ', ', $sections ) );
     }
@@ -50,14 +50,6 @@ function tpm9_home_section_order( $value = null ) {
 
 function tpm9_sanitize_home_section_order( $value ) {
     return implode( ', ', tpm9_home_section_order( is_string( $value ) ? $value : '' ) );
-}
-
-function tpm9_home_gallery_ids( $value = null ) {
-    if ( null === $value ) {
-        $value = get_theme_mod( 'mde_home_gallery_ids', '' );
-    }
-    $ids = wp_parse_id_list( is_string( $value ) ? $value : '' );
-    return array_values( array_filter( $ids, 'wp_attachment_is_image' ) );
 }
 
 function tpm9_display_count( $key, $default ) {
@@ -590,7 +582,6 @@ function tpm9_copy_defaults() {
         'mde_hero_title'       => __( 'The Sahara is calling.', 'mde' ),
         'mde_hero_accent'      => __( 'Will you answer?', 'mde' ),
         'mde_hero_subtitle'    => __( 'Ride a camel into the dunes at sunset and sleep under the Sahara stars, on a trip planned by our team in Morocco.', 'mde' ),
-        'mde_home_gallery_title' => __( 'Photo gallery', 'mde' ),
         'mde_hero_cta'         => __( 'Browse tours', 'mde' ),
         'mde_hero_cta2'        => __( 'Plan a private trip', 'mde' ),
         'mde_tours_kicker'     => __( 'Our tours', 'mde' ),

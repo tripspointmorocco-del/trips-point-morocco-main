@@ -131,13 +131,12 @@ function tpm9_home_panel_schema() {
     $layout = array();
     $layout[] = $f( 'mde_show_hero', __( 'Show: Hero', 'mde' ), 'toggle', true );
     foreach ( tpm9_home_panel_sections() as $slug => $label ) {
-        if ( 'content' === $slug || 'gallery' === $slug ) {
-            continue; // Content has no switch (choose its page in the Customizer); gallery is added below.
+        if ( 'content' === $slug ) {
+            continue; // Content has no switch (choose its page in the Customizer).
         }
         /* translators: %s: section name. */
         $layout[] = $f( 'mde_show_' . $slug, sprintf( __( 'Show: %s', 'mde' ), $label ), 'toggle', true );
     }
-    $layout[] = $f( 'mde_show_gallery', __( 'Show: Photo gallery', 'mde' ), 'toggle', true );
     $layout[] = $f( 'mde_home_tour_count', __( 'Tours per category', 'mde' ), 'number', 3 );
     $layout[] = $f( 'mde_home_review_count', __( 'Reviews shown', 'mde' ), 'number', 3 );
     $layout[] = $f( 'mde_home_faq_count', __( 'Questions shown', 'mde' ), 'number', 7 );
@@ -167,7 +166,6 @@ function tpm9_home_panel_sections() {
         'comparison' => __( 'Desert comparison', 'mde' ),
         'why'        => __( 'Why book direct', 'mde' ),
         'story'      => __( 'Our story', 'mde' ),
-        'gallery'    => __( 'Photo gallery', 'mde' ),
         'faq'        => __( 'Questions (FAQ)', 'mde' ),
         'reviews'    => __( 'Reviews', 'mde' ),
         'blog'       => __( 'Travel guides', 'mde' ),

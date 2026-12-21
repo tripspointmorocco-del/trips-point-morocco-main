@@ -59,6 +59,12 @@ function tpm9_migrations() {
             'title' => __( '10. Privacy Policy page', 'mde' ),
             'text'  => __( 'Creates a published Privacy Policy page at /privacy-policy/ and sets it as WordPress\'s Privacy page. It says only what the site does: enquiries open a WhatsApp draft, booking requests are stored, deposits go through the payment provider, no advertising or analytics cookies. Dry run changes nothing; rollback removes the page it created. Have it read by someone who knows Moroccan data protection law.', 'mde' ),
         ),
+        'home_gallery' => array(
+            'file'  => 'home-remove-gallery.php',
+            'log'   => 'tpm_home_gallery_log',
+            'title' => __( '11. Remove the homepage gallery', 'mde' ),
+            'text'  => __( 'The gallery section was deleted from the theme. This removes its saved copy from the homepage (and its translations) if the homepage was converted to blocks. Dry run changes nothing; rollback restores the old content.', 'mde' ),
+        ),
         'tour_p3m' => array(
             'file'  => 'tour-private-3-day-merzouga.php',
             'log'   => 'tpm_tour_p3m_log',

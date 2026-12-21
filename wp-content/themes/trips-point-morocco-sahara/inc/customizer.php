@@ -104,13 +104,6 @@ function tpm9_customize_register( $wp_customize ) {
 		'section' => 'mde_home_layout',
 		'type' => 'dropdown-pages',
 	) );
-	$wp_customize->add_setting( 'mde_show_gallery', array( 'default' => true, 'sanitize_callback' => 'wp_validate_boolean' ) );
-	$wp_customize->add_control( 'mde_show_gallery', array(
-		'label'       => __( 'Show the homepage photo gallery', 'mde' ),
-		'description' => __( 'Choose its photos in Trips Point → Website.', 'mde' ),
-		'section'     => 'mde_home_layout',
-		'type'        => 'checkbox',
-	) );
 	foreach ( array(
 		'mde_home_tour_count' => array( __( 'Tours per category on the homepage', 'mde' ), 3 ),
 		'mde_home_review_count' => array( __( 'Homepage reviews', 'mde' ), 3 ),

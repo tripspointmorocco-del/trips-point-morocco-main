@@ -190,7 +190,6 @@ function tpm9_story_register_routes() {
                 'final' => 'tpm9_final_editable_markup',
                 'hero'  => 'tpm9_hero_editable_markup',
                 'comparison' => 'tpm9_comparison_editable_markup',
-                'gallery'    => 'tpm9_gallery_editable_markup',
                 'reviews'    => 'tpm9_reviews_editable_markup',
                 'faq'        => 'tpm9_faq_editable_markup',
                 'tours'      => 'tpm9_tours_editable_markup',
