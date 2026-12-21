@@ -61,7 +61,6 @@ function tpm9_section_block_defs() {
         'home-comparison' => $home( 'comparison', __( 'Desert comparison table', 'mde' ), __( 'Compare the desert trips side by side.', 'mde' ) ),
         'home-why'        => $home( 'why', __( 'Why book direct', 'mde' ), __( 'Four reasons to book with you.', 'mde' ) ),
         'home-story'      => $home( 'story', __( 'Our story', 'mde' ), __( 'Photo, text, figures and the extra story blocks.', 'mde' ) ),
-        'home-gallery'    => $home( 'gallery', __( 'Photo gallery', 'mde' ), __( 'The homepage photo gallery.', 'mde' ) ),
         'home-faq'        => $home( 'faq', __( 'Questions (FAQ)', 'mde' ), __( 'Frequently asked questions.', 'mde' ) ),
         'home-reviews'    => $home( 'reviews', __( 'Traveller reviews', 'mde' ), __( 'Approved tour reviews.', 'mde' ) ),
         'home-blog'       => $home( 'blog', __( 'Travel guides', 'mde' ), __( 'Latest travel guide articles.', 'mde' ) ),
@@ -243,7 +242,7 @@ function tpm9_register_section_blocks() {
     wp_add_inline_script( $script, 'window.TPM9SectionBlocks = ' . wp_json_encode( array(
         'blocks'     => $editor,
         'panelSlot'  => 'tpm9-home-panel/home',
-        'editable'   => array( 'tpm/home-story' => 'story', 'tpm/home-trust' => 'trust', 'tpm/home-why' => 'why', 'tpm/home-final' => 'final', 'tpm/home-hero' => 'hero', 'tpm/home-comparison' => 'comparison', 'tpm/home-gallery' => 'gallery', 'tpm/home-reviews' => 'reviews', 'tpm/home-faq' => 'faq', 'tpm/home-tours' => 'tours', 'tpm/home-blog' => 'blog' ),
+        'editable'   => array( 'tpm/home-story' => 'story', 'tpm/home-trust' => 'trust', 'tpm/home-why' => 'why', 'tpm/home-final' => 'final', 'tpm/home-hero' => 'hero', 'tpm/home-comparison' => 'comparison', 'tpm/home-reviews' => 'reviews', 'tpm/home-faq' => 'faq', 'tpm/home-tours' => 'tours', 'tpm/home-blog' => 'blog' ),
     ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
 }
 add_action( 'init', 'tpm9_register_section_blocks', 55 );

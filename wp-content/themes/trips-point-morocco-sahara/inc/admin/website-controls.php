@@ -65,10 +65,6 @@ function tpm9_dashboard_website_fields() {
             'mde_hero_accent'   => __( 'Accent heading', 'mde' ),
             'mde_hero_subtitle' => __( 'Homepage subtitle', 'mde' ),
         );
-        $fields['gallery'] = array(
-            'mde_home_gallery_title' => __( 'Gallery heading', 'mde' ),
-            'mde_home_gallery_ids'   => __( 'Gallery image IDs', 'mde' ),
-        );
         // Business details used in the header, footer, contact buttons and trust lines.
         $fields['contact'] = array(
             'mde_phone'    => __( 'Phone (as shown)', 'mde' ),
@@ -112,9 +108,6 @@ function tpm9_website_field_type( $key ) {
  * @return string|WP_Error
  */
 function tpm9_website_field_clean( $key, $value ) {
-    if ( 'mde_home_gallery_ids' === $key ) {
-        return implode( ',', tpm9_home_gallery_ids( $value ) );
-    }
     if ( 'mde_whatsapp' === $key ) {
         return preg_replace( '/\D+/', '', $value );
     }
@@ -218,14 +211,12 @@ function tpm9_dashboard_website( $from_pages = false ) {
     $titles = array(
         'identity' => __( 'Site identity', 'mde' ),
         'hero'     => __( 'Homepage hero text', 'mde' ),
-        'gallery'  => __( 'Homepage photo gallery', 'mde' ),
         'contact'  => __( 'Contact and business details', 'mde' ),
         'social'   => __( 'Social and review pages', 'mde' ),
     );
     $previews = array(
         'identity' => array( 'title_tagline', __( 'Logo and identity preview', 'mde' ) ),
         'hero'     => array( 'mde_hero', __( 'Hero photos and preview', 'mde' ) ),
-        'gallery'  => array( 'mde_home_layout', __( 'Gallery position and visibility', 'mde' ) ),
         'contact'  => array( 'mde_contact', __( 'Contact and booking settings', 'mde' ) ),
         'social'   => array( 'mde_footer', __( 'Footer preview', 'mde' ) ),
     );
@@ -257,7 +248,7 @@ function tpm9_dashboard_website( $from_pages = false ) {
                     <?php wp_nonce_field( 'tpm9_save_website_' . $group ); ?>
                     <?php foreach ( $fields as $key => $label ) : ?>
                         <label for="<?php echo esc_attr( 'tpd-' . $key ); ?>"><?php echo esc_html( $label ); ?></label>
-                        <input type="<?php echo esc_attr( tpm9_website_field_type( $key ) ); ?>" id="<?php echo esc_attr( 'tpd-' . $key ); ?>" name="<?php echo esc_attr( $key ); ?>" value="<?php echo esc_attr( tpm9_website_field_value( $key ) ); ?>"<?php echo 'mde_whatsapp' === $key ? ' inputmode="numeric"' : ''; ?> <?php if ( 'blogname' === $key ) : ?>required<?php endif; ?> <?php if ( 'mde_home_gallery_ids' === $key ) : ?>data-tpm9-gallery<?php endif; ?>>
+                        <input type="<?php echo esc_attr( tpm9_website_field_type( $key ) ); ?>" id="<?php echo esc_attr( 'tpd-' . $key ); ?>" name="<?php echo esc_attr( $key ); ?>" value="<?php echo esc_attr( tpm9_website_field_value( $key ) ); ?>"<?php echo 'mde_whatsapp' === $key ? ' inputmode="numeric"' : ''; ?> <?php if ( 'blogname' === $key ) : ?>required<?php endif; ?>>
                     <?php endforeach; ?>
                     <div class="tpd-form__actions">
                         <button type="submit" class="button button-primary"><?php esc_html_e( 'Save changes', 'mde' ); ?></button>

@@ -272,53 +272,6 @@ function tpm9_comparison_editable_markup() {
 }
 
 /**
- * Photo gallery: a heading and a gallery block with one image block per photo.
- */
-function tpm9_gallery_editable_markup() {
-    $ids = tpm9_home_gallery_ids();
-    if ( ! $ids ) {
-        return '';
-    }
-    $images = array();
-    foreach ( $ids as $id ) {
-        $url = wp_get_attachment_image_url( $id, 'medium_large' );
-        if ( ! $url ) {
-            continue;
-        }
-        $alt      = trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
-        $images[] = tpm9_blk_leaf( 'core/image', array( 'id' => (int) $id, 'sizeSlug' => 'medium_large', 'linkDestination' => 'none' ),
-            '<figure class="wp-block-image size-medium_large"><img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '" class="wp-image-' . (int) $id . '"/></figure>' );
-    }
-    if ( ! $images ) {
-        return '';
-    }
-    $open    = '<figure class="wp-block-gallery has-nested-images columns-default tp-home-gallery">';
-    $content = array( $open );
-    foreach ( $images as $unused ) {
-        $content[] = null;
-    }
-    $content[] = '</figure>';
-    $gallery   = array(
-        'blockName'    => 'core/gallery',
-        'attrs'        => array( 'linkTo' => 'none', 'imageCrop' => false, 'className' => 'tp-home-gallery' ),
-        'innerBlocks'  => $images,
-        'innerHTML'    => $open . '</figure>',
-        'innerContent' => $content,
-    );
-    $title = trim( (string) tpm9_mod( 'mde_home_gallery_title' ) ) ?: __( 'Photo gallery', 'mde' );
-
-    return serialize_blocks( array(
-        tpm9_blk_group( array( 'tagName' => 'section', 'className' => 'tp-section tp-section--paper', 'anchor' => 'photo-gallery' ), 'section', array(
-            tpm9_blk_group( array( 'className' => 'tp-container' ), 'div', array(
-                tpm9_blk_group( array( 'tagName' => 'header', 'className' => 'tp-section-head' ), 'header',
-                    array( tpm9_blk_heading( 2, 'tp-section-head__title', esc_html( $title ), 'tp-home-gallery-title' ) ) ),
-                $gallery,
-            ) ),
-        ) ),
-    ) );
-}
-
-/**
  * Paragraphs from plain answer text: blank lines split paragraphs, safe inline HTML is kept.
  *
  * @return array<int,array> Paragraph blocks.
