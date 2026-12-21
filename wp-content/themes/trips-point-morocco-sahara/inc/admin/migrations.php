@@ -71,6 +71,12 @@ function tpm9_migrations() {
             'title' => __( '12. Refund Policy page', 'mde' ),
             'text'  => __( 'Creates a published Refund Policy page at /refund-policy/ that restates the cancellation rules already in the Terms (free up to 48 hours before departure, deposit kept after that, full refund when we change or cancel the tour). It states no refund timing. Dry run changes nothing; rollback removes the page it created. Run after item 7.', 'mde' ),
         ),
+        'language_folders' => array(
+            'file'  => 'language-folders.php',
+            'log'   => 'tpm_language_folders_log',
+            'title' => __( '13. Language folders instead of subdomains', 'mde' ),
+            'text'  => __( 'Sets Polylang to use folders (/fr/, /es/) instead of subdomains (fr., es.), with English staying at the root. The old subdomains then redirect to the folders. No language is deleted. Dry run changes nothing; rollback restores the previous setting. Clear the cache and open /fr/ and /es/ afterwards.', 'mde' ),
+        ),
         'tour_p3m' => array(
             'file'  => 'tour-private-3-day-merzouga.php',
             'log'   => 'tpm_tour_p3m_log',
