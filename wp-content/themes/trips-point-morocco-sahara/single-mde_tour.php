@@ -59,8 +59,8 @@ while ( have_posts() ) :
     $important     = tpm92_lines( tpm92_meta( $id, 'important_info' ) );
     $not_suitable  = tpm92_lines( tpm92_meta( $id, 'not_suitable' ) );
     $faq           = tpm9_tour_list( $id, 'faq' );
-    // Good to know: the tour's own cancellation summary, or the site-wide text from the Customizer.
-    $info_cancellation = trim( $cancellation ) ?: trim( (string) get_theme_mod( 'mde_info_cancellation_text', '' ) );
+    // Good to know: the site-wide text from the Customizer when set (it applies to every tour), otherwise the tour's own cancellation summary.
+    $info_cancellation = trim( (string) get_theme_mod( 'mde_info_cancellation_text', '' ) ) ?: trim( $cancellation );
     $has_info      = $important || $not_suitable || $info_cancellation;
     $has_included  = $included || $excluded;
     $facts         = array_filter( array(
