@@ -91,7 +91,7 @@ function tpm9_language_links_page() {
     ?>
     <div class="wrap">
         <h1><?php esc_html_e( 'Language links', 'mde' ); ?></h1>
-        <p><?php esc_html_e( 'English is this site. Add the other language versions by their subdomain. A language appears in the header, menu and footer once it has a URL.', 'mde' ); ?></p>
+        <p><?php esc_html_e( 'English is this site. Add the other language versions by their subdomain. A language appears in the header, menu and footer once it has a URL. As soon as one language has a URL here, this list replaces the automatic Polylang switcher; clear every URL to go back to it.', 'mde' ); ?></p>
         <p><?php esc_html_e( 'Spanish, Italian and German are ready: paste each address (for example https://es.trips-point-morocco.com/) when that version is online, then Save. Clear a row to remove a language.', 'mde' ); ?></p>
         <form method="post" action="options.php">
             <?php settings_fields( 'tpm_language_options' ); ?>
