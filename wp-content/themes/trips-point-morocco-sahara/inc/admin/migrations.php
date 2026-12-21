@@ -53,6 +53,12 @@ function tpm9_migrations() {
             'title' => __( '9. About page layout', 'mde' ),
             'text'  => __( 'Rebuilds the About page with a photo and intro, two columns (what we organise, how we plan), a six-point grid and a closing photo row, in the theme\'s own colours. Uses only facts the site already states and two photos from the media library (hero-desert.jpg and desert-tour-5.jpeg; a missing one is left out). Run it after item 7 if you use both: it replaces the About text from item 7. The old content is saved first; dry run changes nothing; rollback restores it.', 'mde' ),
         ),
+        'privacy_page' => array(
+            'file'  => 'page-privacy.php',
+            'log'   => 'tpm_privacy_page_log',
+            'title' => __( '10. Privacy Policy page', 'mde' ),
+            'text'  => __( 'Creates a published Privacy Policy page at /privacy-policy/ and sets it as WordPress\'s Privacy page. It says only what the site does: enquiries open a WhatsApp draft, booking requests are stored, deposits go through the payment provider, no advertising or analytics cookies. Dry run changes nothing; rollback removes the page it created. Have it read by someone who knows Moroccan data protection law.', 'mde' ),
+        ),
         'tour_p3m' => array(
             'file'  => 'tour-private-3-day-merzouga.php',
             'log'   => 'tpm_tour_p3m_log',

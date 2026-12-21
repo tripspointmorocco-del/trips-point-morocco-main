@@ -563,6 +563,41 @@ function tpm9_footer_link_items( $location ) {
 }
 
 /**
+ * Links for the footer's legal line: the Footer — Legal menu when one is assigned, otherwise
+ * the Terms and Conditions and Privacy Policy pages (when they are published).
+ *
+ * @return array<int,array{0:string,1:string}> Label / URL pairs.
+ */
+function tpm9_footer_legal_items() {
+    $locs = get_nav_menu_locations();
+    if ( has_nav_menu( 'footer_legal' ) && ! empty( $locs['footer_legal'] ) ) {
+        $out = array();
+        foreach ( (array) wp_get_nav_menu_items( $locs['footer_legal'] ) as $item ) {
+            if ( 0 === (int) $item->menu_item_parent ) {
+                $out[] = array( $item->title, $item->url );
+            }
+        }
+        return $out;
+    }
+    $out   = array();
+    $terms = get_page_by_path( 'terms-and-conditions', OBJECT, 'page' );
+    if ( $terms && 'publish' === $terms->post_status ) {
+        $id    = function_exists( 'pll_get_post' ) ? ( (int) pll_get_post( $terms->ID ) ?: $terms->ID ) : $terms->ID;
+        $out[] = array( __( 'Terms and Conditions', 'mde' ), get_permalink( $id ) );
+    }
+    $privacy = (int) get_option( 'wp_page_for_privacy_policy' );
+    if ( ! $privacy ) {
+        $page    = get_page_by_path( 'privacy-policy', OBJECT, 'page' );
+        $privacy = $page ? $page->ID : 0;
+    }
+    if ( $privacy && 'publish' === get_post_status( $privacy ) ) {
+        $id    = function_exists( 'pll_get_post' ) ? ( (int) pll_get_post( $privacy ) ?: $privacy ) : $privacy;
+        $out[] = array( __( 'Privacy Policy', 'mde' ), get_permalink( $id ) );
+    }
+    return $out;
+}
+
+/**
  * A list block of links (class tp-footer__links or tp-footer__legal).
  */
 function tpm9_blk_link_list( $class, $items ) {
@@ -652,15 +687,7 @@ function tpm9_footer_editable_markup() {
         $copy .= ' <span class="tp-footer__license">' . esc_html( tpm9_opt( 'license' ) ) . '</span>';
     }
     $bottom = array( tpm9_blk_para( 'tp-footer__copy', $copy ) );
-    $legal  = array();
-    $locs   = get_nav_menu_locations();
-    if ( has_nav_menu( 'footer_legal' ) && ! empty( $locs['footer_legal'] ) ) {
-        foreach ( (array) wp_get_nav_menu_items( $locs['footer_legal'] ) as $item ) {
-            if ( 0 === (int) $item->menu_item_parent ) {
-                $legal[] = array( $item->title, $item->url );
-            }
-        }
-    }
+    $legal      = tpm9_footer_legal_items();
     $legal_list = tpm9_blk_link_list( 'tp-footer__legal', $legal );
     if ( $legal_list ) {
         $bottom[] = $legal_list;
