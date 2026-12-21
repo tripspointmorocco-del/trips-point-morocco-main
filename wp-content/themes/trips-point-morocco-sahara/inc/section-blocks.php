@@ -387,7 +387,7 @@ function tpm9_render_layout( $type ) {
 
 /**
  * Give the editor the real site stylesheet on screens that preview section blocks
- * (the front page and layouts), so a block looks in the editor like it does on the site.
+ * (pages and layouts), so a block looks in the editor like it does on the site.
  * WordPress scopes these rules to the editor canvas, and other screens are unchanged.
  */
 function tpm9_section_preview_styles( $settings, $context ) {
@@ -395,8 +395,8 @@ function tpm9_section_preview_styles( $settings, $context ) {
     if ( ! $post ) {
         return $settings;
     }
-    $is_front  = 'page' === $post->post_type && (int) $post->ID === (int) get_option( 'page_on_front' );
-    if ( 'tpm_layout' !== $post->post_type && ! $is_front ) {
+    // Layouts and every page (the homepage, About, Contact, Terms, Checkout and the rest).
+    if ( 'tpm_layout' !== $post->post_type && 'page' !== $post->post_type ) {
         return $settings;
     }
     $file = TPM9_THEME_DIR . '/assets/dist/main.min.css';
