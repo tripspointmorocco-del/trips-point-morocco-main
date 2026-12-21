@@ -41,6 +41,18 @@ function tpm9_migrations() {
             'title' => __( '7. About, Terms and Conditions and Checkout pages', 'mde' ),
             'text'  => __( 'Writes finished content into these three pages in the theme\'s own styles: the About text kept as written plus how booking works, the Terms (online deposit, balance in cash, free cancellation up to 48 hours before departure) and a step-by-step Checkout page. Each page\'s old content is saved first. Dry run changes nothing; rollback restores the old content. Have the Terms read by someone who knows Moroccan law.', 'mde' ),
         ),
+        'contact_page' => array(
+            'file'  => 'page-contact.php',
+            'log'   => 'tpm_contact_page_log',
+            'title' => __( '8. Contact page layout', 'mde' ),
+            'text'  => __( 'Rebuilds the Contact page with three help cards (call, message, plan your trip) and a row with a short text and the enquiry form in a card, in the theme\'s own colours. The form now asks for name, email (optional) and phone (optional) and still opens WhatsApp with the draft. The old content is saved first; dry run changes nothing; rollback restores it.', 'mde' ),
+        ),
+        'about_page' => array(
+            'file'  => 'page-about.php',
+            'log'   => 'tpm_about_page_log',
+            'title' => __( '9. About page layout', 'mde' ),
+            'text'  => __( 'Rebuilds the About page with a photo and intro, two columns (what we organise, how we plan), a six-point grid and a closing photo row, in the theme\'s own colours. Uses only facts the site already states and two photos from the media library (hero-desert.jpg and desert-tour-5.jpeg; a missing one is left out). Run it after item 7 if you use both: it replaces the About text from item 7. The old content is saved first; dry run changes nothing; rollback restores it.', 'mde' ),
+        ),
         'tour_p3m' => array(
             'file'  => 'tour-private-3-day-merzouga.php',
             'log'   => 'tpm_tour_p3m_log',

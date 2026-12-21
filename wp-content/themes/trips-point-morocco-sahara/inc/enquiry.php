@@ -68,7 +68,7 @@ add_filter( 'wp_robots', static function ( $robots ) {
  * @return string
  */
 function tpm9_enquiry_shortcode( $atts ) {
-    $atts = shortcode_atts( array( 'type' => 'contact' ), $atts, 'tpm_enquiry' );
+    $atts = shortcode_atts( array( 'type' => 'contact', 'heading' => '1' ), $atts, 'tpm_enquiry' );
     $plan = 'plan' === $atts['type'];
     $chat = tpm9_whatsapp_chat_url();
     $title = $plan ? tpm9_mod( 'mde_plan_form_title' ) : __( 'Talk to our team', 'mde' );
@@ -88,10 +88,12 @@ function tpm9_enquiry_shortcode( $atts ) {
     ob_start();
     ?>
     <div class="tpm-enquiry">
-        <h2><?php echo esc_html( $title ); ?></h2>
+        <?php if ( '0' !== $atts['heading'] ) : ?>
+            <h2><?php echo esc_html( $title ); ?></h2>
+        <?php endif; ?>
         <?php if ( $plan ) : ?>
             <p><?php echo esc_html( tpm9_mod( 'mde_plan_form_intro' ) ); ?></p>
-        <?php else : ?>
+        <?php elseif ( '0' !== $atts['heading'] ) : ?>
             <p>
                 <?php esc_html_e( 'Ask about a tour, pickup location, availability or cancellation terms. Reach Trips Point Morocco on WhatsApp at', 'mde' ); ?>
                 <a href="<?php echo esc_url( $chat ); ?>"><?php echo esc_html( tpm9_enquiry_display_number( $chat ) ); ?></a>.
@@ -109,6 +111,13 @@ function tpm9_enquiry_shortcode( $atts ) {
                 <label><?php echo esc_html( tpm9_mod( 'mde_plan_form_city_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_city_draft' ) ); ?>" required maxlength="80" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_city_placeholder' ) ); ?>"></label>
                 <label><?php echo esc_html( tpm9_mod( 'mde_plan_form_dates_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_dates_draft' ) ); ?>" required maxlength="80" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_dates_placeholder' ) ); ?>"></label>
                 <label><?php echo esc_html( tpm9_mod( 'mde_plan_form_travellers_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_travellers_draft' ) ); ?>" required type="number" min="1" value="2"></label>
+            <?php endif; ?>
+            <?php if ( ! $plan ) : ?>
+                <div class="tpm-enquiry__row">
+                    <label><?php esc_html_e( 'Name', 'mde' ); ?><input data-field="<?php echo esc_attr__( 'Name', 'mde' ); ?>" required maxlength="80" autocomplete="name" placeholder="<?php echo esc_attr__( 'Your name', 'mde' ); ?>"></label>
+                    <label><?php esc_html_e( 'Email', 'mde' ); ?><input data-field="<?php echo esc_attr__( 'Email', 'mde' ); ?>" type="email" maxlength="120" autocomplete="email" placeholder="<?php echo esc_attr__( 'Your email', 'mde' ); ?>"></label>
+                </div>
+                <label><?php esc_html_e( 'Phone number', 'mde' ); ?><input data-field="<?php echo esc_attr__( 'Phone', 'mde' ); ?>" type="tel" maxlength="30" autocomplete="tel" placeholder="<?php echo esc_attr__( 'Your phone number', 'mde' ); ?>"></label>
             <?php endif; ?>
             <label><?php echo esc_html( $plan ? tpm9_mod( 'mde_plan_form_message_label' ) : __( 'Your question', 'mde' ) ); ?><textarea name="text" rows="4" maxlength="800" required></textarea></label>
             <p><?php echo esc_html( $plan ? tpm9_mod( 'mde_plan_form_whatsapp_note' ) : __( 'WhatsApp will open with your draft. Review it and press Send there. This does not confirm a booking.', 'mde' ) ); ?></p>
