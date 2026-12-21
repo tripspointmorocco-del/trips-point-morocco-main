@@ -83,7 +83,7 @@
     const [switching, setSwitching] = useState(false);
 
     useEffect(() => {
-      apiFetch({ path: "/tpm9/v1/home" })
+      apiFetch({ path: "/tpm9/v1/home?post=" + TPM9HomePanel.frontPageId })
         .then((res) => { setData(res); setValues(res.values); setOrder(res.order); })
         .catch(() => setStatus({ type: "error", text: __("The homepage settings could not be loaded. Reload the page and try again.", "mde") }));
     }, []);
@@ -119,7 +119,7 @@
 
     const switchLayout = (action) => {
       setSwitching(true);
-      apiFetch({ path: "/tpm9/v1/home/layout", method: "POST", data: { action } })
+      apiFetch({ path: "/tpm9/v1/home/layout", method: "POST", data: { action, post: TPM9HomePanel.frontPageId } })
         .then(() => window.location.reload())
         .catch((error) => { setSwitching(false); setConfirming(""); setStatus({ type: "error", text: error?.message || __("The layout could not be changed. Nothing was changed.", "mde") }); });
     };
@@ -165,6 +165,8 @@
       data ? h(Fragment, null,
         h("p", { className: "tpm9-hp__note", style: { padding: "12px 16px 0" } },
           __("These are the same settings as Appearance → Customize, so either place works. Colours, fonts, menu and footer are still in the Customizer.", "mde")),
+        TPM9HomePanel.isTranslation ? h("p", { className: "tpm9-hp__note", style: { padding: "0 16px" } },
+          __("This is another language's homepage. The text fields below are shared by every language. To translate this page: build it from blocks, press Convert to editable blocks on each section, then edit the text here.", "mde")) : null,
         layoutBox,
         data.schema.map((group, index) => h(PanelBody, { key: group.id, title: group.title, initialOpen: false },
           group.id === "layout" && !blocksMode ? h(Fragment, null,

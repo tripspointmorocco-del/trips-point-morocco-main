@@ -245,13 +245,13 @@ function tpm9_home_panel_register_routes() {
         array(
             'methods'             => 'GET',
             'permission_callback' => 'tpm9_home_panel_can_edit',
-            'callback'            => static function () {
+            'callback'            => static function ( WP_REST_Request $request ) {
                 return rest_ensure_response( array(
                     'schema'   => tpm9_home_panel_schema(),
                     'values'   => tpm9_home_panel_values(),
                     'order'    => function_exists( 'tpm9_home_section_order' ) ? tpm9_home_section_order() : array_keys( tpm9_home_panel_sections() ),
                     'sections' => tpm9_home_panel_sections(),
-                    'mode'     => tpm9_home_panel_mode(),
+                    'mode'     => tpm9_home_panel_mode( tpm9_home_panel_target( $request ) ),
                 ) );
             },
         ),
@@ -290,22 +290,31 @@ add_action( 'rest_api_init', 'tpm9_home_panel_register_routes' );
 /**
  * "blocks" when the Home page holds section blocks, otherwise "classic".
  */
-function tpm9_home_panel_mode() {
-    return function_exists( 'tpm9_home_uses_blocks' ) && tpm9_home_uses_blocks( (int) get_option( 'page_on_front' ) ) ? 'blocks' : 'classic';
+function tpm9_home_panel_mode( $id = 0 ) {
+    $id = $id ? (int) $id : (int) get_option( 'page_on_front' );
+    return function_exists( 'tpm9_home_uses_blocks' ) && tpm9_home_uses_blocks( $id ) ? 'blocks' : 'classic';
+}
+
+/**
+ * The homepage a request is about: the "post" parameter when it is a homepage (any language), else the front page.
+ */
+function tpm9_home_panel_target( WP_REST_Request $request ) {
+    $id = (int) $request->get_param( 'post' );
+    return $id && in_array( $id, tpm9_home_front_ids(), true ) ? $id : (int) get_option( 'page_on_front' );
 }
 
 function tpm9_home_panel_register_layout_route() {
     register_rest_route( 'tpm9/v1', '/home/layout', array(
         'methods'             => 'POST',
-        'permission_callback' => static function () {
-            $front = (int) get_option( 'page_on_front' );
-            return tpm9_home_panel_can_edit() && $front && current_user_can( 'edit_post', $front );
+        'permission_callback' => static function ( WP_REST_Request $request ) {
+            $target = tpm9_home_panel_target( $request );
+            return tpm9_home_panel_can_edit() && $target && current_user_can( 'edit_post', $target );
         },
         'args'                => array(
             'action' => array( 'required' => true, 'type' => 'string', 'enum' => array( 'build', 'reset' ) ),
         ),
         'callback'            => static function ( WP_REST_Request $request ) {
-            $mode = tpm9_home_switch_layout( $request->get_param( 'action' ) );
+            $mode = tpm9_home_switch_layout( $request->get_param( 'action' ), tpm9_home_panel_target( $request ) );
             if ( is_wp_error( $mode ) ) {
                 return $mode;
             }
@@ -324,7 +333,7 @@ function tpm9_home_panel_enqueue() {
     }
     $front_id = (int) get_option( 'page_on_front' );
     $post     = get_post();
-    if ( ! $front_id || ! $post || (int) $post->ID !== $front_id ) {
+    if ( ! $front_id || ! $post || ! in_array( (int) $post->ID, tpm9_home_front_ids(), true ) ) {
         return;
     }
     $handle = 'tpm9-home-panel';
@@ -332,7 +341,8 @@ function tpm9_home_panel_enqueue() {
         'wp-plugins', 'wp-editor', 'wp-edit-post', 'wp-components', 'wp-element', 'wp-data', 'wp-api-fetch', 'wp-i18n', 'wp-block-editor',
     ), function_exists( 'tpm9_asset_version' ) ? tpm9_asset_version( 'assets/js/home-panel-editor.js' ) : TPM9_THEME_VERSION, true );
     wp_add_inline_script( $handle, 'window.TPM9HomePanel = ' . wp_json_encode( array(
-        'frontPageId'  => $front_id,
+        'frontPageId'  => (int) $post->ID,
+        'isTranslation' => (int) $post->ID !== $front_id,
         'homeUrl'      => home_url( '/' ),
         'customizeUrl' => add_query_arg( array(
             'autofocus[section]' => 'mde_home_sections',
