@@ -15,14 +15,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Validate the rows: two- or three-letter code, a label, and an optional HTTPS URL
- * on a subdomain of this site (for example https://fr.example.com/).
+ * (any web address, for example https://fr.example.com/ or https://example.com/fr/).
  *
  * @param mixed $rows Submitted rows.
  * @return array
  */
 function tpm9_sanitize_language_links( $rows ) {
     $saved  = array();
-    $domain = preg_replace( '/^www\./', '', strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) );
     foreach ( array_slice( (array) $rows, 0, 8 ) as $row ) {
         $row   = (array) $row;
         $url   = trim( (string) ( $row['url'] ?? '' ) );
@@ -31,22 +30,20 @@ function tpm9_sanitize_language_links( $rows ) {
         if ( '' === $url && '' === $code && '' === $label ) {
             continue;
         }
-        $host    = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+        // Any web address is accepted: a subdomain, a folder, another site.
         $bad_url = '' !== $url && (
             ! filter_var( $url, FILTER_VALIDATE_URL )
-            || 'https' !== wp_parse_url( $url, PHP_URL_SCHEME )
+            || ! in_array( wp_parse_url( $url, PHP_URL_SCHEME ), array( 'http', 'https' ), true )
             || wp_parse_url( $url, PHP_URL_USER )
-            || substr( $host, -strlen( $domain ) - 1 ) !== '.' . $domain
-            || 'www.' . $domain === $host
         );
         if ( ! preg_match( '/^[a-z]{2,3}$/D', $code ) || 'en' === $code || '' === $label || isset( $saved[ $code ] ) || $bad_url ) {
-            add_settings_error( 'tpm_subdomain_links', 'invalid', __( 'Enter a unique language code, a label and a valid HTTPS subdomain URL, or leave the URL empty.', 'mde' ) );
+            add_settings_error( 'tpm_subdomain_links', 'invalid', __( 'Enter a unique language code, a label and a valid web address (starting with https://), or leave the URL empty.', 'mde' ) );
             return get_option( 'tpm_subdomain_links', array() );
         }
         $saved[ $code ] = array(
             'code'  => $code,
             'label' => $label,
-            'url'   => esc_url_raw( $url, array( 'https' ) ),
+            'url'   => esc_url_raw( $url, array( 'http', 'https' ) ),
         );
     }
     return array_values( $saved );
@@ -91,7 +88,7 @@ function tpm9_language_links_page() {
     ?>
     <div class="wrap">
         <h1><?php esc_html_e( 'Language links', 'mde' ); ?></h1>
-        <p><?php esc_html_e( 'English is this site. Add the other language versions by their subdomain. A language appears in the header, menu and footer once it has a URL. As soon as one language has a URL here, this list replaces the automatic Polylang switcher; clear every URL to go back to it.', 'mde' ); ?></p>
+        <p><?php esc_html_e( 'English is this site. Add the other language versions with any address you like (a subdomain, a folder or another website). A language appears in the header, menu and footer once it has a URL. As soon as one language has a URL here, this list replaces the automatic Polylang switcher; clear every URL to go back to it.', 'mde' ); ?></p>
         <p><?php esc_html_e( 'Spanish, Italian and German are ready: paste each address (for example https://es.trips-point-morocco.com/) when that version is online, then Save. Clear a row to remove a language.', 'mde' ); ?></p>
         <form method="post" action="options.php">
             <?php settings_fields( 'tpm_language_options' ); ?>
@@ -99,7 +96,7 @@ function tpm9_language_links_page() {
                 <thead><tr>
                     <th scope="col"><?php esc_html_e( 'Code', 'mde' ); ?></th>
                     <th scope="col"><?php esc_html_e( 'Label', 'mde' ); ?></th>
-                    <th scope="col"><?php esc_html_e( 'URL (https://fr.your-domain)', 'mde' ); ?></th>
+                    <th scope="col"><?php esc_html_e( 'Link (any web address)', 'mde' ); ?></th>
                 </tr></thead>
                 <tbody>
                 <?php foreach ( $rows as $i => $row ) : ?>
