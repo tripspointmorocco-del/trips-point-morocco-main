@@ -25,24 +25,37 @@ function tpm9_visual_can_manage() {
 /**
  * Layout post for a page type in any state (live, draft), or null.
  */
-function tpm9_visual_layout_any( $type ) {
+function tpm9_visual_layout_any( $type, $lang = '' ) {
     $found = get_posts( array(
         'post_type'        => 'tpm_layout',
         'post_status'      => array( 'publish', 'draft', 'pending', 'private' ),
         'meta_key'         => '_tpm9_layout_type', // phpcs:ignore WordPress.DB.SlowDBQuery
         'meta_value'       => $type, // phpcs:ignore WordPress.DB.SlowDBQuery
-        'posts_per_page'   => 1,
+        'posts_per_page'   => 20,
         'no_found_rows'    => true,
         'suppress_filters' => true,
     ) );
-    return $found ? $found[0] : null;
+    foreach ( $found as $post ) {
+        if ( (string) get_post_meta( $post->ID, '_tpm9_layout_lang', true ) === $lang ) {
+            return $post;
+        }
+    }
+    return null;
+}
+
+/**
+ * Language slug from the request, only if it is a real site language ('' otherwise).
+ */
+function tpm9_visual_request_lang() {
+    $lang = isset( $_GET['lang'] ) && is_string( $_GET['lang'] ) ? sanitize_key( wp_unslash( $_GET['lang'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    return isset( tpm9_layout_langs()[ $lang ] ) ? $lang : '';
 }
 
 /**
  * "builtin" (no layout), "draft" (saved but not live) or "live".
  */
-function tpm9_visual_layout_state( $type ) {
-    $post = tpm9_visual_layout_any( $type );
+function tpm9_visual_layout_state( $type, $lang = '' ) {
+    $post = tpm9_visual_layout_any( $type, $lang );
     if ( ! $post ) {
         return 'builtin';
     }
@@ -58,19 +71,27 @@ function tpm9_visual_open_layout() {
     if ( ! tpm9_visual_can_manage() || ! isset( tpm9_layout_types()[ $type ] ) ) {
         wp_die( esc_html__( 'You do not have permission to do that.', 'mde' ), '', array( 'response' => 403 ) );
     }
-    $post = tpm9_visual_layout_any( $type );
+    $lang = tpm9_visual_request_lang();
+    $post = tpm9_visual_layout_any( $type, $lang );
     if ( ! $post ) {
+        // A language version starts as a copy of the shared layout, if there is one.
+        $shared  = '' !== $lang ? tpm9_visual_layout_any( $type, '' ) : null;
+        $content = $shared ? $shared->post_content : tpm9_layout_default_markup( $type );
+        $title   = sprintf( /* translators: %s: page type, for example "Single tour". */ __( '%s layout', 'mde' ), tpm9_layout_types()[ $type ] );
+        if ( '' !== $lang ) {
+            $title .= ' (' . tpm9_layout_langs()[ $lang ] . ')';
+        }
         $id = wp_insert_post( wp_slash( array(
             'post_type'    => 'tpm_layout',
             'post_status'  => 'draft',
-            /* translators: %s: page type, for example "Single tour". */
-            'post_title'   => sprintf( __( '%s layout', 'mde' ), tpm9_layout_types()[ $type ] ),
-            'post_content' => tpm9_layout_default_markup( $type ),
+            'post_title'   => $title,
+            'post_content' => $content,
         ) ), true );
         if ( is_wp_error( $id ) ) {
             wp_die( esc_html( $id->get_error_message() ) );
         }
         update_post_meta( $id, '_tpm9_layout_type', $type );
+        update_post_meta( $id, '_tpm9_layout_lang', $lang );
         $post = get_post( $id );
     }
     wp_safe_redirect( get_edit_post_link( $post->ID, 'raw' ) );
@@ -87,7 +108,7 @@ function tpm9_visual_use_builtin() {
     if ( ! tpm9_visual_can_manage() || ! isset( tpm9_layout_types()[ $type ] ) ) {
         wp_die( esc_html__( 'You do not have permission to do that.', 'mde' ), '', array( 'response' => 403 ) );
     }
-    $post = tpm9_visual_layout_any( $type );
+    $post = tpm9_visual_layout_any( $type, tpm9_visual_request_lang() );
     if ( $post && 'publish' === $post->post_status ) {
         wp_update_post( array( 'ID' => $post->ID, 'post_status' => 'draft' ) );
     }
@@ -143,9 +164,23 @@ function tpm9_visual_items() {
             'text'   => $text,
             'state'  => tpm9_visual_layout_state( $type ),
             'type'   => $type,
+            'lang'   => '',
             'edit'   => wp_nonce_url( add_query_arg( array( 'action' => 'tpm9_open_layout', 'type' => $type ), admin_url( 'admin-post.php' ) ), 'tpm9_layout_' . $type ),
             'action' => __( 'Edit the layout', 'mde' ),
         );
+        // With several languages, each can have its own version; without one, visitors get the shared layout above.
+        foreach ( tpm9_layout_langs() as $slug => $name ) {
+            $own     = tpm9_visual_layout_state( $type, $slug );
+            $items[] = array(
+                'label'  => tpm9_layout_types()[ $type ] . ' (' . $name . ')',
+                'text'   => sprintf( /* translators: %s: language name. */ __( 'A separate version for %s visitors. Starts as a copy of the layout above. Until it is published, they see that layout.', 'mde' ), $name ),
+                'state'  => 'builtin' === $own ? 'shared' : $own,
+                'type'   => $type,
+                'lang'   => $slug,
+                'edit'   => wp_nonce_url( add_query_arg( array( 'action' => 'tpm9_open_layout', 'type' => $type, 'lang' => $slug ), admin_url( 'admin-post.php' ) ), 'tpm9_layout_' . $type ),
+                'action' => __( 'Edit this language', 'mde' ),
+            );
+        }
     }
     return $items;
 }
@@ -158,6 +193,7 @@ function tpm9_visual_state_label( $state ) {
         'live'    => __( 'Custom layout is live', 'mde' ),
         'draft'   => __( 'Custom layout saved, not live', 'mde' ),
         'builtin' => __( 'Using the built-in layout', 'mde' ),
+        'shared'  => __( 'Uses the shared layout', 'mde' ),
         'always'  => __( 'Always editable', 'mde' ),
         'none'    => __( 'Not set up', 'mde' ),
     );
@@ -186,7 +222,7 @@ function tpm9_dashboard_visual() {
                         <span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
                     </a>
                     <?php if ( 'live' === $item['state'] && ! empty( $item['type'] ) ) : ?>
-                        <a class="button button-secondary" href="<?php echo esc_url( wp_nonce_url( add_query_arg( array( 'action' => 'tpm9_use_builtin_layout', 'type' => $item['type'] ), admin_url( 'admin-post.php' ) ), 'tpm9_builtin_' . $item['type'] ) ); ?>"><?php esc_html_e( 'Use built-in layout', 'mde' ); ?></a>
+                        <a class="button button-secondary" href="<?php echo esc_url( wp_nonce_url( add_query_arg( array( 'action' => 'tpm9_use_builtin_layout', 'type' => $item['type'], 'lang' => $item['lang'] ?? '' ), admin_url( 'admin-post.php' ) ), 'tpm9_builtin_' . $item['type'] ) ); ?>"><?php echo esc_html( '' !== ($item['lang'] ?? '') ? __( 'Use the shared layout', 'mde' ) : __( 'Use built-in layout', 'mde' ) ); ?></a>
                     <?php endif; ?>
                 </li>
             <?php endforeach; ?>
