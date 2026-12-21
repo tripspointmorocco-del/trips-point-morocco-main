@@ -501,6 +501,60 @@ function tpm9_comment_callback( $comment, $args, $depth ) {
 }
 
 /**
+ * The links typed into the live header layout's Main menu block ("Label|URL" per line, "- " for
+ * a dropdown item), or an empty string when the block has none.
+ */
+function tpm9_header_menu_links() {
+    static $cache = null;
+    if ( null !== $cache ) {
+        return $cache;
+    }
+    $cache = '';
+    $post  = function_exists( 'tpm9_layout_post' ) ? tpm9_layout_post( 'header' ) : null;
+    if ( $post && has_blocks( $post->post_content ) ) {
+        $walk = static function ( array $blocks ) use ( &$walk ) {
+            foreach ( $blocks as $block ) {
+                if ( 'tpm/primary-menu' === $block['blockName'] && ! empty( $block['attrs']['links'] ) ) {
+                    return (string) $block['attrs']['links'];
+                }
+                if ( ! empty( $block['innerBlocks'] ) ) {
+                    $found = $walk( $block['innerBlocks'] );
+                    if ( '' !== $found ) {
+                        return $found;
+                    }
+                }
+            }
+            return '';
+        };
+        $cache = $walk( parse_blocks( $post->post_content ) );
+    }
+    return $cache;
+}
+
+/**
+ * The current menu as editable lines, to start from in the Main menu block.
+ */
+function tpm9_current_menu_lines() {
+    $locations = get_nav_menu_locations();
+    if ( has_nav_menu( 'primary' ) && ! empty( $locations['primary'] ) ) {
+        $items = (array) wp_get_nav_menu_items( $locations['primary'] );
+        $out   = array();
+        foreach ( $items as $item ) {
+            if ( 0 === (int) $item->menu_item_parent ) {
+                $out[] = $item->title . '|' . $item->url;
+                foreach ( $items as $child ) {
+                    if ( (int) $child->menu_item_parent === (int) $item->ID ) {
+                        $out[] = '- ' . $child->title . '|' . $child->url;
+                    }
+                }
+            }
+        }
+        return implode( "\n", $out );
+    }
+    return (string) get_theme_mod( 'mde_menu_fallback', tpm9_menu_fallback_default() );
+}
+
+/**
  * Primary navigation: the assigned menu, or a sensible fallback.
  *
  * Markup matches core's Walker_Nav_Menu (menu-item, menu-item-has-children,
@@ -508,9 +562,11 @@ function tpm9_comment_callback( $comment, $args, $depth ) {
  *
  * @param string $context desktop | drawer.
  */
-function tpm9_primary_menu( $context = 'desktop' ) {
+function tpm9_primary_menu( $context = 'desktop', $links = null ) {
     $class = 'tp-menu tp-menu--' . ( 'drawer' === $context ? 'drawer' : 'desktop' );
-    if ( has_nav_menu( 'primary' ) ) {
+    // Links typed into the header layout's Main menu block win over the assigned menu.
+    $links = trim( (string) ( null === $links ? tpm9_header_menu_links() : $links ) );
+    if ( '' === $links && has_nav_menu( 'primary' ) ) {
         wp_nav_menu( array(
             'theme_location' => 'primary',
             'container'      => false,
@@ -535,7 +591,7 @@ function tpm9_primary_menu( $context = 'desktop' ) {
         return true;
     };
     $items = array();
-    foreach ( tpm9_fallback_menu_items() as $item ) {
+    foreach ( tpm9_fallback_menu_items( '' !== $links ? $links : null ) as $item ) {
         // Tour types with no tours are left out (with their sub-items) until a tour is added.
         $url = tpm9_menu_tour_type_link( tpm9_nav_url( $item['url'], $tour_url ) );
         if ( null === $url ) {

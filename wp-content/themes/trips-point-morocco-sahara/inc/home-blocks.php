@@ -49,7 +49,9 @@ function tpm9_register_home_blocks() {
         'site-brand' => array( __( 'Site logo and name', 'mde' ), array(
             'light' => array( 'type' => 'boolean', 'default' => false ),
         ) ),
-        'primary-menu' => array( __( 'Main menu', 'mde' ), array() ),
+        'primary-menu' => array( __( 'Main menu', 'mde' ), array(
+            'links' => array( 'type' => 'string', 'default' => '' ),
+        ) ),
         'header-actions' => array( __( 'Header buttons (language, book now, menu button)', 'mde' ), array() ),
         'language-switcher' => array( __( 'Language switcher', 'mde' ), array() ),
         'latest-guides' => array( __( 'Latest travel guides', 'mde' ), array(
@@ -88,6 +90,7 @@ function tpm9_register_home_blocks() {
     wp_add_inline_script( $script, 'window.TPM9HomeBlocks = ' . wp_json_encode( array(
         'blocks' => $editor,
         'icons'  => array_keys( tpm9_icon_paths() ),
+        'menuLines' => is_admin() ? tpm9_current_menu_lines() : '',
     ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
 
     register_block_style( 'core/button', array( 'name' => 'tp-light', 'label' => __( 'Light outline', 'mde' ) ) );
@@ -130,7 +133,7 @@ function tpm9_render_home_block( $slug, $attrs, $content ) {
         case 'primary-menu':
             ob_start();
             echo '<nav class="tp-header__nav" aria-label="' . esc_attr( get_theme_mod( 'mde_ui_primary_menu', __( 'Primary menu', 'mde' ) ) ) . '">';
-            tpm9_primary_menu( 'desktop' );
+            tpm9_primary_menu( 'desktop', (string) ( $attrs['links'] ?? '' ) );
             echo '</nav>';
             return (string) ob_get_clean();
         case 'header-actions':
