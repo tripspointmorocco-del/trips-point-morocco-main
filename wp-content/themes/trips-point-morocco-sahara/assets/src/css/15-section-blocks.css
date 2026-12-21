@@ -445,3 +445,9 @@
   margin: 0;
   text-align: center;
 }
+
+/* Buttons in page content use the theme's button spacing, not WordPress's wider default gap. */
+.type-page .tp-prose .wp-block-buttons {
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
