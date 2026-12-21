@@ -301,20 +301,56 @@ add_action( 'init', 'tpm9_register_layout_post_type' );
  * The live layout post for a page type, or null. A layout is live when it is published;
  * a draft keeps the owner's work but the page uses its built-in layout.
  */
-function tpm9_layout_post( $type ) {
+function tpm9_layout_post( $type, $lang = null ) {
     if ( ! isset( tpm9_layout_types()[ $type ] ) ) {
         return null;
+    }
+    if ( null === $lang ) {
+        $lang = tpm9_layout_current_lang();
     }
     $found = get_posts( array(
         'post_type'        => 'tpm_layout',
         'post_status'      => 'publish',
         'meta_key'         => '_tpm9_layout_type', // phpcs:ignore WordPress.DB.SlowDBQuery
         'meta_value'       => $type, // phpcs:ignore WordPress.DB.SlowDBQuery
-        'posts_per_page'   => 1,
+        'posts_per_page'   => 20,
         'no_found_rows'    => true,
         'suppress_filters' => true,
     ) );
-    return $found ? $found[0] : null;
+    // A live layout for the visitor's language wins; otherwise the shared one (no language).
+    $shared = null;
+    foreach ( $found as $post ) {
+        $post_lang = (string) get_post_meta( $post->ID, '_tpm9_layout_lang', true );
+        if ( '' !== $lang && $post_lang === $lang ) {
+            return $post;
+        }
+        if ( '' === $post_lang ) {
+            $shared = $post;
+        }
+    }
+    return $shared;
+}
+
+/**
+ * Site languages from Polylang as slug => name, or an empty array without it.
+ */
+function tpm9_layout_langs() {
+    if ( ! function_exists( 'pll_languages_list' ) ) {
+        return array();
+    }
+    $slugs = (array) pll_languages_list();
+    $names = (array) pll_languages_list( array( 'fields' => 'name' ) );
+    return count( $slugs ) === count( $names ) ? array_combine( $slugs, $names ) : array();
+}
+
+/**
+ * Language of the current visitor, or '' without Polylang.
+ */
+function tpm9_layout_current_lang() {
+    if ( ! function_exists( 'pll_current_language' ) ) {
+        return '';
+    }
+    return (string) pll_current_language();
 }
 
 /**
