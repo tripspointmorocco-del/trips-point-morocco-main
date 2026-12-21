@@ -629,6 +629,11 @@ function tpm9_customize_register( $wp_customize ) {
 		'description' => __( 'These messages appear on the four pages when WooCommerce is inactive. The two buttons share their labels across all four pages.', 'mde' ),
 		'panel'       => 'mde_panel',
 	) );
+	$wp_customize->add_section( 'mde_contact_form', array(
+		'title'       => __( 'Contact Form', 'mde' ),
+		'description' => __( 'The question form on the Contact page: its heading, labels, examples, the note above the button and the labels used in the WhatsApp draft.', 'mde' ),
+		'panel'       => 'mde_panel',
+	) );
 	$wp_customize->add_section( 'mde_plan_form', array(
 		'title'       => __( 'Plan Your Trip Form', 'mde' ),
 		'description' => __( 'Edit the trip planner and the labels in the WhatsApp draft it creates. Edit the surrounding page content in Pages → Plan Your Trip.', 'mde' ),
@@ -740,6 +745,23 @@ function tpm9_customize_register( $wp_customize ) {
 			'mde_commerce_account_text'   => array( __( 'My Account message', 'mde' ), 'textarea' ),
 			'mde_commerce_browse_label'   => array( __( 'Shared Browse tours button label', 'mde' ), 'text' ),
 			'mde_commerce_contact_label'  => array( __( 'Shared Contact us button label', 'mde' ), 'text' ),
+		),
+		'mde_contact_form' => array(
+			'mde_contact_form_title'            => array( __( 'Form heading', 'mde' ), 'text' ),
+			'mde_contact_form_intro'            => array( __( 'Introduction (the WhatsApp number is added after it)', 'mde' ), 'textarea' ),
+			'mde_contact_form_email_intro'      => array( __( 'Message shown with the email address when WhatsApp is unavailable', 'mde' ), 'textarea' ),
+			'mde_contact_form_name_label'       => array( __( 'Name field label', 'mde' ), 'text' ),
+			'mde_contact_form_name_placeholder' => array( __( 'Name field example', 'mde' ), 'text' ),
+			'mde_contact_form_name_draft'       => array( __( 'WhatsApp draft label for the name', 'mde' ), 'text' ),
+			'mde_contact_form_email_label'      => array( __( 'Email field label', 'mde' ), 'text' ),
+			'mde_contact_form_email_placeholder' => array( __( 'Email field example', 'mde' ), 'text' ),
+			'mde_contact_form_email_draft'      => array( __( 'WhatsApp draft label for the email', 'mde' ), 'text' ),
+			'mde_contact_form_phone_label'      => array( __( 'Phone field label', 'mde' ), 'text' ),
+			'mde_contact_form_phone_placeholder' => array( __( 'Phone field example', 'mde' ), 'text' ),
+			'mde_contact_form_phone_draft'      => array( __( 'WhatsApp draft label for the phone number', 'mde' ), 'text' ),
+			'mde_contact_form_message_label'    => array( __( 'Question field label', 'mde' ), 'text' ),
+			'mde_contact_form_whatsapp_note'    => array( __( 'Message above the WhatsApp button', 'mde' ), 'textarea' ),
+			'mde_contact_form_submit'           => array( __( 'WhatsApp button label', 'mde' ), 'text' ),
 		),
 		'mde_plan_form' => array(
 			'mde_plan_form_title'                  => array( __( 'Form heading', 'mde' ), 'text' ),
