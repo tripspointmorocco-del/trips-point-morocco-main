@@ -21,10 +21,10 @@ extract( $args['ctx'], EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract --
     <section id="info" class="tpm92-section" aria-labelledby="info-title">
         <h2 id="info-title"><?php echo esc_html( get_theme_mod( 'mde_label_important', __( 'Good to know', 'mde' ) ) ); ?></h2>
         <div class="tpm92-info-grid">
-            <?php if ( $languages ) : ?>
+            <?php if ( ! empty( $info_cancellation ) ) : ?>
                 <div class="tpm92-info">
-                    <h3><?php echo tpm9_icon( 'lang', 20 ); // phpcs:ignore ?><?php echo esc_html( get_theme_mod( 'mde_label_languages', __( 'Languages', 'mde' ) ) ); ?></h3>
-                    <p><?php echo esc_html( $languages ); ?></p>
+                    <h3><?php echo tpm9_icon( 'check', 20 ); // phpcs:ignore ?><?php echo esc_html( get_theme_mod( 'mde_label_free_cancellation', __( 'Free cancellation', 'mde' ) ) ); ?></h3>
+                    <p><?php echo esc_html( $info_cancellation ); ?></p>
                 </div>
             <?php endif; ?>
             <?php if ( $important ) : ?>
