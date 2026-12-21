@@ -156,6 +156,24 @@ function tpm9_visual_items() {
         'edit'   => admin_url( 'edit.php?post_type=page' ),
         'action' => __( 'Choose a page', 'mde' ),
     );
+    foreach ( array(
+        'about'                => array( __( 'About page', 'mde' ), __( 'The About text, photos, the six-point grid and buttons. Click any text to change it.', 'mde' ) ),
+        'contact'              => array( __( 'Contact page', 'mde' ), __( 'The help cards and the text beside the form. The form itself is the enquiry shortcode block; its phone and email come from the Customizer.', 'mde' ) ),
+        'terms-and-conditions' => array( __( 'Terms and Conditions', 'mde' ), __( 'Booking, payment and cancellation terms. Click any paragraph to change it.', 'mde' ) ),
+        'checkout'             => array( __( 'Checkout page', 'mde' ), __( 'How to book, what you pay and when, and the cancellation box.', 'mde' ) ),
+    ) as $slug => $data ) {
+        $page = get_page_by_path( $slug, OBJECT, 'page' );
+        if ( ! $page ) {
+            continue;
+        }
+        $items[] = array(
+            'label'  => $data[0],
+            'text'   => $data[1],
+            'state'  => 'always',
+            'edit'   => get_edit_post_link( $page->ID, 'raw' ),
+            'action' => __( 'Edit this page', 'mde' ),
+        );
+    }
     $items[] = array(
         'label'  => __( 'Site design', 'mde' ),
         'text'   => __( 'Colours, fonts, text sizes, corner radius, button shape, page width and space between sections, for the whole site at once. Opens the live preview.', 'mde' ),
