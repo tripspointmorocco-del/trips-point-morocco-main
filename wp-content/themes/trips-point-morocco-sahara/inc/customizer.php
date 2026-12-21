@@ -323,7 +323,7 @@ function tpm9_customize_register( $wp_customize ) {
 		'mde_label_pickup_meeting' => array('Pickup & meeting point','Pickup and meeting point'),
 		'mde_label_languages' => array('Languages','Languages'),
 		'mde_label_free_cancellation' => array('Good to know: cancellation title','Free cancellation'),
-		'mde_info_cancellation_text' => array('Good to know: cancellation text for tours with no cancellation summary (leave empty to show only tours that have one)',''),
+		'mde_info_cancellation_text' => array('Good to know: cancellation text shown on every tour (leave empty to use each tour\'s own Cancellation summary)',''),
 		'mde_label_bring' => array('What to bring / know','What to bring and know'),
 		'mde_label_not_suitable' => array('Not suitable for','Not suitable for'),
 		'mde_label_questions' => array('Questions','Questions'),
