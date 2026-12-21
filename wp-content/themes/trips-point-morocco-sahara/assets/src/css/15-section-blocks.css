@@ -451,3 +451,12 @@
   gap: 0.75rem;
   margin-top: 1.5rem;
 }
+
+/* Site-wide: links have no underline. It returns on hover and keyboard focus. Links inside text keep the accent colour so they still read as links. */
+a:not(:hover):not(:focus-visible) {
+  text-decoration: none;
+}
+
+.tp-prose a:not(.wp-block-button__link):not(.tp-btn) {
+  color: var(--tp-accent-ink);
+}
