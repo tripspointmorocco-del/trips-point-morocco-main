@@ -213,7 +213,8 @@
 
 .tp-contact .tp-contact__link a {
   color: var(--tp-accent-ink);
-  overflow-wrap: anywhere;
+  font-size: var(--tp-fs-sm);
+  overflow-wrap: break-word;
 }
 
 .tp-contact__split {
@@ -400,4 +401,16 @@
 
 .tp-container--narrow:has(> .tp-about) {
   width: min(100% - 2 * var(--tp-gutter), var(--tp-wide-max));
+}
+
+/* WordPress adds a block-gap margin to every child after the first, which staggers grid items.
+   These layouts space their children with gap instead. */
+.tp-about.tp-about > *,
+.tp-contact.tp-contact > *,
+.tp-about .tp-about__split > *,
+.tp-about .tp-about__cols > *,
+.tp-about .tp-about__grid > *,
+.tp-contact .tp-contact__cards > *,
+.tp-contact .tp-contact__split > * {
+  margin-block: 0;
 }
