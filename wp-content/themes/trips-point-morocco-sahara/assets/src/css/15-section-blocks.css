@@ -429,3 +429,19 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
+
+/* About page buttons: one tidy column of equal-width buttons instead of a row that wraps and leaves one alone. */
+.tp-about .wp-block-buttons {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  max-width: 24rem;
+  margin-top: 1.5rem;
+}
+
+.tp-about .wp-block-buttons .wp-block-button,
+.tp-about .wp-block-buttons .wp-block-button__link {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
