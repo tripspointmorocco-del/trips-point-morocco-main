@@ -2,7 +2,7 @@
 (() => {
   const { registerBlockType, getBlockType } = wp.blocks;
   const { InnerBlocks, InspectorControls, MediaUpload, MediaUploadCheck, useBlockProps } = wp.blockEditor;
-  const { Button, PanelBody, RangeControl, SelectControl, TextControl, ToggleControl } = wp.components;
+  const { Button, PanelBody, RangeControl, SelectControl, TextControl, TextareaControl, ToggleControl } = wp.components;
   const { createElement: h, Fragment } = wp.element;
   const { __ } = wp.i18n;
   const ServerPreview = wp.serverSideRender.ServerSideRender || wp.serverSideRender.default || wp.serverSideRender;
@@ -21,6 +21,7 @@
     format: [SelectControl, __("Rating format", "mde"), { options: options(["badge", "trust"]) }],
     fallbackTitle: [TextControl, __("Fallback title", "mde")],
     fallbackText: [TextControl, __("Fallback text", "mde")],
+    links: [TextareaControl, __("Menu links", "mde"), { rows: 12, help: __("One link per line: Label|address. Start a line with - to put it in the dropdown of the line above. The address can be a page name (about, contact), tours, or a full link. Leave empty to use the menu from Appearance → Menus.", "mde") }],
     requires: [SelectControl, __("Show when this content exists", "mde"), { options: options(["reviews", "faq", "posts"]) }],
   };
 
@@ -41,6 +42,10 @@
         onSelect: (images) => setAttributes({ ids: images.map((image) => image.id) }),
         render: ({ open }) => h(Button, { variant: "secondary", onClick: open }, ids.length ? __("Edit slideshow images", "mde") : __("Choose slideshow images", "mde")),
       })));
+    }
+
+    if (name === "tpm/primary-menu" && TPM9HomeBlocks.menuLines) {
+      controls.push(h(Button, { key: "fill", variant: "secondary", onClick: () => setAttributes({ links: TPM9HomeBlocks.menuLines }) }, __("Start from the current menu", "mde")));
     }
 
     return h(Fragment, null,
