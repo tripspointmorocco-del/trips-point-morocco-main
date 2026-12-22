@@ -310,6 +310,8 @@ while ( have_posts() ) :
                                 <?php endif; ?>
                                 <noscript><p class="tpm92-message is-info"><?php echo esc_html( get_theme_mod( 'mde_label_js_required', __( 'Live availability needs JavaScript.', 'mde' ) ) ); ?> <a href="<?php echo esc_url( $contact_url ); ?>"><?php echo esc_html( $chat_url ? get_theme_mod( 'mde_label_contact_whatsapp', __( 'Contact us on WhatsApp', 'mde' ) ) : $contact_label ); ?></a></p></noscript>
                             </form>
+                            <?php tpm9_booking_popup_trigger(); ?>
+                            <?php tpm9_booking_popup_dialog(); ?>
                             <?php if ( $chat_url && $booking ) : ?>
                                 <a class="tpm92-whatsapp" href="<?php echo esc_url( $chat_url ); ?>" target="_blank" rel="noopener"><?php echo tpm9_icon( 'whatsapp', 20 ); // phpcs:ignore ?><span><?php echo esc_html( get_theme_mod( 'mde_label_ask_whatsapp', __( 'Ask a question on WhatsApp', 'mde' ) ) ); ?></span></a>
                             <?php elseif ( $booking && ( $has_route || '' !== $trip_fit ) && $contact_url ) : ?>
