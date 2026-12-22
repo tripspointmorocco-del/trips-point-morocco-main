@@ -2111,7 +2111,6 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
   #tpm92-booking-form .tpm92-submit { min-height: 44px; padding-block: 8px; }
   #tpm92-booking-form .tpm92-helper { margin: 0; }
   .single-mde_tour .tpm92-whatsapp { margin-top: var(--booking-gap); padding-top: var(--booking-gap); }
-  .single-mde_tour .tpm92-booking-card:has(.tpm92-details-step[open]) { position: static; }
 }
 @media (min-width: 1000px) and (max-height: 640px) {
   .single-mde_tour .tpm92-booking-card { position: static; }
@@ -2412,4 +2411,33 @@ body:has(.tpm92-terms[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .tpm92-terms[open] { animation: tpm92-terms-in 0.18s ease-out; }
   @keyframes tpm92-terms-in { from { opacity: 0; transform: translateY(8px); } }
+}
+
+/* ==========================================================================
+   Sticky booking card, desktop: stays usable when it is taller than the screen
+   (the "Your details" step opens it to about 1,050px) and follows the content
+   to its end. Needs a taller selector than the compact rules above it.
+   ========================================================================== */
+@media (min-width: 1000px) {
+  /* The room under the last section moves from padding to margin, so the column (and with it the
+     sticky card's range) runs to the end of the content instead of stopping 100px short. */
+  .single-mde_tour .tpm92-layout {
+    padding-bottom: 0;
+    margin-bottom: var(--tp-section);
+  }
+  .single-mde_tour .tpm92-booking-card {
+    /* Never taller than what is visible under the header and tabs: scroll inside the card instead. */
+    max-height: calc(100dvh - var(--booking-top, 120px) - 12px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scroll-padding-block: 1rem 5rem;
+  }
+  /* The main button stays in reach however far the form is scrolled. */
+  .single-mde_tour #tpm92-booking-form .tpm92-submit {
+    position: sticky;
+    bottom: 6px;
+    z-index: 1;
+    box-shadow: 0 0 0 8px var(--tp-paper);
+  }
 }
