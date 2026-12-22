@@ -27,6 +27,7 @@ function tpm9_sanitize_language_links( $rows ) {
         $url   = trim( (string) ( $row['url'] ?? '' ) );
         $code  = strtolower( sanitize_key( $row['code'] ?? '' ) );
         $label = sanitize_text_field( $row['label'] ?? '' );
+        $hreflang = trim( (string) ( $row['hreflang'] ?? '' ) );
         if ( '' === $url && '' === $code && '' === $label ) {
             continue;
         }
@@ -36,14 +37,16 @@ function tpm9_sanitize_language_links( $rows ) {
             || ! in_array( wp_parse_url( $url, PHP_URL_SCHEME ), array( 'http', 'https' ), true )
             || wp_parse_url( $url, PHP_URL_USER )
         );
-        if ( ! preg_match( '/^[a-z]{2,3}$/D', $code ) || 'en' === $code || '' === $label || isset( $saved[ $code ] ) || $bad_url ) {
-            add_settings_error( 'tpm_subdomain_links', 'invalid', __( 'Enter a unique language code, a label and a valid web address (starting with https://), or leave the URL empty.', 'mde' ) );
+        $bad_hreflang = '' !== $hreflang && ! preg_match( '/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/D', $hreflang );
+        if ( ! preg_match( '/^[a-z]{2,3}$/D', $code ) || '' === $label || isset( $saved[ $code ] ) || $bad_url || $bad_hreflang ) {
+            add_settings_error( 'tpm_subdomain_links', 'invalid', __( 'Enter a unique language code, a label, a valid web address (starting with https://) or leave the URL empty, and an hreflang such as en, es or fr-MA (or leave it empty).', 'mde' ) );
             return get_option( 'tpm_subdomain_links', array() );
         }
         $saved[ $code ] = array(
             'code'  => $code,
             'label' => $label,
             'url'   => esc_url_raw( $url, array( 'http', 'https' ) ),
+            'hreflang' => strtolower( $hreflang ),
         );
     }
     return array_values( $saved );
@@ -88,8 +91,9 @@ function tpm9_language_links_page() {
     ?>
     <div class="wrap">
         <h1><?php esc_html_e( 'Language links', 'mde' ); ?></h1>
-        <p><?php esc_html_e( 'English is this site. Add the other language versions with any address you like (a subdomain, a folder or another website). A language appears in the header, menu and footer once it has a URL. As soon as one language has a URL here, this list replaces the automatic Polylang switcher; clear every URL to go back to it.', 'mde' ); ?></p>
-        <p><?php esc_html_e( 'Spanish, Italian and German are ready: paste each address (for example https://es.trips-point-morocco.com/) when that version is online, then Save. Clear a row to remove a language.', 'mde' ); ?></p>
+        <p><?php esc_html_e( 'Add each language version with any address you like (a subdomain, a folder or another website). English uses the main address of this site unless you give it its own row (code en). A language appears in the header, menu and footer once it has a URL. As soon as one language has a URL here, this list replaces the automatic Polylang switcher; clear every URL to go back to it.', 'mde' ); ?></p>
+        <p><?php esc_html_e( 'English, Spanish, Italian and German are ready: paste each address (for example https://es.trips-point-morocco.com/) when that version is online, then Save. Clear a row to remove a language.', 'mde' ); ?></p>
+        <p><?php esc_html_e( 'hreflang tells search engines which language and region each address is for (for example en, es, fr-MA). Leave it empty to use the code. It is used on the switcher links and in the page head.', 'mde' ); ?></p>
         <form method="post" action="options.php">
             <?php settings_fields( 'tpm_language_options' ); ?>
             <table class="widefat striped" style="max-width:760px">
@@ -97,6 +101,7 @@ function tpm9_language_links_page() {
                     <th scope="col"><?php esc_html_e( 'Code', 'mde' ); ?></th>
                     <th scope="col"><?php esc_html_e( 'Label', 'mde' ); ?></th>
                     <th scope="col"><?php esc_html_e( 'Link (any web address)', 'mde' ); ?></th>
+                    <th scope="col"><?php esc_html_e( 'hreflang', 'mde' ); ?></th>
                 </tr></thead>
                 <tbody>
                 <?php foreach ( $rows as $i => $row ) : ?>
@@ -104,6 +109,7 @@ function tpm9_language_links_page() {
                         <td><input type="text" name="tpm_subdomain_links[<?php echo (int) $i; ?>][code]" value="<?php echo esc_attr( $row['code'] ?? '' ); ?>" size="4" maxlength="3" aria-label="<?php esc_attr_e( 'Code', 'mde' ); ?>" placeholder="fr"></td>
                         <td><input type="text" name="tpm_subdomain_links[<?php echo (int) $i; ?>][label]" value="<?php echo esc_attr( $row['label'] ?? '' ); ?>" aria-label="<?php esc_attr_e( 'Label', 'mde' ); ?>" placeholder="Français"></td>
                         <td><input type="url" class="regular-text" name="tpm_subdomain_links[<?php echo (int) $i; ?>][url]" value="<?php echo esc_attr( $row['url'] ?? '' ); ?>" aria-label="<?php esc_attr_e( 'URL', 'mde' ); ?>"></td>
+                        <td><input type="text" name="tpm_subdomain_links[<?php echo (int) $i; ?>][hreflang]" value="<?php echo esc_attr( $row['hreflang'] ?? '' ); ?>" size="8" maxlength="16" aria-label="<?php esc_attr_e( 'hreflang', 'mde' ); ?>" placeholder="<?php echo esc_attr( ( $row['code'] ?? '' ) ?: 'fr-MA' ); ?>"></td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
