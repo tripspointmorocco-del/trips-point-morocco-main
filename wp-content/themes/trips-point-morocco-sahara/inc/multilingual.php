@@ -300,13 +300,26 @@ function tpm9512_language_button( $context = 'header' ) {
 
 /**
  * <link rel="alternate" hreflang> tags in the head, from Settings → Language links.
- * Only when custom links are in use (a translation plugin prints its own).
+ * Only when custom links are in use; Polylang's own tags are then dropped (see above).
  */
-function tpm9_hreflang_head() {
-    $has_custom = array_filter( tpm9_subdomain_languages(), static function ( $row ) {
+function tpm9_has_custom_language_links() {
+    return (bool) array_filter( tpm9_subdomain_languages(), static function ( $row ) {
         return '' !== $row['url'];
     } );
-    if ( ! $has_custom ) {
+}
+
+/**
+ * One set of hreflang tags only: when custom language links are in use they drive the
+ * switcher, so Polylang's own tags (which point at its folders) are dropped. Two sets
+ * with different addresses for the same language make search engines ignore both.
+ */
+function tpm9_drop_polylang_hreflang( $hreflangs ) {
+    return tpm9_has_custom_language_links() ? array() : $hreflangs;
+}
+add_filter( 'pll_rel_hreflang_attributes', 'tpm9_drop_polylang_hreflang' );
+
+function tpm9_hreflang_head() {
+    if ( ! tpm9_has_custom_language_links() ) {
         return;
     }
     foreach ( tpm9_language_links() as $item ) {
