@@ -74,6 +74,7 @@ function tpm9_travel_guide_url() {
  */
 function tpm9_default_languages() {
     return array(
+        array( 'code' => 'en', 'label' => 'English', 'url' => '' ),
         array( 'code' => 'es', 'label' => 'Español', 'url' => '' ),
         array( 'code' => 'it', 'label' => 'Italiano', 'url' => '' ),
         array( 'code' => 'de', 'label' => 'Deutsch', 'url' => '' ),
@@ -97,6 +98,8 @@ function tpm9_subdomain_languages() {
             'code'  => (string) $row['code'],
             'label' => (string) $row['label'],
             'url'   => isset( $row['url'] ) ? (string) $row['url'] : '',
+            // Value of the hreflang attribute (set in Settings → Language links); defaults to the code.
+            'hreflang' => ! empty( $row['hreflang'] ) ? (string) $row['hreflang'] : strtolower( (string) $row['code'] ),
         );
     }
     return $rows;
@@ -114,18 +117,23 @@ function tpm9_language_items() {
         $home = wp_parse_url( (string) get_option( 'home' ) );
         $main = strtolower( preg_replace( '/^www\./', '', (string) ( $home['host'] ?? '' ) ) );
         $host = strtolower( preg_replace( '/^www\./', '', (string) preg_replace( '/:\d+$/', '', isset( $_SERVER['HTTP_HOST'] ) ? wp_unslash( $_SERVER['HTTP_HOST'] ) : '' ) ) );
-        $items[] = array(
-            'code'    => 'EN',
-            'name'    => 'English',
-            'url'     => ( ! empty( $home['scheme'] ) ? $home['scheme'] : 'https' ) . '://' . $main . '/',
-            'current' => '' === $host || $host === $main,
-        );
+        // English is added at the main address unless it has its own row (for example en.example.com).
+        if ( ! in_array( 'en', wp_list_pluck( $custom, 'code' ), true ) ) {
+            $items[] = array(
+                'code'    => 'EN',
+                'name'    => 'English',
+                'url'     => ( ! empty( $home['scheme'] ) ? $home['scheme'] : 'https' ) . '://' . $main . '/',
+                'hreflang' => 'en',
+                'current' => '' === $host || $host === $main,
+            );
+        }
         foreach ( $custom as $row ) {
             $row_host = strtolower( (string) wp_parse_url( $row['url'], PHP_URL_HOST ) );
             $items[]  = array(
                 'code'    => strtoupper( $row['code'] ),
                 'name'    => $row['label'],
                 'url'     => $row['url'],
+                'hreflang' => $row['hreflang'],
                 'current' => '' !== $row_host && $row_host === $host,
             );
         }
@@ -224,6 +232,7 @@ function tpm9_language_links() {
             'code'    => $code,
             'name'    => ! empty( $item['name'] ) ? (string) $item['name'] : $code,
             'url'     => $url,
+            'hreflang' => ! empty( $item['hreflang'] ) ? (string) $item['hreflang'] : strtolower( $code ),
             'current' => ! empty( $item['current'] ),
         );
     }
@@ -267,7 +276,7 @@ function tpm9_language_switcher( $context = 'header' ) {
     echo '<summary class="tp-lang__button" aria-label="' . esc_attr( $button_label ) . '">' . tpm9_icon( 'globe', 18 ) . '<span aria-hidden="true">' . esc_html( $current['code'] ) . '</span>' . tpm9_icon( 'chevron', 14, 'tp-lang__chevron' ) . '</summary>';
     echo '<nav class="tp-lang__menu" aria-label="' . esc_attr( $label ) . '"><ul>';
     foreach ( $items as $item ) {
-        $lc = strtolower( $item['code'] );
+        $lc = $item['hreflang'];
         printf(
             '<li><a href="%1$s" hreflang="%2$s" lang="%2$s"%3$s><span>%4$s</span>%5$s</a></li>',
             esc_url( $item['url'] ),
@@ -288,3 +297,23 @@ function tpm9_language_switcher( $context = 'header' ) {
 function tpm9512_language_button( $context = 'header' ) {
     tpm9_language_switcher( $context );
 }
+
+/**
+ * <link rel="alternate" hreflang> tags in the head, from Settings → Language links.
+ * Only when custom links are in use (a translation plugin prints its own).
+ */
+function tpm9_hreflang_head() {
+    $has_custom = array_filter( tpm9_subdomain_languages(), static function ( $row ) {
+        return '' !== $row['url'];
+    } );
+    if ( ! $has_custom ) {
+        return;
+    }
+    foreach ( tpm9_language_links() as $item ) {
+        printf( '<link rel="alternate" hreflang="%s" href="%s">' . "\n", esc_attr( $item['hreflang'] ), esc_url( $item['url'] ) );
+        if ( 'en' === strtolower( $item['code'] ) ) {
+            printf( '<link rel="alternate" hreflang="x-default" href="%s">' . "\n", esc_url( $item['url'] ) );
+        }
+    }
+}
+add_action( 'wp_head', 'tpm9_hreflang_head', 5 );
