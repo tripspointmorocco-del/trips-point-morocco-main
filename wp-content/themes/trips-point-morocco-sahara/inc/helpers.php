@@ -290,6 +290,25 @@ function tpm9_currency_symbol( $currency ) {
     return $currency ? $currency . ' ' : '';
 }
 
+/** Platforms shown in the featured-in strip until the owner changes them, by slot. */
+function tpm9_featured_defaults() {
+    return array( 1 => 'GetYourGuide', 2 => 'Tripadvisor', 3 => 'Viator', 4 => 'Booking.com', 5 => 'trivago' );
+}
+
+/**
+ * Logo shipped with the theme for a platform name, as array( file, width, height ), or null.
+ * A logo uploaded in the Customizer is used instead.
+ */
+function tpm9_featured_logo( $name ) {
+    $logos = array(
+        'getyourguide' => array( 'getyourguide.svg', 71, 56 ),
+        'tripadvisor'  => array( 'tripadvisor.svg', 136, 29 ),
+        'booking.com'  => array( 'booking.svg', 136, 23 ),
+        'trivago'      => array( 'trivago.svg', 120, 34 ),
+    );
+    return $logos[ strtolower( trim( $name ) ) ] ?? null;
+}
+
 function tpm9_money( $amount, $currency = 'EUR' ) {
     if ( '' === $amount || null === $amount ) {
         return '—';

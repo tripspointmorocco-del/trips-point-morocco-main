@@ -8,6 +8,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
+get_template_part( 'template-parts/footer/featured-in' );
 $tpm9_footer_layout = function_exists( 'tpm9_render_layout' ) ? tpm9_render_layout( 'footer' ) : '';
 if ( '' !== $tpm9_footer_layout ) {
     echo $tpm9_footer_layout; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered blocks.
