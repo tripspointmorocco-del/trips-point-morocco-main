@@ -16,7 +16,9 @@ document.querySelectorAll("[data-tpm-enquiry]").forEach(form => {
         event.preventDefault();
         const lines = Array.from(form.querySelectorAll("[data-field]"), field => `${field.dataset.field}: ${field.value.trim()}`)
             .filter(line => !line.endsWith(": ")); // optional fields left empty
-        lines.push(form.elements.text.value.trim());
+        const note = form.elements.text;
+        const text = note.value.trim();
+        if (text) lines.push(note.dataset.draft ? `${note.dataset.draft}: ${text}` : text);
         const url = new URL(form.action);
         url.searchParams.set("text", lines.join("\n"));
         window.location.assign(url.href);

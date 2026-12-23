@@ -1,2 +1,6 @@
 .vscode/
 u530029138_31AmJ.sql
+
+# Developer sheet exports (local only)
+design-examples/developer-sheet.md
+design-examples/developer-sheet.json

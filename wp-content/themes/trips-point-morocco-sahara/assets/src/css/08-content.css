@@ -731,6 +731,33 @@ body.single-post .tp-article__body img { max-width: 100%; height: auto; border-r
 }
 .tpm-enquiry__tour a:not(.tp-link) { color: var(--tp-night); }
 
+/* Trip planner: a lifted card with soft fields, in the site's own colours. */
+.tpm-enquiry--plan form {
+  margin-top: 1.5rem;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 5vw, 2.25rem);
+  border-radius: calc(var(--tp-radius) * 2);
+  background: var(--tp-surface);
+  box-shadow: var(--tp-shadow-card);
+}
+.tpm-enquiry--plan .tpm-enquiry__row { gap: 1.5rem; }
+.tpm-enquiry--plan :is(label, .tpm-field) { display: grid; gap: 0.25rem; min-width: 0; font-weight: 400; color: var(--tp-ink); }
+.tpm-enquiry--plan :is(input, textarea) {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--tp-radius-sm);
+  background: var(--tp-sand);
+  font-size: max(1rem, 16px);
+}
+.tpm-enquiry--plan textarea { min-height: 3.5rem; resize: vertical; }
+.tpm-enquiry--plan ::placeholder { color: var(--tp-muted); opacity: 1; font-size: 0.875rem; }
+.tpm-enquiry--plan .tpm-field__example { color: var(--tp-muted); font-size: 0.875rem; }
+.tpm-enquiry--plan :is(input, textarea):focus-visible { border-color: var(--tp-focus); outline: 2px solid var(--tp-focus); outline-offset: 1px; }
+.tpm-enquiry--plan form p { color: var(--tp-muted); text-align: center; }
+.tpm-enquiry--plan .tp-btn { width: 100%; }
+
 /* Final look (merged from 10-skin.css) ------------------------------ */
 
 .tp-quote .tp-review__head,

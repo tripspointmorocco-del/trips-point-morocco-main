@@ -60,6 +60,7 @@ foreach ( array(
     'redirects',
     'page-quality',
     'enquiry',
+    'trip-planner-block',
     'seo',
     'ajax',
     'customizer',
