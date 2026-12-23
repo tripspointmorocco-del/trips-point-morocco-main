@@ -664,3 +664,28 @@
   }
 
 })();
+
+// Floating buttons ride above the footer's bottom bar, so they never cover its links.
+(() => {
+  const bar = document.querySelector(".tp-footer__bottom");
+  const floating = document.querySelector(".tp-floating");
+  if (!bar || !floating) return;
+  let queued = false;
+  const place = () => {
+    queued = false;
+    floating.style.bottom = "";
+    const rest = parseFloat(getComputedStyle(floating).bottom) || 0;
+    const needed = window.innerHeight - bar.getBoundingClientRect().top + 8;
+    if (needed > rest) floating.style.bottom = needed + "px";
+  };
+  const queue = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(place);
+    }
+  };
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  window.addEventListener("load", queue);
+  place();
+})();

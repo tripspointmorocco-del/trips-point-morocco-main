@@ -72,6 +72,7 @@ foreach ( array(
     'language-subdomains',
     'booking-popup',
     'offers',
+    'featured',
 ) as $tpm9_file ) {
     require_once TPM9_THEME_DIR . '/inc/' . $tpm9_file . '.php';
 }
@@ -88,6 +89,7 @@ if ( is_admin() ) {
     require_once TPM9_THEME_DIR . '/inc/admin/visual-editing.php';
     require_once TPM9_THEME_DIR . '/inc/admin/tour-content.php';
     require_once TPM9_THEME_DIR . '/inc/admin/offers.php';
+    require_once TPM9_THEME_DIR . '/inc/admin/featured.php';
     require_once TPM9_THEME_DIR . '/inc/admin/tour-reviews.php';
     require_once TPM9_THEME_DIR . '/inc/admin/tour-review-slots.php';
     require_once TPM9_THEME_DIR . '/inc/admin/tour-group-prices.php';

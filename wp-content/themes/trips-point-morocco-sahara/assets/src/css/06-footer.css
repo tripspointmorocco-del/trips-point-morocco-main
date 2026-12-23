@@ -172,14 +172,10 @@
 }
 
 /* Nothing fixed may cover the end of the page or a focused element (WCAG 2.4.11).
-   The footer reserves room under its last line and scrolling into view keeps
-   focused elements above the floating buttons and the tour booking bar. */
+   The floating buttons ride above the footer's bottom bar (app.js), and
+   scrolling into view keeps focused elements above them and the tour booking bar. */
 html:has(.tp-wa-float) {
   scroll-padding-bottom: 5.5rem;
-}
-
-body:has(.tp-wa-float) .tp-footer__bottom {
-  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
 }
 
 @media (max-width: 999px) {
@@ -286,7 +282,7 @@ body:has(.tp-wa-float) .tp-footer__bottom {
 
   .tp-featured__list {
     flex: 1;
-    flex-wrap: nowrap;
     justify-content: space-around;
   }
 }
+
