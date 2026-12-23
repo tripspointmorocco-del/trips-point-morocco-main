@@ -1250,7 +1250,7 @@ h4 {
   border: 1px solid rgb(0 0 0 / 0.05);
   border-radius: 16px;
   background: var(--tp-surface);
-  box-shadow: 0 5px 12px rgb(15 45 52 / 0.12);
+  box-shadow: var(--tp-shadow-card);
   transition: transform var(--tp-transition), box-shadow var(--tp-transition);
 }
 
@@ -1281,7 +1281,7 @@ h4 {
 .tp-tour-card:hover {
   transform: translateY(-6px);
   border-color: rgb(0 0 0 / 0.05);
-  box-shadow: var(--tp-shadow-lg);
+  box-shadow: var(--tp-shadow-card-hover);
 }
 
 .tp-tour-card__media {
@@ -1572,7 +1572,7 @@ h4 {
   border: 1px solid var(--tp-sand-line);
   border-radius: var(--tp-radius);
   background: var(--tp-surface);
-  box-shadow: var(--tp-shadow-sm);
+  box-shadow: var(--tp-shadow-card);
 }
 
 .tp-quote::before {
