@@ -142,7 +142,7 @@ Content is 1240px wide with a 760px reading column and a fluid gutter (`clamp(1.
 ## Elevation & Depth
 Flat with soft lift. Surfaces at rest use a 1px border and tonal fills; only floating things (dropdown lists, sticky bars, hover lift) carry shadow.
 
-**Shadow Vocabulary:** `--tp-shadow-sm` 0 2px 12px rgb(15 45 52 / 0.07) (cards at rest); `--tp-shadow` 0 8px 32px rgb(15 45 52 / 0.12) (floating); `--tp-shadow-lg` 0 20px 60px rgb(15 45 52 / 0.22) (hero finder). Controls use 0 1px 2px rgb(15 45 52 / 0.05), rising to 0 2px 6px rgb(15 45 52 / 0.07) on hover.
+**Shadow Vocabulary:** `--tp-shadow-card` 0 18px 40px -10px rgb(15 45 52 / 0.34), 0 6px 14px rgb(15 45 52 / 0.14) (tour and review cards at rest); `--tp-shadow-card-hover` 0 28px 56px -12px rgb(15 45 52 / 0.42), 0 10px 20px rgb(15 45 52 / 0.16) (tour card hover); `--tp-shadow-sm` 0 2px 12px rgb(15 45 52 / 0.07) (other cards at rest); `--tp-shadow` 0 8px 32px rgb(15 45 52 / 0.12) (floating); `--tp-shadow-lg` 0 20px 60px rgb(15 45 52 / 0.22) (hero finder). Controls use 0 1px 2px rgb(15 45 52 / 0.05), rising to 0 2px 6px rgb(15 45 52 / 0.07) on hover.
 
 ## Shapes
 Radius is Customizer-editable (12px default): cards and gallery 12px, small controls and buttons 8px, fields and selects 10px, feature panels 18px, pills (badges, chips) 999px. Decorative borders are 1px silver; form fields use `--tp-field-line` (brown at 52%, 3.2:1) so their edge is always visible; focus uses a 2px teal outline with a 2px offset.
