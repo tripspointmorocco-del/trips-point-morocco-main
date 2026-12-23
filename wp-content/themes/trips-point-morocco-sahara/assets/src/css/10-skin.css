@@ -2222,3 +2222,14 @@ h4 {
   font-size: 0.8125rem;
   font-weight: 700;
 }
+
+/* Every boxed card carries the same lift as the tour and review cards. */
+body :is(.tp-post-card:not(.tp-post-card--featured), .tp-why__item, .tp-about__feature, .tp-contact__card,
+  .tp-cta-card, .tp-prices__card, .tpm92-booking-card, .tpm92-route__card, .tpm-catalog-card, .tp-tour-quote,
+  .wp-block-details.is-style-travel-faq) {
+  box-shadow: var(--tp-shadow-card);
+}
+
+body :is(.tp-post-card:not(.tp-post-card--featured), .tpm-catalog-card):hover {
+  box-shadow: var(--tp-shadow-card-hover);
+}
