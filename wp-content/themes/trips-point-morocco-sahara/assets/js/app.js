@@ -621,23 +621,44 @@
     const days = Number(popup.dataset.days) || 0;
     const seen = Number(remembered(popup.dataset.key)) || 0;
     const due = !seen || (days > 0 && Date.now() - seen > days * 864e5);
+    // The corner card leaves the page usable: no backdrop, scroll lock or focus move.
+    const corner = popup.classList.contains("tp-popup--corner");
+    const seenNow = () => remember(popup.dataset.key, String(Date.now()));
     const close = () => {
       if (popup.open) popup.close();
     };
     popup.addEventListener("close", () => {
-      document.documentElement.classList.remove("has-modal");
-      remember(popup.dataset.key, String(Date.now()));
+      if (!corner) document.documentElement.classList.remove("has-modal");
+      seenNow();
     });
     $("[data-popup-close]", popup)?.addEventListener("click", close);
     popup.addEventListener("click", (e) => {
-      if (e.target === popup) close();
+      // Following a link in the popup counts as seen, so it does not reopen on the next page.
+      if (e.target.closest("a[href]")) seenNow();
+      else if (!corner && e.target === popup) close();
     });
+    if (corner) {
+      // A non-modal dialog gets no Escape of its own. A menu or viewer on top takes it first.
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && popup.open && !$("dialog[open]:not([data-popup])")) close();
+      });
+    }
     if (due) {
       window.setTimeout(() => {
         // Never open over the mobile menu or the tour photo viewer.
         if ($("dialog[open]")) return;
-        popup.showModal();
-        document.documentElement.classList.add("has-modal");
+        if (!corner) {
+          popup.showModal();
+          document.documentElement.classList.add("has-modal");
+          return;
+        }
+        const focused = document.activeElement;
+        popup.show();
+        // show() focuses the close button; give focus back so typing is not interrupted.
+        if (popup.contains(document.activeElement)) {
+          document.activeElement.blur();
+          focused?.focus({ preventScroll: true });
+        }
       }, Math.max(0, Number(popup.dataset.delay) || 0) * 1000);
     }
   }

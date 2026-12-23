@@ -166,7 +166,7 @@ function tpm9_catalog_compute_totals() {
         if ( count( $parts ) > 1 && trim( $parts[0] ) ) {
             $cities[ strtolower( trim( $parts[0] ) ) ] = true;
         }
-        $value = tpm9_price_number( tpm9_tour_meta( $trip->ID, 'price' ) );
+        $value = tpm9_offer_price( $trip->ID, tpm9_price_number( tpm9_tour_meta( $trip->ID, 'price' ) ) );
         if ( $value > 0 ) {
             $currency            = tpm9_tour_meta( $trip->ID, 'currency', 'EUR' ) ?: 'EUR';
             $prices[ $currency ] = min( $prices[ $currency ] ?? $value, $value );

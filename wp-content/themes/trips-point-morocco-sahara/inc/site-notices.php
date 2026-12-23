@@ -39,7 +39,7 @@ function tpm9_notice_default_markup( $type ) {
 /**
  * Settings for a notice layout, with defaults.
  *
- * @return array{start:string,end:string,scope:string,delay:int,days:int}
+ * @return array{start:string,end:string,scope:string,delay:int,days:int,style:string}
  */
 function tpm9_notice_settings( $post_id ) {
     $scope = get_post_meta( $post_id, '_tpm9_n_scope', true );
@@ -51,6 +51,7 @@ function tpm9_notice_settings( $post_id ) {
         'scope' => 'home' === $scope ? 'home' : 'all',
         'delay' => '' === $delay ? 8 : max( 0, min( 120, (int) $delay ) ),
         'days'  => '' === $days ? 7 : max( 0, min( 365, (int) $days ) ),
+        'style' => 'corner' === get_post_meta( $post_id, '_tpm9_n_style', true ) ? 'corner' : 'center',
     );
 }
 
@@ -116,7 +117,7 @@ function tpm9_render_popup() {
     list( $post, $set, $html ) = $notice;
     $key = 'tpm9n_p_' . $post->ID . '_' . substr( md5( $post->post_modified_gmt . $html ), 0, 8 );
     ?>
-    <dialog class="tp-popup" data-popup data-key="<?php echo esc_attr( $key ); ?>" data-delay="<?php echo (int) $set['delay']; ?>" data-days="<?php echo (int) $set['days']; ?>" aria-label="<?php esc_attr_e( 'Special offer', 'mde' ); ?>">
+    <dialog class="tp-popup<?php echo 'corner' === $set['style'] ? ' tp-popup--corner' : ''; ?>" data-popup data-key="<?php echo esc_attr( $key ); ?>" data-delay="<?php echo (int) $set['delay']; ?>" data-days="<?php echo (int) $set['days']; ?>" aria-label="<?php esc_attr_e( 'Special offer', 'mde' ); ?>">
         <button type="button" class="tp-popup__close" data-popup-close aria-label="<?php esc_attr_e( 'Close', 'mde' ); ?>">&times;</button>
         <div class="tp-popup__body"><?php echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered blocks. ?></div>
     </dialog>
@@ -147,6 +148,12 @@ function tpm9_notice_meta_box( $post ) {
             <option value="home" <?php selected( $set['scope'], 'home' ); ?>><?php esc_html_e( 'Homepage only', 'mde' ); ?></option>
         </select></label></p>
     <?php if ( 'popup' === $type ) : ?>
+        <p><label><?php esc_html_e( 'Style', 'mde' ); ?><br>
+            <select name="tpm9_n_style">
+                <option value="center" <?php selected( $set['style'], 'center' ); ?>><?php esc_html_e( 'Centred window', 'mde' ); ?></option>
+                <option value="corner" <?php selected( $set['style'], 'corner' ); ?>><?php esc_html_e( 'Corner card (page stays usable)', 'mde' ); ?></option>
+            </select></label></p>
+        <p class="description"><?php esc_html_e( 'For a photo on the corner card, make an Image block the first block.', 'mde' ); ?></p>
         <p><label><?php esc_html_e( 'Open after (seconds)', 'mde' ); ?><br><input type="number" min="0" max="120" name="tpm9_n_delay" value="<?php echo (int) $set['delay']; ?>"></label></p>
         <p><label><?php esc_html_e( 'Show again after (days; 0 = every visit)', 'mde' ); ?><br><input type="number" min="0" max="365" name="tpm9_n_days" value="<?php echo (int) $set['days']; ?>"></label></p>
     <?php endif; ?>
@@ -169,6 +176,9 @@ function tpm9_notice_save( $post_id ) {
     update_post_meta( $post_id, '_tpm9_n_end', $date( 'tpm9_n_end' ) );
     $scope = isset( $_POST['tpm9_n_scope'] ) ? sanitize_key( wp_unslash( $_POST['tpm9_n_scope'] ) ) : 'all'; // phpcs:ignore WordPress.Security.NonceVerification.Missing
     update_post_meta( $post_id, '_tpm9_n_scope', 'home' === $scope ? 'home' : 'all' );
+    if ( isset( $_POST['tpm9_n_style'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        update_post_meta( $post_id, '_tpm9_n_style', 'corner' === sanitize_key( wp_unslash( $_POST['tpm9_n_style'] ) ) ? 'corner' : 'center' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+    }
     if ( isset( $_POST['tpm9_n_delay'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
         update_post_meta( $post_id, '_tpm9_n_delay', max( 0, min( 120, (int) $_POST['tpm9_n_delay'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
     }

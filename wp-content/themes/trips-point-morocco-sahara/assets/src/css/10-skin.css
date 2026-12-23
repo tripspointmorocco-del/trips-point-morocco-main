@@ -2180,3 +2180,40 @@ h4 {
     border-left-color: Highlight;
   }
 }
+
+/* Offers (Trips Point → Offers) on tour cards. The label is red at the owner's request. */
+.tp-tour-card__badge--offer {
+  background: var(--tp-danger);
+}
+
+.tp-offer-perk {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--tp-radius-sm);
+  background: var(--tp-sand);
+  color: var(--tp-night);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tp-offer-perk .tp-icon {
+  flex: none;
+  margin-top: 0.125rem;
+  color: var(--tp-accent);
+}
+
+.tp-offer-ends {
+  margin: 0;
+  color: var(--tp-muted);
+  font-size: 0.8125rem;
+}
+
+.tp-price__save {
+  flex-basis: 100%;
+  color: var(--tp-success);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
