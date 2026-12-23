@@ -1266,6 +1266,7 @@ h4 {
   background: linear-gradient(120deg, transparent, rgb(255 255 255 / 0.35), transparent);
   transform: skewX(-25deg);
   pointer-events: none;
+  opacity: 0; /* The skew reaches into the card, so hide it until hover. */
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1274,6 +1275,7 @@ h4 {
   }
 
   .tp-tour-card:hover::after {
+    opacity: 1;
     left: 200%;
   }
 }

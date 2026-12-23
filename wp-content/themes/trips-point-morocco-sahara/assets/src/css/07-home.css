@@ -444,7 +444,7 @@
 }
 /* Homepage tour cards: duration/route as a small pill, no card badge; story
    figures read "14 tour itineraries". Moved from Customizer → Additional CSS (December 2026). */
-.home #tours .tp-tour-card__badge { display: none; }
+.home #tours .tp-tour-card__badge:not(.tp-tour-card__badge--offer) { display: none; }
 .home #tours .tp-tour-card__meta {
   display: inline-flex;
   align-self: start;
