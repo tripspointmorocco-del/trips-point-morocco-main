@@ -1951,8 +1951,10 @@ h4 {
 }
 
 .tp-footer__bottom {
-  margin-top: clamp(2rem, 4vw, 3.5rem);
-  padding-block: 1.375rem calc(1.375rem + env(safe-area-inset-bottom));
+  gap: .375rem 1.5rem;
+  margin-top: clamp(1.25rem, 2vw, 2rem);
+  padding-block: 1.125rem calc(1.125rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--tp-footer-line);
   color: var(--tp-silver-light);
   font-size: .8125rem;
   /* Extend the dark bar to both edges without widening the container. */
@@ -1970,7 +1972,7 @@ h4 {
 .tp-footer__copy { margin: 0; }
 .tp-footer__license::before { content: " · "; }
 .tp-footer__legal { gap: .5rem 1.25rem; justify-content: center; }
-.tp-footer__legal a { color: #fff; }
+.tp-footer__legal a { display: inline-block; padding-block: .25rem; color: #fff; }
 
 @media (max-width: 639px) {
   .tp-footer__brand {
@@ -2015,6 +2017,9 @@ h4 {
   .tp-footer__bottom {
     flex-direction: column;
     text-align: center;
+    padding-block: .75rem calc(.75rem + env(safe-area-inset-bottom));
+    gap: .25rem;
+    font-size: .75rem;
   }
 }
 

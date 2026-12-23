@@ -819,24 +819,6 @@ function tpm9_customize_register( $wp_customize ) {
 		}
 	}
 
-	// "We are featured in" strip above the footer. Empty until the owner adds a platform.
-	$wp_customize->add_section( 'mde_featured', array( 'title' => __( 'Footer: featured-in logos', 'mde' ), 'panel' => 'mde_panel', 'description' => __( 'Shown above the footer. Keep only platforms where your company really is listed: clear a name and logo to remove one.', 'mde' ) ) );
-	foreach ( array( 'mde_featured_title' => array( __( 'Heading, first line', 'mde' ), __( 'We Are', 'mde' ) ), 'mde_featured_title_accent' => array( __( 'Heading, coloured line', 'mde' ), __( 'Featured In', 'mde' ) ) ) as $id => $data ) {
-		$wp_customize->add_setting( $id, array( 'default' => $data[1], 'sanitize_callback' => 'sanitize_text_field' ) );
-		$wp_customize->add_control( $id, array( 'label' => $data[0], 'section' => 'mde_featured', 'type' => 'text' ) );
-	}
-	for ( $i = 1; $i <= 6; $i++ ) {
-		$wp_customize->add_setting( 'mde_featured_' . $i . '_name', array( 'default' => tpm9_featured_defaults()[ $i ] ?? '', 'sanitize_callback' => 'sanitize_text_field' ) );
-		/* translators: %d: platform number */
-		$wp_customize->add_control( 'mde_featured_' . $i . '_name', array( 'label' => sprintf( __( 'Platform %d: name', 'mde' ), $i ), 'section' => 'mde_featured', 'type' => 'text' ) );
-		$wp_customize->add_setting( 'mde_featured_' . $i . '_logo', array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
-		/* translators: %d: platform number */
-		$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'mde_featured_' . $i . '_logo', array( 'label' => sprintf( __( 'Platform %d: logo', 'mde' ), $i ), 'section' => 'mde_featured', 'mime_type' => 'image' ) ) );
-		$wp_customize->add_setting( 'mde_featured_' . $i . '_url', array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
-		/* translators: %d: platform number */
-		$wp_customize->add_control( 'mde_featured_' . $i . '_url', array( 'label' => sprintf( __( 'Platform %d: link to your listing', 'mde' ), $i ), 'section' => 'mde_featured', 'type' => 'url' ) );
-	}
-
 	$wp_customize->add_section( 'mde_footer', array( 'title' => __( 'Footer & Social', 'mde' ), 'panel' => 'mde_panel' ) );
 	$wp_customize->add_setting( 'mde_footer_about', array( 'default' => 'Morocco tours, desert journeys and tailor-made travel.', 'sanitize_callback' => 'wp_kses_post' ) );
 	$wp_customize->add_control( 'mde_footer_about', array( 'label' => 'Footer description', 'section' => 'mde_footer', 'type' => 'textarea' ) );
