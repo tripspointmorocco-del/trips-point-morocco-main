@@ -215,7 +215,7 @@ function tpm9_tour_schema_data( $id ) {
         );
     }
 
-    $price = tpm9_price_number( tpm9_tour_meta( $id, 'price' ) );
+    $price = tpm9_offer_price( $id, tpm9_price_number( tpm9_tour_meta( $id, 'price' ) ) );
     $currency = strtoupper( (string) tpm9_tour_meta( $id, 'currency', 'EUR' ) );
     if ( $price > 0 ) {
         $schema['offers'] = array(

@@ -66,6 +66,7 @@ function tpm_catalog_hero( $type, $destination ) {
             $cities[ strtolower( trim( $parts[0] ) ) ] = true;
         }
         $value = tpm9_price_number( tpm9_tour_meta( $id, 'price' ) );
+        $value = function_exists( 'tpm9_offer_price' ) ? tpm9_offer_price( $id, $value ) : $value;
         if ( $value > 0 ) {
             $currency = tpm9_tour_meta( $id, 'currency', 'EUR' ) ?: 'EUR';
             $prices[ $currency ] = min( $prices[ $currency ] ?? $value, $value );

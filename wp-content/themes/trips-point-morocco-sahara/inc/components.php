@@ -251,6 +251,18 @@ function tpm9_tour_card( $post_id, $args = array() ) {
         '1' === tpm9_tour_meta( $post_id, 'reserve_pay_later' ) ? get_theme_mod( 'mde_label_pay_later', __( 'Reserve now, pay later', 'mde' ) ) : '',
     ) );
     $sellout   = '1' === tpm9_tour_meta( $post_id, 'likely_sellout' );
+    // A live offer (Trips Point → Offers) takes over the label and, for a percentage, the price.
+    $offer     = tpm9_tour_offer( $post_id );
+    if ( $offer && 'percent' === $offer['type'] && $price_num <= 0 ) {
+        $offer = null;
+    }
+    $offer_badge = $offer ? tpm9_offer_label( $offer ) : '';
+    $discounted  = $offer && 'percent' === $offer['type'];
+    if ( $discounted ) {
+        // The crossed-out figure is the price charged without the offer.
+        $old_num   = $price_num;
+        $price_num = tpm9_offer_price( $post_id, $price_num );
+    }
     ?>
     <article class="tp-tour-card<?php echo $compact ? ' tp-tour-card--compact' : ''; ?>">
         <div class="tp-tour-card__media">
@@ -273,7 +285,9 @@ function tpm9_tour_card( $post_id, $args = array() ) {
                 echo tpm9_media_fallback(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup.
             }
             ?>
-            <?php if ( $badge || $sellout ) : ?>
+            <?php if ( $offer_badge ) : ?>
+                <span class="tp-tour-card__badge tp-tour-card__badge--offer"><?php echo esc_html( $offer_badge ); ?></span>
+            <?php elseif ( $badge || $sellout ) : ?>
                 <span class="tp-tour-card__badge"><?php echo esc_html( $badge ?: get_theme_mod( 'mde_label_likely_sellout', __( 'Likely to sell out', 'mde' ) ) ); ?></span>
             <?php endif; ?>
         </div>
@@ -296,13 +310,20 @@ function tpm9_tour_card( $post_id, $args = array() ) {
                     <?php foreach ( $chips as $chip ) : ?><li><?php echo tpm9_icon( 'check', 14 ); // phpcs:ignore ?><?php echo esc_html( $chip ); ?></li><?php endforeach; ?>
                 </ul>
             <?php endif; ?>
+            <?php if ( $offer && 'perk' === $offer['type'] ) : ?>
+                <p class="tp-offer-perk"><?php echo tpm9_icon( 'check', 16 ); // phpcs:ignore ?><span><?php echo esc_html( $offer['perk'] ); ?></span></p>
+            <?php endif; ?>
+            <?php if ( $offer && tpm9_offer_ends_text( $offer ) ) : ?>
+                <p class="tp-offer-ends"><?php echo esc_html( tpm9_offer_ends_text( $offer ) ); ?></p>
+            <?php endif; ?>
             <div class="tp-tour-card__foot">
                 <p class="tp-price">
                     <?php if ( $price_num > 0 ) : ?>
                         <span class="tp-price__from"><?php echo esc_html( get_theme_mod( 'mde_label_from', __( 'From', 'mde' ) ) ); ?></span>
                         <strong class="tp-price__amount"><?php echo esc_html( tpm9_money( $price_num, $currency ) ); ?></strong>
-                        <?php if ( $old_num > $price_num ) : ?><del class="tp-price__old"><?php echo esc_html( tpm9_money( $old_num, $currency ) ); ?></del><?php endif; ?>
-                        <span class="tp-price__unit"><?php echo esc_html( get_theme_mod( 'mde_label_per_person', __( 'per person', 'mde' ) ) ); ?></span>
+                        <?php if ( $old_num > $price_num ) : ?><del class="tp-price__old"><span class="screen-reader-text"><?php echo esc_html( tpm9_mod( 'mde_offer_was' ) ); ?> </span><?php echo esc_html( tpm9_money( $old_num, $currency ) ); ?></del><?php endif; ?>
+                        <span class="tp-price__unit"><?php echo esc_html( $discounted ? tpm9_mod( 'mde_offer_per_adult' ) : get_theme_mod( 'mde_label_per_person', __( 'per person', 'mde' ) ) ); ?></span>
+                        <?php if ( $discounted ) : ?><span class="tp-price__save"><?php echo esc_html( str_replace( '{amount}', tpm9_money( $old_num - $price_num, $currency ), tpm9_mod( 'mde_offer_save' ) ) ); ?></span><?php endif; ?>
                     <?php else : ?>
                         <strong class="tp-price__amount tp-price__amount--request"><?php echo esc_html( get_theme_mod( 'mde_label_price_on_request', __( 'Price on request', 'mde' ) ) ); ?></strong>
                     <?php endif; ?>

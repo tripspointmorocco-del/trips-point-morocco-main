@@ -21,6 +21,10 @@ if ( ! $rows && $rate > 0 ) {
     // No group prices yet: one column with the standard price for any group.
     $rows = array( array( 'min' => 1, 'max' => max( 1, (int) tpm9_tour_meta( $id, 'capacity', 12 ) ), 'price' => $rate ) );
 }
+// A live percentage offer comes off every column, as it does off the booking total.
+foreach ( $rows as $index => $row ) {
+    $rows[ $index ]['price'] = tpm9_offer_price( $id, $row['price'] );
+}
 $best = $rows ? min( wp_list_pluck( $rows, 'price' ) ) : 0;
 // "Tour *pricing*" shows the starred word in italics.
 $title = preg_replace( '/\*([^*]+)\*/', '<em>$1</em>', esc_html( get_theme_mod( 'mde_label_prices_title', __( 'Tour *pricing*', 'mde' ) ) ) );

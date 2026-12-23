@@ -32,7 +32,7 @@ while ( have_posts() ) :
     $contact_url   = $chat_url ?: tpm9_page_url( 'contact' );
     $contact_label = get_theme_mod( 'mde_label_contact_team', __( 'Contact us', 'mde' ) );
     $currency      = strtoupper( (string) tpm92_meta( $id, 'currency', 'EUR' ) );
-    $price         = tpm92_num( tpm92_meta( $id, 'price' ) );
+    $price         = tpm9_offer_price( $id, tpm92_num( tpm92_meta( $id, 'price' ) ) );
     $old_price     = tpm92_num( tpm92_meta( $id, 'old_price' ) );
     $price_label   = $price > 0 ? tpm92_money( $price, $currency ) : get_theme_mod( 'mde_label_price_on_request', __( 'Price on request', 'mde' ) );
     // Facts are shown only when the tour defines them: nothing is invented.

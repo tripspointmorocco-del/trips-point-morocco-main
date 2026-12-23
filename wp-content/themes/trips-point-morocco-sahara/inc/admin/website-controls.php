@@ -278,6 +278,7 @@ function tpm9_dashboard_website( $from_pages = false ) {
         array( __( 'Blog, archives, and 404', 'mde' ), tpm9_customizer_url( 'mde_page_text' ), __( 'Change listing text, filters, and the page-not-found message.', 'mde' ) ),
         array( __( 'Tour page text', 'mde' ), tpm9_customizer_url( 'mde_tour_extra_copy' ), __( 'Edit gallery, itinerary, route map, quote, and review text.', 'mde' ) ),
         array( __( 'Tours archive text', 'mde' ), tpm9_customizer_url( 'mde_catalog_copy' ), __( 'Edit result counts, archive statistics, and category fallback text.', 'mde' ) ),
+        array( __( 'Booking popup (How booking works)', 'mde' ), tpm9_customizer_url( 'mde_booking_popup' ), __( 'Edit the cancellation and payment terms popup on tour pages, or hide it.', 'mde' ) ),
         array( __( 'Tour labels and booking messages', 'mde' ), tpm9_customizer_url( 'mde_labels' ), __( 'Edit the View prices button and other shared text across tour pages and booking forms.', 'mde' ) ),
         array( __( 'Accessibility and interface messages', 'mde' ), tpm9_customizer_url( 'mde_accessibility' ), __( 'Edit screen reader labels, menu labels, and other interface copy.', 'mde' ) ),
     );

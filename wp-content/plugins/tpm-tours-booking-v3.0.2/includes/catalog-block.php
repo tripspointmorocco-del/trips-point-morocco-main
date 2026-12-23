@@ -66,6 +66,7 @@ function tpmtours3_render_catalog_block( $attributes, $content, $block ) {
                         $id       = $tour->ID;
                         $duration = tpmtours3_field_value( $id, 'duration' );
                         $price    = tpmtours3_price_number( tpmtours3_field_value( $id, 'price' ) );
+                        $price    = function_exists( 'tpm9_offer_price' ) ? tpm9_offer_price( $id, $price ) : $price; // Theme offers.
                         $currency = strtoupper( tpmtours3_field_value( $id, 'currency' ) ?: 'EUR' );
                         $cover    = get_the_post_thumbnail( $id, 'medium_large', array( 'alt' => '' ) );
                         ?>
