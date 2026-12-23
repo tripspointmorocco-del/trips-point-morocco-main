@@ -141,3 +141,25 @@ function tpm9_enquiry_shortcode( $atts ) {
     return ob_get_clean();
 }
 add_shortcode( 'tpm_enquiry', 'tpm9_enquiry_shortcode' );
+
+/**
+ * One time only: "Plan your trip" was set as the posts page, which made WordPress
+ * list articles there and ignore the page and its form. The Travel Guide page
+ * keeps the listing. Choosing a posts page again later is left alone.
+ */
+function tpm9_free_planner_page() {
+    if ( get_option( 'tpm9_planner_page_freed' ) ) {
+        return;
+    }
+    $id = (int) get_option( 'page_for_posts' );
+    if ( $id && 'plan-your-trip' === get_post_field( 'post_name', $id ) ) {
+        update_option( 'page_for_posts', 0 );
+    }
+    // The saved button text was only the old default; let the new one apply.
+    if ( 'Continue to WhatsApp' === get_theme_mod( 'mde_plan_form_submit' ) ) {
+        remove_theme_mod( 'mde_plan_form_submit' );
+    }
+    update_option( 'tpm9_planner_page_freed', 1 );
+    do_action( 'litespeed_purge_all' ); // Does nothing without LiteSpeed Cache.
+}
+add_action( 'init', 'tpm9_free_planner_page', 20 );
