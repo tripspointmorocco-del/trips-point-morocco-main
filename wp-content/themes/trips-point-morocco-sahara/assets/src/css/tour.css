@@ -2485,3 +2485,9 @@ body:has(.tpm92-terms[open]) { overflow: hidden; }
   border-radius: 999px;
   background: var(--tp-danger);
 }
+
+/* Tour page cards. */
+.single-mde_tour :is(.tpm92-overview-card, .tpm92-highlights, #included.tpm92-section, .tpm92-info, .tp-review-summary),
+#overview > .tpm92-overview-card ~ .tpm92-highlights {
+  background: var(--tp-sand);
+}
