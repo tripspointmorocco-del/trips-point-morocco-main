@@ -90,8 +90,8 @@
   --tp-radius-sm: calc(var(--tp-radius) * 0.66);
   --tp-radius-lg: calc(var(--tp-radius) * 1.5);
   --tp-shadow-sm: 0 2px 12px rgb(15 45 52 / 0.07);
-  --tp-shadow-card: 0 8px 30px -10px rgb(15 45 52 / 0.34), 0 6px 14px rgb(15 45 52 / 0.14);
-  --tp-shadow-card-hover: 0 18px 46px -12px rgb(15 45 52 / 0.42), 0 10px 20px rgb(15 45 52 / 0.16);
+  --tp-shadow-card: 0 8px 30px -10px rgb(15 45 52 / 0.22), 0 6px 14px rgb(15 45 52 / 0.08);
+  --tp-shadow-card-hover: 0 18px 46px -12px rgb(15 45 52 / 0.28), 0 10px 20px rgb(15 45 52 / 0.1);
   --tp-shadow: 0 8px 32px rgb(15 45 52 / 0.12);
   --tp-shadow-lg: 0 20px 60px rgb(15 45 52 / 0.22);
 
