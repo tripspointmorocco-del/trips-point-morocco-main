@@ -2228,7 +2228,8 @@ h4 {
 /* Every boxed card carries the same lift as the tour and review cards. */
 body :is(.tp-post-card:not(.tp-post-card--featured), .tp-why__item, .tp-about__feature, .tp-contact__card,
   .tp-cta-card, .tp-prices__card, .tpm92-booking-card, .tpm92-route__card, .tpm-catalog-card, .tp-tour-quote,
-  .wp-block-details.is-style-travel-faq) {
+  .wp-block-details.is-style-travel-faq,
+  .tpm92-overview-card, .tpm92-highlights, #included.tpm92-section, .tpm92-info, .tp-review-summary, .tpm-route-map-frame) {
   box-shadow: var(--tp-shadow-card);
 }
 
