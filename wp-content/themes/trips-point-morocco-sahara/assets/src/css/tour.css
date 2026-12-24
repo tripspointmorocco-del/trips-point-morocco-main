@@ -2017,6 +2017,8 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
 }
 #tpm92-booking-form :is(.tp-field, .tp-select, .tpm92-guests) { min-width: 0; }
+/* Side-by-side fields stay level when one label wraps to two lines. */
+#tpm92-booking-form .tpm92-form-grid > .tp-field { justify-content: space-between; }
 #tpm92-booking-form .tp-field :is(input, select, textarea) {
   box-sizing: border-box;
   width: 100%;
