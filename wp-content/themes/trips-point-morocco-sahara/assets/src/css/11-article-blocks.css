@@ -115,3 +115,17 @@
     align-items: stretch;
   }
 }
+
+/* Accommodation page (the page with the stay card). */
+.tp-main:has(.tp-stay-card) .tp-page-header { min-height: clamp(18rem, 44vh, 26rem); padding-bottom: 3rem; }
+.tp-main:has(.tp-stay-card) .tp-section { padding-top: 3rem; }
+.tp-main:has(.tp-stay-card) .tp-prose :is(h2, h3) { color: var(--tp-night); text-wrap: balance; }
+/* A fixed shape: a tall or missing photo cannot stretch the row. WordPress size-contains lazy images at 1500px, hence contain-intrinsic-size. */
+.tp-main:has(.tp-stay-card) .wp-block-media-text__media img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; contain-intrinsic-size: none; border-radius: var(--tp-radius-lg); background: var(--tp-sand); }
+.tp-main:has(.tp-stay-card) .wp-block-columns { gap: 1rem; margin-block: 1rem 0; align-items: stretch; }
+.tp-main:has(.tp-stay-card) .wp-block-column { padding: 1.25rem; border: 1px solid var(--tp-line); border-radius: var(--tp-radius); background: var(--tp-surface); }
+.tp-main:has(.tp-stay-card) .wp-block-column > * { margin-block: 0; }
+.tp-main:has(.tp-stay-card) .wp-block-column > * + * { margin-top: 0.5rem; }
+.tp-main:has(.tp-stay-card) .tp-prose ol { padding: 0; list-style: none; border-top: 1px solid var(--tp-line); }
+.tp-main:has(.tp-stay-card) .tp-prose ol > li { margin: 0; padding-block: 0.875rem; border-bottom: 1px solid var(--tp-line); }
+.tp-main:has(.tp-stay-card) .tp-prose ol > li > strong { display: inline-block; min-width: 7rem; color: var(--tp-night); }
