@@ -1803,7 +1803,7 @@ h4 {
 /* Closing call to action: accent band --------------------------- */
 .tp-final {
   padding-block: 4.5rem;
-  background: #668c91; /* Chosen by the owner. */
+  background: var(--tp-accent);
   color: rgb(255 255 255 / 0.82);
   text-align: center;
 }
