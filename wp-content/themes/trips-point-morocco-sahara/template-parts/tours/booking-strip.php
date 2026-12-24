@@ -15,15 +15,6 @@ $chat = tpm9_destination( 'strip_chat', $chat );
 ?>
 <div class="tpm92-booking-strip">
     <span class="tpm92-booking-strip__title"><?php echo esc_html( $title ); ?></span>
-    <span class="tpm92-booking-strip__price">
-        <?php if ( $args['price'] > 0 ) : ?>
-            <?php echo esc_html( get_theme_mod( 'mde_label_from', __( 'From', 'mde' ) ) ); ?>
-            <strong><?php echo esc_html( $args['price_label'] ); ?></strong>
-            <?php echo esc_html( get_theme_mod( 'mde_label_per_person', __( 'per person', 'mde' ) ) ); ?>
-        <?php else : ?>
-            <?php echo esc_html( $args['price_label'] ); ?>
-        <?php endif; ?>
-    </span>
     <?php $offer = tpm9_tour_offer( $args['id'] ); ?>
     <?php if ( $offer && ( 'percent' !== $offer['type'] || $args['price'] > 0 ) ) : ?>
         <p class="tp-offer-note">
