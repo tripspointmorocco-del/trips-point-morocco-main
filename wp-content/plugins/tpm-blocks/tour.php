@@ -279,6 +279,7 @@ defined( 'ABSPATH' ) || exit;
 <?php if ( 'booking' === $kind ) : ?>
                     <aside class="tpm92-booking-col" id="book" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_ui_booking', __( 'Book this tour', 'trips-point-morocco-native' ) ) ); ?>">
                         <div class="tpm92-booking-card">
+                            <?php get_template_part( 'template-parts/tours/offer-note', null, compact( 'id', 'price' ) ); ?>
                             <div class="tpm92-price-head"></div>
 
                             <?php tpm_native_inquiry_form( $id, $lang_options ); ?>

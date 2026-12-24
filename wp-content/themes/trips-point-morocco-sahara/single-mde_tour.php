@@ -213,6 +213,7 @@ while ( have_posts() ) :
 
                     <aside class="tpm92-booking-col" id="book" tabindex="-1" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_ui_booking', __( 'Book this tour', 'mde' ) ) ); ?>">
                         <div class="tpm92-booking-card">
+                            <?php get_template_part( 'template-parts/tours/offer-note', null, compact( 'id', 'price' ) ); ?>
                             <div class="tpm92-price-head"></div>
 
                             <form id="tpm92-booking-form" class="tpm92-form tp-form" method="post" novalidate>
