@@ -2486,6 +2486,19 @@ body:has(.tpm92-terms[open]) { overflow: hidden; }
 #tpm92-booking-form .tpm92-summary .is-total { align-items: baseline; }
 #tpm92-booking-form .tpm92-summary .is-total strong { font-family: inherit; font-size: 1.5rem; font-variant-numeric: lining-nums tabular-nums; }
 
+/* Booking card scrollbar: a slim teal thumb held clear of the rounded corners.
+   Firefox takes the two standard properties; setting them in Chromium would switch the rest off. */
+@supports selector(::-webkit-scrollbar) {
+  .single-mde_tour .tpm92-booking-card { scrollbar-width: auto; }
+  .single-mde_tour .tpm92-booking-card::-webkit-scrollbar { width: 10px; }
+  .single-mde_tour .tpm92-booking-card::-webkit-scrollbar-track { margin-block: 14px; background: transparent; }
+  .single-mde_tour .tpm92-booking-card::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 999px; background: color-mix(in srgb, var(--tp-accent) 40%, transparent) padding-box; }
+  .single-mde_tour .tpm92-booking-card::-webkit-scrollbar-thumb:hover { border-width: 2px; background-color: var(--tp-accent); }
+}
+@supports not selector(::-webkit-scrollbar) {
+  .single-mde_tour .tpm92-booking-card { scrollbar-color: color-mix(in srgb, var(--tp-accent) 45%, transparent) transparent; }
+}
+
 /* Booking request page -------------------------------------------------- */
 .tpm9-request { max-width: 66rem; padding-block: clamp(2rem, 1rem + 3vw, 3.5rem) var(--tp-section); caret-color: var(--tp-accent); accent-color: var(--tp-accent); }
 .tpm9-request ::selection { background: color-mix(in srgb, var(--tp-accent) 22%, var(--tp-surface)); }
