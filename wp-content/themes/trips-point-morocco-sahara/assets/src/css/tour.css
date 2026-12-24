@@ -576,6 +576,24 @@
   padding: clamp(1rem, 2vw, 1.5rem);
 }
 
+/* Overview and Highlights are two separate cards. */
+#overview:has(> .tpm92-overview-card) {
+  background: none;
+  padding-inline: 0;
+}
+
+.tpm92-overview-card,
+#overview > .tpm92-overview-card ~ .tpm92-highlights {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-radius: var(--tp-radius-lg);
+  background: var(--tp-sand-soft);
+}
+
+.tpm92-overview-card > :last-child,
+.tpm92-overview-card .tpm92-prose > :last-child {
+  margin-bottom: 0;
+}
+
 .tpm92-section + .tpm92-section {
   border-top: 1px solid var(--tp-line);
 }
