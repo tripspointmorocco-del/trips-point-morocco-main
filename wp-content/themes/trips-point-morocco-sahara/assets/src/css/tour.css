@@ -2212,7 +2212,7 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
   margin: 0 auto;
   padding: .5rem clamp(.75rem, 2vw, 1.5rem);
   border-top: 1px solid rgb(255 255 255 / .18);
-  background: #0f3a44cf;
+  background: var(--tp-night);
   color: var(--tp-sand);
   font: 600 clamp(.9375rem, .85rem + .4vw, 1.0625rem)/1.2 var(--tp-font-display);
   overflow-wrap: anywhere;
@@ -2243,7 +2243,10 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
 }
 
 @media (max-width: 1080px) {
-  .single-mde_tour .tpm92-booking-strip { display: none; }
+  /* Phones and tablets: keep only the offer; price and booking are in the bottom bar. */
+  .single-mde_tour .tpm92-booking-strip { justify-content: center; }
+  .single-mde_tour .tpm92-booking-strip:not(:has(.tp-offer-note)),
+  .single-mde_tour .tpm92-booking-strip > :not(.tp-offer-note) { display: none; }
 }
 
 /* Private tour price table */
