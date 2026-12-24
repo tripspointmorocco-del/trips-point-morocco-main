@@ -258,6 +258,7 @@ function tpm9_dashboard_visual() {
                 </li>
             <?php endforeach; ?>
         </ul>
+        <p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'edit.php?post_type=mde_tour&page=tpm9-extras' ) ); ?>"><?php esc_html_e( 'Edit camp and activities for tours', 'mde' ); ?></a></p>
     </section>
     <?php
 }
