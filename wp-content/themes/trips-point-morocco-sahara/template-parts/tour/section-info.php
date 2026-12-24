@@ -22,7 +22,7 @@ extract( $args['ctx'], EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract --
         <h2 id="info-title"><?php echo esc_html( get_theme_mod( 'mde_label_important', __( 'Good to know', 'mde' ) ) ); ?></h2>
         <div class="tpm92-info-grid">
             <?php if ( ! empty( $info_cancellation ) ) : ?>
-                <div class="tpm92-info">
+                <div class="tpm92-info tpm92-info--wide">
                     <h3><?php echo tpm9_icon( 'check', 20 ); // phpcs:ignore ?><?php echo esc_html( get_theme_mod( 'mde_label_free_cancellation', __( 'Free cancellation', 'mde' ) ) ); ?></h3>
                     <p><?php echo esc_html( $info_cancellation ); ?></p>
                 </div>
@@ -35,7 +35,7 @@ extract( $args['ctx'], EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract --
             <?php endif; ?>
             <?php if ( $not_suitable ) : ?>
                 <div class="tpm92-info">
-                    <h3><?php echo tpm9_icon( 'shield', 20 ); // phpcs:ignore ?><?php echo esc_html( get_theme_mod( 'mde_label_not_suitable', __( 'Not suitable for', 'mde' ) ) ); ?></h3>
+                    <h3><?php echo tpm9_icon( 'info', 20 ); // phpcs:ignore ?><?php echo esc_html( get_theme_mod( 'mde_label_not_suitable', __( 'Not suitable for', 'mde' ) ) ); ?></h3>
                     <ul><?php foreach ( $not_suitable as $x ) : ?><li><?php echo esc_html( $x ); ?></li><?php endforeach; ?></ul>
                 </div>
             <?php endif; ?>

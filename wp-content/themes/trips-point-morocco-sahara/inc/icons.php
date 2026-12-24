@@ -35,6 +35,7 @@ function tpm9_icon_paths() {
         'house'       => '<path d="m3 11 9-8 9 8M5 9.5V21h14V9.5M9 21v-7h6v7"/>',
         'lang'        => '<path d="M4 5h9M8.5 3v2M6 5c.8 3 3 5.4 6 6.6M11 5c-.8 3.4-3.2 6.2-6.5 7.6"/><path d="m12 21 4.5-10L21 21M13.6 17.5h5.8"/>',
         'mail'        => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+        'info'        => '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
         'image'       => '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 4-4 4 4 5-6 5 5"/>',
         'menu'        => '<path d="M4 7h16M4 12h16M4 17h16"/>',
         'minus'       => '<path d="M5 12h14"/>',
