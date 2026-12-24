@@ -33,9 +33,9 @@
     try {
       const j = await post("tpmtours3_validate_coupon");
       showDiscount(j.success ? +j.data.discount : 0);
-      say(j.data?.message || message.dataset.failed, j.success ? "success" : "error");
+      say(j.data?.message || message.dataset.couponFailed, j.success ? "success" : "error");
     } catch (_e) {
-      say(message.dataset.failed, "error");
+      say(message.dataset.couponFailed, "error");
     }
   });
 
@@ -47,7 +47,9 @@
     try {
       const j = await post("tpmtours3_submit_booking");
       if (j.success) {
-        say(`${message.dataset.reference} ${j.data.reference}`, "success");
+        // The booking plugin's message says what happens next.
+        say(`${j.data.message} ${message.dataset.reference} ${j.data.reference}`, "success");
+        form.classList.add("is-sent");
         // Sent once: keep the confirmation on screen and hide what would send it again.
         form.querySelectorAll(":scope > :not([data-message])").forEach((el) => (el.hidden = true));
         message.tabIndex = -1;
@@ -56,7 +58,8 @@
       }
       say(j.data?.message || message.dataset.failed, "error");
     } catch (_e) {
-      say(message.dataset.failed, "error");
+      // No readable answer: the booking may or may not have been saved.
+      say(message.dataset.unknown, "error");
     }
     submit.disabled = false;
   });

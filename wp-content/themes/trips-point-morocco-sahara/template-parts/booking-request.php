@@ -28,6 +28,13 @@ $check = function_exists( 'tpmtours3_availability' ) ? tpmtours3_availability( $
         ?>
         <div class="tpm9-request__layout">
             <aside class="tpm9-request__summary" aria-labelledby="tpm9-summary-title">
+                <?php
+                $photos = function_exists( 'tpm92_gallery' ) ? array_values( array_filter( tpm92_gallery( $id ), 'wp_attachment_is_image' ) ) : array();
+                if ( $photos ) {
+                    echo wp_get_attachment_image( $photos[0], 'medium_large', false, array( 'alt' => '', 'sizes' => '(min-width: 900px) 23rem, 100vw' ) );
+                }
+                ?>
+                <div class="tpm9-request__trip">
                 <h2 id="tpm9-summary-title"><?php echo esc_html( get_the_title( $id ) ); ?></h2>
                 <dl>
                     <div><dt><?php esc_html_e( 'Date', 'mde' ); ?></dt><dd><?php echo esc_html( date_i18n( get_option( 'date_format' ), strtotime( $date ) ) ); ?></dd></div>
@@ -45,7 +52,8 @@ $check = function_exists( 'tpmtours3_availability' ) ? tpmtours3_availability( $
                     <div data-discount-row hidden><dt><?php echo esc_html( get_theme_mod( 'mde_label_discount', __( 'Discount', 'mde' ) ) ); ?></dt><dd data-discount></dd></div>
                     <div class="is-total"><dt><?php echo esc_html( get_theme_mod( 'mde_label_total', __( 'Estimated total', 'mde' ) ) ); ?></dt><dd data-total><?php echo esc_html( tpm92_money( $total, $currency ) ); ?></dd></div>
                 </dl>
-                <a href="<?php echo esc_url( get_permalink( $id ) . '#book' ); ?>"><?php esc_html_e( 'Change these choices', 'mde' ); ?></a>
+                <a class="tpm9-request__change" href="<?php echo esc_url( get_permalink( $id ) . '#book' ); ?>"><?php esc_html_e( 'Change your trip', 'mde' ); ?></a>
+                </div>
             </aside>
 
             <form class="tp-form tpm9-request__form" data-request-form data-url="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>" data-currency="<?php echo esc_attr( $currency ); ?>" data-total="<?php echo esc_attr( (string) $total ); ?>">
@@ -69,11 +77,11 @@ $check = function_exists( 'tpmtours3_availability' ) ? tpmtours3_availability( $
                     <label for="tpm9-name"><?php echo esc_html( get_theme_mod( 'mde_label_name', __( 'Full name', 'mde' ) ) ); ?></label>
                     <input id="tpm9-name" type="text" name="name" autocomplete="name" required>
                 </div>
-                <div class="tp-field">
+                <div class="tp-field" data-half>
                     <label for="tpm9-email"><?php echo esc_html( get_theme_mod( 'mde_label_email', __( 'Email', 'mde' ) ) ); ?></label>
                     <input id="tpm9-email" type="email" name="email" autocomplete="email" required>
                 </div>
-                <div class="tp-field">
+                <div class="tp-field" data-half>
                     <label for="tpm9-phone"><?php echo esc_html( get_theme_mod( 'mde_label_phone', __( 'Phone or WhatsApp', 'mde' ) ) ); ?></label>
                     <input id="tpm9-phone" type="tel" name="phone" autocomplete="tel" required>
                 </div>
@@ -99,7 +107,7 @@ $check = function_exists( 'tpmtours3_availability' ) ? tpmtours3_availability( $
                     </div>
                 <?php endif; ?>
 
-                <p class="tpm92-message" data-message role="status" data-sending="<?php esc_attr_e( 'Sending your request…', 'mde' ); ?>" data-failed="<?php esc_attr_e( 'Your request was not sent. Try again, or message us on WhatsApp.', 'mde' ); ?>" data-reference="<?php esc_attr_e( 'Request received. Your reference:', 'mde' ); ?>"></p>
+                <p class="tpm92-message" data-message role="status" data-sending="<?php esc_attr_e( 'Sending your request…', 'mde' ); ?>" data-failed="<?php esc_attr_e( 'Your request was not sent. Try again, or message us on WhatsApp.', 'mde' ); ?>" data-unknown="<?php esc_attr_e( 'We could not confirm that your request arrived. Check your email before you send it again, or message us on WhatsApp.', 'mde' ); ?>" data-coupon-failed="<?php esc_attr_e( 'We could not check that code. Try again.', 'mde' ); ?>" data-reference="<?php esc_attr_e( 'Your reference:', 'mde' ); ?>"></p>
                 <button type="submit" class="tp-btn tp-btn--primary tp-btn--lg tp-btn--block"><?php echo esc_html( get_theme_mod( 'mde_label_send_request', __( 'Send booking request', 'mde' ) ) ); ?></button>
                 <p class="tpm92-helper"><?php echo tpm9_icon( 'shield', 16 ); // phpcs:ignore ?><?php echo esc_html( get_theme_mod( 'mde_label_review_before_payment', __( 'No payment yet. You review the booking before paying.', 'mde' ) ) ); ?></p>
                 <noscript><p class="tpm92-message is-error"><?php esc_html_e( 'Sending this form needs JavaScript. Please contact us instead.', 'mde' ); ?></p></noscript>
