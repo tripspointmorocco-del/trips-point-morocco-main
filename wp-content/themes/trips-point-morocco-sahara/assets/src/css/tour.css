@@ -2219,11 +2219,9 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
 }
 
 .tpm92-booking-strip__title { flex: 1 1 14rem; }
-.tpm92-booking-strip__price { color: #fff; }
 /* The strip is accent teal, so its main button is reversed. */
 body .tpm92-booking-strip .tp-btn--primary { --tp-btn-bg: #fff; --tp-btn-fg: var(--tp-accent); background: #fff; border-color: #fff; color: var(--tp-accent); }
 body .tpm92-booking-strip .tp-btn--primary:hover { background: var(--tp-sand); border-color: var(--tp-sand); color: var(--tp-night); }
-.tpm92-booking-strip__price strong { font-size: 1.1em; }
 
 .tpm92-booking-strip__actions {
   display: flex;
