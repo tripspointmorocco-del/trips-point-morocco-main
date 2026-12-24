@@ -2460,24 +2460,40 @@ body:has(.tpm92-terms[open]) { overflow: hidden; }
 .tpm92-extras__note { margin: 0; font-size: 0.8125rem; }
 
 /* Booking request page -------------------------------------------------- */
-.tpm9-request { padding-block: var(--tp-section); }
+.tpm9-request { max-width: 66rem; padding-block: clamp(2rem, 1rem + 3vw, 3.5rem) var(--tp-section); caret-color: var(--tp-accent); accent-color: var(--tp-accent); }
+.tpm9-request ::selection { background: color-mix(in srgb, var(--tp-accent) 22%, var(--tp-surface)); }
+.tpm9-request :is(h1, h2) { color: var(--tp-night); text-wrap: balance; }
 .tpm9-request h1 { margin: 0 0 1.5rem; }
-.tpm9-request h2 { margin: 0 0 1rem; font-size: 1.375rem; }
-.tpm9-request__layout { display: grid; gap: 2rem; align-items: start; }
+.tpm9-request h2 { margin: 0 0 1rem; font-size: 1.5rem; }
+.tpm9-request__layout { display: grid; gap: 1.5rem; align-items: start; }
 .tpm9-request__summary,
-.tpm9-request__form { padding: 1.25rem; border: 1px solid var(--tp-line); border-radius: var(--tp-radius); background: #fff; box-shadow: var(--tp-shadow-card); }
-.tpm9-request__form { display: grid; gap: 1rem; }
+.tpm9-request__form { border: 1px solid var(--tp-line); border-radius: var(--tp-radius-lg); box-shadow: var(--tp-shadow-card); }
+.tpm9-request__summary { overflow: hidden; background: var(--tp-sand-soft); }
+.tpm9-request__summary > img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; }
+.tpm9-request__trip { padding: 1.25rem 1.25rem 0.5rem; }
+.tpm9-request__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.125rem; padding: clamp(1.25rem, 0.75rem + 2vw, 2rem); background: var(--tp-surface); }
 .tpm9-request__form h2 { margin: 0; }
-.tpm9-request__form :is(input:not([type="checkbox"]), textarea) { box-sizing: border-box; width: 100%; min-height: 48px; font-size: 16px; }
+.tpm9-request__form :is(input:not([type="checkbox"]), textarea) { box-sizing: border-box; width: 100%; min-height: 48px; font-size: 16px; background: var(--tp-surface); }
+.tpm9-request__form .tpm92-helper { justify-content: center; margin: 0; }
+.tpm9-request__form.is-sent { justify-items: center; padding-block: 3rem; text-align: center; }
+.tpm9-request__form.is-sent .tpm92-message { padding: 1.25rem 1.5rem; font-size: 1.125rem; }
 .tpm9-request__coupon { display: flex; gap: 0.5rem; }
-.tpm9-request__summary dl { margin: 0 0 1rem; }
-.tpm9-request__summary dl > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.5rem; border-bottom: 1px solid var(--tp-line); }
+.tpm9-request__summary dl { margin: 0; }
+.tpm9-request__summary dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.625rem; border-bottom: 1px solid var(--tp-line); }
 .tpm9-request__summary dl > div[hidden] { display: none; }
 .tpm9-request__summary dt { margin: 0; font-weight: 400; }
 .tpm9-request__summary dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
-.tpm9-request__summary .is-total { border-bottom: 0; color: var(--tp-accent); font-size: 1.25rem; }
+.tpm9-request__summary .is-total { padding-block: 0.875rem 0.5rem; border-bottom: 0; color: var(--tp-night); font-weight: 600; }
+.tpm9-request__summary .is-total dt { font-weight: 700; }
+.tpm9-request__summary .is-total dd { color: var(--tp-accent); font-size: 1.75rem; line-height: 1.2; }
+.tpm9-request__change { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 0.2em; }
+@media (min-width: 600px) {
+  .tpm9-request__form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tpm9-request__form > :not([data-half]) { grid-column: 1 / -1; }
+}
 @media (min-width: 900px) {
-  .tpm9-request__layout { grid-template-columns: minmax(0, 1fr) 22rem; }
+  .tpm9-request__layout { grid-template-columns: minmax(0, 1fr) 23rem; gap: 2rem; }
   .tpm9-request__summary { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--tp-header-h, 72px) + var(--tp-admin-bar, 0px) + 1rem); }
+  .tpm9-request__summary > img { aspect-ratio: 16 / 9; }
   .tpm9-request__form { grid-column: 1; grid-row: 1; }
 }
