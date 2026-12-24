@@ -1265,7 +1265,12 @@ a.tpm92-timeline__link:hover {
 .tpm92-inclusions,
 .tpm92-info-grid {
   display: grid;
-  gap: 1.5rem 2.5rem;
+  gap: 1.25rem;
+}
+
+/* A single list under the full-width card fills the row too. */
+.tpm92-info-grid > .tpm92-info--wide + .tpm92-info:last-child {
+  grid-column: 1 / -1;
 }
 
 @media (min-width: 640px) {
