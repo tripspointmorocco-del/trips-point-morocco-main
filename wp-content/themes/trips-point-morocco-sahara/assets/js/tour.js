@@ -69,6 +69,9 @@
       const adult = state.adults === 1 ? (g.adultSingular || "adult") : (g.adultPlural || "adults");
       lab.textContent = `${state.adults} ${adult}`;
     }
+    // Private tours charge by group size: the headline rate follows the price table.
+    const pp = q(".tpm92-counter-row__price");
+    if (pp) pp.textContent = money(unit);
     const se = q("[data-summary-subtotal]");
     if (se) se.textContent = money(sub);
     const dr = q("[data-discount-row]");

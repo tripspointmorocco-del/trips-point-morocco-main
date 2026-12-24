@@ -2244,10 +2244,8 @@ body .tpm92-booking-strip .tp-btn--primary:hover { background: var(--tp-sand); b
 }
 
 @media (max-width: 1080px) {
-  /* Phones and tablets: keep only the offer; price and booking are in the bottom bar. */
-  .single-mde_tour .tpm92-booking-strip { justify-content: center; }
-  .single-mde_tour .tpm92-booking-strip:not(:has(.tp-offer-note)),
-  .single-mde_tour .tpm92-booking-strip > :not(.tp-offer-note) { display: none; }
+  /* Phones and tablets: price and booking are in the bottom bar. */
+  .single-mde_tour .tpm92-booking-strip { display: none; }
 }
 
 /* Private tour price table */
@@ -2469,14 +2467,15 @@ body:has(.tpm92-terms[open]) { overflow: hidden; }
   }
 }
 
-/* Offer line in the tour summary bar. */
+/* Offer line in the booking card. */
 .tp-offer-note {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 0.25rem 0.75rem;
-  margin: 0;
-  color: #fff;
+  margin: 0 0 0.875rem;
+  color: var(--tp-night);
   font-size: 0.875rem;
 }
 
@@ -2484,6 +2483,7 @@ body:has(.tpm92-terms[open]) { overflow: hidden; }
   padding: 0.375rem 0.625rem;
   border-radius: 999px;
   background: var(--tp-danger);
+  color: #fff;
 }
 
 /* Tour page cards. */
