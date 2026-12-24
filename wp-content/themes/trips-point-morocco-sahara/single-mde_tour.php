@@ -258,21 +258,26 @@ while ( have_posts() ) :
                                 <div class="tpm92-summary">
                                     <div><span data-summary-label><?php echo esc_html( get_theme_mod( 'mde_label_adult_summary', __( '1 adult', 'mde' ) ) ); ?></span><strong data-summary-subtotal><?php echo esc_html( tpm92_money( $price, $currency ) ); ?></strong></div>
                                     <div data-extras-row hidden><span><?php echo esc_html( get_theme_mod( 'mde_label_extras', __( 'Extras', 'mde' ) ) ); ?></span><strong data-summary-extras></strong></div>
-                                    <div class="is-total"><span><?php echo esc_html( get_theme_mod( 'mde_label_total', __( 'Estimated total', 'mde' ) ) ); ?></span><strong data-summary-total><?php echo esc_html( tpm92_money( $price, $currency ) ); ?></strong></div>
                                 </div>
 
                                 <input type="hidden" name="tour_id" value="<?php echo esc_attr( (string) $id ); ?>">
                                 <input type="hidden" name="tour_type" value="<?php echo esc_attr( $style ); ?>">
                                 <input type="hidden" name="adults" value="1" data-hidden-counter="adults">
 
-                                <?php if ( $booking ) : ?>
-                                    <button type="submit" class="tp-btn tp-btn--primary tp-btn--lg tp-btn--block tpm92-submit" disabled><span data-submit-text><?php echo esc_html( get_theme_mod( 'mde_label_book_tour', __( 'Request this booking', 'mde' ) ) ); ?></span></button>
-                                    <?php if ( $chat_url ) : ?>
-                                        <a class="tp-btn tp-btn--outline tp-btn--lg tp-btn--block tpm92-whatsapp" href="<?php echo esc_url( $chat_url ); ?>" target="_blank" rel="noopener"><?php echo tpm9_icon( 'whatsapp', 20 ); // phpcs:ignore ?><span><?php echo esc_html( get_theme_mod( 'mde_label_ask_whatsapp', __( 'Ask a question on WhatsApp', 'mde' ) ) ); ?></span></a>
+                                <div class="tpm92-checkout">
+                                    <div class="tpm92-summary">
+                                        <div class="is-total"><span><?php echo esc_html( get_theme_mod( 'mde_label_total', __( 'Estimated total', 'mde' ) ) ); ?></span><strong data-summary-total><?php echo esc_html( tpm92_money( $price, $currency ) ); ?></strong></div>
+                                    </div>
+                                    <?php if ( $booking ) : ?>
+                                        <button type="submit" class="tp-btn tp-btn--primary tp-btn--lg tp-btn--block tpm92-submit" disabled><span data-submit-text><?php echo esc_html( get_theme_mod( 'mde_label_book_tour', __( 'Request this booking', 'mde' ) ) ); ?></span></button>
+                                    <?php else : ?>
+                                        <a class="tp-btn tp-btn--primary tp-btn--lg tp-btn--block tpm92-submit" href="<?php echo esc_url( $contact_url ); ?>"><span><?php echo esc_html( $chat_url ? get_theme_mod( 'mde_label_book_whatsapp', __( 'Book on WhatsApp', 'mde' ) ) : $contact_label ); ?></span></a>
                                     <?php endif; ?>
-                                <?php else : ?>
-                                    <a class="tp-btn tp-btn--primary tp-btn--lg tp-btn--block tpm92-submit" href="<?php echo esc_url( $contact_url ); ?>"><span><?php echo esc_html( $chat_url ? get_theme_mod( 'mde_label_book_whatsapp', __( 'Book on WhatsApp', 'mde' ) ) : $contact_label ); ?></span></a>
+                                </div>
+                                <?php if ( ! $booking ) : ?>
                                     <p class="tpm92-message is-info"><?php echo esc_html( $chat_url ? get_theme_mod( 'mde_label_online_unavailable', __( 'Online booking is paused. Send your dates on WhatsApp and we will confirm availability.', 'mde' ) ) : get_theme_mod( 'mde_label_booking_unavailable', __( 'Online booking is paused.', 'mde' ) ) ); ?></p>
+                                <?php elseif ( $chat_url ) : ?>
+                                    <a class="tp-btn tp-btn--outline tp-btn--lg tp-btn--block tpm92-whatsapp" href="<?php echo esc_url( $chat_url ); ?>" target="_blank" rel="noopener"><?php echo tpm9_icon( 'whatsapp', 20 ); // phpcs:ignore ?><span><?php echo esc_html( get_theme_mod( 'mde_label_ask_whatsapp', __( 'Ask a question on WhatsApp', 'mde' ) ) ); ?></span></a>
                                 <?php endif; ?>
                                 <p class="tpm92-message" data-booking-message aria-live="polite"></p>
                                 <?php if ( $booking ) : ?>
