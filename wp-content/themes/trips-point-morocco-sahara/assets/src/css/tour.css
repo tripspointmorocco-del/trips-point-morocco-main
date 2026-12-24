@@ -2465,6 +2465,27 @@ body:has(.tpm92-terms[open]) { overflow: hidden; }
 #tpm92-booking-form .tpm92-guests legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #tpm92-booking-form .tpm92-checkout { display: grid; gap: 0.5rem; }
 
+/* Booking card finish: each set of choices is one white panel with hairline rows. */
+#tpm92-booking-form .tpm92-form-grid.tpm92-form-grid,
+#tpm92-booking-form .tpm92-guests { padding-inline: 0.875rem 0.5rem; border: 1px solid var(--tp-line); border-radius: var(--tp-radius); background: var(--tp-surface); }
+#tpm92-booking-form .tpm92-form-grid.tpm92-form-grid { gap: 0; }
+#tpm92-booking-form .tpm92-form-grid > .tp-field { padding-block: 2px; }
+#tpm92-booking-form .tpm92-form-grid > .tp-field + .tp-field { border-top: 1px solid var(--tp-line); }
+#tpm92-booking-form .tpm92-form-grid .tp-field :is(input, select) { border-color: transparent; background-color: transparent; box-shadow: none; }
+#tpm92-booking-form .tpm92-form-grid .tp-field :is(input, select):hover { background-color: var(--tp-sand-soft); }
+#tpm92-booking-form .tpm92-counter-row { padding-block: 6px; border-bottom: 0; }
+#tpm92-booking-form .tpm92-availability:is(.is-ok, .is-checking) { padding: 0 0.875rem; background: none; font-size: 0.8125rem; }
+#tpm92-booking-form .tpm92-extras { gap: 0; }
+#tpm92-booking-form .tpm92-option { position: relative; border-radius: 0; background: var(--tp-surface); }
+#tpm92-booking-form .tpm92-option + .tpm92-option { margin-top: -1px; }
+#tpm92-booking-form .tpm92-option:first-of-type { border-radius: var(--tp-radius) var(--tp-radius) 0 0; }
+#tpm92-booking-form .tpm92-option:last-of-type { border-radius: 0 0 var(--tp-radius) var(--tp-radius); }
+#tpm92-booking-form .tpm92-option:only-of-type { border-radius: var(--tp-radius); }
+#tpm92-booking-form .tpm92-option:has(:checked) { z-index: 1; background: color-mix(in srgb, var(--tp-accent) 8%, var(--tp-surface)); }
+#tpm92-booking-form .tpm92-summary { font-variant-numeric: tabular-nums; }
+#tpm92-booking-form .tpm92-summary .is-total { align-items: baseline; }
+#tpm92-booking-form .tpm92-summary .is-total strong { font-family: inherit; font-size: 1.5rem; font-variant-numeric: lining-nums tabular-nums; }
+
 /* Booking request page -------------------------------------------------- */
 .tpm9-request { max-width: 66rem; padding-block: clamp(2rem, 1rem + 3vw, 3.5rem) var(--tp-section); caret-color: var(--tp-accent); accent-color: var(--tp-accent); }
 .tpm9-request ::selection { background: color-mix(in srgb, var(--tp-accent) 22%, var(--tp-surface)); }

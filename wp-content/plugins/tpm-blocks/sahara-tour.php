@@ -369,17 +369,14 @@ defined( 'ABSPATH' ) || exit;
 
                                 <?php get_template_part( 'template-parts/tours/booking-extras', null, compact( 'id', 'currency' ) ); ?>
 
-                                <div class="tpm92-summary">
-                                    <div><span data-summary-label><?php echo esc_html( get_theme_mod( 'mde_label_adult_summary', __( '1 adult', 'mde' ) ) ); ?></span><strong data-summary-subtotal><?php echo esc_html( tpm92_money( $price, $currency ) ); ?></strong></div>
-                                    <div data-extras-row hidden><span><?php echo esc_html( get_theme_mod( 'mde_label_extras', __( 'Extras', 'mde' ) ) ); ?></span><strong data-summary-extras></strong></div>
-                                </div>
-
                                 <input type="hidden" name="tour_id" value="<?php echo esc_attr( (string) $id ); ?>">
                                 <input type="hidden" name="tour_type" value="<?php echo esc_attr( $style ); ?>">
                                 <input type="hidden" name="adults" value="1" data-hidden-counter="adults">
 
                                 <div class="tpm92-checkout">
                                     <div class="tpm92-summary">
+                                        <div><span data-summary-label><?php echo esc_html( get_theme_mod( 'mde_label_adult_summary', __( '1 adult', 'mde' ) ) ); ?></span><strong data-summary-subtotal><?php echo esc_html( tpm92_money( $price, $currency ) ); ?></strong></div>
+                                        <div data-extras-row hidden><span><?php echo esc_html( get_theme_mod( 'mde_label_extras', __( 'Extras', 'mde' ) ) ); ?></span><strong data-summary-extras></strong></div>
                                         <div class="is-total"><span><?php echo esc_html( get_theme_mod( 'mde_label_total', __( 'Estimated total', 'mde' ) ) ); ?></span><strong data-summary-total><?php echo esc_html( tpm92_money( $price, $currency ) ); ?></strong></div>
                                     </div>
                                     <?php if ( $booking ) : ?>
