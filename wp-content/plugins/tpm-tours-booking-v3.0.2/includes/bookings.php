@@ -120,7 +120,7 @@ function tpmtours3_validate_coupon_ajax(){
     $code=isset($_POST['coupon'])?strtoupper(sanitize_text_field(wp_unslash($_POST['coupon']))):'';
     if(!$tour_id||!$code)wp_send_json_error(array('message'=>tpmtours3_booking_message( 'coupon_missing' )),400);
     $map=tpmtours3_coupon_map();if(!isset($map[$code]))wp_send_json_error(array('message'=>tpmtours3_booking_message( 'coupon_invalid' )),400);
-    $subtotal=tpmtours3_booking_subtotal($tour_id,$adults,$children,$infants);$discount=round($subtotal*($map[$code]/100),2);$total=max(0,$subtotal-$discount);
+    $subtotal=tpmtours3_booking_subtotal($tour_id,$adults,$children,$infants);$discount=round((float)apply_filters('tpmtours3_discountable_subtotal',$subtotal,$tour_id,$adults)*($map[$code]/100),2);$total=max(0,$subtotal-$discount);
     wp_send_json_success(array('code'=>$code,'percent'=>$map[$code],'discount'=>$discount,'total'=>$total,'message'=>tpmtours3_booking_message( 'coupon_success', array( '{code}' => $code, '{percent}' => $map[$code] ) )));
 }
 add_action('wp_ajax_tpmtours3_validate_coupon','tpmtours3_validate_coupon_ajax');
@@ -216,7 +216,7 @@ function tpmtours3_submit_booking_ajax() {
 
     $subtotal=tpmtours3_booking_subtotal($tour_id,$adults,$children,$infants);
     $discount=0;
-    if($coupon){$map=tpmtours3_coupon_map();if(isset($map[$coupon])){$discount=round($subtotal*($map[$coupon]/100),2);}else{wp_send_json_error(array('message'=>tpmtours3_booking_message( 'coupon_invalid' )),400);}}
+    if($coupon){$map=tpmtours3_coupon_map();if(isset($map[$coupon])){$discount=round((float)apply_filters('tpmtours3_discountable_subtotal',$subtotal,$tour_id,$adults)*($map[$coupon]/100),2);}else{wp_send_json_error(array('message'=>tpmtours3_booking_message( 'coupon_invalid' )),400);}}
     $total=max(0,$subtotal-$discount);
     $currency=strtoupper((string)get_post_meta($tour_id,'_mde_currency',true)); if(!$currency)$currency='EUR';
     $ref=tpmtours3_booking_reference();
@@ -259,7 +259,7 @@ function tpmtours3_create_wc_order($booking_id,$tour_id,$total,$currency,$name,$
 
 function tpmtours3_send_booking_emails($booking_id){
     $tour_id=(int)get_post_meta($booking_id,'_tpm_tour_id',true);$ref=get_post_meta($booking_id,'_tpm_reference',true);$name=get_post_meta($booking_id,'_tpm_name',true);$email=get_post_meta($booking_id,'_tpm_email',true);$date=get_post_meta($booking_id,'_tpm_date',true);$guests=get_post_meta($booking_id,'_tpm_guests',true);$total=get_post_meta($booking_id,'_tpm_total',true);$currency=get_post_meta($booking_id,'_tpm_currency',true);$language=get_post_meta($booking_id,'_tpm_language',true);$payment_choice=get_post_meta($booking_id,'_tpm_payment_choice',true);
-    $subject='New tour booking '.$ref; $message="Booking: $ref\nTour: ".get_the_title($tour_id)."\nDate: $date\nGuests: $guests\nLanguage: $language\nPayment preference: $payment_choice\nCustomer: $name\nEmail: $email\nTotal: $total $currency\n"; $admin=sanitize_email(get_option('tpmtours3_booking_email',get_option('admin_email'))); if($admin)wp_mail($admin,$subject,$message); if($email)wp_mail($email,sprintf(__('We received your booking %s','tpm-tours'),$ref),sprintf(__("Hello %s,\n\nWe received your booking request for %s on %s. Reference: %s.\n\nWe will confirm the final details by email or WhatsApp.",'tpm-tours'),$name,get_the_title($tour_id),$date,$ref));
+    $subject='New tour booking '.$ref; $message="Booking: $ref\nTour: ".get_the_title($tour_id)."\nDate: $date\nGuests: $guests\nLanguage: $language\nPayment preference: $payment_choice\nCustomer: $name\nEmail: $email\nTotal: $total $currency\n"; $message.=(string)apply_filters('tpmtours3_booking_email_extra','',$booking_id,'team'); $admin=sanitize_email(get_option('tpmtours3_booking_email',get_option('admin_email'))); if($admin)wp_mail($admin,$subject,$message); if($email)wp_mail($email,sprintf(__('We received your booking %s','tpm-tours'),$ref),sprintf(__("Hello %s,\n\nWe received your booking request for %s on %s. Reference: %s.\n\nWe will confirm the final details by email or WhatsApp.",'tpm-tours'),$name,get_the_title($tour_id),$date,$ref).(string)apply_filters('tpmtours3_booking_email_extra','',$booking_id,'customer'));
 }
 
 function tpmtours3_order_status_sync($order_id,$from,$to){

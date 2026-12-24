@@ -19,7 +19,6 @@ defined( 'ABSPATH' ) || exit;
     $lang_options  = array_values( array_filter( array_map( 'trim', preg_split( '/[,|]/', $languages ) ) ) );
     $meeting       = (string) tpm92_meta( $id, 'meeting_point' );
     $cancellation  = (string) tpm92_meta( $id, 'cancellation' );
-    $coupons       = '' !== trim( (string) get_option( 'tpmtours3_coupon_codes', '' ) );
     $instant       = '1' === tpm92_meta( $id, 'instant_confirmation' );
     $pay_later     = '1' === tpm92_meta( $id, 'reserve_pay_later' );
     $sellout       = '1' === tpm92_meta( $id, 'likely_sellout' );
@@ -330,7 +329,7 @@ defined( 'ABSPATH' ) || exit;
                             <?php get_template_part( 'template-parts/tours/offer-note', null, compact( 'id', 'price' ) ); ?>
                             <div class="tpm92-price-head"></div>
 
-                            <form id="tpm92-booking-form" class="tpm92-form tp-form" method="post" novalidate>
+                            <form id="tpm92-booking-form" class="tpm92-form tp-form" method="get" action="<?php echo esc_url( tpm9_booking_request_url() ); ?>" novalidate>
                                 <div class="tpm92-form-grid<?php echo $lang_options ? '' : ' tpm92-form-grid--single'; ?>">
                                     <div class="tp-field">
                                         <label for="tpm92-date"><?php echo esc_html( get_theme_mod( 'mde_label_date', __( 'Tour date', 'mde' ) ) ); ?></label>
@@ -368,53 +367,23 @@ defined( 'ABSPATH' ) || exit;
                                     </div>
                                 </fieldset>
 
+                                <?php get_template_part( 'template-parts/tours/booking-extras', null, compact( 'id', 'currency' ) ); ?>
+
                                 <div class="tpm92-summary">
                                     <div><span data-summary-label><?php echo esc_html( get_theme_mod( 'mde_label_adult_summary', __( '1 adult', 'mde' ) ) ); ?></span><strong data-summary-subtotal><?php echo esc_html( tpm92_money( $price, $currency ) ); ?></strong></div>
-                                    <div data-discount-row hidden><span><?php echo esc_html( get_theme_mod( 'mde_label_discount', __( 'Discount', 'mde' ) ) ); ?></span><strong data-summary-discount>—</strong></div>
+                                    <div data-extras-row hidden><span><?php echo esc_html( get_theme_mod( 'mde_label_extras', __( 'Extras', 'mde' ) ) ); ?></span><strong data-summary-extras></strong></div>
                                     <div class="is-total"><span><?php echo esc_html( get_theme_mod( 'mde_label_total', __( 'Estimated total', 'mde' ) ) ); ?></span><strong data-summary-total><?php echo esc_html( tpm92_money( $price, $currency ) ); ?></strong></div>
                                 </div>
 
                                 <input type="hidden" name="tour_id" value="<?php echo esc_attr( (string) $id ); ?>">
                                 <input type="hidden" name="tour_type" value="<?php echo esc_attr( $style ); ?>">
                                 <input type="hidden" name="adults" value="1" data-hidden-counter="adults">
-                                <input class="tpm92-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
                                 <?php if ( $booking ) : ?>
-                                    <details class="tpm92-details-step" open>
-                                        <summary><?php echo esc_html( get_theme_mod( 'mde_label_your_details', __( 'Your details', 'mde' ) ) ); ?></summary>
-                                        <div class="tp-field">
-                                            <label for="tpm92-name"><?php echo esc_html( get_theme_mod( 'mde_label_name', __( 'Full name', 'mde' ) ) ); ?></label>
-                                            <input id="tpm92-name" type="text" name="name" autocomplete="name" required>
-                                        </div>
-                                        <div class="tp-field">
-                                            <label for="tpm92-email"><?php echo esc_html( get_theme_mod( 'mde_label_email', __( 'Email', 'mde' ) ) ); ?></label>
-                                            <input id="tpm92-email" type="email" name="email" autocomplete="email" required>
-                                        </div>
-                                        <div class="tp-field">
-                                            <label for="tpm92-phone"><?php echo esc_html( get_theme_mod( 'mde_label_phone', __( 'Phone or WhatsApp', 'mde' ) ) ); ?></label>
-                                            <input id="tpm92-phone" type="tel" name="phone" autocomplete="tel" required>
-                                        </div>
-                                        <label class="tpm92-pickup tp-check">
-                                            <input type="checkbox" name="hotel_pickup" value="1" data-pickup-toggle>
-                                            <span><strong><?php echo esc_html( get_theme_mod( 'mde_label_hotel_pickup', __( 'I need hotel pickup', 'mde' ) ) ); ?></strong><small><?php echo esc_html( get_theme_mod( 'mde_label_hotel_pickup_hint', __( 'Tell us where to collect you.', 'mde' ) ) ); ?></small></span>
-                                        </label>
-                                        <div class="tp-field" data-pickup-extra hidden>
-                                            <label for="tpm92-pickup"><?php echo esc_html( get_theme_mod( 'mde_label_pickup_location', __( 'Hotel or pickup address', 'mde' ) ) ); ?></label>
-                                            <input id="tpm92-pickup" type="text" name="pickup_location" autocomplete="street-address">
-                                        </div>
-                                        <div class="tp-field">
-                                            <label for="tpm92-requests"><?php echo esc_html( get_theme_mod( 'mde_label_special_requests', __( 'Special requests (optional)', 'mde' ) ) ); ?></label>
-                                            <textarea id="tpm92-requests" name="special_requests" rows="3"></textarea>
-                                        </div>
-                                        <?php if ( $coupons ) : ?>
-                                            <div class="tpm92-coupon">
-                                                <label class="screen-reader-text" for="tpm92-coupon"><?php echo esc_html( get_theme_mod( 'mde_label_coupon', __( 'Coupon code', 'mde' ) ) ); ?></label>
-                                                <input id="tpm92-coupon" type="text" name="coupon" autocomplete="off" placeholder="<?php echo esc_attr( get_theme_mod( 'mde_label_coupon', __( 'Coupon code', 'mde' ) ) ); ?>">
-                                                <button type="button" class="tp-btn tp-btn--outline tp-btn--sm" data-coupon-check><span><?php echo esc_html( get_theme_mod( 'mde_label_apply_coupon', __( 'Apply', 'mde' ) ) ); ?></span></button>
-                                            </div>
-                                        <?php endif; ?>
-                                    </details>
                                     <button type="submit" class="tp-btn tp-btn--primary tp-btn--lg tp-btn--block tpm92-submit" disabled><span data-submit-text><?php echo esc_html( get_theme_mod( 'mde_label_book_tour', __( 'Request this booking', 'mde' ) ) ); ?></span></button>
+                                    <?php if ( $chat_url ) : ?>
+                                        <a class="tp-btn tp-btn--outline tp-btn--lg tp-btn--block tpm92-whatsapp" href="<?php echo esc_url( $chat_url ); ?>" target="_blank" rel="noopener"><?php echo tpm9_icon( 'whatsapp', 20 ); // phpcs:ignore ?><span><?php echo esc_html( get_theme_mod( 'mde_label_ask_whatsapp', __( 'Ask a question on WhatsApp', 'mde' ) ) ); ?></span></a>
+                                    <?php endif; ?>
                                 <?php else : ?>
                                     <a class="tp-btn tp-btn--primary tp-btn--lg tp-btn--block tpm92-submit" href="<?php echo esc_url( $contact_url ); ?>"><span><?php echo esc_html( $chat_url ? get_theme_mod( 'mde_label_book_whatsapp', __( 'Book on WhatsApp', 'mde' ) ) : $contact_label ); ?></span></a>
                                     <p class="tpm92-message is-info"><?php echo esc_html( $chat_url ? get_theme_mod( 'mde_label_online_unavailable', __( 'Online booking is paused. Send your dates on WhatsApp and we will confirm availability.', 'mde' ) ) : get_theme_mod( 'mde_label_booking_unavailable', __( 'Online booking is paused.', 'mde' ) ) ); ?></p>
@@ -425,9 +394,6 @@ defined( 'ABSPATH' ) || exit;
                                 <?php endif; ?>
                                 <noscript><p class="tpm92-message is-info"><?php echo esc_html( get_theme_mod( 'mde_label_js_required', __( 'Live availability needs JavaScript.', 'mde' ) ) ); ?> <a href="<?php echo esc_url( $contact_url ); ?>"><?php echo esc_html( $chat_url ? get_theme_mod( 'mde_label_contact_whatsapp', __( 'Contact us on WhatsApp', 'mde' ) ) : $contact_label ); ?></a></p></noscript>
                             </form>
-                            <?php if ( $chat_url && $booking ) : ?>
-                                <a class="tpm92-whatsapp" href="<?php echo esc_url( $chat_url ); ?>" target="_blank" rel="noopener"><?php echo tpm9_icon( 'whatsapp', 20 ); // phpcs:ignore ?><span><?php echo esc_html( get_theme_mod( 'mde_label_ask_whatsapp', __( 'Ask a question on WhatsApp', 'mde' ) ) ); ?></span></a>
-                            <?php endif; ?>
                         </div>
                     </aside>
 

@@ -1,6 +1,6 @@
 /**
  * Single tour page: gallery, lightbox, section navigation and the booking
- * form (availability, coupons, submit). Talks to the TPM Tours & Booking
+ * form (price, availability). Talks to the TPM Tours & Booking
  * plugin through admin-ajax; configuration comes from window.TPM92Tour.
  */
 (() => {
@@ -13,7 +13,6 @@
   // Hide the mobile "Check availability" bar while any part of the booking
   // card is on screen: it would cover the form and repeat its action.
   const bookingAction = form?.querySelector(".tpm92-submit");
-  const detailsStep = form?.querySelector(".tpm92-details-step");
   const bookingCol = document.getElementById("book") || form;
   if (bookingCol && "IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
@@ -55,14 +54,20 @@
     }
     return r.json();
   };
-  const state = { adults: 1, discount: 0, coupon: "" };
+  const state = { adults: 1 };
+  // Paid choices, per person.
+  const chosen = () => qa("[data-extra-price]:checked", form || document);
   function sync() {
     qa('[data-counter-value="adults"]').forEach((x) => (x.textContent = state.adults));
     qa('[data-hidden-counter="adults"]').forEach((x) => (x.value = state.adults));
     const unit = +(cfg.adultPrices || {})[state.adults] || +cfg.adultPrice || 0,
       sub = state.adults * unit,
-      disc = Math.max(0, state.discount || 0),
-      tot = Math.max(0, sub - disc);
+      extra = state.adults * chosen().reduce((sum, x) => sum + +x.dataset.extraPrice, 0),
+      tot = sub + extra;
+    const er = q("[data-extras-row]");
+    if (er) er.hidden = !(extra > 0);
+    const ev = q("[data-summary-extras]");
+    if (ev) ev.textContent = money(extra);
     const lab = q("[data-summary-label]");
     if (lab) {
       const g = cfg.guests || {};
@@ -74,16 +79,12 @@
     if (pp) pp.textContent = money(unit);
     const se = q("[data-summary-subtotal]");
     if (se) se.textContent = money(sub);
-    const dr = q("[data-discount-row]");
-    if (dr) dr.hidden = !(disc > 0);
-    const de = q("[data-summary-discount]");
-    if (de) de.textContent = `−${money(disc)}`;
-    const te = q("[data-summary-total]");
-    if (te) te.textContent = money(tot);
+    const st = q("[data-summary-total]");
+    if (st) st.textContent = money(tot);
     const mb = q(".tpm92-mobile-book__price strong");
     if (mb) {
       if (!mb.dataset.price) mb.dataset.price = mb.textContent;
-      mb.textContent = state.adults > 1 || disc > 0 ? money(tot) : mb.dataset.price;
+      mb.textContent = state.adults > 1 || extra > 0 ? money(tot) : mb.dataset.price;
     }
   }
   qa('[data-counter="adults"][data-action]').forEach((b) =>
@@ -92,22 +93,14 @@
         inc = b.dataset.action === "inc";
       if (inc && state.adults >= max) return;
       state.adults = Math.max(1, state.adults + (inc ? 1 : -1));
-      state.discount = 0;
       sync();
-      checkAvailability(false);
-      // The server re-applies the coupon on submit: keep the shown total in step.
-      if (state.coupon) applyCoupon(true);
     }),
   );
+  qa('[name="camp"], [name="activities[]"]', form || document).forEach((x) => x.addEventListener("change", sync));
   const date = form?.querySelector('[name="date"]');
   if (date) {
     date.addEventListener("change", () => checkAvailability(true));
   }
-  const pickup = form?.querySelector("[data-pickup-toggle]"),
-    pickupExtra = form?.querySelector("[data-pickup-extra]");
-  pickup?.addEventListener("change", () => {
-    if (pickupExtra) pickupExtra.hidden = !pickup.checked;
-  });
   q("[data-itinerary-toggle]")?.addEventListener("click", (e) => {
     const ds = qa(".tpm92-day"),
       open = ds.some((d) => !d.open);
@@ -386,7 +379,6 @@
     try {
       const j = await post(data);
       if (request !== availabilityRequest) return;
-      if (detailsStep && j.success === true) detailsStep.open = true;
       if (box) {
         box.className = `tpm92-availability ${j.success ? "is-ok" : "is-error"}`;
         box.textContent =
@@ -401,113 +393,9 @@
       }
     }
   }
-  // Validates the typed coupon against the current party. `silent` re-checks
-  // after a guest-count change without replacing other form messages.
-  async function applyCoupon(silent) {
-    const msg = q("[data-booking-message]", form),
-      input = q('[name="coupon"]', form);
-    state.coupon = (input?.value || "").trim().toUpperCase();
-    state.discount = 0;
-    if (!state.coupon) {
-      if (msg && !silent) {
-        msg.className = "tpm92-message is-error";
-        msg.textContent =
-          cfg.messages?.couponRequired || "Enter a coupon code first.";
-      }
-      sync();
-      return;
-    }
-    const d = new FormData();
-    d.set("action", "tpmtours3_validate_coupon");
-    d.set("tour_id", cfg.tourId || "");
-    d.set("adults", state.adults);
-    d.set("coupon", state.coupon);
-    try {
-      const j = await post(d);
-      if (j.success) {
-        state.discount = +j.data.discount || 0;
-        if (msg && !silent) {
-          msg.className = "tpm92-message is-success";
-          msg.textContent =
-            j.data.message || cfg.messages?.couponApplied || "Coupon applied.";
-        }
-      } else if (msg) {
-        state.coupon = "";
-        msg.className = "tpm92-message is-error";
-        msg.textContent =
-          j.data?.message || cfg.messages?.couponInvalid || "Invalid coupon.";
-      }
-    } catch (_e) {
-      if (msg) {
-        msg.className = "tpm92-message is-error";
-        msg.textContent = cfg.messages?.couldNotValidateCoupon || "Could not validate coupon.";
-      }
-    }
-    sync();
-  }
-  q("[data-coupon-check]", form || document)?.addEventListener("click", () =>
-    applyCoupon(false),
-  );
-  form?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const msg = q("[data-booking-message]", form),
-      btn = q(".tpm92-submit", form);
-    if (!bookingActive) {
-      if (msg) {
-        msg.className = "tpm92-message is-error";
-        msg.textContent =
-          cfg.messages?.notActive ||
-          "Booking plugin is not active. Please contact us on WhatsApp.";
-      }
-      return;
-    }
-    if (btn?.disabled || (date && !date.reportValidity())) return;
-    if (detailsStep && !detailsStep.open && q(":invalid", detailsStep)) {
-      if (msg) {
-        msg.className = "tpm92-message is-error";
-        msg.textContent = cfg.messages?.detailsRequired || "Open Your details and complete the required fields.";
-      }
-      q("summary", detailsStep)?.focus();
-      return;
-    }
-    if (!form.reportValidity()) return;
-    if (btn) btn.disabled = true;
-    let bookingCreated = false;
-    if (msg) {
-      msg.className = "tpm92-message is-info";
-      msg.textContent = cfg.messages?.sending || "Creating your booking…";
-    }
-    const d = new FormData(form);
-    d.set("action", "tpmtours3_submit_booking");
-    d.set("adults", state.adults);
-    try {
-      const j = await post(d);
-      if (j.success) {
-        bookingCreated = true;
-        if (msg) {
-          msg.className = "tpm92-message is-success";
-          msg.textContent = `${j.data?.message || cfg.messages?.bookingCreated || "Booking created."}${j.data?.reference ? " " + (cfg.messages?.reference || "Reference:") + " " + j.data.reference : ""}`;
-        }
-        if (j.data?.redirect) {
-          try {
-            const u = new URL(j.data.redirect, location.origin);
-            if (u.origin === location.origin)
-              setTimeout(() => (location.href = u.href), 600);
-          } catch (_e) {}
-        }
-      } else if (msg) {
-        msg.className = "tpm92-message is-error";
-        msg.textContent =
-          j.data?.message || cfg.messages?.bookingFailed || cfg.messages?.error || "Booking failed.";
-      }
-    } catch (_e) {
-      if (msg) {
-        msg.className = "tpm92-message is-error";
-        msg.textContent = cfg.messages?.bookingFailed || cfg.messages?.error || "Booking failed.";
-      }
-    } finally {
-      if (btn && !bookingCreated) btn.disabled = false;
-    }
+  // The form is a plain GET to the booking request page; only stop it without a usable date.
+  form?.addEventListener("submit", (e) => {
+    if (!bookingActive || (date && !date.reportValidity())) e.preventDefault();
   });
   if (bookingActive && bookingAction instanceof HTMLButtonElement) {
     bookingAction.disabled = false;
