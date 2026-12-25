@@ -23,8 +23,8 @@ $check = function_exists( 'tpmtours3_availability' ) ? tpmtours3_availability( $
         // Nothing is posted yet, so the plugin's subtotal is the tour price alone.
         $tour_price = tpmtours3_booking_subtotal( $id, $adults, 0, 0 );
         $total      = $tour_price + $adults * array_sum( $extras );
-        $has_camp   = tpm9_tour_extras( $id )['camp'] > 0;
-        $luxury     = $has_camp && 'luxury' === ( $choices['camp'] ?? '' );
+        $stays      = tpm9_tour_extras( $id )['stays'];
+        $stay       = tpm9_picked_stay( $stays, $choices );
         ?>
         <div class="tpm9-request__layout">
             <aside class="tpm9-request__summary" aria-labelledby="tpm9-summary-title">
@@ -42,8 +42,8 @@ $check = function_exists( 'tpmtours3_availability' ) ? tpmtours3_availability( $
                         <div><dt><?php esc_html_e( 'Guide language', 'mde' ); ?></dt><dd><?php echo esc_html( $language ); ?></dd></div>
                     <?php endif; ?>
                     <div><dt><?php esc_html_e( 'Travellers', 'mde' ); ?></dt><dd><?php echo esc_html( (string) $adults ); ?></dd></div>
-                    <?php if ( $has_camp && ! $luxury ) : ?>
-                        <div><dt><?php echo esc_html( get_theme_mod( 'mde_label_camp_standard', __( 'Standard desert camp', 'mde' ) ) ); ?></dt><dd><?php echo esc_html( get_theme_mod( 'mde_label_included', __( 'Included', 'mde' ) ) ); ?></dd></div>
+                    <?php if ( '' !== $stay && $stays[ $stay ] <= 0 ) : ?>
+                        <div><dt><?php echo esc_html( $stay ); ?></dt><dd><?php echo esc_html( get_theme_mod( 'mde_label_included', __( 'Included', 'mde' ) ) ); ?></dd></div>
                     <?php endif; ?>
                     <div><dt><?php esc_html_e( 'Tour price', 'mde' ); ?></dt><dd><?php echo esc_html( tpm92_money( $tour_price, $currency ) ); ?></dd></div>
                     <?php foreach ( $extras as $name => $price ) : ?>
@@ -64,8 +64,8 @@ $check = function_exists( 'tpmtours3_availability' ) ? tpmtours3_availability( $
                 <input type="hidden" name="language" value="<?php echo esc_attr( $language ); ?>">
                 <input type="hidden" name="adults" value="<?php echo esc_attr( (string) $adults ); ?>">
                 <input type="hidden" name="payment_choice" value="pay_later">
-                <?php if ( $luxury ) : ?>
-                    <input type="hidden" name="camp" value="luxury">
+                <?php if ( '' !== $stay ) : ?>
+                    <input type="hidden" name="camp" value="<?php echo esc_attr( $stay ); ?>">
                 <?php endif; ?>
                 <?php foreach ( array_keys( array_intersect_key( $extras, tpm9_tour_extras( $id )['activities'] ) ) as $name ) : ?>
                     <input type="hidden" name="activities[]" value="<?php echo esc_attr( $name ); ?>">

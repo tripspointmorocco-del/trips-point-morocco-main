@@ -237,24 +237,24 @@ add_action( 'admin_init', static function () {
 }, 20 );
 
 /**
- * The tour whose luxury camp price the accommodation card shows: the private 3-day Merzouga
- * tour when it has one, otherwise the first tour that does.
+ * The tour whose stay choices the accommodation card shows: the private 3-day Merzouga
+ * tour when it has a paid one, otherwise the first tour that does.
  *
  * @return WP_Post|null
  */
 function tpm9_camp_tour() {
-    $tours = get_posts( array( 'post_type' => 'mde_tour', 'post_status' => 'publish', 'numberposts' => -1, 'meta_key' => '_tpm9_camp_upgrade' ) );
+    $tours = get_posts( array( 'post_type' => 'mde_tour', 'post_status' => 'publish', 'numberposts' => -1 ) );
+    $found = null;
     foreach ( $tours as $tour ) {
-        if ( 'private-3-day-marrakech-to-merzouga-desert-tour' === $tour->post_name && tpm9_tour_extras( $tour->ID )['camp'] > 0 ) {
+        if ( ! array_filter( tpm9_tour_extras( $tour->ID )['stays'] ) ) {
+            continue;
+        }
+        if ( 'private-3-day-marrakech-to-merzouga-desert-tour' === $tour->post_name ) {
             return $tour;
         }
+        $found = $found ?? $tour;
     }
-    foreach ( $tours as $tour ) {
-        if ( tpm9_tour_extras( $tour->ID )['camp'] > 0 ) {
-            return $tour;
-        }
-    }
-    return null;
+    return $found;
 }
 
 /**

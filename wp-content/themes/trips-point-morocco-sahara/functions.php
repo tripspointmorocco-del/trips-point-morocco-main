@@ -73,6 +73,7 @@ foreach ( array(
     'language-subdomains',
     'booking-popup',
     'tour-copy',
+    'tour-rich-lists',
     'offers',
     'featured',
     'accommodation',
@@ -99,6 +100,7 @@ if ( is_admin() ) {
     require_once TPM9_THEME_DIR . '/inc/admin/tour-review-slots.php';
     require_once TPM9_THEME_DIR . '/inc/admin/tour-group-prices.php';
     require_once TPM9_THEME_DIR . '/inc/admin/tour-overrides.php';
+    require_once TPM9_THEME_DIR . '/inc/admin/tour-fields.php';
     require_once TPM9_THEME_DIR . '/inc/admin/language-links.php';
     require_once TPM9_THEME_DIR . '/inc/admin/migrations.php';
 }

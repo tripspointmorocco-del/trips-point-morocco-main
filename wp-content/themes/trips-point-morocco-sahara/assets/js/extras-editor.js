@@ -1,13 +1,16 @@
-/* Staff editing of a tour's camp upgrade and activities. */
+/* Staff editing of a tour's stay choices and extras. */
 document.querySelectorAll("[data-extras-editor]").forEach((box) => {
   const status = box.querySelector("[data-status]");
   const save = box.querySelector("[data-save]");
 
   async function send() {
     // The server drops half-filled rows, so say so instead of losing what was typed.
-    const half = [...box.querySelectorAll("[data-row]")].find(
-      (row) => !row.querySelector("[data-name]").value.trim() !== !(row.querySelector("[data-price]").value > 0),
-    );
+    const half = [...box.querySelectorAll("[data-row]")].find((row) => {
+      const named = !!row.querySelector("[data-name]").value.trim();
+      const priced = row.querySelector("[data-price]").value > 0;
+      // A stay without a price is included; an extra without one is unfinished.
+      return row.closest('[data-group="stay"]') ? priced && !named : named !== priced;
+    });
     if (half) {
       status.textContent = status.dataset.incomplete;
       half.querySelector("input").focus();
@@ -17,10 +20,10 @@ document.querySelectorAll("[data-extras-editor]").forEach((box) => {
     data.set("action", "tpm9_save_extras");
     data.set("nonce", box.dataset.nonce);
     data.set("tour_id", box.dataset.tour);
-    data.set("camp", box.querySelector("[data-camp]").value);
     box.querySelectorAll("[data-row]").forEach((row) => {
-      data.append("names[]", row.querySelector("[data-name]").value);
-      data.append("prices[]", row.querySelector("[data-price]").value);
+      const prefix = row.closest('[data-group="stay"]') ? "stay_" : "";
+      data.append(prefix + "names[]", row.querySelector("[data-name]").value);
+      data.append(prefix + "prices[]", row.querySelector("[data-price]").value);
     });
     save.disabled = true;
     status.textContent = status.dataset.saving;
@@ -38,7 +41,9 @@ document.querySelectorAll("[data-extras-editor]").forEach((box) => {
 
   save.addEventListener("click", send);
   box.addEventListener("click", (e) => {
-    const rows = box.querySelectorAll("[data-row]");
+    const group = e.target.closest("[data-group]");
+    if (!group) return;
+    const rows = group.querySelectorAll("[data-row]");
     if (e.target.closest("[data-add]")) {
       const row = rows[rows.length - 1].cloneNode(true);
       row.querySelectorAll("input").forEach((input) => (input.value = ""));

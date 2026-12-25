@@ -30,13 +30,13 @@ extract( $args['ctx'], EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract --
             <?php if ( $important ) : ?>
                 <div class="tpm92-info">
                     <h3><?php echo tpm9_icon( 'compass', 20 ); // phpcs:ignore ?><?php echo esc_html( get_theme_mod( 'mde_label_bring', __( 'What to bring and know', 'mde' ) ) ); ?></h3>
-                    <ul><?php foreach ( $important as $x ) : ?><li><?php echo esc_html( $x ); ?></li><?php endforeach; ?></ul>
+                    <ul><?php foreach ( $important as $x ) : ?><li><?php echo tpm9_inline_html( $x ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Passed through wp_kses. ?></li><?php endforeach; ?></ul>
                 </div>
             <?php endif; ?>
             <?php if ( $not_suitable ) : ?>
                 <div class="tpm92-info">
                     <h3><?php echo tpm9_icon( 'info', 20 ); // phpcs:ignore ?><?php echo esc_html( get_theme_mod( 'mde_label_not_suitable', __( 'Not suitable for', 'mde' ) ) ); ?></h3>
-                    <ul><?php foreach ( $not_suitable as $x ) : ?><li><?php echo esc_html( $x ); ?></li><?php endforeach; ?></ul>
+                    <ul><?php foreach ( $not_suitable as $x ) : ?><li><?php echo tpm9_inline_html( $x ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Passed through wp_kses. ?></li><?php endforeach; ?></ul>
                 </div>
             <?php endif; ?>
         </div>
