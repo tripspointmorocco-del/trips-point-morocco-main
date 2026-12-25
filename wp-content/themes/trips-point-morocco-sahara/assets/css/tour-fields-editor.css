@@ -1,0 +1,20 @@
+/* Tour editor meta boxes: fields in a grid, lists as rows. */
+.post-type-mde_tour .tpmtours-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 16px; }
+.post-type-mde_tour .tpmtours-fields p { margin: 0 0 8px; }
+.post-type-mde_tour .tpmtours-fields label { display: block; margin-bottom: 4px; font-weight: 600; }
+.post-type-mde_tour .tpmtours-fields p:has(input[type="checkbox"]) label { display: inline; margin-right: 8px; }
+.post-type-mde_tour .tpmtours-fields input:not([type="checkbox"]):not([type="hidden"]),
+.post-type-mde_tour #tpm9-camp,
+.tpm9-rows input { min-height: 36px; border-radius: 8px; }
+.post-type-mde_tour #tpm9-tour-extras label,
+.post-type-mde_tour .tpmtours-label { display: inline-block; margin-bottom: 6px; font-size: 13px; font-weight: 600; }
+.tpm9-rows { margin: 4px 0 16px; padding: 10px; border: 1px solid #dcdcde; border-radius: 10px; background: #f6f7f7; }
+.tpm9-rows__list { margin: 0; padding: 0; list-style: none; }
+.tpm9-rows__row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 36px); gap: 6px; align-items: center; margin: 0 0 6px; }
+.tpm9-rows__row.is-priced { grid-template-columns: minmax(0, 1fr) 7rem repeat(3, 36px); }
+.tpm9-rows input { width: 100%; min-width: 0; }
+.tpm9-rows .tpm9-rows__btn { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; color: #50575e; text-decoration: none; }
+.tpm9-rows .tpm9-rows__btn:hover { background: #fff; color: #0a717d; }
+.tpm9-rows .tpm9-rows__btn:last-child:hover { color: #b32d2e; }
+.tpm9-rows__row:first-child .tpm9-rows__btn[aria-label="Move up"],
+.tpm9-rows__row:last-child .tpm9-rows__btn[aria-label="Move down"] { opacity: 0.3; }
