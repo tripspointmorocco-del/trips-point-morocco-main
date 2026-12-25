@@ -22,6 +22,26 @@
     }).filter(Boolean).join('\n');
   }
 
+  function escapeText(text) {
+    return text.replace(/\u00a0/g, ' ').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  // Only bold, italic and safe links survive; everything else keeps just its text.
+  function clean(node) {
+    return [].map.call(node.childNodes, function (child) {
+      if (child.nodeType === 3) return escapeText(child.nodeValue);
+      if (child.nodeName === 'BR') return ' ';
+      if (child.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(child.nodeName)) return '';
+      var inner = clean(child);
+      if (!inner.trim()) return inner;
+      if (/^(B|STRONG)$/.test(child.nodeName)) return '<strong>' + inner + '</strong>';
+      if (/^(I|EM)$/.test(child.nodeName)) return '<em>' + inner + '</em>';
+      var href = child.nodeName === 'A' ? (child.getAttribute('href') || '') : '';
+      if (/^(https?:|mailto:|tel:|\/|#)/i.test(href)) return '<a href="' + escapeText(href).replace(/"/g, '&quot;') + '">' + inner + '</a>';
+      return inner;
+    }).join('');
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = { parse: parse, serialize: serialize };
     return;
@@ -34,6 +54,41 @@
     return node;
   }
 
+  function richBox(html, what) {
+    var box = el('div', 'tpm9-rows__rich');
+    box.contentEditable = 'true';
+    box.setAttribute('role', 'textbox');
+    box.setAttribute('aria-label', what);
+    // DOMParser never runs anything in the stored text.
+    box.innerHTML = clean(new DOMParser().parseFromString(html || '', 'text/html').body);
+    var plain = function (event, data) {
+      event.preventDefault();
+      if (data) document.execCommand('insertText', false, data.getData('text/plain').replace(/\s+/g, ' '));
+    };
+    box.addEventListener('paste', function (event) { plain(event, event.clipboardData); });
+    box.addEventListener('drop', function (event) { plain(event); });
+    return box;
+  }
+
+  function addLink(box) {
+    var selection = window.getSelection();
+    if (!selection.rangeCount || !box.contains(selection.anchorNode)) return;
+    var range = selection.getRangeAt(0).cloneRange();
+    // shortcut: the browser's own prompt for the address; a custom popover if editors need more.
+    var url = window.prompt('Link address (leave empty to remove the link)', 'https://');
+    if (url === null) return;
+    box.focus();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    url = url.trim();
+    if (!url || url === 'https://') document.execCommand('unlink');
+    else if (range.collapsed) window.alert('Select the words to turn into a link first.');
+    else document.execCommand('createLink', false, url);
+    box.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  var FIELD = 'input, .tpm9-rows__rich';
+
   function enhance(area) {
     var priced = area.id === 'tpm9-activities';
     var label = document.querySelector('label[for="' + area.id + '"]');
@@ -45,7 +100,9 @@
 
     function write() {
       area.value = serialize([].map.call(list.children, function (item) {
-        return [].map.call(item.querySelectorAll('input'), function (input) { return input.value; });
+        return [].map.call(item.querySelectorAll('input, .tpm9-rows__rich'), function (field) {
+          return field.tagName === 'INPUT' ? field.value : clean(field);
+        });
       }), priced);
       area.dispatchEvent(new Event('change', { bubbles: true }));
     }
@@ -64,13 +121,13 @@
 
     function row(values) {
       var item = el('li', 'tpm9-rows__row' + (priced ? ' is-priced' : ''));
-      var text = el('input');
-      text.type = 'text';
-      text.value = values[0] || '';
-      text.setAttribute('aria-label', priced ? 'Activity name' : name);
-      if (priced) text.placeholder = 'Quad biking';
-      item.appendChild(text);
       if (priced) {
+        var text = el('input');
+        text.type = 'text';
+        text.value = values[0] || '';
+        text.setAttribute('aria-label', 'Activity name');
+        text.placeholder = 'Quad biking';
+        item.appendChild(text);
         var price = el('input');
         price.type = 'text';
         price.inputMode = 'decimal';
@@ -78,15 +135,27 @@
         price.placeholder = 'Price';
         price.setAttribute('aria-label', 'Price per person');
         item.appendChild(price);
+      } else {
+        var rich = richBox(values[0], name);
+        item.appendChild(rich);
+        var format = function (icon, what, action) {
+          var b = button(icon, what, function () { rich.focus(); action(); write(); });
+          // Keep the selected words selected while the button is pressed.
+          b.addEventListener('mousedown', function (event) { event.preventDefault(); });
+          item.appendChild(b);
+        };
+        format('editor-bold', 'Bold', function () { document.execCommand('bold'); });
+        format('editor-italic', 'Italic', function () { document.execCommand('italic'); });
+        format('admin-links', 'Link', function () { addLink(rich); });
       }
       item.addEventListener('input', write);
       // Enter adds the next row instead of saving the whole tour.
       item.addEventListener('keydown', function (event) {
-        if (event.key !== 'Enter' || event.target.tagName !== 'INPUT') return;
+        if (event.key !== 'Enter' || !event.target.matches('input, .tpm9-rows__rich')) return;
         event.preventDefault();
         var next = row([]);
         item.after(next);
-        next.querySelector('input').focus();
+        next.querySelector(FIELD).focus();
       });
       item.append(
         button('arrow-up-alt2', 'Move up', function () {
@@ -103,7 +172,7 @@
           var other = item.nextElementSibling || item.previousElementSibling;
           item.remove();
           write();
-          (other ? other.querySelector('input') : add).focus();
+          (other ? other.querySelector(FIELD) : add).focus();
         })
       );
       return item;
@@ -113,13 +182,13 @@
     add.addEventListener('click', function () {
       var item = row([]);
       list.appendChild(item);
-      item.querySelector('input').focus();
+      item.querySelector(FIELD).focus();
     });
     box.append(list, add);
     area.hidden = true;
     area.after(box);
     // The label now points at rows, so a click on it goes to the first one.
-    if (label) label.addEventListener('click', function () { (list.querySelector('input') || add).focus(); });
+    if (label) label.addEventListener('click', function () { (list.querySelector(FIELD) || add).focus(); });
   }
 
   ['highlights', 'included', 'excluded', 'important_info', 'not_suitable'].map(function (key) {

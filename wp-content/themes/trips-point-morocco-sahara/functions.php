@@ -73,6 +73,7 @@ foreach ( array(
     'language-subdomains',
     'booking-popup',
     'tour-copy',
+    'tour-rich-lists',
     'offers',
     'featured',
     'accommodation',

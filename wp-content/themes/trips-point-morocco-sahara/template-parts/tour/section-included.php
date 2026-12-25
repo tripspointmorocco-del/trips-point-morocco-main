@@ -26,7 +26,7 @@ extract( $args['ctx'], EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract --
                     <h3><?php echo esc_html( get_theme_mod( 'mde_label_included', __( 'Included', 'mde' ) ) ); ?></h3>
                     <ul class="tp-checklist">
                         <?php foreach ( $included as $x ) : ?>
-                            <li><?php echo tpm9_icon( 'check', 18 ); // phpcs:ignore ?><span><?php echo esc_html( $x ); ?></span></li>
+                            <li><?php echo tpm9_icon( 'check', 18 ); // phpcs:ignore ?><span><?php echo tpm9_inline_html( $x ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Passed through wp_kses. ?></span></li>
                         <?php endforeach; ?>
                     </ul>
                 </div>
@@ -36,7 +36,7 @@ extract( $args['ctx'], EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract --
                     <h3><?php echo esc_html( get_theme_mod( 'mde_label_not_included', __( 'Not included', 'mde' ) ) ); ?></h3>
                     <ul class="tp-checklist tp-checklist--no">
                         <?php foreach ( $excluded as $x ) : ?>
-                            <li><?php echo tpm9_icon( 'close', 18 ); // phpcs:ignore ?><span><?php echo esc_html( $x ); ?></span></li>
+                            <li><?php echo tpm9_icon( 'close', 18 ); // phpcs:ignore ?><span><?php echo tpm9_inline_html( $x ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Passed through wp_kses. ?></span></li>
                         <?php endforeach; ?>
                     </ul>
                 </div>

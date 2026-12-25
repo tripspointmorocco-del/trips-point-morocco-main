@@ -550,6 +550,15 @@ function tpm9_is_topic_category( $term ) {
 /* Tour-template aliases (tpm92_*) -------------------------------------
  * Kept so the single-tour template and child themes keep working. */
 
+/** A tour list line: bold, italic and links are kept, any other markup is removed. */
+function tpm9_inline_html( $line ) {
+    return wp_kses(
+        (string) $line,
+        array( 'strong' => array(), 'em' => array(), 'b' => array(), 'i' => array(), 'a' => array( 'href' => array() ) ),
+        array( 'http', 'https', 'mailto', 'tel' )
+    );
+}
+
 function tpm92_meta( $id, $key, $default = '' ) {
     return tpm9_tour_meta( $id, $key, $default );
 }
