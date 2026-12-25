@@ -67,8 +67,29 @@
     }).filter(Boolean).join('\n');
   }
 
+  // Group price rows ([from, to, price] as typed) → the columns that will be saved, and what is wrong.
+  function priceCheck(rows) {
+    var columns = [];
+    var notes = [];
+    rows.forEach(function (row) {
+      var min = parseInt(row[0], 10) || 0;
+      var max = parseInt(row[1], 10) || 0;
+      var price = parseFloat(row[2]) || 0;
+      if (min >= 1 && price > 0) columns.push({ min: min, max: Math.max(min, max), price: price });
+      else if (row.join('') !== '') notes.push('A group without both “From” and a price is not saved.');
+    });
+    columns.sort(function (a, b) { return a.min - b.min; });
+    var covered = columns.length ? columns[0].max : 0;
+    columns.slice(1).forEach(function (column) {
+      if (column.min <= covered) notes.push('Two groups include ' + column.min + ' adults.');
+      else if (column.min > covered + 1) notes.push('No group price for ' + (covered + 1) + (column.min > covered + 2 ? '–' + (column.min - 1) : '') + ' adults.');
+      covered = Math.max(covered, column.max);
+    });
+    return { columns: columns, notes: notes };
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { parse: parse, serialize: serialize, parseDates: parseDates, serializeDates: serializeDates };
+    module.exports = { parse: parse, serialize: serialize, parseDates: parseDates, serializeDates: serializeDates, priceCheck: priceCheck };
     return;
   }
 
@@ -263,6 +284,67 @@
     area.hidden = true;
     area.after(box);
   }
+
+  // Private tour prices: only the groups in use, with a preview of the price table.
+  function prices(table) {
+    var body = table.tBodies[0];
+    var currency = (table.querySelector('thead th:last-child').textContent.match(/\(([^)]*)\)/) || [])[1] || '';
+    var preview = el('div', 'tpm9-prices__preview');
+    var notes = el('ul', 'tpm9-prices__notes');
+    notes.setAttribute('role', 'status');
+    var add = el('button', 'button tpm9-rows__add', 'Add group size');
+    add.type = 'button';
+    function values(row) {
+      return [].map.call(row.querySelectorAll('input'), function (input) { return input.value.trim(); });
+    }
+    function refresh() {
+      var result = priceCheck([].map.call(body.rows, values));
+      preview.replaceChildren();
+      result.columns.forEach(function (column) {
+        var card = el('div', 'tpm9-prices__card');
+        var people = column.max > column.min ? column.min + '–' + column.max : String(column.min);
+        card.append(el('span', '', people + (column.max === 1 ? ' adult' : ' adults')), el('strong', '', column.price + ' ' + currency), el('small', '', 'per adult'));
+        preview.appendChild(card);
+      });
+      notes.replaceChildren.apply(notes, result.notes.map(function (note) { return el('li', '', note); }));
+      add.disabled = !body.querySelector('tr[hidden]');
+    }
+    [].forEach.call(body.rows, function (row) {
+      row.hidden = values(row).join('') === '';
+      var cell = row.insertCell();
+      var remove = el('button', 'button-link tpm9-rows__btn');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', 'Remove group size');
+      var icon = el('span', 'dashicons dashicons-trash');
+      icon.setAttribute('aria-hidden', 'true');
+      remove.appendChild(icon);
+      remove.addEventListener('click', function () {
+        row.querySelectorAll('input').forEach(function (input) { input.value = ''; });
+        row.hidden = true;
+        refresh();
+        add.focus();
+      });
+      cell.appendChild(remove);
+    });
+    table.tHead.rows[0].appendChild(el('th', 'tpm9-prices__remove'));
+    add.addEventListener('click', function () {
+      var row = body.querySelector('tr[hidden]');
+      if (!row) return;
+      var columns = priceCheck([].map.call(body.rows, values)).columns;
+      body.appendChild(row);
+      row.hidden = false;
+      var inputs = row.querySelectorAll('input');
+      // Start after the biggest group so far.
+      inputs[0].value = columns.length ? Math.max.apply(null, columns.map(function (c) { return c.max; })) + 1 : 1;
+      refresh();
+      inputs[2].focus();
+    });
+    table.addEventListener('input', refresh);
+    table.after(add, notes, preview);
+    refresh();
+  }
+
+  document.querySelectorAll('#tpm9-group-prices table.tpm9-group-prices').forEach(prices);
 
   // Timeline steps and reviews: each one folds to a single line you can scan.
   function card(item, position, summarise, closed) {

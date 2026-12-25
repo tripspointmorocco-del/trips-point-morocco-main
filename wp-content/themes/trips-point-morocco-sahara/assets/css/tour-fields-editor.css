@@ -54,3 +54,14 @@
 .tpm9-detail__bar > span:first-child { margin-right: 4px; }
 .tpm9-detail .tpm9-rows__btn { display: grid; place-items: center; width: 32px; height: 30px; color: #50575e; text-decoration: none; }
 .tpm9-detail .tpm9-rows__rich:empty::before { content: attr(data-placeholder); color: #787c82; pointer-events: none; }
+
+/* Private tour prices */
+#tpm9-group-prices tr[hidden] { display: none; }
+#tpm9-group-prices .tpm9-group-prices input { width: 100%; min-height: 36px; border-radius: 8px; }
+#tpm9-group-prices .tpm9-group-prices td { vertical-align: middle; }
+#tpm9-group-prices .tpm9-group-prices td:last-child, .tpm9-prices__remove { width: 36px; }
+#tpm9-group-prices .tpm9-rows__add { margin-top: 8px; }
+.tpm9-prices__notes { margin: 8px 0 0; color: #8a4b00; font-weight: 600; }
+.tpm9-prices__preview { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.tpm9-prices__card { display: grid; min-width: 7rem; padding: 10px 14px; border-radius: 10px; background: #0a717d; color: #fff; text-align: center; }
+.tpm9-prices__card strong { font-size: 20px; line-height: 1.4; }
