@@ -46,3 +46,11 @@
 .tpm9-stars__star { width: 30px; height: 36px; padding: 0; border: 0; background: none; color: #b7791f; font-size: 22px; line-height: 1; cursor: pointer; }
 .tpm9-stars__star:focus-visible { outline: 2px solid #0a717d; border-radius: 6px; }
 .post-type-mde_tour .tpm9-tl-row input, .post-type-mde_tour .tpm9-tl-row select, .post-type-mde_tour fieldset.tpm9-card input:not([type="checkbox"]), .post-type-mde_tour fieldset.tpm9-card select { min-height: 36px; border-radius: 8px; }
+/* Timeline step details: a full-width formatted box. */
+.post-type-mde_tour .tpm9-tl-row > label[hidden] { display: none; }
+.tpm9-detail { grid-column: 1 / -1; order: 1; }
+.post-type-mde_tour .tpm9-tl-row > .tpm9-tl-links { order: 2; }
+.tpm9-detail__bar { display: flex; align-items: center; gap: 4px; font-size: 12px; }
+.tpm9-detail__bar > span:first-child { margin-right: 4px; }
+.tpm9-detail .tpm9-rows__btn { display: grid; place-items: center; width: 32px; height: 30px; color: #50575e; text-decoration: none; }
+.tpm9-detail .tpm9-rows__rich:empty::before { content: attr(data-placeholder); color: #787c82; pointer-events: none; }

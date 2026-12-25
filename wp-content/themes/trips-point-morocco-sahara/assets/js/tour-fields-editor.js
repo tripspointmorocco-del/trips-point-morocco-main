@@ -306,8 +306,53 @@
     return field ? field.value.trim() : '';
   }
 
+  // Bold, italic and link buttons for one formatted box.
+  function formatButtons(box, write) {
+    return [['editor-bold', 'Bold', 'bold'], ['editor-italic', 'Italic', 'italic'], ['admin-links', 'Link', '']].map(function (tool) {
+      var b = el('button', 'button-link tpm9-rows__btn');
+      b.type = 'button';
+      b.setAttribute('aria-label', tool[1]);
+      b.title = tool[1];
+      var icon = el('span', 'dashicons dashicons-' + tool[0]);
+      icon.setAttribute('aria-hidden', 'true');
+      b.appendChild(icon);
+      b.addEventListener('mousedown', function (event) { event.preventDefault(); });
+      b.addEventListener('click', function (event) {
+        event.preventDefault();
+        box.focus();
+        if (tool[2]) document.execCommand(tool[2]); else addLink(box);
+        write();
+      });
+      return b;
+    });
+  }
+
+  // A timeline step's Details: the hidden input still holds what is saved.
+  function detailBox(item) {
+    var input = item.querySelector('input[name="tpm9_timeline_detail[]"]');
+    if (!input || item.querySelector('.tpm9-detail')) return;
+    var wrap = el('div', 'tpm9-detail');
+    var box = richBox(input.value, 'Details');
+    box.dataset.placeholder = input.placeholder;
+    function write() {
+      input.value = clean(box).trim();
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    box.addEventListener('input', write);
+    box.addEventListener('keydown', function (event) { if (event.key === 'Enter') event.preventDefault(); });
+    var bar = el('div', 'tpm9-detail__bar');
+    bar.append(el('span', '', 'Details'));
+    formatButtons(box, write).forEach(function (b) { bar.appendChild(b); });
+    wrap.append(bar, box);
+    // The old one-line field's label goes; its input stays in the form.
+    var label = input.closest('label');
+    label.hidden = true;
+    label.after(wrap);
+  }
+
   var timeline = document.querySelector('[data-tpm9-timeline] [data-tl-list]');
   cards(timeline, '[data-tl-row]', function (item) {
+    detailBox(item);
     return function (head) { item.prepend(head); };
   }, function (item) {
     var type = item.querySelector('select[name="tpm9_timeline_type[]"]');

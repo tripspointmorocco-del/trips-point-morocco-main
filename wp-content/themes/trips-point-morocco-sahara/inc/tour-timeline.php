@@ -82,6 +82,19 @@ function tpm9_timeline_clean_links( $links ) {
 }
 
 /**
+ * A step's details: bold, italic and links are kept. The 200 limit counts the words shown;
+ * a longer text is cut as plain text so no tag is left open.
+ */
+function tpm9_timeline_detail( $html ) {
+    $html  = trim( tpm9_inline_html( preg_replace( '/[\r\n\t]+/', ' ', $html ) ) );
+    $plain = html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' );
+    if ( mb_strlen( $plain ) <= 200 ) {
+        return $html;
+    }
+    return esc_html( mb_substr( $plain, 0, 200 ) );
+}
+
+/**
  * Clean a list of posted or stored steps. Rows without a title (a transfer may have only
  * a duration) are dropped; unknown types become plain stops.
  *
@@ -103,10 +116,12 @@ function tpm9_timeline_clean( $steps ) {
         // Optional day number: the step is shown inside that day of the itinerary.
         $day        = isset( $step['day'] ) && is_scalar( $step['day'] ) ? (int) preg_replace( '/\D/', '', (string) $step['day'] ) : 0;
         $row['day'] = $day >= 1 && $day <= 30 ? (string) $day : '';
-        foreach ( array( 'title', 'detail', 'duration' ) as $field ) {
+        $detail        = isset( $step['detail'] ) && is_scalar( $step['detail'] ) ? tpm9_timeline_detail( (string) $step['detail'] ) : '';
+        foreach ( array( 'title', 'duration' ) as $field ) {
             $value        = isset( $step[ $field ] ) && is_scalar( $step[ $field ] ) ? sanitize_text_field( (string) $step[ $field ] ) : '';
             $row[ $field ] = function_exists( 'mb_substr' ) ? mb_substr( $value, 0, 200 ) : substr( $value, 0, 200 );
         }
+        $row['detail'] = $detail;
         if ( '' === $row['title'] && ! ( 'travel' === $type && '' !== $row['duration'] ) ) {
             continue;
         }
@@ -207,7 +222,7 @@ function tpm9_render_timeline( $steps, $list_id = '' ) {
             $type  = $step['type'];
             $title = '' !== $step['title'] ? $step['title'] : $travel_title;
             // A transfer reads "Minibus (45 minutes)"; a stop keeps its details and time on the second line.
-            $meta = array_filter( array( $step['detail'], '' !== $step['duration'] ? '(' . $step['duration'] . ')' : '' ), 'strlen' );
+            $meta = array_filter( array( tpm9_inline_html( $step['detail'] ), '' !== $step['duration'] ? esc_html( '(' . $step['duration'] . ')' ) : '' ), 'strlen' );
             // Each step carries its day's label so it can move to the first visible
             // step when transfers and other secondary stops are hidden.
             $starts_day = '' !== $step['day'] && $step['day'] !== $shown_day;
@@ -224,9 +239,9 @@ function tpm9_render_timeline( $steps, $list_id = '' ) {
                     <strong><?php echo esc_html( $title ); ?></strong>
                     <?php if ( 'travel' === $type ) : ?>
                         <?php if ( '' !== $step['duration'] ) : ?><small>(<?php echo esc_html( $step['duration'] ); ?>)</small><?php endif; ?>
-                        <?php if ( '' !== $step['detail'] ) : ?><small><?php echo esc_html( $step['detail'] ); ?></small><?php endif; ?>
+                        <?php if ( '' !== $step['detail'] ) : ?><small><?php echo tpm9_inline_html( $step['detail'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Passed through wp_kses. ?></small><?php endif; ?>
                     <?php elseif ( $meta ) : ?>
-                        <small><?php echo esc_html( implode( ' ', $meta ) ); ?></small>
+                        <small><?php echo implode( ' ', $meta ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Each part is escaped above. ?></small>
                     <?php endif; ?>
                     <?php if ( 'optional' === $type && '' !== $optional ) : ?>
                         <em class="tpm92-timeline__badge"><?php echo esc_html( $optional ); ?></em>
