@@ -67,8 +67,29 @@
     }).filter(Boolean).join('\n');
   }
 
+  // Group price rows ([from, to, price] as typed) → the columns that will be saved, and what is wrong.
+  function priceCheck(rows) {
+    var columns = [];
+    var notes = [];
+    rows.forEach(function (row) {
+      var min = parseInt(row[0], 10) || 0;
+      var max = parseInt(row[1], 10) || 0;
+      var price = parseFloat(row[2]) || 0;
+      if (min >= 1 && price > 0) columns.push({ min: min, max: Math.max(min, max), price: price });
+      else if (row.join('') !== '') notes.push('A group without both “From” and a price is not saved.');
+    });
+    columns.sort(function (a, b) { return a.min - b.min; });
+    var covered = columns.length ? columns[0].max : 0;
+    columns.slice(1).forEach(function (column) {
+      if (column.min <= covered) notes.push('Two groups include ' + column.min + ' adults.');
+      else if (column.min > covered + 1) notes.push('No group price for ' + (covered + 1) + (column.min > covered + 2 ? '–' + (column.min - 1) : '') + ' adults.');
+      covered = Math.max(covered, column.max);
+    });
+    return { columns: columns, notes: notes };
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { parse: parse, serialize: serialize, parseDates: parseDates, serializeDates: serializeDates };
+    module.exports = { parse: parse, serialize: serialize, parseDates: parseDates, serializeDates: serializeDates, priceCheck: priceCheck };
     return;
   }
 
@@ -264,6 +285,67 @@
     area.after(box);
   }
 
+  // Private tour prices: only the groups in use, with a preview of the price table.
+  function prices(table) {
+    var body = table.tBodies[0];
+    var currency = (table.querySelector('thead th:last-child').textContent.match(/\(([^)]*)\)/) || [])[1] || '';
+    var preview = el('div', 'tpm9-prices__preview');
+    var notes = el('ul', 'tpm9-prices__notes');
+    notes.setAttribute('role', 'status');
+    var add = el('button', 'button tpm9-rows__add', 'Add group size');
+    add.type = 'button';
+    function values(row) {
+      return [].map.call(row.querySelectorAll('input'), function (input) { return input.value.trim(); });
+    }
+    function refresh() {
+      var result = priceCheck([].map.call(body.rows, values));
+      preview.replaceChildren();
+      result.columns.forEach(function (column) {
+        var card = el('div', 'tpm9-prices__card');
+        var people = column.max > column.min ? column.min + '–' + column.max : String(column.min);
+        card.append(el('span', '', people + (column.max === 1 ? ' adult' : ' adults')), el('strong', '', column.price + ' ' + currency), el('small', '', 'per adult'));
+        preview.appendChild(card);
+      });
+      notes.replaceChildren.apply(notes, result.notes.map(function (note) { return el('li', '', note); }));
+      add.disabled = !body.querySelector('tr[hidden]');
+    }
+    [].forEach.call(body.rows, function (row) {
+      row.hidden = values(row).join('') === '';
+      var cell = row.insertCell();
+      var remove = el('button', 'button-link tpm9-rows__btn');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', 'Remove group size');
+      var icon = el('span', 'dashicons dashicons-trash');
+      icon.setAttribute('aria-hidden', 'true');
+      remove.appendChild(icon);
+      remove.addEventListener('click', function () {
+        row.querySelectorAll('input').forEach(function (input) { input.value = ''; });
+        row.hidden = true;
+        refresh();
+        add.focus();
+      });
+      cell.appendChild(remove);
+    });
+    table.tHead.rows[0].appendChild(el('th', 'tpm9-prices__remove'));
+    add.addEventListener('click', function () {
+      var row = body.querySelector('tr[hidden]');
+      if (!row) return;
+      var columns = priceCheck([].map.call(body.rows, values)).columns;
+      body.appendChild(row);
+      row.hidden = false;
+      var inputs = row.querySelectorAll('input');
+      // Start after the biggest group so far.
+      inputs[0].value = columns.length ? Math.max.apply(null, columns.map(function (c) { return c.max; })) + 1 : 1;
+      refresh();
+      inputs[2].focus();
+    });
+    table.addEventListener('input', refresh);
+    table.after(add, notes, preview);
+    refresh();
+  }
+
+  document.querySelectorAll('#tpm9-group-prices table.tpm9-group-prices').forEach(prices);
+
   // Timeline steps and reviews: each one folds to a single line you can scan.
   function card(item, position, summarise, closed) {
     if (item.dataset.tpm9Card) return;
@@ -306,8 +388,53 @@
     return field ? field.value.trim() : '';
   }
 
+  // Bold, italic and link buttons for one formatted box.
+  function formatButtons(box, write) {
+    return [['editor-bold', 'Bold', 'bold'], ['editor-italic', 'Italic', 'italic'], ['admin-links', 'Link', '']].map(function (tool) {
+      var b = el('button', 'button-link tpm9-rows__btn');
+      b.type = 'button';
+      b.setAttribute('aria-label', tool[1]);
+      b.title = tool[1];
+      var icon = el('span', 'dashicons dashicons-' + tool[0]);
+      icon.setAttribute('aria-hidden', 'true');
+      b.appendChild(icon);
+      b.addEventListener('mousedown', function (event) { event.preventDefault(); });
+      b.addEventListener('click', function (event) {
+        event.preventDefault();
+        box.focus();
+        if (tool[2]) document.execCommand(tool[2]); else addLink(box);
+        write();
+      });
+      return b;
+    });
+  }
+
+  // A timeline step's Details: the hidden input still holds what is saved.
+  function detailBox(item) {
+    var input = item.querySelector('input[name="tpm9_timeline_detail[]"]');
+    if (!input || item.querySelector('.tpm9-detail')) return;
+    var wrap = el('div', 'tpm9-detail');
+    var box = richBox(input.value, 'Details');
+    box.dataset.placeholder = input.placeholder;
+    function write() {
+      input.value = clean(box).trim();
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    box.addEventListener('input', write);
+    box.addEventListener('keydown', function (event) { if (event.key === 'Enter') event.preventDefault(); });
+    var bar = el('div', 'tpm9-detail__bar');
+    bar.append(el('span', '', 'Details'));
+    formatButtons(box, write).forEach(function (b) { bar.appendChild(b); });
+    wrap.append(bar, box);
+    // The old one-line field's label goes; its input stays in the form.
+    var label = input.closest('label');
+    label.hidden = true;
+    label.after(wrap);
+  }
+
   var timeline = document.querySelector('[data-tpm9-timeline] [data-tl-list]');
   cards(timeline, '[data-tl-row]', function (item) {
+    detailBox(item);
     return function (head) { item.prepend(head); };
   }, function (item) {
     var type = item.querySelector('select[name="tpm9_timeline_type[]"]');
