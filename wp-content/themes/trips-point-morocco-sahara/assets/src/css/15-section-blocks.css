@@ -576,3 +576,18 @@ a:not(:hover):not(:focus-visible) {
 .tp-prose a:not(.wp-block-button__link):not(.tp-btn) {
   color: var(--tp-accent-ink);
 }
+
+/* Contact page: each way to reach us is one clickable card with its action at the bottom. */
+.tp-contact .tp-contact__card { position: relative; display: flex; flex-direction: column; gap: 0.625rem; padding: 1.75rem; border: 1px solid var(--tp-sand-line); border-top: 4px solid var(--tp-accent-ink); background: var(--tp-surface); }
+.tp-contact__card .tp-contact__icon { background: var(--tp-sand-soft); }
+.tp-contact .tp-contact__card > .tp-contact__link { margin-top: auto; padding-top: 0.75rem; }
+.type-page .tp-contact .tp-contact__card .tp-contact__link a { display: block; padding: 0.75rem 1rem; border: 1px solid var(--tp-accent-ink); border-radius: var(--tp-radius-sm); text-align: center; text-decoration: none; overflow-wrap: anywhere; }
+.tp-contact__card .tp-contact__link a::after { content: ""; position: absolute; inset: 0; }
+.type-page .tp-contact .tp-contact__card:is(:hover, :focus-within) .tp-contact__link a { background: var(--tp-accent-ink); color: var(--tp-surface); }
+
+/* The question form and its explanation read as one panel, teal beside white. */
+.tp-contact .tp-contact__split { gap: 0; align-items: stretch; overflow: hidden; border: 1px solid var(--tp-sand-line); border-radius: var(--tp-radius-lg); background: var(--tp-surface); box-shadow: var(--tp-shadow); }
+.tp-contact .tp-contact__split > .tp-contact__intro { padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--tp-night); color: var(--tp-surface); }
+.tp-contact__split .tp-contact__intro :is(h2, p) { color: inherit; }
+.type-page .tp-contact .tp-contact__split .tp-contact__intro a { color: var(--tp-surface); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+.tp-contact .tp-contact__split > .tp-contact__form { border: 0; border-radius: 0; box-shadow: none; }
