@@ -2499,10 +2499,11 @@ body:has(.tpm92-terms[open]) { overflow: hidden; }
 }
 
 /* Accommodation page: the tour page's layout, one tinted intro then ruled sections. */
-.tpm9-stay .tpm92-layout { padding-block-start: 1.5rem; }
+.tpm9-stay .tpm92-layout { padding-block: 1.5rem 2rem; }
+.tpm9-stay + .tp-footer { margin-top: 0; }
 .tpm9-stay .tpm9-stay__single { grid-template-columns: minmax(0, 1fr); }
 .tpm9-stay .tpm92-content { min-width: 0; }
-.tpm9-stay .tpm92-section { max-width: none; padding-block: 2.5rem; scroll-margin-top: calc(var(--tp-header-h) + var(--tpm92-tabs-height) + 1rem); }
+.tpm9-stay .tpm92-section { max-width: none; padding-block: 1.5rem; scroll-margin-top: calc(var(--tp-header-h) + var(--tpm92-tabs-height) + 1rem); }
 .tpm9-stay .tpm92-section:first-child { padding: clamp(1.25rem, 2.5vw, 2rem); border-radius: var(--tp-radius-lg); background: var(--tp-sand-soft); }
 .tpm9-stay .tpm92-section:first-child + .tpm92-section { border-top: 0; }
 .tpm9-stay .tpm92-section > :first-child { margin-top: 0; }
