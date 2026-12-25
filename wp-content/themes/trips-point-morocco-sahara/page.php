@@ -33,7 +33,7 @@ get_header();
             ),
         ) );
         ?>
-        <article <?php post_class( 'tp-section tp-section--paper' . ( $tpm9_legal ? ' tp-article tp-article--guide tp9-legal' : '' ) ); ?>>
+        <article <?php post_class( 'tp-section tp-section--paper' . ( $tpm9_legal ? ' tp-article tp-article--guide tp9-legal tp9-legal--' . get_post_field( 'post_name' ) : '' ) ); ?>>
             <?php if ( has_post_thumbnail() ) : ?>
                 <figure class="tp-container tp-container--narrow tp-article__image tp-article__image--wide"><?php the_post_thumbnail( 'large', array( 'loading' => 'eager', 'fetchpriority' => 'high', 'decoding' => 'async', 'sizes' => '(min-width: 840px) 760px, calc(100vw - 2.5rem)' ) ); ?></figure>
             <?php endif; ?>

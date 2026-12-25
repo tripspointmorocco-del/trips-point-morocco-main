@@ -426,3 +426,11 @@ main#primary.tp-guide-index .tp-post-card__body,
   .tp9-legal.tp-article.has-guide-toc .tp-article__layout { grid-template-columns: 17rem minmax(0, var(--tp-narrow)); justify-content: center; column-gap: 3rem; }
   .tp9-legal.tp-article .tp-article__toc { grid-column: 1; grid-row: 1; }
 }
+
+/* Refund page: the short answers side by side, and the way to ask for a refund set apart. */
+.tp9-legal--refund-policy .tp-article__content .is-style-article-callout { padding: 0; border: 0; background: none; }
+.tp9-legal--refund-policy .is-style-article-callout h3 { font-size: var(--tp-fs-xl); color: var(--tp-night); }
+.tp9-legal--refund-policy .is-style-article-callout ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.75rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.tp9-legal--refund-policy .is-style-article-callout li { margin: 0; padding: 1rem 1.125rem; border: 1px solid var(--tp-line); border-top: 4px solid var(--tp-accent-ink); border-radius: var(--tp-radius); background: var(--tp-sand-soft); line-height: 1.55; }
+.tp9-legal--refund-policy .is-style-article-section:has(a[href^="mailto:"]) { padding: 1.5rem; border: 1px solid var(--tp-line); border-radius: var(--tp-radius); background: var(--tp-sand-soft); }
+.tp9-legal--refund-policy a[href^="mailto:"] { overflow-wrap: anywhere; }
