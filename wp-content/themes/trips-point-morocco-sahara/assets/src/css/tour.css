@@ -2499,6 +2499,46 @@ body:has(.tpm92-terms[open]) { overflow: hidden; }
   .single-mde_tour .tpm92-booking-card { scrollbar-color: color-mix(in srgb, var(--tp-accent) 45%, transparent) transparent; }
 }
 
+/* Accommodation page: the tour page's layout, one tinted intro then ruled sections. */
+.tpm9-stay .tpm92-layout { padding-block-start: 1.5rem; }
+.tpm9-stay .tpm9-stay__single { grid-template-columns: minmax(0, 1fr); }
+.tpm9-stay .tpm92-content { min-width: 0; }
+.tpm9-stay .tpm92-section { max-width: none; padding-block: 2.5rem; scroll-margin-top: calc(var(--tp-header-h) + var(--tpm92-tabs-height) + 1rem); }
+.tpm9-stay .tpm92-section:first-child { padding: clamp(1.25rem, 2.5vw, 2rem); border-radius: var(--tp-radius-lg); background: var(--tp-sand-soft); }
+.tpm9-stay .tpm92-section:first-child + .tpm92-section { border-top: 0; }
+.tpm9-stay .tpm92-section > :first-child { margin-top: 0; }
+.tpm9-stay .tpm92-section > :last-child { margin-bottom: 0; }
+.tpm9-stay .tpm92-section :is(h2, h3) { color: var(--tp-night); text-wrap: balance; }
+.tpm9-stay .tpm92-section h2 { margin-bottom: 1rem; font-size: var(--tp-fs-xl); }
+.tpm9-stay .tpm92-section :is(p, li) { max-width: 68ch; }
+.tpm9-stay .wp-block-columns { gap: 1.5rem 2rem; margin-block: 1.5rem 0; }
+.tpm9-stay .wp-block-column { padding-top: 1rem; border-top: 1px solid var(--tp-line); }
+.tpm9-stay .wp-block-column > * { margin-block: 0; }
+.tpm9-stay .wp-block-column > * + * { margin-top: 0.375rem; }
+.tpm9-stay .tpm92-section ol { padding: 0; list-style: none; border-top: 1px solid var(--tp-line); }
+.tpm9-stay .tpm92-section ol > li { max-width: none; margin: 0; padding-block: 0.875rem; border-bottom: 1px solid var(--tp-line); }
+.tpm9-stay .tpm92-section ol > li > strong { color: var(--tp-night); }
+.tpm9-stay .tpm92-section:not(:last-child) ol:last-child > li:last-child { border-bottom: 0; }
+.tpm9-stay .tpm92-section details { margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--tp-line); border-radius: 0; background: none; box-shadow: none; }
+.tpm9-stay .tpm92-section h2 + details { border-top: 1px solid var(--tp-line); }
+.tpm9-stay .tpm92-section summary { min-height: 44px; padding-block: 0.875rem; color: var(--tp-night); font-weight: 600; cursor: pointer; }
+.tpm9-stay .tpm92-section details > p { padding-bottom: 1rem; }
+/* !important: the site-wide card shadow list outranks page selectors. */
+.tpm9-stay .tpm92-section details { box-shadow: none !important; }
+.tpm9-stay .tp-stay-card h3 { color: var(--tp-night); }
+.tpm9-stay .tpm92-section details + .wp-block-buttons { margin-top: 1.5rem; }
+.tpm9-stay .wp-block-media-text__media img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; contain-intrinsic-size: none; border-radius: var(--tp-radius-lg); background: var(--tp-sand); }
+.tpm9-stay .tpm92-booking-col .tp-stay-card { margin: 0; background: var(--tp-surface); border: 1px solid var(--tp-line); border-radius: var(--tp-radius-lg); box-shadow: var(--tp-shadow-card); }
+.tpm9-stay .tp-stay-card .wp-block-buttons { display: grid; gap: 0.5rem; }
+.tpm9-stay .tp-stay-card :is(.wp-block-button, .wp-block-button__link) { box-sizing: border-box; width: 100%; text-align: center; }
+@media (min-width: 600px) {
+  .tpm9-stay .tpm92-section ol > li { padding-left: 8rem; }
+  .tpm9-stay .tpm92-section ol > li > strong { float: left; width: 8rem; margin-left: -8rem; }
+}
+@media (min-width: 1000px) {
+  .tpm9-stay .tpm92-booking-col .tp-stay-card { position: sticky; top: calc(var(--tp-header-h) + var(--tp-admin-bar) + var(--tpm92-tabs-height) + 1rem); }
+}
+
 /* Booking request page -------------------------------------------------- */
 .tpm9-request { max-width: 66rem; padding-block: clamp(2rem, 1rem + 3vw, 3.5rem) var(--tp-section); caret-color: var(--tp-accent); accent-color: var(--tp-accent); }
 .tpm9-request ::selection { background: color-mix(in srgb, var(--tp-accent) 22%, var(--tp-surface)); }
