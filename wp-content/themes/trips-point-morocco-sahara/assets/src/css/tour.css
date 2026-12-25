@@ -2582,7 +2582,9 @@ body:has(.tpm92-terms[open]) { overflow: hidden; }
 }
 
 /* The tabs sit directly under the photos, joined like the fact bar on a tour. */
-body .tpm9-stay nav.tpm92-tabs { margin-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+/* Same corner radius as the small photos beside the large one. */
+body .tpm9-stay nav.tpm92-tabs { margin-top: 0; border-radius: 0 var(--tp-radius-sm) var(--tp-radius-sm); }
+body .tpm9-stay nav.tpm92-tabs ul.tp-container { border-radius: var(--tp-radius-sm); }
 body .tpm9-stay .tpm92-gallery { margin-bottom: 0; }
 body .tpm9-stay .tpm92-gallery-stage { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 
@@ -2594,6 +2596,11 @@ body .tpm9-stay nav.tpm92-tabs ul.tp-container > li > a { color: #fff; }
 body .tpm9-stay nav.tpm92-tabs ul.tp-container > li > a:is(:hover, [aria-current]:not([aria-current="false"])) { color: #fff; background: rgb(255 255 255 / .18); }
 body .tpm9-stay nav.tpm92-tabs ul.tp-container > li > a:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
 
+
+/* Camp features as a checked list, two across where there is room. */
+.tpm9-stay .tpm92-section ul.wp-block-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0.625rem 1.5rem; margin-block: 1rem; padding: 0; list-style: none; }
+.tpm9-stay .tpm92-section ul.wp-block-list > li { position: relative; margin: 0; padding-left: 1.75rem; }
+.tpm9-stay .tpm92-section ul.wp-block-list > li::before { content: ""; position: absolute; top: 0.45em; left: 0.25rem; width: 0.375rem; height: 0.7rem; border: solid var(--tp-accent-ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 
 /* Booking request page -------------------------------------------------- */
 .tpm9-request { max-width: 66rem; padding-block: clamp(2rem, 1rem + 3vw, 3.5rem) var(--tp-section); caret-color: var(--tp-accent); accent-color: var(--tp-accent); }

@@ -33,6 +33,33 @@ function tpm9_create_accommodation_page() {
 add_action( 'admin_init', 'tpm9_create_accommodation_page' );
 
 /**
+ * Short tab names for the page's standard headings. A heading the owner rewrites is shown as written.
+ */
+function tpm9_stay_label( $heading ) {
+    $short = array(
+        'Where you sleep on the way'           => __( 'Your nights', 'mde' ),
+        'Xaluca Luxury Desert Camp'            => __( 'Xaluca Camp', 'mde' ),
+        'Merzouga, Zagora or Erg Chigaga'      => __( 'Compare deserts', 'mde' ),
+        'What to confirm before you book'      => __( 'Before booking', 'mde' ),
+        'An evening and morning in the desert' => __( 'At camp', 'mde' ),
+        'What to pack for the night'           => __( 'What to pack', 'mde' ),
+        'Questions about your stay'            => __( 'Questions', 'mde' ),
+    );
+    return isset( $short[ $heading ] ) ? $short[ $heading ] : $heading;
+}
+
+/** "Sunset: settle in" reads "Sunset: Settle in": capital after a bold list lead. */
+function tpm9_stay_capitals( $html ) {
+    return preg_replace_callback(
+        '~(<li>\s*<strong>[^<]*:</strong>\s*)([a-z])~',
+        static function ( $m ) {
+            return $m[1] . strtoupper( $m[2] );
+        },
+        $html
+    );
+}
+
+/**
  * Split the rendered page into the stay card and one section per <h2>.
  *
  * @param string $html Rendered content.
@@ -53,8 +80,8 @@ function tpm9_stay_split( $html ) {
         $label      = preg_match( '~^<h2\b[^>]*>(.*?)</h2>~s', $part, $h ) ? trim( html_entity_decode( wp_strip_all_tags( $h[1] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) : '';
         $sections[] = array(
             'id'    => 'stay-' . ( '' !== $label ? sanitize_title( $label ) : 'intro' ) . '-' . $i,
-            'label' => $label,
-            'html'  => $part,
+            'label' => tpm9_stay_label( $label ),
+            'html'  => tpm9_stay_capitals( $part ),
         );
     }
     return array( 'card' => $card, 'sections' => $sections );
