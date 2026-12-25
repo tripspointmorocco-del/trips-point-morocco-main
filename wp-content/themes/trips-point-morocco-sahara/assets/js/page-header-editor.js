@@ -19,7 +19,7 @@
       background: { type: "string", enum: ["", "sand", "paper", "night"], default: "" },
       backgroundImage: { type: "integer", default: 0 },
     },
-    supports: { html: false, multiple: false, inserter: false, customClassName: false },
+    supports: { html: false, multiple: false, customClassName: false },
     edit({ attributes, setAttributes }) {
       const { background, backgroundImage, text, textAlign } = attributes;
       const { postTitle, image } = useSelect((select) => ({

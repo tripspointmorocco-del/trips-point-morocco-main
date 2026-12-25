@@ -75,7 +75,8 @@ function tpm9_page_placeholder_kind( $post ) {
         $registry = WP_Block_Type_Registry::get_instance();
         foreach ( $blocks[1] as $name ) {
             $name = false === strpos( $name, '/' ) ? 'core/' . $name : $name;
-            $type = $registry->get_registered( $name );
+            // The header box is on every page and says nothing about the page's content.
+            $type = 'tpm/page-header' === $name ? null : $registry->get_registered( $name );
             if ( $type && $type->is_dynamic() ) {
                 return '';
             }
