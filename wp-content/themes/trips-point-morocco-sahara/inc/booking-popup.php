@@ -1,8 +1,8 @@
 <?php
 /**
- * "Book with confidence" popup on the tour booking card.
+ * "Book with confidence" popup on the booking request page.
  *
- * A link under the booking form opens a native <dialog> that states the booking terms
+ * A link under the request form opens a native <dialog> that states the booking terms
  * (free cancellation, reserve now and pay later, and so on). Every text is edited in
  * Appearance → Customize → Trips Point → Booking Popup; colours, corner radius and fonts
  * come from the global theme settings through the --tp-* tokens.
@@ -48,13 +48,13 @@ function tpm9_booking_popup_mod( $key ) {
 function tpm9_booking_popup_customize( $wp_customize ) {
     $wp_customize->add_section( 'mde_booking_popup', array(
         'title'       => __( 'Booking Popup', 'mde' ),
-        'description' => __( 'The "How booking works" popup on every tour page: cancellation and payment terms. Colours, fonts and corner radius follow Brand & Design. Make sure the texts match your Refund Policy page.', 'mde' ),
+        'description' => __( 'The "How booking works" popup on the booking request page: cancellation and payment terms. Colours, fonts and corner radius follow Brand & Design. Make sure the texts match your Refund Policy page.', 'mde' ),
         'panel'       => 'mde_panel',
     ) );
     $defaults = tpm9_booking_popup_defaults();
     $labels   = array(
-        'mde_bp_show'         => array( __( 'Show the popup link on tour pages', 'mde' ), 'checkbox' ),
-        'mde_bp_link'         => array( __( 'Link text under the booking form (empty hides the link)', 'mde' ), 'text' ),
+        'mde_bp_show'         => array( __( 'Show the popup link on the booking request page', 'mde' ), 'checkbox' ),
+        'mde_bp_link'         => array( __( 'Link text under the request form (empty hides the link)', 'mde' ), 'text' ),
         'mde_bp_title'        => array( __( 'Popup title', 'mde' ), 'text' ),
         'mde_bp_intro'        => array( __( 'Popup intro line', 'mde' ), 'text' ),
         'mde_bp_button'       => array( __( 'Close button text', 'mde' ), 'text' ),

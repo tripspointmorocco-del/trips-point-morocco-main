@@ -110,8 +110,10 @@ $check = function_exists( 'tpmtours3_availability' ) ? tpmtours3_availability( $
                 <p class="tpm92-message" data-message role="status" data-sending="<?php esc_attr_e( 'Sending your request…', 'mde' ); ?>" data-failed="<?php esc_attr_e( 'Your request was not sent. Try again, or message us on WhatsApp.', 'mde' ); ?>" data-unknown="<?php esc_attr_e( 'We could not confirm that your request arrived. Check your email before you send it again, or message us on WhatsApp.', 'mde' ); ?>" data-coupon-failed="<?php esc_attr_e( 'We could not check that code. Try again.', 'mde' ); ?>" data-reference="<?php esc_attr_e( 'Your reference:', 'mde' ); ?>"></p>
                 <button type="submit" class="tp-btn tp-btn--primary tp-btn--lg tp-btn--block"><?php echo esc_html( get_theme_mod( 'mde_label_send_request', __( 'Send booking request', 'mde' ) ) ); ?></button>
                 <p class="tpm92-helper"><?php echo tpm9_icon( 'shield', 16 ); // phpcs:ignore ?><?php echo esc_html( get_theme_mod( 'mde_label_review_before_payment', __( 'No payment yet. You review the booking before paying.', 'mde' ) ) ); ?></p>
+                <?php tpm9_booking_popup_trigger(); ?>
                 <noscript><p class="tpm92-message is-error"><?php esc_html_e( 'Sending this form needs JavaScript. Please contact us instead.', 'mde' ); ?></p></noscript>
             </form>
         </div>
+        <?php tpm9_booking_popup_dialog(); ?>
     <?php endif; ?>
 </main>

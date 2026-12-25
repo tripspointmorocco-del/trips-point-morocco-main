@@ -2076,7 +2076,6 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
   #tpm92-booking-form .tpm92-summary { gap: 3px; }
   #tpm92-booking-form .is-total { margin-top: 0; padding-top: 5px; }
   #tpm92-booking-form .tpm92-submit { min-height: 44px; padding-block: 8px; }
-  #tpm92-booking-form .tpm92-helper { margin: 0; }
 }
 @media (min-width: 1000px) and (max-height: 640px) {
   .single-mde_tour .tpm92-booking-card { position: static; }
@@ -2564,6 +2563,7 @@ body:has(.tpm92-terms[open]) { overflow: hidden; }
 .tpm9-request__form h2 { margin: 0; }
 .tpm9-request__form :is(input:not([type="checkbox"]), textarea) { box-sizing: border-box; width: 100%; min-height: 48px; font-size: 16px; background: var(--tp-surface); }
 .tpm9-request__form .tpm92-helper { justify-content: center; margin: 0; }
+.tpm9-request__form .tpm92-terms-link { margin: 0; }
 .tpm9-request__form.is-sent { justify-items: center; padding-block: 3rem; text-align: center; }
 .tpm9-request__form.is-sent .tpm92-message { padding: 1.25rem 1.5rem; font-size: 1.125rem; }
 .tpm9-request__coupon { display: flex; gap: 0.5rem; }
