@@ -28,7 +28,7 @@ function tpmtours3_render_details( $post ) {
         'languages' => array( __( 'Languages', 'tpm-tours' ), 'text', 'English, French, Arabic' ),
         'start_time' => array( __( 'Typical start time', 'tpm-tours' ), 'text', '07:30' ),
         'meeting_point' => array( __( 'Meeting point / pickup zone', 'tpm-tours' ), 'text', 'Marrakech accommodation / agreed pickup point' ),
-        'cancellation' => array( __( 'Cancellation summary', 'tpm-tours' ), 'text', 'Free cancellation up to 24 hours before departure' ),
+        'cancellation' => array( __( 'Cancellation summary', 'tpm-tours' ), 'text', 'Free cancellation up to 48 hours before departure' ),
         'capacity' => array( __( 'Daily capacity', 'tpm-tours' ), 'number', '12' ),
         'booking_url' => array( __( 'Custom booking URL (optional)', 'tpm-tours' ), 'url', '' ),
         'product_id' => array( __( 'WooCommerce product ID (optional)', 'tpm-tours' ), 'number', '' ),

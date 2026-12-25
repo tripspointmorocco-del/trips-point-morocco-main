@@ -269,3 +269,20 @@ function tpm9_migrations_page() {
     </div>
     <?php
 }
+
+/**
+ * One time: tours said free cancellation up to 24 hours; the terms say 48 (owner confirmed).
+ * Only that exact sentence changes, so a tour with its own conditions is left alone.
+ */
+function tpm9_cancellation_48h() {
+    if ( get_option( 'tpm9_cancellation_48h' ) || ! current_user_can( 'manage_options' ) ) {
+        return;
+    }
+    $old = 'Free cancellation up to 24 hours before departure';
+    foreach ( get_posts( array( 'post_type' => 'mde_tour', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids', 'meta_key' => '_mde_cancellation', 'meta_value' => $old, 'suppress_filters' => true ) ) as $id ) {
+        update_post_meta( $id, '_mde_cancellation', str_replace( '24', '48', $old ) );
+    }
+    do_action( 'litespeed_purge_all' );
+    update_option( 'tpm9_cancellation_48h', 1, false );
+}
+add_action( 'admin_init', 'tpm9_cancellation_48h' );
