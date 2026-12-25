@@ -2548,6 +2548,14 @@ body:has(.tpm92-terms[open]) { overflow: hidden; }
   .tpm9-stay .tpm92-booking-col .tp-stay-card { position: sticky; top: calc(var(--tp-header-h) + var(--tp-admin-bar) + var(--tpm92-tabs-height) + 1rem); }
 }
 
+/* Accommodation page: title, photos, tabs and content share one 90% width. */
+@media (min-width: 720px) {
+  body .tpm9-stay .tpm92-head > .tp-container,
+  body .tpm9-stay .tpm92-gallery,
+  body .tpm9-stay nav.tpm92-tabs,
+  body .tpm9-stay .tpm92-tour-content { width: 90%; max-width: none; margin-inline: auto; }
+}
+
 /* Booking request page -------------------------------------------------- */
 .tpm9-request { max-width: 66rem; padding-block: clamp(2rem, 1rem + 3vw, 3.5rem) var(--tp-section); caret-color: var(--tp-accent); accent-color: var(--tp-accent); }
 .tpm9-request ::selection { background: color-mix(in srgb, var(--tp-accent) 22%, var(--tp-surface)); }
