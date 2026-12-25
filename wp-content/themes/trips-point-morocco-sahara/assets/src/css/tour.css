@@ -2584,7 +2584,7 @@ body:has(.tpm92-terms[open]) { overflow: hidden; }
 /* The tabs sit directly under the photos, joined like the fact bar on a tour. */
 body .tpm9-stay nav.tpm92-tabs { margin-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
 body .tpm9-stay .tpm92-gallery { margin-bottom: 0; }
-body .tpm9-stay .tpm92-gallery-main { border-bottom-left-radius: 0; }
+body .tpm9-stay .tpm92-gallery-stage { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 
 
 /* Teal tab bar with white text. */
