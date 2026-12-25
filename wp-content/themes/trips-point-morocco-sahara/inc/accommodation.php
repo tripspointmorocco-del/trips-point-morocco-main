@@ -256,3 +256,40 @@ function tpm9_camp_tour() {
     }
     return null;
 }
+
+/**
+ * The Xaluca camp section, from xaluca.com/bivouacsxaluca (read 25 December 2026).
+ * Only facts stated there; no prices, because the site gives none.
+ */
+function tpm9_xaluca_blocks() {
+    $items = array(
+        __( 'Deluxe tents with a private bathroom and shower', 'mde' ),
+        __( 'Box-spring bed with a duvet, and a wardrobe', 'mde' ),
+        __( 'Towels, bathrobe and toiletries', 'mde' ),
+        __( 'A Berber dinner and a full breakfast', 'mde' ),
+        __( 'Local music and a bar', 'mde' ),
+    );
+    $list = '';
+    foreach ( $items as $item ) {
+        $list .= "<!-- wp:list-item -->\n<li>" . esc_html( $item ) . "</li>\n<!-- /wp:list-item -->\n";
+    }
+    $p = static function ( $text ) {
+        return "<!-- wp:paragraph -->\n<p>" . esc_html( $text ) . "</p>\n<!-- /wp:paragraph -->\n\n";
+    };
+    return "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">" . esc_html__( 'Xaluca Luxury Desert Camp', 'mde' ) . "</h2>\n<!-- /wp:heading -->\n\n"
+        . $p( __( 'This camp is run by the Xaluca group in the dunes of Erg Chebbi.', 'mde' ) )
+        . "<!-- wp:list -->\n<ul class=\"wp-block-list\">\n" . $list . "</ul>\n<!-- /wp:list -->\n\n"
+        . $p( __( 'Ask us if this camp is available for your dates and what it costs.', 'mde' ) );
+}
+
+// Once: add the section after the accommodation page's introduction, where it can be edited.
+add_action( 'admin_init', static function () {
+    if ( get_option( 'tpm9_xaluca_added' ) || ! current_user_can( 'unfiltered_html' ) ) {
+        return;
+    }
+    update_option( 'tpm9_xaluca_added', 1, false );
+    $page = get_page_by_path( 'accommodation' );
+    if ( $page && false === stripos( $page->post_content, 'Xaluca' ) ) {
+        wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => tpm9_insert_section( $page->post_content, tpm9_xaluca_blocks() ) ) ) );
+    }
+}, 25 );
