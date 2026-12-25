@@ -53,6 +53,9 @@ get_header();
                 if ( $tpm9_commerce_page && $tpm9_show_content && '' === trim( wp_strip_all_tags( get_the_content() ) ) ) {
                     get_template_part( 'template-parts/commerce/inactive', null, array( 'page' => $tpm9_commerce_page ) );
                 } else {
+                    if ( $tpm9_legal && is_page( 'privacy-policy' ) ) {
+                        add_filter( 'the_content', 'tpm9_list_leads', 20 );
+                    }
                     the_content();
                 }
                 wp_link_pages( array( 'before' => '<nav class="tp-page-links">', 'after' => '</nav>' ) );

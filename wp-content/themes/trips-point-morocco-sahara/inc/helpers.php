@@ -825,3 +825,11 @@ function tpm9_format_mod( $key, $default ) {
     $value = get_theme_mod( $key, null );
     return ( is_string( $value ) && '' !== trim( $value ) ) ? $value : (string) $default;
 }
+
+/**
+ * "When you …: we keep …" list items read as a bold lead with the answer under it.
+ */
+function tpm9_list_leads( $html ) {
+    $html = preg_replace( '~<li>\s*([^<:]{8,90}:)\s*~', '<li><strong>$1</strong> ', $html );
+    return tpm9_stay_capitals( $html );
+}
