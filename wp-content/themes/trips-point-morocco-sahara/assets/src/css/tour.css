@@ -2079,337 +2079,12 @@ body nav.tpm92-tabs a { font-size: 0.8125rem; min-height: 44px; white-space: now
   #tpm92-booking-form .is-total { margin-top: 0; padding-top: 5px; }
   #tpm92-booking-form .tpm92-submit { min-height: 44px; padding-block: 8px; }
 }
-@media (min-width: 1000px) and (max-height: 640px) {
-  .single-mde_tour .tpm92-booking-card { position: static; }
-}
-
-/* Gallery Save button only on phones ------------------------------------ */
-@media (min-width: 720px) {
-  .tpm92-gallery .tp-chip-btn[data-tpm92-save] { display: none; }
-}
-
-/* Single-tour quote panel */
-.tp-container.tp-tour-quote {
-  margin-block: clamp(2rem, 4vw, 4rem);
-  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
-  border-radius: var(--tp-radius);
-  background: linear-gradient(115deg, var(--tp-night), var(--tp-accent));
-  color: var(--tp-sand);
-  text-align: center;
-}
-
-.tp-tour-quote h2 {
-  margin: 0;
-  color: var(--tp-surface);
-  font: 500 clamp(1.875rem, 3.2vw, 2.625rem)/1.12 var(--tp-font-display);
-}
-
-.tp-tour-quote p {
-  max-width: 58ch;
-  margin: 1rem auto 1.75rem;
-  line-height: 1.7;
-}
-
-.tp-tour-quote__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.875rem;
-}
-
-.tp-tour-quote__actions .tp-btn {
-  white-space: normal;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-size: 0.875rem;
-}
-
-.tp-tour-quote .tp-tour-quote__request {
-  --tp-btn-bg: var(--tp-sand);
-  --tp-btn-fg: var(--tp-night);
-  --tp-btn-bd: var(--tp-sand);
-}
-
-.tp-tour-quote .tp-tour-quote__request:hover {
-  --tp-btn-bg: var(--tp-surface);
-}
-
-.tp-tour-quote .tp-btn:focus-visible {
-  outline: 3px solid var(--tp-surface);
-  outline-offset: 4px;
-}
-
-@media (max-width: 600px) {
-  .tp-tour-quote__actions .tp-btn {
-    width: 100%;
-    padding-inline: 0.75rem;
-  }
-}
-
-/* Summary stays in the flow so only the section tabs stick. */
-.single-mde_tour .tpm92-booking-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .4rem 1rem;
-  width: min(100%, var(--tpm92-frame-width, 80%));
-  margin: 0 auto;
-  padding: .5rem clamp(.75rem, 2vw, 1.5rem);
-  border-top: 1px solid rgb(255 255 255 / .18);
-  background: var(--tp-accent);
-  color: #fff;
-  font: 600 clamp(.9375rem, .85rem + .4vw, 1.0625rem)/1.2 var(--tp-font-display);
-  overflow-wrap: anywhere;
-}
-
-.tpm92-booking-strip__title { flex: 1 1 14rem; }
-/* The strip is accent teal, so its main button is reversed. */
-body .tpm92-booking-strip .tp-btn--primary { --tp-btn-bg: #fff; --tp-btn-fg: var(--tp-accent); background: #fff; border-color: #fff; color: var(--tp-accent); }
-body .tpm92-booking-strip .tp-btn--primary:hover { background: var(--tp-sand); border-color: var(--tp-sand); color: var(--tp-night); }
-
-.tpm92-booking-strip__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem;
-}
-
-.tpm92-booking-strip .tp-btn {
-  min-height: 36px;
-  padding: .35rem .8rem;
-  font: 700 .72rem/1.2 var(--tp-font);
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  white-space: normal;
-}
-
-.tpm92-booking-strip .tp-btn:focus-visible {
-  outline: 2px solid var(--tp-sand);
-  outline-offset: 2px;
-}
-
-@media (max-width: 1080px) {
-  /* Phones and tablets: price and booking are in the bottom bar. */
-  .single-mde_tour .tpm92-booking-strip { display: none; }
-}
-
-/* Private tour price table */
-.tp-prices-link { margin-top: 1rem; }
-.tpm92-booking-strip .tp-prices-link { margin-top: 0; }
-.tp-container.tp-prices {
-  margin-block: clamp(2.5rem, 5vw, 4.5rem);
-  scroll-margin-top: calc(var(--tp-header-h, 72px) + var(--tp-admin-bar, 0px) + var(--tpm92-tabs-height, 45px));
-}
-.tp-prices__kicker {
-  display: flex;
-  align-items: center;
-  gap: .875rem;
-  margin: 0 0 .875rem;
-  color: var(--tp-gold-ink);
-  font-size: .8125rem;
-  font-weight: 700;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-}
-.tp-prices__kicker::before {
-  content: "";
-  width: 2.75rem;
-  border-top: 1px solid currentColor;
-}
-.tp-prices h2 {
-  margin: 0;
-  color: var(--tp-heading);
-  font: 400 clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem)/1.05 var(--tp-font-display);
-  text-wrap: balance;
-}
-.tp-prices h2 em { color: var(--tp-accent); font-style: italic; }
-.tp-prices__lead {
-  max-width: 60ch;
-  margin: 1rem 0 0;
-  color: var(--tp-muted);
-}
-.tp-prices__card {
-  margin-top: clamp(1.5rem, 3vw, 2.25rem);
-  overflow-x: auto;
-  border: 1px solid var(--tp-sand-line);
-  border-radius: var(--tp-radius);
-  background: var(--tp-surface);
-}
-.tp-prices__card:focus-visible { outline: 2px solid var(--tp-accent); outline-offset: 3px; }
-.tp-prices table {
-  width: 100%;
-  min-width: max-content;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-}
-.tp-prices :is(th, td) {
-  padding: 1.09375rem clamp(.75rem, 1.6vw, 1.5rem);
-  white-space: nowrap;
-}
-.tp-prices tr:first-child > * {
-  background: color-mix(in srgb, var(--tp-sand) 60%, var(--tp-surface));
-  color: var(--tp-night);
-  font-size: .75rem;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-.tp-prices th[scope="row"] {
-  padding-inline: clamp(1rem, 3vw, 3rem);
-  color: var(--tp-muted);
-  font-size: .6875rem;
-  font-weight: 600;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-.tp-prices :is(th, td) + :is(th, td) { border-inline-start: 1px solid color-mix(in srgb, var(--tp-sand-line) 55%, transparent); }
-.tp-prices tr:last-child > * { background: var(--tp-surface); border-top: 1px solid var(--tp-sand-line); }
-.tp-prices tr:last-child th[scope="row"] { color: var(--tp-night); }
-.tp-prices td {
-  color: var(--tp-heading);
-  font-size: 1.0625rem;
-  font-weight: 500;
-  letter-spacing: .02em;
-}
-.tp-prices tr:first-child > .is-best { background: color-mix(in srgb, var(--tp-accent) 14%, var(--tp-surface)); color: var(--tp-night); }
-.tp-prices tr:last-child > .is-best {
-  background: color-mix(in srgb, var(--tp-accent) 10%, var(--tp-surface));
-  color: var(--tp-night);
-  font-weight: 600;
-}
-.tp-prices__note {
-  margin: .875rem 0 0;
-  color: var(--tp-muted);
-  font-size: .875rem;
-}
-/* Keep prices aligned with group sizes while swiping. */
-@media (max-width: 900px) {
-  .tp-prices__card {
-    overflow-y: hidden;
-    scrollbar-width: none;
-  }
-  .tp-prices__card::-webkit-scrollbar { display: none; }
-  .tp-prices :is(th, td) { padding: .79375rem .875rem; }
-  .tp-prices th[scope="row"] {
-    padding-inline: .75rem;
-    font-size: .75rem;
-    letter-spacing: .03em;
-  }
-}
-@media (forced-colors: active) {
-  .tp-prices__card { border-color: CanvasText; }
-  .tp-prices .is-best { outline: 2px solid Highlight; outline-offset: -2px; }
-}
-
-/* ==========================================================================
-   Booking terms popup ("How booking works"). Follows the global theme tokens.
-   ========================================================================== */
-.tpm92-terms-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  margin: 12px 0 0;
-  padding: 8px;
-  background: none;
-  border: 0;
-  color: var(--tp-accent-ink);
-  font: inherit;
-  font-size: var(--tp-fs-sm);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-.tpm92-terms-link:hover { color: var(--tp-accent-hover); }
-.tpm92-terms-link:focus-visible,
-.tpm92-terms__close:focus-visible,
-.tpm92-terms__policy:focus-visible { outline: 3px solid var(--tp-focus); outline-offset: 2px; }
-.tpm92-terms {
-  box-sizing: border-box;
-  width: min(440px, calc(100% - 24px));
-  max-height: calc(100dvh - 24px);
-  margin: auto;
-  padding: 0;
-  overflow: auto;
-  color: var(--tp-ink);
-  background: var(--tp-surface);
-  border: 0;
-  border-radius: var(--tp-radius-lg);
-  box-shadow: var(--tp-shadow-lg);
-}
-.tpm92-terms::backdrop { background: rgb(15 30 35 / 0.55); }
-.tpm92-terms__panel { position: relative; padding: clamp(18px, 5vw, 26px); }
-.tpm92-terms__close {
-  position: absolute;
-  top: 10px;
-  inset-inline-end: 10px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  color: var(--tp-muted);
-  background: none;
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
-}
-.tpm92-terms__close:hover { background: var(--tp-sand); color: var(--tp-ink); }
-.tpm92-terms__title {
-  margin: 0 40px 4px 0;
-  font-family: var(--tp-font-display);
-  font-size: var(--tp-fs-xl);
-  line-height: 1.2;
-  color: var(--tp-heading);
-}
-.tpm92-terms__intro { margin: 0 0 8px; color: var(--tp-muted); font-size: var(--tp-fs-sm); }
-.tpm92-terms__list { margin: 0 0 18px; padding: 0; list-style: none; }
-.tpm92-terms__list li {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  padding: 14px 0;
-  border-top: 1px solid var(--tp-line);
-}
-.tpm92-terms__icon { flex: none; margin-top: 1px; color: var(--tp-success); }
-.tpm92-terms__list strong { display: block; font-size: var(--tp-fs-base); line-height: 1.3; }
-.tpm92-terms__list small { display: block; margin-top: 2px; color: var(--tp-muted); font-size: var(--tp-fs-sm); line-height: 1.5; }
-.tpm92-terms__policy { display: block; margin-top: 14px; text-align: center; color: var(--tp-accent-ink); font-size: var(--tp-fs-sm); }
-body:has(.tpm92-terms[open]) { overflow: hidden; }
-@media (prefers-reduced-motion: no-preference) {
-  .tpm92-terms[open] { animation: tpm92-terms-in 0.18s ease-out; }
-  @keyframes tpm92-terms-in { from { opacity: 0; transform: translateY(8px); } }
-}
-
-/* ==========================================================================
-   Sticky booking card, desktop: stays usable when it is taller than the screen
-   (the "Your details" step opens it to about 1,050px) and follows the content
-   to its end. Needs a taller selector than the compact rules above it.
-   ========================================================================== */
 @media (min-width: 1000px) {
   /* The room under the last section moves from padding to margin, so the column (and with it the
      sticky card's range) runs to the end of the content instead of stopping 100px short. */
   .single-mde_tour .tpm92-layout {
     padding-bottom: 0;
     margin-bottom: var(--tp-section);
-  }
-  .single-mde_tour .tpm92-booking-card {
-    /* Never taller than what is visible under the header and tabs: scroll inside the card instead. */
-    max-height: calc(100dvh - var(--booking-top, 120px) - 12px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scroll-padding-block: 1rem 8rem;
-  }
-  /* Total and main button stay in reach together however far the form is scrolled. */
-  .single-mde_tour #tpm92-booking-form .tpm92-checkout {
-    position: sticky;
-    bottom: 0;
-    z-index: 1;
-    padding-bottom: 6px;
-    background: var(--tp-sand-soft);
-    border-top: 1px solid var(--tp-line);
   }
 }
 
@@ -2487,18 +2162,56 @@ body:has(.tpm92-terms[open]) { overflow: hidden; }
 #tpm92-booking-form .tpm92-summary .is-total { align-items: baseline; }
 #tpm92-booking-form .tpm92-summary .is-total strong { font-family: inherit; font-size: 1.5rem; font-variant-numeric: lining-nums tabular-nums; }
 
-/* Booking card scrollbar: a slim teal thumb held clear of the rounded corners.
-   Firefox takes the two standard properties; setting them in Chromium would switch the rest off. */
-@supports selector(::-webkit-scrollbar) {
-  .single-mde_tour .tpm92-booking-card { scrollbar-width: auto; }
-  .single-mde_tour .tpm92-booking-card::-webkit-scrollbar { width: 10px; }
-  .single-mde_tour .tpm92-booking-card::-webkit-scrollbar-track { margin-block: 14px; background: transparent; }
-  .single-mde_tour .tpm92-booking-card::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 999px; background: color-mix(in srgb, var(--tp-accent) 40%, transparent) padding-box; }
-  .single-mde_tour .tpm92-booking-card::-webkit-scrollbar-thumb:hover { border-width: 2px; background-color: var(--tp-accent); }
+/* Desktop booking card: compact enough to show whole, so it never needs its own scrollbar. */
+@media (min-width: 1000px) {
+  .single-mde_tour .tpm92-booking-card { padding: 10px 16px; }
+  /* A card still taller than the window (short screen, many extras) scrolls with the page. */
+  .single-mde_tour .tpm92-booking-card.is-tall { position: static; }
+  .single-mde_tour .tp-offer-note { margin-bottom: 4px; }
+  .single-mde_tour #tpm92-booking-form { gap: 8px; }
+  .single-mde_tour .tpm92-price-head:empty + #tpm92-booking-form:has(.tpm92-counter-row__price) { padding-top: 2.35rem; }
+  .single-mde_tour #tpm92-booking-form .tpm92-form-grid.tpm92-form-grid:not(.tpm92-form-grid--single) { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 0; }
+  .single-mde_tour #tpm92-booking-form .tpm92-form-grid > .tp-field { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 4px 4px 0; }
+  .single-mde_tour #tpm92-booking-form .tpm92-form-grid > .tp-field + .tp-field { border-top: 0; border-left: 1px solid var(--tp-line); }
+  .single-mde_tour #tpm92-booking-form .tpm92-form-grid > .tp-field > label { padding-inline: 8px; font-size: 0.75rem; }
+  .single-mde_tour #tpm92-booking-form .tpm92-form-grid .tp-field :is(input, select) { min-height: 36px; height: 36px; padding-inline: 8px; }
+  .single-mde_tour #tpm92-booking-form .tp-select { --tp-select-h: 36px; }
+  .single-mde_tour #tpm92-booking-form .tpm92-counter-row { padding-block: 2px; }
+  .single-mde_tour #tpm92-booking-form .tpm92-counter button { width: 36px; height: 36px; }
+  .single-mde_tour #tpm92-booking-form .tpm92-extras legend { margin-bottom: 2px; }
+  .single-mde_tour #tpm92-booking-form .tpm92-option { min-height: 36px; padding-block: 4px; }
+  /* With no extras chosen the first row only repeats the total. */
+  .single-mde_tour #tpm92-booking-form .tpm92-summary > div:first-child:has(+ [data-extras-row][hidden]) { display: none; }
+  .single-mde_tour #tpm92-booking-form .tpm92-checkout { gap: 6px; }
+  .single-mde_tour #tpm92-booking-form .tpm92-submit { min-height: 40px; padding-block: 6px; }
+  .single-mde_tour #tpm92-booking-form .tpm92-whatsapp { min-height: 36px; height: auto; padding-block: 4px; }
 }
-@supports not selector(::-webkit-scrollbar) {
-  .single-mde_tour .tpm92-booking-card { scrollbar-color: color-mix(in srgb, var(--tp-accent) 45%, transparent) transparent; }
+
+/* Tour date calendar: drops under the date and language panel. */
+#tpm92-booking-form .tpm92-form-grid { position: relative; }
+.tpm9-cal {
+  position: absolute;
+  inset: calc(100% + 6px) -1px auto;
+  z-index: 5;
+  padding: 10px;
+  border: 1px solid var(--tp-line);
+  border-radius: var(--tp-radius);
+  background: var(--tp-surface);
+  box-shadow: var(--tp-shadow);
+  color: var(--tp-night);
 }
+.tpm9-cal__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 0.9375rem; }
+.tpm9-cal__head strong::first-letter { text-transform: uppercase; }
+.tpm9-cal button { display: grid; place-items: center; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: var(--tp-radius-sm); background: transparent; color: var(--tp-night); font: inherit; letter-spacing: 0; cursor: pointer; }
+.tpm9-cal .tpm9-cal__nav { width: 36px; height: 36px; background: var(--tp-sand-soft); font-size: 1.375rem; line-height: 1; }
+.tpm9-cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; }
+.tpm9-cal__dow { padding-block: 4px; color: var(--tp-muted); font-size: 0.75rem; font-weight: 600; }
+.tpm9-cal .tpm9-cal__day { height: 36px; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.tpm9-cal button:enabled:hover { background: color-mix(in srgb, var(--tp-accent) 12%, var(--tp-surface)); }
+.tpm9-cal .tpm9-cal__day[aria-current='date'] { box-shadow: inset 0 0 0 1px var(--tp-accent); font-weight: 700; }
+.tpm9-cal .tpm9-cal__day[aria-pressed='true'] { background: var(--tp-accent-ink); color: #fff; font-weight: 700; }
+.tpm9-cal button:focus-visible { outline: 2px solid var(--tp-accent-ink); outline-offset: 1px; }
+.tpm9-cal button:disabled { opacity: 0.35; cursor: default; }
 
 /* Accommodation page: the tour page's layout, one tinted intro then ruled sections. */
 .tpm9-stay .tpm92-layout { padding-block: 1.5rem 2rem; }
