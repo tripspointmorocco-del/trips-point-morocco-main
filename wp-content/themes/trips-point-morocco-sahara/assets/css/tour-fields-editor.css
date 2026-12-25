@@ -20,3 +20,29 @@
 .tpm9-rows .tpm9-rows__btn:last-child:hover { color: #b32d2e; }
 .tpm9-rows__row:first-child .tpm9-rows__btn[aria-label="Move up"],
 .tpm9-rows__row:last-child .tpm9-rows__btn[aria-label="Move down"] { opacity: 0.3; }
+
+/* Blocked dates */
+.tpm9-rows__row.is-date { grid-template-columns: repeat(2, minmax(0, 14rem)) 32px; align-items: end; }
+.tpm9-rows__row.is-date label { display: grid; gap: 2px; font-weight: 600; }
+
+/* Timeline steps and reviews as folding cards */
+.post-type-mde_tour .tpm9-card__all { margin: 0 0 8px; }
+.post-type-mde_tour .tpm9-card__head { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 6px 10px; border: 0; border-radius: 8px; background: transparent; color: #0f3a44; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.post-type-mde_tour .tpm9-card__head::before { content: "\25BE"; color: #0a717d; }
+.post-type-mde_tour .is-closed > .tpm9-card__head::before,
+.post-type-mde_tour .is-closed .tpm9-card__head::before { content: "\25B8"; }
+.post-type-mde_tour .tpm9-card__head:hover { background: #eef5f5; }
+.post-type-mde_tour .tpm9-card__head:focus-visible { outline: 2px solid #0a717d; outline-offset: 1px; }
+.post-type-mde_tour .tpm9-tl-row.tpm9-card { border: 1px solid #dcdcde; border-radius: 10px; background: #fff; margin-bottom: 8px; padding: 8px 10px; }
+.post-type-mde_tour .tpm9-tl-row.tpm9-card > .tpm9-card__head { grid-column: 1 / -1; }
+.post-type-mde_tour .tpm9-tl-row.is-closed > :not(.tpm9-card__head):not(.tpm9-tl-actions) { display: none; }
+.post-type-mde_tour .tpm9-tl-row.is-closed { display: flex; align-items: center; gap: 8px; }
+.post-type-mde_tour .tpm9-tl-row.is-closed > .tpm9-card__head { flex: 1; min-width: 0; }
+.post-type-mde_tour fieldset.tpm9-card { border-radius: 10px !important; margin-top: 8px !important; }
+.post-type-mde_tour fieldset.tpm9-card legend { width: 100%; }
+.post-type-mde_tour fieldset.tpm9-card.is-closed > :not(legend) { display: none !important; }
+.post-type-mde_tour fieldset.tpm9-card.is-closed { padding-block: 2px !important; }
+.tpm9-stars { display: flex; gap: 2px; }
+.tpm9-stars__star { width: 30px; height: 36px; padding: 0; border: 0; background: none; color: #b7791f; font-size: 22px; line-height: 1; cursor: pointer; }
+.tpm9-stars__star:focus-visible { outline: 2px solid #0a717d; border-radius: 6px; }
+.post-type-mde_tour .tpm9-tl-row input, .post-type-mde_tour .tpm9-tl-row select, .post-type-mde_tour fieldset.tpm9-card input:not([type="checkbox"]), .post-type-mde_tour fieldset.tpm9-card select { min-height: 36px; border-radius: 8px; }

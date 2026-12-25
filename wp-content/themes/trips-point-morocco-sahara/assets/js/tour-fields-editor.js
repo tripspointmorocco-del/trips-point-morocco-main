@@ -42,8 +42,33 @@
     }).join('');
   }
 
+  var DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+  // Blocked date lines: "2027-01-05" or "2027-01-05..2027-01-09". Null when any line is something else.
+  function parseDates(text) {
+    var rows = [];
+    var ok = String(text).split(/\r?\n/).every(function (line) {
+      line = line.trim();
+      if (!line) return true;
+      var parts = line.split('..').map(function (part) { return part.trim(); });
+      if (parts.length > 2 || !parts.every(function (part) { return DATE.test(part); })) return false;
+      rows.push(parts);
+      return true;
+    });
+    return ok ? rows : null;
+  }
+
+  function serializeDates(rows) {
+    return rows.map(function (row) {
+      var from = row[0] || row[1] || '';
+      var to = row[1] || '';
+      if (!to || to === from) return from;
+      return from < to ? from + '..' + to : to + '..' + from;
+    }).filter(Boolean).join('\n');
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { parse: parse, serialize: serialize };
+    module.exports = { parse: parse, serialize: serialize, parseDates: parseDates, serializeDates: serializeDates };
     return;
   }
 
@@ -191,6 +216,150 @@
     // The label now points at rows, so a click on it goes to the first one.
     if (label) label.addEventListener('click', function () { (list.querySelector(FIELD) || add).focus(); });
   }
+
+  function dates(area) {
+    var rows = parseDates(area.value);
+    // A line in another form stays in the plain box, so nothing is lost.
+    if (!rows) return;
+    var box = el('div', 'tpm9-rows');
+    var list = el('ol', 'tpm9-rows__list');
+    var add = el('button', 'button tpm9-rows__add', 'Add blocked date');
+    add.type = 'button';
+    function write() {
+      area.value = serializeDates([].map.call(list.children, function (item) {
+        return [].map.call(item.querySelectorAll('input'), function (input) { return input.value; });
+      }));
+      area.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    function row(values) {
+      var item = el('li', 'tpm9-rows__row is-date');
+      ['From', 'To (optional)'].forEach(function (what, i) {
+        var label = el('label', '', what);
+        var input = el('input');
+        input.type = 'date';
+        input.value = values[i] || '';
+        label.appendChild(input);
+        item.appendChild(label);
+      });
+      var remove = el('button', 'button-link tpm9-rows__btn');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', 'Remove date');
+      var icon = el('span', 'dashicons dashicons-trash');
+      icon.setAttribute('aria-hidden', 'true');
+      remove.appendChild(icon);
+      remove.addEventListener('click', function () { item.remove(); write(); add.focus(); });
+      item.appendChild(remove);
+      item.addEventListener('input', write);
+      item.addEventListener('change', function (event) { event.stopPropagation(); write(); });
+      return item;
+    }
+    rows.forEach(function (values) { list.appendChild(row(values)); });
+    add.addEventListener('click', function () {
+      var item = row([]);
+      list.appendChild(item);
+      item.querySelector('input').focus();
+    });
+    box.append(list, add);
+    area.hidden = true;
+    area.after(box);
+  }
+
+  // Timeline steps and reviews: each one folds to a single line you can scan.
+  function card(item, position, summarise, closed) {
+    if (item.dataset.tpm9Card) return;
+    item.dataset.tpm9Card = '1';
+    item.classList.add('tpm9-card');
+    var head = el('button', 'tpm9-card__head');
+    head.type = 'button';
+    function refresh() { head.textContent = summarise(item); }
+    function set(shut) {
+      item.classList.toggle('is-closed', shut);
+      head.setAttribute('aria-expanded', String(!shut));
+    }
+    head.addEventListener('click', function () { set(!item.classList.contains('is-closed')); });
+    item.addEventListener('input', refresh);
+    item.addEventListener('change', refresh);
+    item.addEventListener('tpm9:fold', function (event) { set(event.detail); });
+    position(head);
+    refresh();
+    set(closed);
+  }
+
+  function cards(list, selector, position, summarise) {
+    if (!list) return;
+    list.querySelectorAll(selector).forEach(function (item) { card(item, position(item), summarise, true); });
+    // Rows added later open, ready to type in.
+    new MutationObserver(function () {
+      list.querySelectorAll(selector).forEach(function (item) { card(item, position(item), summarise, false); });
+    }).observe(list, { childList: true });
+    var all = el('button', 'button-link tpm9-card__all', 'Open or close all');
+    all.type = 'button';
+    all.addEventListener('click', function () {
+      var shut = !!list.querySelector(selector + ':not(.is-closed)');
+      list.querySelectorAll(selector).forEach(function (item) { item.dispatchEvent(new CustomEvent('tpm9:fold', { detail: shut })); });
+    });
+    list.before(all);
+  }
+
+  function value(item, selector) {
+    var field = item.querySelector(selector);
+    return field ? field.value.trim() : '';
+  }
+
+  var timeline = document.querySelector('[data-tpm9-timeline] [data-tl-list]');
+  cards(timeline, '[data-tl-row]', function (item) {
+    return function (head) { item.prepend(head); };
+  }, function (item) {
+    var type = item.querySelector('select[name="tpm9_timeline_type[]"]');
+    var day = value(item, 'input[name="tpm9_timeline_day[]"]');
+    var title = value(item, 'input[name="tpm9_timeline_title[]"]') || type.options[type.selectedIndex].text;
+    var links = item.querySelectorAll('[data-tl-link]').length;
+    return [day ? 'Day ' + day : '', title, value(item, 'input[name="tpm9_timeline_duration[]"]'), links ? links + (links > 1 ? ' links' : ' link') : ''].filter(Boolean).join(' · ');
+  });
+
+  function stars(item) {
+    var select = item.querySelector('select[name$="[rating]"]');
+    if (!select || item.querySelector('.tpm9-stars')) return;
+    var row = el('span', 'tpm9-stars');
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', 'Rating');
+    function paint() {
+      [].forEach.call(row.children, function (star, i) {
+        star.textContent = i < +select.value ? '\u2605' : '\u2606';
+        star.setAttribute('aria-pressed', String(i + 1 === +select.value));
+      });
+    }
+    [1, 2, 3, 4, 5].forEach(function (n) {
+      var star = el('button', 'tpm9-stars__star');
+      star.type = 'button';
+      star.setAttribute('aria-label', n + (n > 1 ? ' stars' : ' star'));
+      star.addEventListener('click', function (event) {
+        // Inside the field's label: stop the click from being passed on to the list.
+        event.preventDefault();
+        select.value = String(n);
+        paint();
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      row.appendChild(star);
+    });
+    paint();
+    select.hidden = true;
+    select.after(row);
+  }
+
+  var reviews = document.querySelector('[data-review-list]');
+  cards(reviews, '[data-review-slot]', function (item) {
+    stars(item);
+    return function (head) { item.querySelector('legend').replaceChildren(head); };
+  }, function (item) {
+    var name = value(item, 'input[name$="[name]"]');
+    var rating = +value(item, 'select[name$="[rating]"]');
+    var shown = item.querySelector('input[type="checkbox"]').checked;
+    return name ? name + ' · ' + '\u2605'.repeat(rating) + ' · ' + (shown ? 'published' : 'hidden') : 'Empty review';
+  });
+
+  var blocked = document.getElementById('tpmtours3_blocked_dates');
+  if (blocked) dates(blocked);
 
   ['highlights', 'included', 'excluded', 'important_info', 'not_suitable'].map(function (key) {
     return 'tpmtours3_' + key;
