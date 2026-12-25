@@ -403,3 +403,136 @@
   sync();
 })();
 
+// The booking card only sticks while all of it fits in the window.
+(function () {
+  var card = document.querySelector('.tpm92-booking-card');
+  if (!card || !window.ResizeObserver) return;
+  function fit() {
+    card.classList.remove('is-tall');
+    var top = parseFloat(getComputedStyle(card).top) || 0;
+    card.classList.toggle('is-tall', top + card.offsetHeight > window.innerHeight);
+  }
+  new ResizeObserver(fit).observe(card);
+  window.addEventListener('resize', fit);
+})();
+
+// Site-styled calendar for the tour date with a mouse; touch screens keep the phone's own picker.
+(function () {
+  var input = document.getElementById('tpm92-date');
+  if (!input || !window.matchMedia('(pointer: fine)').matches) return;
+  var lang = document.documentElement.lang || 'en';
+  var box = null, view = null, focused = null;
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function parse(v) { var p = v.split('-'); return p.length === 3 ? new Date(+p[0], p[1] - 1, +p[2]) : null; }
+  function clamp(d) {
+    var s = iso(d);
+    if (input.min && s < input.min) return parse(input.min);
+    if (input.max && s > input.max) return parse(input.max);
+    return d;
+  }
+  function format(d, options) { return new Intl.DateTimeFormat(lang, options).format(d); }
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  }
+  function arrow(step, label) {
+    var b = el('button', 'tpm9-cal__nav');
+    b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (step < 0 ? 'm15 6-6 6 6 6' : 'm9 6 6 6-6 6') + '"/></svg>';
+    b.type = 'button';
+    b.setAttribute('aria-label', label);
+    b.dataset.step = step;
+    var edge = new Date(view.getFullYear(), view.getMonth() + (step < 0 ? 0 : 1), step < 0 ? 0 : 1);
+    b.disabled = iso(clamp(edge)) !== iso(edge);
+    b.addEventListener('click', function () {
+      view = new Date(view.getFullYear(), view.getMonth() + step, 1);
+      focused = clamp(view);
+      render();
+      var again = box.querySelector('[data-step="' + step + '"]');
+      (again.disabled ? box.querySelector('[tabindex="0"]') : again).focus();
+    });
+    return b;
+  }
+  function render() {
+    box.textContent = '';
+    var head = el('div', 'tpm9-cal__head');
+    var title = el('strong', '', format(view, { month: 'long', year: 'numeric' }));
+    title.setAttribute('aria-live', 'polite');
+    head.append(arrow(-1, 'Previous month'), title, arrow(1, 'Next month'));
+    var grid = el('div', 'tpm9-cal__grid');
+    // 1 January 2024 was a Monday, so these seven dates name the week from Monday.
+    for (var w = 1; w <= 7; w++) grid.append(el('span', 'tpm9-cal__dow', format(new Date(2024, 0, w), { weekday: 'short' })));
+    var lead = (view.getDay() + 6) % 7;
+    var count = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+    var today = iso(new Date());
+    for (var i = 0; i < lead; i++) grid.append(el('span'));
+    for (var n = 1; n <= count; n++) {
+      var day = new Date(view.getFullYear(), view.getMonth(), n), value = iso(day);
+      var b = el('button', 'tpm9-cal__day', String(n));
+      b.type = 'button';
+      b.dataset.date = value;
+      b.disabled = value !== iso(clamp(day));
+      b.tabIndex = value === iso(focused) ? 0 : -1;
+      b.setAttribute('aria-label', format(day, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+      if (value === input.value) b.setAttribute('aria-pressed', 'true');
+      if (value === today) b.setAttribute('aria-current', 'date');
+      grid.append(b);
+    }
+    box.append(head, grid);
+  }
+  function close(refocus) {
+    if (!box) return;
+    box.remove();
+    box = null;
+    input.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('pointerdown', outside);
+    if (refocus) input.focus();
+  }
+  function outside(e) { if (!box.contains(e.target) && e.target !== input) close(false); }
+  function open() {
+    if (box) return;
+    focused = clamp(parse(input.value) || new Date());
+    view = new Date(focused.getFullYear(), focused.getMonth(), 1);
+    box = el('div', 'tpm9-cal');
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', (input.labels[0] || {}).textContent || 'Tour date');
+    box.addEventListener('click', function (e) {
+      var day = e.target.closest('[data-date]');
+      if (!day) return;
+      input.value = day.dataset.date;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      close(true);
+    });
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); close(true); return; }
+      var days = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      var months = { PageUp: -1, PageDown: 1 }[e.key];
+      if (!e.target.dataset.date || (!days && !months)) return;
+      e.preventDefault();
+      var y = focused.getFullYear(), m = focused.getMonth() + (months || 0);
+      var d = months ? Math.min(focused.getDate(), new Date(y, m + 1, 0).getDate()) : focused.getDate() + days;
+      focused = clamp(new Date(y, m, d));
+      view = new Date(focused.getFullYear(), focused.getMonth(), 1);
+      render();
+      box.querySelector('[tabindex="0"]').focus();
+    });
+    box.addEventListener('focusout', function (e) {
+      if (box && e.relatedTarget && !box.contains(e.relatedTarget)) close(false);
+    });
+    render();
+    input.closest('.tpm92-form-grid').append(box);
+    input.setAttribute('aria-expanded', 'true');
+    document.addEventListener('pointerdown', outside);
+    box.querySelector('[tabindex="0"]').focus({ preventScroll: true });
+  }
+  input.setAttribute('aria-haspopup', 'dialog');
+  input.setAttribute('aria-expanded', 'false');
+  // preventDefault stops the browser's own popup; typing a date still works.
+  input.addEventListener('click', function (e) { e.preventDefault(); open(); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === ' ' || e.key === 'Enter' || e.key === 'F4' || (e.altKey && e.key === 'ArrowDown')) { e.preventDefault(); open(); }
+    if (e.key === 'Escape') close(false);
+  });
+})();
