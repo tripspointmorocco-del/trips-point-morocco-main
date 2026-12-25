@@ -2581,6 +2581,12 @@ body:has(.tpm92-terms[open]) { overflow: hidden; }
   body .tpm9-stay nav.tpm92-tabs ul.tp-container > li > a { justify-content: center; align-content: center; padding: 4px 6px; line-height: 1.3; white-space: normal; text-align: center; text-wrap: balance; }
 }
 
+/* The tabs sit directly under the photos, joined like the fact bar on a tour. */
+body .tpm9-stay nav.tpm92-tabs { margin-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+body .tpm9-stay .tpm92-gallery { margin-bottom: 0; }
+body .tpm9-stay .tpm92-gallery-main { border-bottom-left-radius: 0; }
+
+
 /* Booking request page -------------------------------------------------- */
 .tpm9-request { max-width: 66rem; padding-block: clamp(2rem, 1rem + 3vw, 3.5rem) var(--tp-section); caret-color: var(--tp-accent); accent-color: var(--tp-accent); }
 .tpm9-request ::selection { background: color-mix(in srgb, var(--tp-accent) 22%, var(--tp-surface)); }
