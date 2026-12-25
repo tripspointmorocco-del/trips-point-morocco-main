@@ -144,3 +144,45 @@ add_action( 'admin_init', static function () {
         wp_update_post( wp_slash( array( 'ID' => $post->ID, 'post_content' => $content ) ) );
     }
 } );
+
+/**
+ * Plainer wording for the accommodation page. Only exact old sentences are replaced,
+ * so anything the owner has rewritten stays as it is.
+ *
+ * @return array<string,string> Old text => new text.
+ */
+function tpm9_stay_copy() {
+    return array(
+        'A desert route can include a riad or hotel in the valleys and a night in a camp among the dunes. The exact place depends on your tour, your date and the rooms available, so we confirm it with you before you book.'
+            => 'Your route can include a riad or hotel in the valleys and a night in a camp among the dunes. Where you sleep depends on your tour, date and the rooms available. We confirm it with you before you book.',
+        '>Which desert route fits your plans?</h2>' => '>Merzouga, Zagora or Erg Chigaga</h2>',
+        'Ask about a single room or tent and any supplement.' => 'Ask about a single room or tent and any extra cost.',
+        'Ask whether it is private or shared, and whether there is hot water.' => 'Ask if it is private or shared, and if there is hot water.',
+        'Which dinners and breakfasts are included, and tell us about any dietary needs.' => 'Ask which dinners and breakfasts are included. Tell us about any dietary needs.',
+        'Heating, cooling, electricity and phone signal differ from one place to another.' => 'Ask about heating, cooling, electricity and phone signal. They differ from place to place.',
+        'you reach the edge of the dunes and continue to camp. Confirm whether a camel ride or a vehicle transfer is included.'
+            => 'you reach the edge of the dunes and go on to camp. Ask if a camel ride or a vehicle transfer is included.',
+        'time to settle in and look out over the sand.' => 'settle in and look out over the sand.',
+        'breakfast before the drive on. Ask your driver about the sunrise and departure time.' => 'breakfast, then the drive on. Ask your driver when the sun rises and when you leave.',
+        'A small overnight bag, a warm layer (desert nights can be cold), a scarf against sand, sun protection and your charger. Your main luggage can usually stay with your driver; confirm this for your tour.'
+            => 'Pack a small overnight bag with a warm layer (desert nights can be cold), a scarf for the sand, sun protection and your charger. Your large bags can usually stay with your driver. Confirm this for your tour.',
+        'Is the accommodation included in the price?' => 'Is my room or tent included in the price?',
+        'Ask us through the trip planner and we will look at your route and dates.' => 'Send your route and dates through the trip planner, and we will check them.',
+    );
+}
+
+// Once, on an administrator's dashboard visit. WordPress keeps the old text as a revision.
+add_action( 'admin_init', static function () {
+    if ( get_option( 'tpm9_stay_copy_polished' ) || ! current_user_can( 'unfiltered_html' ) ) {
+        return;
+    }
+    update_option( 'tpm9_stay_copy_polished', 1, false );
+    $page = get_page_by_path( 'accommodation' );
+    if ( ! $page ) {
+        return;
+    }
+    $new = strtr( $page->post_content, tpm9_stay_copy() );
+    if ( $new !== $page->post_content ) {
+        wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => $new ) ) );
+    }
+}, 20 ); // After the table insert above.
