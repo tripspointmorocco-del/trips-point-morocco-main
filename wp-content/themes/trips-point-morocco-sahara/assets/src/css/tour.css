@@ -979,6 +979,15 @@
   line-height: 1.45;
 }
 
+/* A little air under the step title; the toggle button pulls the text up by 0.5rem. */
+.tpm92-timeline__text strong + small {
+  margin-block-start: 0.375rem;
+}
+
+.tpm92-timeline__toggle + small {
+  margin-block-start: 0.875rem;
+}
+
 .tpm92-timeline__links {
   display: flex;
   flex-wrap: wrap;
