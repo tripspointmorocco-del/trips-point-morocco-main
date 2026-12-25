@@ -64,3 +64,13 @@
     submit.disabled = false;
   });
 })();
+
+// Booking terms popup: a native <dialog> (focus trap and Escape come with it).
+(() => {
+  const dialog = document.getElementById("tpm92-terms");
+  if (!dialog || typeof dialog.showModal !== "function") return;
+  document.querySelectorAll("[data-terms-open]").forEach((b) => b.addEventListener("click", () => dialog.showModal()));
+  dialog.querySelectorAll("[data-terms-close]").forEach((b) => b.addEventListener("click", () => dialog.close()));
+  // A click on the dimmed backdrop (outside the panel) closes it.
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+})();

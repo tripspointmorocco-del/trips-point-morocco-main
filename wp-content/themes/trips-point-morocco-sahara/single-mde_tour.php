@@ -235,13 +235,8 @@ while ( have_posts() ) :
                                     <a class="tp-btn tp-btn--outline tp-btn--lg tp-btn--block tpm92-whatsapp" href="<?php echo esc_url( $chat_url ); ?>" target="_blank" rel="noopener"><?php echo tpm9_icon( 'whatsapp', 20 ); // phpcs:ignore ?><span><?php echo esc_html( get_theme_mod( 'mde_label_ask_whatsapp', __( 'Ask a question on WhatsApp', 'mde' ) ) ); ?></span></a>
                                 <?php endif; ?>
                                 <p class="tpm92-message" data-booking-message aria-live="polite"></p>
-                                <?php if ( $booking ) : ?>
-                                    <p class="tpm92-helper"><?php echo tpm9_icon( 'shield', 16 ); // phpcs:ignore ?><?php echo esc_html( get_theme_mod( 'mde_label_review_before_payment', __( 'No payment yet. You review the booking before paying.', 'mde' ) ) ); ?></p>
-                                <?php endif; ?>
                                 <noscript><p class="tpm92-message is-info"><?php echo esc_html( get_theme_mod( 'mde_label_js_required', __( 'Live availability needs JavaScript.', 'mde' ) ) ); ?> <a href="<?php echo esc_url( $contact_url ); ?>"><?php echo esc_html( $chat_url ? get_theme_mod( 'mde_label_contact_whatsapp', __( 'Contact us on WhatsApp', 'mde' ) ) : $contact_label ); ?></a></p></noscript>
                             </form>
-                            <?php tpm9_booking_popup_trigger(); ?>
-                            <?php tpm9_booking_popup_dialog(); ?>
                             <?php if ( ! $chat_url && $booking && ( $has_route || '' !== $trip_fit ) && $contact_url ) : ?>
                                 <a class="tpm92-ask" href="<?php echo esc_url( $contact_url ); ?>"><?php echo esc_html( tpm9_mod( 'mde_tour_ask_label' ) ); ?></a>
                             <?php endif; ?>
