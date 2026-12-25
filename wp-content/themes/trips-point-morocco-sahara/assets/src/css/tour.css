@@ -1006,10 +1006,12 @@
   color: var(--tp-accent-ink);
 }
 
-a.tpm92-timeline__link:hover {
-  background: color-mix(in srgb, var(--tp-accent) 10%, transparent);
-  color: var(--tp-night);
-}
+/* Solid teal buttons with white text. */
+.tpm92-timeline__link,
+.tpm92-timeline__link .tp-icon { color: #fff; }
+.tpm92-timeline__link { background: var(--tp-accent-ink); border-color: var(--tp-accent-ink); }
+
+a.tpm92-timeline__link:hover { background: var(--tp-night); border-color: var(--tp-night); color: #fff; }
 
 /* Start and end: large filled marker, as the trip's two anchors. */
 .tpm92-timeline__step--start .tpm92-timeline__node,
