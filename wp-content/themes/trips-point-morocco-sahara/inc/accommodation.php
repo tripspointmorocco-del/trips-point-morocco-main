@@ -186,3 +186,73 @@ add_action( 'admin_init', static function () {
         wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => $new ) ) );
     }
 }, 20 ); // After the table insert above.
+
+/**
+ * Plainer wording for the blog articles. Exact old text only, as for the accommodation page.
+ *
+ * @return array<string,string> Old text => new text.
+ */
+function tpm9_article_copy() {
+    return array(
+        // Essaouira.
+        '>The Feel of the Day</h2>' => '>How to spend the day</h2>',
+        '>Guided or Free Time?</h2>' => '>Your meeting point</h2>',
+        'A light layer can be useful near the coast, along with comfortable shoes and sun protection.' => 'Bring a light layer for the coast, comfortable shoes and sun protection.',
+        // Aït Ben Haddou.
+        '>Why Take This Route?</h2>' => '>Time in the ksar</h2>',
+        '>Timing Matters</h2>' => '>Visiting a film studio</h2>',
+        '>Walking &amp; Footwear</h2>' => '>Shoes and walking</h2>',
+        'No. It is generally a full-day road trip and should be planned as such.' => 'No. It is usually a full day on the road, so plan for that.',
+        // Seasons.
+        'Consider these seasons if you want to combine time in the dunes with walks in the valleys. Check the conditions for the mountains as well as the desert when you pack.'
+            => 'Choose spring if you want time in the dunes and walks in the valleys. Before you pack, check conditions in both the mountains and the desert.',
+        'Autumn can be attractive for travelers looking for warm days with more moderate conditions than peak summer.' => 'Autumn often brings warm days that are milder than in midsummer.',
+        'Season changes the comfort of the same itinerary, especially at night.' => 'The same route can feel very different from one season to another, especially at night.',
+        // Merzouga or Zagora.
+        'Use the landscape you want to experience—not just the itinerary name—to choose your route.' => 'Choose your route by the landscape you want to see, not only by the tour name.',
+        'Can I do Merzouga as a rushed overnight?' => 'Can I visit Merzouga with only one night?',
+        'It may be possible through some operators, but a heavily compressed schedule usually means very long driving days.' => 'Some operators may offer it, but such a short schedule usually means very long driving days.',
+        // Luxury camp.
+        'Seasonal Comfort — Summer &amp; Winter</h2>' => 'Comfort in summer and winter</h2>',
+        '>Dinner &amp; Breakfast</h2>' => '>Dinner and breakfast</h2>',
+        'Ask what the meal plan includes and notify the operator of dietary requirements when booking. Do not wait until arrival to mention an allergy or important restriction.'
+            => 'Ask which meals are included. Tell the operator about your diet when you book, and do not wait until you arrive to mention an allergy.',
+        // Day trips and three days on the road.
+        '>Turn this guide into a real itinerary</h2>' => '>Plan your day trip</h2>',
+        'Leave space for the transfer to camp.' => 'Leave time for the transfer to camp.',
+    );
+}
+
+add_action( 'admin_init', static function () {
+    if ( get_option( 'tpm9_article_copy_polished' ) || ! current_user_can( 'unfiltered_html' ) ) {
+        return;
+    }
+    update_option( 'tpm9_article_copy_polished', 1, false );
+    foreach ( get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => -1 ) ) as $post ) {
+        $new = strtr( $post->post_content, tpm9_article_copy() );
+        if ( $new !== $post->post_content ) {
+            wp_update_post( wp_slash( array( 'ID' => $post->ID, 'post_content' => $new ) ) );
+        }
+    }
+}, 20 );
+
+/**
+ * The tour whose luxury camp price the accommodation card shows: the private 3-day Merzouga
+ * tour when it has one, otherwise the first tour that does.
+ *
+ * @return WP_Post|null
+ */
+function tpm9_camp_tour() {
+    $tours = get_posts( array( 'post_type' => 'mde_tour', 'post_status' => 'publish', 'numberposts' => -1, 'meta_key' => '_tpm9_camp_upgrade' ) );
+    foreach ( $tours as $tour ) {
+        if ( 'private-3-day-marrakech-to-merzouga-desert-tour' === $tour->post_name && tpm9_tour_extras( $tour->ID )['camp'] > 0 ) {
+            return $tour;
+        }
+    }
+    foreach ( $tours as $tour ) {
+        if ( tpm9_tour_extras( $tour->ID )['camp'] > 0 ) {
+            return $tour;
+        }
+    }
+    return null;
+}

@@ -34,6 +34,7 @@ get_header();
                 'html'  => '<h2>' . esc_html( $title ) . '</h2>' . tpm9_comparison_table_html( $rows, $cols ),
             ) ) );
         }
+        $camp_tour = tpm9_camp_tour(); // Its card replaces the page's own stay card.
         $tabs = array_filter( $stay['sections'], static function ( $s ) { return '' !== $s['label']; } );
         ?>
         <article <?php post_class( 'tpm92-tour tpm92-tour-page' ); ?>>
@@ -59,13 +60,15 @@ get_header();
                 </nav>
             <?php endif; ?>
             <div class="tp-container tpm92-tour-content">
-                <div class="tpm92-layout<?php echo $stay['card'] ? '' : ' tpm9-stay__single'; ?>">
+                <div class="tpm92-layout<?php echo $stay['card'] || $camp_tour ? '' : ' tpm9-stay__single'; ?>">
                     <div class="tpm92-content">
                         <?php foreach ( $stay['sections'] as $s ) : ?>
                             <section class="tpm92-section tp-prose" id="<?php echo esc_attr( $s['id'] ); ?>"><?php echo $s['html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The page's own rendered content. ?></section>
                         <?php endforeach; ?>
                     </div>
-                    <?php if ( $stay['card'] ) : ?>
+                    <?php if ( $camp_tour ) : ?>
+                        <div class="tpm92-booking-col"><?php get_template_part( 'template-parts/stay-widget', null, array( 'tour' => $camp_tour ) ); ?></div>
+                    <?php elseif ( $stay['card'] ) : ?>
                         <div class="tpm92-booking-col tp-prose"><?php echo $stay['card']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The page's own rendered content. ?></div>
                     <?php endif; ?>
                 </div>

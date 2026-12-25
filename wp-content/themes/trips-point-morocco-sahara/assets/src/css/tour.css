@@ -2531,6 +2531,15 @@ body:has(.tpm92-terms[open]) { overflow: hidden; }
 .tpm9-stay .tpm92-booking-col .tp-stay-card { margin: 0; background: var(--tp-surface); border: 1px solid var(--tp-line); border-radius: var(--tp-radius-lg); box-shadow: var(--tp-shadow-card); }
 .tpm9-stay .tp-stay-card .wp-block-buttons { display: grid; gap: 0.5rem; }
 .tpm9-stay .tp-stay-card :is(.wp-block-button, .wp-block-button__link) { box-sizing: border-box; width: 100%; text-align: center; }
+.tpm9-stay .tpm9-camps { padding: 1.25rem; }
+.tpm9-stay .tpm9-camps h2 { margin: 0 0 0.25rem; color: var(--tp-night); font-size: var(--tp-fs-lg); }
+.tpm9-stay .tpm9-camps p { margin: 0; color: var(--tp-muted); font-size: var(--tp-fs-sm); }
+.tpm9-stay .tpm9-camps__option { margin-top: 0.75rem; padding: 0.875rem 1rem; border: 1px solid var(--tp-line); border-radius: var(--tp-radius); }
+.tpm9-stay .tpm9-camps__option.is-upgrade { border-color: var(--tp-teal, #0a717d); background: var(--tp-sand-soft); }
+.tpm9-stay .tpm9-camps__option span { display: block; color: var(--tp-muted); font-size: var(--tp-fs-sm); }
+.tpm9-stay .tpm9-camps__option strong { color: var(--tp-night); font-size: var(--tp-fs-lg); }
+.tpm9-stay .tpm9-camps .wp-block-buttons { margin-block: 0.875rem 0.75rem; }
+.tpm9-stay .tpm9-camps .tpm9-camps__note { text-align: center; }
 @media (min-width: 600px) {
   .tpm9-stay .tpm92-section ol > li { padding-left: 8rem; }
   .tpm9-stay .tpm92-section ol > li > strong { float: left; width: 8rem; margin-left: -8rem; }
