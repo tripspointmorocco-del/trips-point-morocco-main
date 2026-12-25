@@ -413,3 +413,16 @@ main#primary.tp-guide-index .tp-post-card__body,
   color: inherit;
   font-weight: 600;
 }
+
+/* Terms, refund and privacy pages: numbered sections that are easy to scan. */
+.tp9-legal { --section-gap: 2rem; }
+.tp9-legal .tp-article__content .is-style-article-section { padding-block-start: 1.75rem; border-top: 1px solid var(--tp-line); }
+.tp9-legal .tp-article__content h2 { font-size: var(--tp-fs-xl); color: var(--tp-night); scroll-margin-top: calc(var(--tp-measured-header-h, var(--tp-header-h)) + var(--tp-admin-bar) + 1rem); }
+.tp9-legal .tp-article__content .is-style-article-callout { border-left: 4px solid var(--tp-accent-ink); }
+/* The headings carry their own numbers. */
+.tp9-legal .tp-article__toc ol { padding-inline-start: 0; list-style: none; }
+.tp9-legal .tp-article__toc a { padding-block: 0.3rem; line-height: 1.4; }
+@media (min-width: 1200px) {
+  .tp9-legal.tp-article.has-guide-toc .tp-article__layout { grid-template-columns: 17rem minmax(0, var(--tp-narrow)); justify-content: center; column-gap: 3rem; }
+  .tp9-legal.tp-article .tp-article__toc { grid-column: 1; grid-row: 1; }
+}
