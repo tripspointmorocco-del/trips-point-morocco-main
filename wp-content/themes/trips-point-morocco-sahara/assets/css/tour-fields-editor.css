@@ -4,7 +4,6 @@
 .post-type-mde_tour .tpmtours-fields label { display: block; margin-bottom: 4px; font-weight: 600; }
 .post-type-mde_tour .tpmtours-fields p:has(input[type="checkbox"]) label { display: inline; margin-right: 8px; }
 .post-type-mde_tour .tpmtours-fields input:not([type="checkbox"]):not([type="hidden"]),
-.post-type-mde_tour #tpm9-camp,
 .tpm9-rows input { min-height: 36px; border-radius: 8px; }
 .post-type-mde_tour #tpm9-tour-extras label,
 .post-type-mde_tour .tpmtours-label { display: inline-block; margin-bottom: 6px; font-size: 13px; font-weight: 600; }

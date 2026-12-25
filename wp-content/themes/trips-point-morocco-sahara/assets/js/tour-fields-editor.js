@@ -90,12 +90,13 @@
   var FIELD = 'input, .tpm9-rows__rich';
 
   function enhance(area) {
-    var priced = area.id === 'tpm9-activities';
+    var stay = area.id === 'tpm9-stays';
+    var priced = stay || area.id === 'tpm9-activities';
     var label = document.querySelector('label[for="' + area.id + '"]');
     var name = label ? label.textContent.split('—')[0].trim() : area.name;
     var box = el('div', 'tpm9-rows');
     var list = el('ol', 'tpm9-rows__list');
-    var add = el('button', 'button tpm9-rows__add', priced ? 'Add activity' : 'Add item');
+    var add = el('button', 'button tpm9-rows__add', stay ? 'Add stay' : priced ? 'Add extra' : 'Add item');
     add.type = 'button';
 
     function write() {
@@ -125,14 +126,14 @@
         var text = el('input');
         text.type = 'text';
         text.value = values[0] || '';
-        text.setAttribute('aria-label', 'Activity name');
-        text.placeholder = 'Quad biking';
+        text.setAttribute('aria-label', stay ? 'Hotel, riad or camp' : 'Extra name');
+        text.placeholder = stay ? 'Riad Dades' : 'Quad biking';
         item.appendChild(text);
         var price = el('input');
         price.type = 'text';
         price.inputMode = 'decimal';
         price.value = values[1] || '';
-        price.placeholder = 'Price';
+        price.placeholder = stay ? 'Included' : 'Price';
         price.setAttribute('aria-label', 'Price per person');
         item.appendChild(price);
       } else {
@@ -193,7 +194,7 @@
 
   ['highlights', 'included', 'excluded', 'important_info', 'not_suitable'].map(function (key) {
     return 'tpmtours3_' + key;
-  }).concat('tpm9-activities').forEach(function (id) {
+  }).concat('tpm9-stays', 'tpm9-activities').forEach(function (id) {
     var area = document.getElementById(id);
     if (area && area.tagName === 'TEXTAREA') enhance(area);
   });
