@@ -72,6 +72,7 @@ foreach ( array(
     'site-notices',
     'language-subdomains',
     'booking-popup',
+    'tour-copy',
     'offers',
     'featured',
     'accommodation',
