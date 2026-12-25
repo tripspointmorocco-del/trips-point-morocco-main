@@ -212,6 +212,10 @@ function tpm9_catalog_hero( $type = '', $destination = '' ) {
     }
 
     $term  = $place ? $place : $style;
+    // The matching page under Pages may replace the heading and photo (not for combined filters).
+    $link  = $type && $destination ? '' : ( $term ? get_term_link( $term ) : get_post_type_archive_link( 'mde_tour' ) );
+    $hero  = is_string( $link ) && $link ? tpm9_listing_hero( $link ) : array( 'title' => '', 'image' => 0 );
+    $title = $hero['title'] ?: $title;
     $intro_term = $style ?: $place;
     $intro = $intro_term ? trim( wp_strip_all_tags( term_description( $intro_term->term_id, $intro_term->taxonomy ) ) ) : '';
     if ( '' === $intro ) {
@@ -239,7 +243,7 @@ function tpm9_catalog_hero( $type = '', $destination = '' ) {
         $stats[] = array( strtr( $reviews_label, array( '{count}' => $totals['votes'] ) ), number_format_i18n( $totals['average'], 1 ) . ' ★' );
     }
 
-    $photo = $term ? absint( get_term_meta( $term->term_id, 'tpm_landscape_image', true ) ) : 0;
+    $photo = $hero['image'] ?: ( $term ? absint( get_term_meta( $term->term_id, 'tpm_landscape_image', true ) ) : 0 );
     if ( ! $photo || ! wp_get_attachment_image_url( $photo, 'full' ) ) {
         $photo = $totals['photo'] ? $totals['photo'] : absint( get_theme_mod( 'mde_hero_image' ) );
     }
