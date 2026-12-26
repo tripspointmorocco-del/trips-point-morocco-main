@@ -22,6 +22,7 @@
     fallbackTitle: [TextControl, __("Fallback title", "mde")],
     fallbackText: [TextControl, __("Fallback text", "mde")],
     links: [TextareaControl, __("Menu links", "mde"), { rows: 12, help: __("One link per line: Label|address. Start a line with - to put it in the dropdown of the line above. The address can be a page name (about, contact), tours, or a full link. Leave empty to use the menu from Appearance → Menus.", "mde") }],
+    location: [SelectControl, __("Which menu", "mde"), { options: options(["footer_tours", "footer_trips", "footer_links"]) }],
     requires: [SelectControl, __("Show when this content exists", "mde"), { options: options(["reviews", "faq", "posts"]) }],
   };
 

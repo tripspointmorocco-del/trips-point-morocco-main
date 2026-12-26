@@ -110,29 +110,30 @@ function tpm9_enquiry_shortcode( $atts ) {
             <?php if ( $plan ) : ?>
                 <label><?php echo esc_html( tpm9_mod( 'mde_plan_form_destinations_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_destinations_draft' ) ); ?>" required maxlength="120" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_destinations_placeholder' ) ); ?>"></label>
                 <div class="tpm-enquiry__row">
-                    <label><?php echo esc_html( tpm9_mod( 'mde_plan_form_duration_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_duration_draft' ) ); ?>" maxlength="60" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_duration_placeholder' ) ); ?>"></label>
-                    <label><?php echo esc_html( tpm9_mod( 'mde_plan_form_budget_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_budget_draft' ) ); ?>" maxlength="60" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_budget_placeholder' ) ); ?>"></label>
+                    <?php if ( tpm9_form_shows( 'plan', 'duration' ) ) : ?><label><?php echo esc_html( tpm9_mod( 'mde_plan_form_duration_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_duration_draft' ) ); ?>" maxlength="60" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_duration_placeholder' ) ); ?>"></label><?php endif; ?>
+                    <?php if ( tpm9_form_shows( 'plan', 'budget' ) ) : ?><label><?php echo esc_html( tpm9_mod( 'mde_plan_form_budget_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_budget_draft' ) ); ?>" maxlength="60" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_budget_placeholder' ) ); ?>"></label><?php endif; ?>
                 </div>
                 <div class="tpm-enquiry__row">
-                    <label><?php echo esc_html( tpm9_mod( 'mde_plan_form_date_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_date_draft' ) ); ?>" type="date" min="<?php echo esc_attr( wp_date( 'Y-m-d' ) ); ?>"></label>
+                    <?php if ( tpm9_form_shows( 'plan', 'date' ) ) : ?><label><?php echo esc_html( tpm9_mod( 'mde_plan_form_date_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_date_draft' ) ); ?>" type="date" min="<?php echo esc_attr( wp_date( 'Y-m-d' ) ); ?>"></label><?php endif; ?>
                     <label><?php echo esc_html( tpm9_mod( 'mde_plan_form_guests_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_guests_draft' ) ); ?>" required maxlength="80" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_guests_placeholder' ) ); ?>"></label>
                 </div>
-                <label><?php echo esc_html( tpm9_mod( 'mde_plan_form_info_label' ) ); ?><textarea name="text" data-draft="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_info_draft' ) ); ?>" rows="2" maxlength="800" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_info_placeholder' ) ); ?>"></textarea></label>
+                <?php if ( tpm9_form_shows( 'plan', 'info' ) ) : ?><label><?php echo esc_html( tpm9_mod( 'mde_plan_form_info_label' ) ); ?><textarea name="text" data-draft="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_info_draft' ) ); ?>" rows="2" maxlength="800" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_info_placeholder' ) ); ?>"></textarea></label><?php endif; ?>
                 <div class="tpm-enquiry__row">
                     <label><?php echo esc_html( tpm9_mod( 'mde_plan_form_name_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_name_draft' ) ); ?>" required maxlength="80" autocomplete="name" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_name_placeholder' ) ); ?>"></label>
-                    <label><?php echo esc_html( tpm9_mod( 'mde_plan_form_email_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_email_draft' ) ); ?>" type="email" maxlength="120" autocomplete="email" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_email_placeholder' ) ); ?>"></label>
+                    <?php if ( tpm9_form_shows( 'plan', 'email' ) ) : ?><label><?php echo esc_html( tpm9_mod( 'mde_plan_form_email_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_email_draft' ) ); ?>" type="email" maxlength="120" autocomplete="email" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_plan_form_email_placeholder' ) ); ?>"></label><?php endif; ?>
                 </div>
             <?php endif; ?>
             <?php if ( ! $plan ) : ?>
                 <div class="tpm-enquiry__row">
                     <label><?php echo esc_html( tpm9_mod( 'mde_contact_form_name_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_contact_form_name_draft' ) ); ?>" required maxlength="80" autocomplete="name" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_contact_form_name_placeholder' ) ); ?>"></label>
-                    <label><?php echo esc_html( tpm9_mod( 'mde_contact_form_email_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_contact_form_email_draft' ) ); ?>" type="email" maxlength="120" autocomplete="email" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_contact_form_email_placeholder' ) ); ?>"></label>
+                    <?php if ( tpm9_form_shows( 'contact', 'email' ) ) : ?><label><?php echo esc_html( tpm9_mod( 'mde_contact_form_email_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_contact_form_email_draft' ) ); ?>" type="email" maxlength="120" autocomplete="email" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_contact_form_email_placeholder' ) ); ?>"></label><?php endif; ?>
                 </div>
-                <label><?php echo esc_html( tpm9_mod( 'mde_contact_form_phone_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_contact_form_phone_draft' ) ); ?>" type="tel" maxlength="30" autocomplete="tel" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_contact_form_phone_placeholder' ) ); ?>"></label>
+                <?php if ( tpm9_form_shows( 'contact', 'phone' ) ) : ?><label><?php echo esc_html( tpm9_mod( 'mde_contact_form_phone_label' ) ); ?><input data-field="<?php echo esc_attr( tpm9_mod( 'mde_contact_form_phone_draft' ) ); ?>" type="tel" maxlength="30" autocomplete="tel" placeholder="<?php echo esc_attr( tpm9_mod( 'mde_contact_form_phone_placeholder' ) ); ?>"></label><?php endif; ?>
             <?php endif; ?>
             <?php if ( ! $plan ) : ?>
                 <label><?php echo esc_html( tpm9_mod( 'mde_contact_form_message_label' ) ); ?><textarea name="text" rows="4" maxlength="800" required></textarea></label>
             <?php endif; ?>
+            <?php echo tpm9_form_extra_fields( $plan ? 'plan' : 'contact' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where built. ?>
             <p><?php echo esc_html( tpm9_mod( $plan ? 'mde_plan_form_whatsapp_note' : 'mde_contact_form_whatsapp_note' ) ); ?></p>
             <button type="submit" class="tp-btn tp-btn--primary"><?php echo esc_html( tpm9_mod( $plan ? 'mde_plan_form_submit' : 'mde_contact_form_submit' ) ); ?></button>
         </form>

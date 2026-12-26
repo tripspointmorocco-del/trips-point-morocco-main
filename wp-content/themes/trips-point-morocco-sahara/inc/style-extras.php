@@ -49,21 +49,22 @@ function tpm9_card_tokens() {
 }
 
 /**
- * Hover, focus and pressed style for buttons, or '' when no colour is chosen.
+ * Hover, focus and pressed colours for buttons; focus and pressed follow hover
+ * unless given their own. '' when nothing is chosen.
  */
 function tpm9_button_hover_css() {
-    $color = sanitize_hex_color( (string) get_theme_mod( 'mde_button_hover', '' ) );
-    if ( ! $color ) {
-        return '';
-    }
-    $text      = tpm9_contrast( $color, '#000000' ) >= tpm9_contrast( $color, '#ffffff' ) ? '#000000' : '#ffffff';
-    $selectors = array();
-    foreach ( array( '.tp-btn', '.wp-block-button__link' ) as $button ) {
-        foreach ( array( ':hover', ':focus-visible', ':active' ) as $state ) {
-            $selectors[] = $button . $state;
+    $hover = sanitize_hex_color( (string) get_theme_mod( 'mde_button_hover', '' ) );
+    $css   = '';
+    foreach ( array( ':hover' => '', ':focus-visible' => 'mde_button_focus', ':active' => 'mde_button_pressed' ) as $state => $mod ) {
+        $color = $mod ? sanitize_hex_color( (string) get_theme_mod( $mod, '' ) ) : '';
+        $color = $color ? $color : $hover;
+        if ( ! $color ) {
+            continue;
         }
+        $text = tpm9_contrast( $color, '#000000' ) >= tpm9_contrast( $color, '#ffffff' ) ? '#000000' : '#ffffff';
+        $css .= '.tp-btn' . $state . ',.wp-block-button__link' . $state . '{background:' . $color . ' !important;border-color:' . $color . ' !important;color:' . $text . ' !important}';
     }
-    return implode( ',', $selectors ) . '{background:' . $color . ' !important;border-color:' . $color . ' !important;color:' . $text . ' !important}';
+    return $css;
 }
 
 function tpm9_print_button_hover_css() {
@@ -84,7 +85,9 @@ function tpm9_style_extras_customize( $wp_customize ) {
     $wp_customize->add_control( 'mde_card_border', array( 'label' => __( 'Tour card border (px)', 'mde' ), 'description' => __( '0 is the current thin border.', 'mde' ), 'section' => 'mde_brand', 'type' => 'number', 'input_attrs' => array( 'min' => 0, 'max' => 4 ) ) );
     foreach ( array(
         'mde_card_bg'      => __( 'Tour card background (empty = current)', 'mde' ),
-        'mde_button_hover' => __( 'Button hover, focus and pressed colour (empty = current)', 'mde' ),
+        'mde_button_hover'   => __( 'Button hover colour (empty = current)', 'mde' ),
+        'mde_button_focus'   => __( 'Button keyboard focus colour (empty = same as hover)', 'mde' ),
+        'mde_button_pressed' => __( 'Button pressed colour (empty = same as hover)', 'mde' ),
     ) as $id => $label ) {
         $wp_customize->add_setting( $id, array( 'default' => '', 'sanitize_callback' => 'sanitize_hex_color' ) );
         $wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, $id, array( 'label' => $label, 'section' => 'mde_brand' ) ) );
