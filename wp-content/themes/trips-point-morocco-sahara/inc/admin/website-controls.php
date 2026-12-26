@@ -392,43 +392,6 @@ function tpm9_dashboard_settings() {
     tpm9_dashboard_editor_links( __( 'Administration', 'mde' ), $maintenance );
 }
 
-function tpm9_itinerary_maps_box() {
-    add_meta_box( 'tpm9-itinerary-maps', __( 'Itinerary – Map images', 'mde' ), 'tpm9_itinerary_maps_fields', 'mde_tour', 'normal' );
-}
-add_action( 'add_meta_boxes_mde_tour', 'tpm9_itinerary_maps_box' );
-
-function tpm9_itinerary_maps_fields( $post ) {
-    $ids = wp_parse_id_list( get_post_meta( $post->ID, '_tpm9_itinerary_map_ids', true ) );
-    wp_nonce_field( 'tpm9_itinerary_maps', 'tpm9_itinerary_maps_nonce' );
-    ?>
-    <p><?php esc_html_e( 'Map images appear in the itinerary before the day-by-day program, in the order you select.', 'mde' ); ?></p>
-    <p>
-        <label for="tpm9_itinerary_map_ids"><?php esc_html_e( 'Map image IDs (comma-separated)', 'mde' ); ?></label>
-        <input class="widefat" type="text" id="tpm9_itinerary_map_ids" name="tpm9_itinerary_map_ids" data-tpm9-route-maps value="<?php echo esc_attr( implode( ',', $ids ) ); ?>">
-    </p>
-    <?php
-}
-
-function tpm9_save_itinerary_maps( $post_id ) {
-    if ( ! isset( $_POST['tpm9_itinerary_maps_nonce'], $_POST['tpm9_itinerary_map_ids'] )
-        || ! is_string( $_POST['tpm9_itinerary_maps_nonce'] )
-        || ! is_string( $_POST['tpm9_itinerary_map_ids'] )
-        || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['tpm9_itinerary_maps_nonce'] ) ), 'tpm9_itinerary_maps' )
-        || wp_is_post_autosave( $post_id ) || wp_is_post_revision( $post_id )
-        || ! current_user_can( 'edit_post', $post_id ) ) {
-        return;
-    }
-
-    $ids = wp_parse_id_list( wp_unslash( $_POST['tpm9_itinerary_map_ids'] ) );
-    $ids = array_filter( $ids, 'wp_attachment_is_image' );
-    if ( $ids ) {
-        update_post_meta( $post_id, '_tpm9_itinerary_map_ids', implode( ',', $ids ) );
-    } else {
-        delete_post_meta( $post_id, '_tpm9_itinerary_map_ids' );
-    }
-}
-add_action( 'save_post_mde_tour', 'tpm9_save_itinerary_maps' );
-
 /**
  * Use the native media library on the Website tab and in the tour editor.
  */

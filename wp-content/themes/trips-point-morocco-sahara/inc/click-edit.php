@@ -5,6 +5,8 @@
  * Text that lives in a page's blocks is not a setting, so it gets a button that opens
  * the page editor instead.
  *
+ * Signed-in editors also get pencils on the tour or page itself, outside the preview.
+ *
  * @package TripsPoint
  */
 
@@ -126,3 +128,159 @@ add_action( 'admin_bar_menu', static function ( $bar ) {
         $bar->add_node( array( 'id' => 'customize', 'title' => esc_html__( 'Edit visually', 'mde' ), 'href' => $node->href ) );
     }
 }, 95 );
+
+/* Pencils on the page itself ------------------------------------------ */
+
+/** The post being viewed, if this user may edit it; 0 otherwise. */
+function tpm9_pencil_post() {
+    if ( is_admin() || is_customize_preview() || ! is_admin_bar_showing() || ! is_singular() ) {
+        return 0;
+    }
+    $id = get_queried_object_id();
+    return current_user_can( 'edit_post', $id ) ? $id : 0;
+}
+
+/** Tour page parts: CSS selector => array( label, editor box to jump to; '' is the text at the top ). */
+function tpm9_tour_pencils() {
+    return array(
+        '.tpm92-head'         => array( __( 'Title', 'mde' ), '' ),
+        '.tpm92-gallery'      => array( __( 'Photos', 'mde' ), 'tpmtours3_gallery' ),
+        '.tpm92-facts-frame'  => array( __( 'Duration and group', 'mde' ), 'tpmtours3_details' ),
+        '.tpm92-booking-card' => array( __( 'Price and booking', 'mde' ), 'tpmtours3_details' ),
+        '#overview'           => array( __( 'Overview text', 'mde' ), '' ),
+        '.tpm92-highlights'   => array( __( 'Highlights', 'mde' ), 'tpmtours3_details' ),
+        '#itinerary'          => array( __( 'Days', 'mde' ), 'tpmtours3_itinerary' ),
+        '.tpm92-timeline-wrap' => array( __( 'Timeline', 'mde' ), 'tpm9-timeline' ),
+        '#included'           => array( __( 'Included', 'mde' ), 'tpmtours3_details' ),
+        '#info'               => array( __( 'Good to know', 'mde' ), 'tpmtours3_details' ),
+        '#faq'                => array( __( 'Questions', 'mde' ), 'tpmtours3_faq' ),
+        '#tour-prices'        => array( __( 'Group prices', 'mde' ), 'tpm9-group-prices' ),
+        '#reviews'            => array( __( 'Reviews', 'mde' ), 'tpm9-review-slots' ),
+    );
+}
+
+add_action( 'admin_bar_menu', static function ( $bar ) {
+    if ( tpm9_pencil_post() ) {
+        $bar->add_node( array( 'id' => 'tpm9-pencils', 'title' => esc_html__( 'Pencils on / off', 'mde' ), 'href' => '#' ) );
+    }
+}, 96 );
+
+add_action( 'wp_footer', static function () {
+    $id = tpm9_pencil_post();
+    if ( ! $id ) {
+        return;
+    }
+    $data = array(
+        'url'   => admin_url( 'post.php?action=edit&post=' . $id ),
+        'tour'  => 'mde_tour' === get_post_type( $id ) ? tpm9_tour_pencils() : null,
+        'label' => __( 'Edit this part', 'mde' ),
+    );
+    ?>
+    <style>
+    .tpm9-pencil{position:absolute;z-index:9990;display:flex;align-items:center;gap:4px;min-width:32px;height:32px;padding:0 10px;justify-content:center;border:2px solid #fff;border-radius:999px;background:#0a6c74;color:#fff!important;font:600 12px/1 sans-serif;text-decoration:none!important;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+    .tpm9-pencil:hover,.tpm9-pencil:focus{background:#0073aa;outline:2px solid #ffb900}
+    .tpm9-pencils-off .tpm9-pencil{display:none!important}
+    @media (max-width:782px){#wpadminbar li#wp-admin-bar-tpm9-pencils{display:block}}
+    </style>
+    <script>
+    (function (data) {
+        // Drawn over the page, so the layout is exactly what visitors see.
+        var main = document.querySelector('.tp-main');
+        if (!main) return;
+        var pins = [];
+        var add = function (part, label, href, name) {
+            var a = document.createElement('a');
+            a.className = 'tpm9-pencil';
+            a.href = href;
+            a.textContent = '\u270e' + (label ? ' ' + label : '');
+            a.title = a.ariaLabel = name;
+            document.body.appendChild(a);
+            pins.push([a, part]);
+        };
+        if (data.tour) {
+            Object.keys(data.tour).forEach(function (selector) {
+                var part = document.querySelector(selector), item = data.tour[selector];
+                if (part) add(part, item[0], data.url + (item[1] ? '&tpm9_box=' + item[1] : ''), data.label + ': ' + item[0]);
+            });
+        } else {
+            var home = main.classList.contains('tp-main--home');
+            var holder = home ? main : (main.querySelector('.tp-article__content') || main.querySelector('article > .tp-prose') || main);
+            var title = !home && main.querySelector('.tp-page-header');
+            if (title) add(title, '', data.url, data.label);
+            Array.prototype.forEach.call(holder.children, function (part) {
+                if (part.matches('style,script,.tp-page-header')) return;
+                // Section wrappers have no box of their own; pin what is inside.
+                if (!part.offsetHeight) part = part.firstElementChild;
+                if (!part || !part.offsetHeight) return;
+                var words = (part.querySelector('h1,h2,h3,h4,p,li,a') || part).textContent.trim().slice(0, 40);
+                add(part, '', data.url + (words ? '&tpm9_find=' + encodeURIComponent(words) : ''), data.label);
+            });
+        }
+        var place = function () {
+            pins.forEach(function (pin) {
+                var box = pin[1].getBoundingClientRect();
+                pin[0].style.visibility = box.height ? '' : 'hidden';
+                pin[0].style.top = (box.top + window.scrollY + 6) + 'px';
+                pin[0].style.left = Math.max(6, box.right + window.scrollX - pin[0].offsetWidth - 6) + 'px';
+            });
+        };
+        var later = function () { window.requestAnimationFrame(place); };
+        ['load', 'resize', 'scroll'].forEach(function (event) { window.addEventListener(event, later, { passive: true }); });
+        if (window.ResizeObserver) new ResizeObserver(later).observe(document.body);
+        place();
+
+        var off = function (value) { document.documentElement.classList.toggle('tpm9-pencils-off', value); };
+        off(window.localStorage.getItem('tpm9PencilsOff') === '1');
+        var toggle = document.querySelector('#wp-admin-bar-tpm9-pencils a');
+        if (toggle) toggle.addEventListener('click', function (e) {
+            e.preventDefault();
+            var value = !document.documentElement.classList.contains('tpm9-pencils-off');
+            window.localStorage.setItem('tpm9PencilsOff', value ? '1' : '0');
+            off(value);
+            place();
+        });
+    })(<?php echo wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP ); ?>);
+    </script>
+    <?php
+}, 100 );
+
+/** In the editor, go to what the pencil pointed at: a box, or the block holding those words. */
+add_action( 'admin_footer-post.php', static function () {
+    ?>
+    <script>
+    (function () {
+        var params = new URLSearchParams(window.location.search);
+        var box = params.get('tpm9_box'), words = params.get('tpm9_find');
+        if (!box && !words) return;
+        var plain = function (text) { return String(text).replace(/<[^>]*>/g, '').replace(/&[a-z#0-9]+;/gi, '').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase(); };
+        var find = function (blocks, wanted) {
+            for (var i = 0; i < blocks.length; i++) {
+                var inner = find(blocks[i].innerBlocks, wanted);
+                if (inner) return inner;
+                if (plain(Object.values(blocks[i].attributes).join(' ')).indexOf(wanted) !== -1) return blocks[i].clientId;
+            }
+        };
+        var tries = 0, timer = window.setInterval(function () {
+            var done = false;
+            if (box) {
+                // The boxes sit in a panel that starts closed.
+                if (window.wp && wp.data) wp.data.dispatch('core/preferences').set('core/edit-post', 'metaBoxesMainIsOpen', true);
+                var el = document.getElementById(box);
+                if (el && el.offsetParent && tries > 2) {
+                    el.classList.remove('closed');
+                    el.scrollIntoView({ block: 'start' });
+                    done = true;
+                }
+            } else if (window.wp && wp.data && wp.data.select('core/block-editor')) {
+                var id = find(wp.data.select('core/block-editor').getBlocks(), plain(words));
+                if (id) {
+                    wp.data.dispatch('core/block-editor').selectBlock(id);
+                    done = true;
+                }
+            }
+            if (done || ++tries > 40) window.clearInterval(timer);
+        }, 500);
+    })();
+    </script>
+    <?php
+} );
