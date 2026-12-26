@@ -87,6 +87,7 @@ foreach ( array(
     'canvas',
     'canvas-style',
     'canvas-page',
+    'canvas-sections',
 ) as $tpm9_file ) {
     require_once TPM9_THEME_DIR . '/inc/' . $tpm9_file . '.php';
 }

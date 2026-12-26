@@ -20,6 +20,13 @@
   margin-inline: calc(50% - 50vw);
 }
 
+/* Sections added in the canvas (inc/canvas-sections.php). */
+.tpm9-new-section :is(.wp-block-media-text__content, .wp-block-cover__inner-container, .wp-block-column) > * + *,
+.tpm9-new-section > * + *,
+.tpm9-new-section > .tp-container > * + * {
+  margin-block-start: 1.25rem;
+}
+
 /* Show/hide by screen. After the rules above so display: none wins. Visitors only: the editor
    always shows the block (see .is-partly-hidden). */
 @media (max-width: 767px) {

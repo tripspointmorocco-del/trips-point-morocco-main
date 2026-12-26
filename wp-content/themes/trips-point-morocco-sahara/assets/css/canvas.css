@@ -41,6 +41,13 @@
 .tpm9-cv-host.is-tpm9-styling { outline: 2px solid #2271b1; outline-offset: 4px; }
 .tpm9-cv-host > .tpm9-cv-handle { position: absolute; top: 0; right: 0; z-index: 5; min-height: 32px; padding: 0 .625rem; color: #fff; font: 600 12px/1 system-ui, sans-serif; background: #2271b1; border: 0; cursor: pointer; }
 .tpm9-cv-host > .tpm9-cv-handle.is-centred { top: 50%; right: 50%; transform: translate(50%, -50%); }
+.tpm9-cv-host > .tpm9-cv-handle { margin: 0; }
+.tpm9-cv-host > .tpm9-cv-handle.is-section { right: auto; left: 0; }
+/* Text columns have no padding: the handle goes in the margin, or above the text on small screens. */
+.tp-prose .tpm9-cv-host:not(.wp-block-cover, .tpm9-section-block, .tp-hero) > .tpm9-cv-handle.is-section { min-height: 24px; transform: translateY(-100%); }
+@media (min-width: 1100px) {
+  .tp-prose .tpm9-cv-host:not(.wp-block-cover, .tpm9-section-block, .tp-hero) > .tpm9-cv-handle.is-section { right: calc(100% + 8px); left: auto; min-height: 32px; transform: none; }
+}
 .tpm9-cv-handle:hover { background: #135e96; }
 .tpm9-cv-handle:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 
@@ -59,6 +66,11 @@
 .tpm9-cv-check { display: flex; align-items: center; gap: .5rem; min-height: 40px; }
 .tpm9-cv-check input { width: 20px; min-height: 20px; height: 20px; }
 .tpm9-cv-scope select { display: block; width: 100%; margin-top: .25rem; }
+
+.tpm9-cv-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .5rem; }
+.tpm9-cv-choices button { display: grid; align-content: start; gap: .25rem; padding: .75rem; text-align: left; }
+.tpm9-cv-choices span { color: #50575e; font-size: 13px; }
+.tpm9-cv-choices button:disabled { opacity: .5; cursor: default; }
 
 @media (max-width: 600px) {
   .tpm9-cv-panel { inset: auto 0 0; z-index: 99992; width: auto; max-width: none; max-height: 50vh; }

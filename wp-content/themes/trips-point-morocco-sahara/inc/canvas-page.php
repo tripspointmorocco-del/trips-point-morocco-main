@@ -80,31 +80,40 @@ function tpm9_page_is_freeform( $block ) {
  * @return array{0:string,1:array<string,string>}
  */
 function tpm9_page_marked( $post ) {
-    $raw     = array();
     $classic = ! has_blocks( $post->post_content );
-    $blocks  = tpm9_page_blocks( parse_blocks( $post->post_content ), static function ( $n, $block ) use ( &$raw, $classic ) {
+    $blocks  = parse_blocks( $post->post_content );
+    list( $marked, $raw ) = tpm9_page_mark( $blocks, $classic );
+    return array( serialize_blocks( $classic ? $marked : tpm9_page_mark_sections( $blocks, $marked ) ), $raw );
+}
+
+/** The same for a list of blocks. The prefix keeps the parts of a new section apart from the page's own. */
+function tpm9_page_mark( $blocks, $classic = false, $prefix = '' ) {
+    $raw    = array();
+    $blocks = tpm9_page_blocks( $blocks, static function ( $n, $block ) use ( &$raw, $classic, $prefix ) {
         if ( tpm9_page_is_freeform( $block ) ) {
+            $n         = $prefix . $n;
             $raw[ $n ] = $classic ? wpautop( $block['innerHTML'] ) : $block['innerHTML'];
             return tpm9_page_html( $block, static function ( $html ) use ( $n ) {
                 return "<div data-tpm9-block=\"$n\" data-tpm9-kind=\"body\">\n\n$html\n\n</div>";
             } );
         }
         if ( in_array( $block['blockName'], array( 'core/image', 'core/cover', 'core/media-text' ), true ) ) {
-            $block = tpm9_page_html( $block, static function ( $html ) use ( $n ) {
+            $block = tpm9_page_html( $block, static function ( $html ) use ( $n, $prefix ) {
                 $tag = new WP_HTML_Tag_Processor( $html );
                 if ( $tag->next_tag( 'img' ) ) {
-                    $tag->set_attribute( 'data-tpm9-image', (string) $n );
+                    $tag->set_attribute( 'data-tpm9-image', $prefix . $n );
                 }
                 return $tag->get_updated_html();
             } );
         }
-        $link = 'core/button' === $block['blockName'] ? ' data-tpm9-link="' . $n . '"' : '';
-        return tpm9_page_texts( $n, $block, static function ( $key, $open, $inner ) use ( &$raw, $link ) {
+        $link = 'core/button' === $block['blockName'] ? ' data-tpm9-link="' . $prefix . $n . '"' : '';
+        return tpm9_page_texts( $n, $block, static function ( $key, $open, $inner ) use ( &$raw, $link, $prefix ) {
+            $key         = $prefix . $key;
             $raw[ $key ] = $inner;
             return array( substr( $open, 0, -1 ) . ' data-tpm9-block="' . $key . '"' . $link . '>', $inner );
         } );
     } );
-    return array( serialize_blocks( $blocks ), $raw );
+    return array( $blocks, $raw );
 }
 
 add_filter( 'the_content', static function ( $content ) {
@@ -134,7 +143,7 @@ function tpm9_page_settings() {
 }
 
 add_filter( 'render_block', static function ( $html, $block ) {
-    $parts = tpm9_canvas_page() && current_user_can( 'edit_theme_options' ) ? tpm9_page_settings()[ $block['blockName'] ] ?? array() : array();
+    $parts = ( tpm9_canvas_page() || tpm9_canvas_previewing() ) && current_user_can( 'edit_theme_options' ) ? tpm9_page_settings()[ $block['blockName'] ] ?? array() : array();
     if ( ! $parts ) {
         return $html;
     }
@@ -163,6 +172,9 @@ function tpm9_page_config( $post ) {
     $hero   = tpm9_find_block_attributes( $blocks, 'tpm/hero' );
     $upload = current_user_can( 'upload_files' );
     return array(
+        'add'    => array_map( static function ( $section ) {
+            return array_slice( $section, 0, 2 );
+        }, tpm9_new_sections( $post ) ),
         'raw'    => (object) tpm9_page_marked( $post )[1],
         'images' => $upload,
         'cover'  => $upload && null !== $header ? absint( $header['backgroundImage'] ?? 0 ) : null,
@@ -306,7 +318,7 @@ function tpm9_page_changes( $post, $data ) {
     $before = serialize_blocks( $blocks );
     $header = false;
     $hero   = false;
-    $after  = serialize_blocks( tpm9_page_blocks( $blocks, static function ( $n, $block ) use ( $texts, $links, $images, $photos, $cover, $title, $clean, &$header, &$hero ) {
+    $change = static function ( $n, $block, $prefix ) use ( $texts, $links, $images, $photos, $cover, $title, $clean, &$header, &$hero ) {
         if ( 'tpm/page-header' === $block['blockName'] && ! $header ) {
             $header = true;
             if ( null !== $title ) {
@@ -322,20 +334,22 @@ function tpm9_page_changes( $post, $data ) {
                 $block['attrs']['ids'] = $photos;
             }
         }
-        if ( ! empty( $images[ $n ] ) ) {
-            $block = tpm9_page_set_image( $block, $images[ $n ] );
+        $id = $prefix . $n;
+        if ( ! empty( $images[ $id ] ) ) {
+            $block = tpm9_page_set_image( $block, $images[ $id ] );
         }
-        if ( isset( $texts[ $n ] ) && tpm9_page_is_freeform( $block ) ) {
-            return tpm9_page_html( $block, static function () use ( $texts, $n, $clean ) {
-                return "\n\n" . $clean( $texts[ $n ] ) . "\n\n";
+        if ( isset( $texts[ $id ] ) && tpm9_page_is_freeform( $block ) ) {
+            return tpm9_page_html( $block, static function () use ( $texts, $id, $clean ) {
+                return "\n\n" . $clean( $texts[ $id ] ) . "\n\n";
             } );
         }
         $edited = false;
-        $block  = tpm9_page_texts( $n, $block, static function ( $key, $open, $inner ) use ( $texts, $links, $clean, $n, $block, &$edited ) {
-            if ( 'core/button' === $block['blockName'] && isset( $links[ $n ] ) ) {
+        $block  = tpm9_page_texts( $n, $block, static function ( $key, $open, $inner ) use ( $texts, $links, $clean, $id, $prefix, $block, &$edited ) {
+            $key = $prefix . $key;
+            if ( 'core/button' === $block['blockName'] && isset( $links[ $id ] ) ) {
                 $tag = new WP_HTML_Tag_Processor( $open );
                 $tag->next_tag();
-                $tag->set_attribute( 'href', $links[ $n ] );
+                $tag->set_attribute( 'href', $links[ $id ] );
                 $open = $tag->get_updated_html();
             }
             if ( isset( $texts[ $key ] ) ) {
@@ -345,7 +359,18 @@ function tpm9_page_changes( $post, $data ) {
             return array( $open, $inner );
         } );
         return $edited && 'core/html' === $block['blockName'] ? tpm9_page_html( $block, 'tpm9_page_cell_labels' ) : $block;
-    } ) );
+    };
+    $edit = static function ( $blocks, $first, $prefix ) use ( $change ) {
+        return tpm9_page_blocks( $blocks, static function ( $n, $block ) use ( $change, $prefix ) {
+            return $change( $n, $block, $prefix );
+        }, $first );
+    };
+    $new = isset( $data['sections'] ) && is_array( $data['sections'] ) && has_blocks( $post->post_content )
+        ? tpm9_page_arrange( $post, $blocks, $data['sections'], $edit ) : $edit( $blocks, 0, '' );
+    if ( is_wp_error( $new ) ) {
+        return $new;
+    }
+    $after = serialize_blocks( $new );
     if ( $after !== $before ) {
         $fields['post_content'] = $after;
     }

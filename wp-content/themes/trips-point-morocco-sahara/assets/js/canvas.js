@@ -47,7 +47,9 @@
   }
 
   /** Questions stay open while editing; this also stops the page's own scripts closing the others. */
+  const held = new WeakSet();
   function holdOpen(node) {
+    held.add(node);
     node.addEventListener("toggle", (e) => {
       e.stopImmediatePropagation();
       if (!e.target.open) e.target.open = true;
@@ -63,28 +65,60 @@
     Array.from(list.children).forEach((item) => setupItem(item, key));
   });
   const page = cfg.page;
+
+  // Sections of a page: a marker stands before each one, and one after the last.
+  const sectionEnd = q("template[data-tpm9-end]");
+  const isMarker = (node) => node.nodeName === "TEMPLATE" && (node.dataset.tpm9Section !== undefined || node === sectionEnd);
+  const markers = qa("template[data-tpm9-section]");
+  let rows = markers.map((marker) => {
+    const nodes = [];
+    for (let node = marker.nextSibling; node && !isMarker(node); node = node.nextSibling) nodes.push(node);
+    return { entry: { n: Number(marker.dataset.tpm9Section) }, copy: marker.dataset.tpm9Copy !== undefined, nodes };
+  });
+  // Some layouts (Accommodation) spread the sections over the page; there they cannot be moved.
+  const canArrange = !!sectionEnd && markers.every((marker) => marker.parentNode === sectionEnd.parentNode);
+  if (!canArrange) rows = [];
+  markers.forEach((marker) => marker.remove());
+  /** The row's visible box. A live section's wrapper has none on the homepage, so there it is the section inside. */
+  const rowElement = (row) => {
+    const node = row.nodes.find((x) => x.nodeType === 1 && !x.matches("style, script, link"));
+    return node?.isConnected && getComputedStyle(node).display === "contents" ? node.firstElementChild : node;
+  };
+
   const title = q(".tpm92-title, .tp-page-header__title");
   editable(title, "plain");
   const texts = qa("[data-tpm9-text]");
   texts.forEach((node) => editable(node, "plain"));
-  const blocks = qa("[data-tpm9-block]").filter((node) => {
-    // On a page, edit the saved HTML: what is shown has extras such as automatic links.
-    if (page) node.innerHTML = page.raw[node.dataset.tpm9Block];
-    return plain(node) || !q("svg, iframe, video, input", node);
-  });
-  blocks.forEach((node) => {
-    editable(node, node.dataset.tpm9Block === "all" || node.dataset.tpm9Kind === "body" ? "body" : "rich");
-    const question = page && node.closest("details");
-    if (question && !question.open) {
-      question.removeAttribute("name");
-      question.open = true;
-      holdOpen(question);
-    }
-  });
-  const settings = qa("[data-tpm9-setting]");
-  settings.forEach((node) => editable(node, "plain"));
-  const linked = qa("a[data-tpm9-link]");
-  const images = page?.images ? qa("img[data-tpm9-image]") : [];
+  const blocks = [];
+  const settings = [];
+  const linked = [];
+  const images = [];
+  /** Makes everything marked inside a node editable. raw: the saved HTML by key; a copied section has none and keeps its text. */
+  function setup(root, raw) {
+    const find = (s) => (root.matches?.(s) ? [root] : []).concat(qa(s, root));
+    find("[data-tpm9-block]").forEach((node) => {
+      // On a page, edit the saved HTML: what is shown has extras such as automatic links.
+      if (raw) node.innerHTML = raw[node.dataset.tpm9Block];
+      if (!plain(node) && q("svg, iframe, video, input", node)) return;
+      blocks.push(node);
+      editable(node, node.dataset.tpm9Block === "all" || node.dataset.tpm9Kind === "body" ? "body" : "rich");
+      const question = page && node.closest("details");
+      if (question && !held.has(question)) {
+        question.removeAttribute("name");
+        question.open = true;
+        holdOpen(question);
+      }
+    });
+    find("[data-tpm9-setting]").forEach((node) => {
+      settings.push(node);
+      editable(node, "plain");
+    });
+    linked.push(...find("a[data-tpm9-link]"));
+    const photos = page?.images ? find("img[data-tpm9-image]") : [];
+    images.push(...photos);
+    return photos;
+  }
+  setup(document, page?.raw);
   let cover = page?.cover;
 
   function readItem(item, key) {
@@ -107,10 +141,12 @@
     const parts = { price, photos, style, cover };
     if (title) parts.title = plain(title);
     texts.forEach((node) => (parts["text." + node.dataset.tpm9Text] = plain(node)));
-    blocks.forEach((node) => (parts["blocks." + node.dataset.tpm9Block] = html(node)));
-    settings.forEach((node) => (parts["settings." + node.dataset.tpm9Setting] = plain(node)));
-    linked.forEach((node) => (parts["links." + node.dataset.tpm9Link] = node.getAttribute("href")));
-    images.forEach((node) => (parts["images." + node.dataset.tpm9Image] = Number(node.dataset.tpm9Photo || 0)));
+    const here = (node) => node.isConnected; // Not in a section that was removed.
+    if (canArrange) parts.sections = rows.map((row) => row.entry);
+    blocks.filter(here).forEach((node) => (parts["blocks." + node.dataset.tpm9Block] = html(node)));
+    settings.filter(here).forEach((node) => (parts["settings." + node.dataset.tpm9Setting] = plain(node)));
+    linked.filter(here).forEach((node) => (parts["links." + node.dataset.tpm9Link] = node.getAttribute("href")));
+    images.filter(here).forEach((node) => (parts["images." + node.dataset.tpm9Image] = Number(node.dataset.tpm9Photo || 0)));
     Object.keys(lists).forEach((key) => {
       parts["lists." + key] = Array.from(lists[key].children).map((item) => readItem(item, key));
     });
@@ -167,6 +203,9 @@
       changed(t.photosSet);
     })), off);
   }
+  const backButton = button(t.putBack, () => putBack());
+  backButton.hidden = true;
+  if (canArrange) bar.append(backButton, button(t.addTitle, () => openAdd(rows[rows.length - 1])));
   bar.append(undoButton, button(t.exit, () => (location.href = cfg.exit)), saveButton);
   document.body.append(bar);
 
@@ -290,7 +329,11 @@
     icon(t.down, "↓", () => move(1)),
     icon(t.add, "+", () => add()),
     icon(t.remove, "×", () => remove()));
-  const tools = el("div", { className: "tpm9-cv-tools", hidden: true }, textTools, stepTools, itemTools);
+  const rowOf = (node) => rows.find((row) => row.nodes.some((n) => n.contains(node)));
+  /** A single text or list has no room for a handle, so its section button is in the text tools. */
+  const isBare = (row) => rowElement(row)?.matches("[data-tpm9-block], ul, ol");
+  const rowTool = button(t.section, () => openRow(rowOf(active)));
+  const tools = el("div", { className: "tpm9-cv-tools", hidden: true }, textTools, stepTools, itemTools, rowTool);
   // Keep the text selected while a tool button is pressed.
   tools.addEventListener("mousedown", (e) => e.target.closest("button") && e.preventDefault());
   document.body.append(tools);
@@ -323,7 +366,9 @@
       typeSelect.value = found.item.tpm9Step.type;
       daySelect.value = found.item.tpm9Step.day;
     }
-    tools.hidden = textTools.hidden && itemTools.hidden;
+    const row = rowOf(node);
+    rowTool.hidden = !row || !isBare(row);
+    tools.hidden = textTools.hidden && itemTools.hidden && rowTool.hidden;
     placeTools();
   });
   document.addEventListener("mousedown", (e) => {
@@ -499,7 +544,7 @@
   function closePanel() {
     panel?.remove();
     panel = null;
-    Object.values(sections).forEach((node) => node.classList.remove("is-tpm9-styling"));
+    qa(".is-tpm9-styling").forEach((node) => node.classList.remove("is-tpm9-styling"));
   }
   function openStyle(key) {
     closePanel();
@@ -646,7 +691,7 @@
     img.src = photo.sizes?.large?.url || photo.url;
     img.alt = photo.alt || "";
   }
-  images.forEach((img) => {
+  function addPhotoButton(img) {
     const change = button(t.photo, () => pickPhoto((photo) => {
       swap(img, photo);
       img.dataset.tpm9Photo = photo.id;
@@ -660,7 +705,173 @@
       e.preventDefault();
       change.click();
     });
-  });
+  }
+  images.forEach(addPhotoButton);
+
+  /* Sections of a page -------------------------------------------------- */
+
+  const shownRows = () => rows.filter(rowElement);
+  const rowName = (row) => {
+    const node = rowElement(row);
+    const from = q("h1, h2, h3", node) || (node.matches("[data-tpm9-edit]") ? node : q("[data-tpm9-edit]", node));
+    const text = from ? plain(from).slice(0, 40) : "";
+    return t.section + (text ? ": " + text : "");
+  };
+  function putNodes(row, index) {
+    const next = rows.slice(index + 1).find((other) => other.nodes.length);
+    row.nodes.forEach((node) => sectionEnd.parentNode.insertBefore(node, next ? next.nodes[0] : sectionEnd));
+  }
+  function addRowHandle(row) {
+    const node = rowElement(row);
+    if (!node || isBare(row) || node.matches("img, hr")) return;
+    node.classList.add("tpm9-cv-host");
+    node.append(button(t.section, () => openRow(row), "tpm9-cv-handle is-section"));
+  }
+  rows.forEach(addRowHandle);
+
+  function openRow(row) {
+    closePanel();
+    tools.hidden = true;
+    const node = rowElement(row);
+    node.classList.add("is-tpm9-styling");
+    const shift = (by) => {
+      const shown = shownRows();
+      const other = shown[shown.indexOf(row) + by];
+      if (!other) return;
+      rows = rows.filter((x) => x !== row);
+      const index = rows.indexOf(other) + (by > 0 ? 1 : 0);
+      rows.splice(index, 0, row);
+      putNodes(row, index);
+      moves();
+      node.scrollIntoView({ block: "start", behavior: "instant" });
+      changed();
+    };
+    const up = button("↑ " + t.up, () => shift(-1));
+    const down = button("↓ " + t.down, () => shift(1));
+    const moves = () => {
+      const shown = shownRows();
+      up.disabled = shown[0] === row;
+      down.disabled = shown[shown.length - 1] === row;
+    };
+    moves();
+    const close = button(t.close, () => {
+      closePanel();
+      (q(".tpm9-cv-handle.is-section", node) || q("[data-tpm9-edit]", node.parentNode))?.focus({ preventScroll: true });
+    });
+    panel = el("div", { className: "tpm9-cv-panel" },
+      el("div", { className: "tpm9-cv-panel__head" }, el("h2", { textContent: rowName(row) }), close),
+      el("div", { className: "tpm9-cv-moves" }, up, down),
+      button(t.addBelow, () => openAdd(row)),
+      ...(row.copy ? [button(t.copy, () => copyRow(row))] : []),
+      button(t.removeAll, () => removeRow(row)));
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-label", rowName(row));
+    panel.addEventListener("keydown", (e) => e.key === "Escape" && close.click());
+    document.body.append(panel);
+    close.focus({ preventScroll: true });
+  }
+
+  const removed = [];
+  function removeRow(row) {
+    removed.push([row, rows.indexOf(row)]);
+    rows = rows.filter((x) => x !== row);
+    row.nodes.forEach((node) => node.remove());
+    closePanel();
+    backButton.hidden = false;
+    changed(t.removed);
+    backButton.focus();
+  }
+  function putBack() {
+    const [row, index] = removed.pop();
+    rows.splice(index, 0, row);
+    putNodes(row, rows.indexOf(row));
+    backButton.hidden = !removed.length;
+    changed();
+    rowElement(row).scrollIntoView({ block: "center", behavior: "instant" });
+  }
+
+  let nextKey = 1;
+  /** Shows a new row below another. baseOf(key) gives the saved value a copied part is compared with. */
+  function insertRow(row, below, raw, baseOf) {
+    const index = below ? rows.indexOf(below) + 1 : rows.length;
+    rows.splice(index, 0, row);
+    putNodes(row, index);
+    row.nodes.forEach((node) => node.nodeType === 1 && setup(node, raw).forEach(addPhotoButton));
+    addRowHandle(row);
+    Object.entries(read()).forEach(([key, value]) => {
+      if (!(key in original)) original[key] = baseOf?.(key) ?? JSON.stringify(value);
+    });
+    changed(t.added);
+    openRow(row);
+    rowElement(row).scrollIntoView({ block: "center", behavior: "instant" });
+  }
+  function copyRow(row) {
+    const id = "c" + nextKey++;
+    const bare = (key) => key.replace(/^c\d+_/, "");
+    const sources = {};
+    const nodes = row.nodes.map((node) => node.cloneNode(true));
+    nodes.filter((node) => node.nodeType === 1).forEach((root) => {
+      qa(".tpm9-cv-handle", root).forEach((x) => x.remove());
+      [root, ...qa("*", root)].forEach((node) => {
+        node.classList.remove("is-tpm9-styling");
+        node.removeAttribute("id");
+        ["tpm9Block", "tpm9Image", "tpm9Link"].forEach((name) => {
+          const from = node.dataset[name];
+          if (from === undefined) return;
+          node.dataset[name] = id + "_" + bare(from);
+          sources[node.dataset[name]] = from;
+        });
+      });
+    });
+    const { entry } = row;
+    const copy = entry.new ? { new: entry.new, id } : { copy: entry.n ?? entry.copy, id };
+    insertRow({ entry: copy, copy: true, nodes }, row, null, (key) => {
+      const [group, name] = key.split(".");
+      return original[group + "." + sources[name]];
+    });
+  }
+
+  function openAdd(below) {
+    const status = el("p", {});
+    status.setAttribute("role", "status");
+    const dialog = el("dialog", { className: "tpm9-cv-dialog" },
+      el("div", { className: "tpm9-cv-panel__head" }, el("h2", { textContent: t.addTitle }), button(t.close, () => dialog.close())),
+      status);
+    const list = el("div", { className: "tpm9-cv-choices" });
+    Object.entries(page.add).forEach(([type, [name, about]]) => {
+      if (type.startsWith("home-") && rows.some((row) => row.entry.new === type)) return; // Live sections: one per page.
+      const choice = button("", async () => {
+        qa("button", list).forEach((b) => (b.disabled = true));
+        status.textContent = t.adding;
+        const id = "c" + nextKey++;
+        let result = null;
+        try {
+          const response = await fetch(cfg.url + "/section", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json", "X-WP-Nonce": cfg.nonce },
+            body: JSON.stringify({ type, key: id }),
+          });
+          if (response.ok) result = await response.json();
+        } catch (e) {} // Told below.
+        const holder = el("div", { innerHTML: result?.html || "" });
+        const row = { entry: { new: type, id }, copy: !type.startsWith("home-"), nodes: Array.from(holder.childNodes) };
+        if (!rowElement(row)) {
+          status.textContent = result ? t.nothing : t.addFailed;
+          qa("button", list).forEach((b) => (b.disabled = false));
+          return;
+        }
+        dialog.close();
+        insertRow(row, below, result.raw);
+      });
+      choice.append(el("strong", { textContent: name }), el("span", { textContent: about }));
+      list.append(choice);
+    });
+    dialog.append(list);
+    dialog.addEventListener("close", () => dialog.remove());
+    document.body.append(dialog);
+    dialog.showModal();
+  }
 
   // WordPress's own gallery window: add, remove and drag to reorder. The first photo is the cover.
   function openPhotos() {
