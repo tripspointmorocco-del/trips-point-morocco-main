@@ -8,6 +8,18 @@
   box-sizing: border-box;
 }
 
+/* Square corners everywhere, plugin and block styles included. Radios stay round.
+   :not(#_) outranks forced class rules, such as those in Additional CSS. */
+*:not(#_),
+*:not(#_)::before,
+*:not(#_)::after {
+  border-radius: 0 !important;
+}
+
+input[type="radio"]:not(#_) {
+  border-radius: 50% !important;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
