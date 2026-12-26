@@ -82,14 +82,21 @@ function tpm9_page_is_freeform( $block ) {
 function tpm9_page_marked( $post ) {
     $classic = ! has_blocks( $post->post_content );
     $blocks  = parse_blocks( $post->post_content );
-    list( $marked, $raw ) = tpm9_page_mark( $blocks, $classic );
+    list( $marked, $raw ) = tpm9_page_mark( $blocks, $classic, '', tpm9_page_sections( $blocks )['items'] );
     return array( serialize_blocks( $classic ? $marked : tpm9_page_mark_sections( $blocks, $marked ) ), $raw );
 }
 
 /** The same for a list of blocks. The prefix keeps the parts of a new section apart from the page's own. */
-function tpm9_page_mark( $blocks, $classic = false, $prefix = '' ) {
+function tpm9_page_mark( $blocks, $classic = false, $prefix = '', $sections = array() ) {
     $raw    = array();
-    $blocks = tpm9_page_blocks( $blocks, static function ( $n, $block ) use ( &$raw, $classic, $prefix ) {
+    $items  = array();
+    $blocks = tpm9_page_blocks( $blocks, static function ( $n, $block ) use ( &$raw, &$items, $classic, $prefix, $sections ) {
+        foreach ( tpm9_page_items( $block, $n, $sections ) as $item ) {
+            $items[ $item ] = $prefix . $n . ':' . $item;
+        }
+        if ( isset( $items[ $n ] ) ) {
+            $block = tpm9_page_mark_item( $block, $items[ $n ] );
+        }
         if ( tpm9_page_is_freeform( $block ) ) {
             $n         = $prefix . $n;
             $raw[ $n ] = $classic ? wpautop( $block['innerHTML'] ) : $block['innerHTML'];
@@ -361,15 +368,30 @@ function tpm9_page_changes( $post, $data ) {
         } );
         return $edited && 'core/html' === $block['blockName'] ? tpm9_page_html( $block, 'tpm9_page_cell_labels' ) : $block;
     };
-    $edit = static function ( $blocks, $first, $prefix ) use ( $change ) {
-        return tpm9_page_blocks( $blocks, static function ( $n, $block ) use ( $change, $prefix ) {
-            return $change( $n, $block, $prefix );
-        }, $first );
+    $items    = isset( $data['items'] ) && is_array( $data['items'] ) ? $data['items'] : array();
+    $sections = tpm9_page_sections( $blocks )['items'];
+    $error    = null;
+    $edit     = static function ( $blocks, $n, $prefix ) use ( &$edit, &$error, $change, $items, $sections ) {
+        foreach ( $blocks as $i => $source ) {
+            $block                = $change( $n, $source, $prefix );
+            $block['innerBlocks'] = $edit( $source['innerBlocks'], $n + 1, $prefix );
+            if ( isset( $items[ $prefix . $n ] ) ) {
+                $put = tpm9_page_put_items( $block, $source, $n, $items[ $prefix . $n ], '' === $prefix ? $sections : array(), $edit );
+                if ( is_wp_error( $put ) ) {
+                    $error = $put;
+                } else {
+                    $block = $put;
+                }
+            }
+            $blocks[ $i ] = $block;
+            $n           += tpm9_section_size( $source );
+        }
+        return $blocks;
     };
     $new = isset( $data['sections'] ) && is_array( $data['sections'] ) && has_blocks( $post->post_content )
         ? tpm9_page_arrange( $post, $blocks, $data['sections'], $edit ) : $edit( $blocks, 0, '' );
-    if ( is_wp_error( $new ) ) {
-        return $new;
+    if ( $error || is_wp_error( $new ) ) {
+        return $error ? $error : $new;
     }
     $after = serialize_blocks( $new );
     if ( $after !== $before ) {

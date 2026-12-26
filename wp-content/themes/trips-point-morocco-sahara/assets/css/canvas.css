@@ -7,6 +7,9 @@
 [data-tpm9-edit]:hover { outline-style: solid; }
 [data-tpm9-edit]:focus { outline: 2px solid #2271b1; background: rgb(34 113 177 / .08); }
 [data-tpm9-edit]:empty::before { content: attr(data-tpm9-hint); opacity: .6; }
+/* A new question in a page's text. */
+[data-tpm9-kind="body"] summary:empty::before { content: "?"; opacity: .6; }
+[data-tpm9-kind="body"] details > p:has(> br:only-child) { min-height: 1.5em; outline: 1px dashed currentColor; }
 :is(strong, small)[data-tpm9-part] { display: block; width: fit-content; min-width: 3rem; margin-block: .4rem; }
 .tpm9-canvas #tour-prices table { cursor: pointer; outline: 1px dashed #2271b1; outline-offset: 3px; }
 
