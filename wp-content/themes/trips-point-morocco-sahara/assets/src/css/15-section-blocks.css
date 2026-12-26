@@ -45,12 +45,27 @@
 .tpm9-text-large { --tpm9-zoom: 1.15; }
 .tpm9-text-xlarge { --tpm9-zoom: 1.3; }
 
-:is(.tpm9-text-small, .tpm9-text-large, .tpm9-text-xlarge) :is(h1, h2, h3, h4, p, li, dt, dd, summary) {
-  zoom: var(--tpm9-zoom);
+/* A different size on tablets or phones wins over the one above. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tpm9-text-tablet-normal { --tpm9-zoom: 1; }
+  .tpm9-text-tablet-small { --tpm9-zoom: 0.9; }
+  .tpm9-text-tablet-large { --tpm9-zoom: 1.15; }
+  .tpm9-text-tablet-xlarge { --tpm9-zoom: 1.3; }
+}
+
+@media (max-width: 767px) {
+  .tpm9-text-phone-normal { --tpm9-zoom: 1; }
+  .tpm9-text-phone-small { --tpm9-zoom: 0.9; }
+  .tpm9-text-phone-large { --tpm9-zoom: 1.15; }
+  .tpm9-text-phone-xlarge { --tpm9-zoom: 1.3; }
+}
+
+[class*="tpm9-text-"] :is(h1, h2, h3, h4, p, li, dt, dd, summary) {
+  zoom: var(--tpm9-zoom, 1);
 }
 
 /* Not twice for text inside text. */
-:is(.tpm9-text-small, .tpm9-text-large, .tpm9-text-xlarge) :is(li, dt, dd, summary) :is(h1, h2, h3, h4, p, li) {
+[class*="tpm9-text-"] :is(li, dt, dd, summary) :is(h1, h2, h3, h4, p, li) {
   zoom: 1;
 }
 
@@ -616,4 +631,10 @@ a:not(:hover):not(:focus-visible) {
 .wp-block-button__link .tp-icon {
   display: inline-block;
   vertical-align: -0.25em;
+}
+
+/* A converted footer: the grid already spaces its parts, so drop the editor gap. */
+.tp-footer__grid.is-layout-flow > *,
+.tp-footer__brand.is-layout-flow > * {
+  margin-block: 0;
 }

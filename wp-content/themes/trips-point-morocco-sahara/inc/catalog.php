@@ -304,6 +304,12 @@ function tpm9_tour_archive_filters() {
  */
 function tpm9_tour_archive_hero() {
     list( $type, $destination ) = tpm9_tour_archive_filters();
+    // The catalog plugin draws the live site's Tours header; use the same one so publishing a layout keeps the look.
+    if ( function_exists( 'tpm_catalog_hero' ) ) {
+        tpm_catalog_hero( $type, $destination );
+        get_template_part( 'template-parts/home/trust' );
+        return;
+    }
     tpm9_catalog_hero( $type, $destination );
 }
 

@@ -134,6 +134,7 @@ function tpm_fix_enquiry( $plan ) {
             <label>Travel dates or trip length<input data-field="When" required maxlength="80" placeholder="3 days in April"></label>
             <label>Travellers<input data-field="Travellers" required type="number" min="1" value="2"></label>
             <?php endif; ?>
+            <?php if ( function_exists( 'tpm9_form_extra_fields' ) ) echo tpm9_form_extra_fields( $plan ? 'plan' : 'contact' ); // The theme's Trips Point → Enquiry forms. ?>
             <label><?php echo $plan ? 'Places and preferences' : 'Your question'; ?><textarea name="text" rows="4" maxlength="800" required></textarea></label>
             <p>WhatsApp will open with your draft. Review it and press Send there. This does not confirm a booking.</p>
             <button type="submit" class="tp-btn tp-btn--primary">Continue to WhatsApp</button>
@@ -241,7 +242,7 @@ add_action( 'wp_footer', static function () {
     document.querySelectorAll('[data-tpm-enquiry]').forEach(form => {
         form.addEventListener('submit', event => {
             event.preventDefault();
-            const lines = Array.from(form.querySelectorAll('[data-field]'), field => field.dataset.field + ': ' + field.value.trim());
+            const lines = Array.from(form.querySelectorAll('[data-field]'), field => field.dataset.field + ': ' + field.value.trim()).filter(line => !line.endsWith(': '));
             lines.push(form.elements.text.value.trim());
             const url = new URL(form.action);
             url.searchParams.set('text', lines.join('\n'));
@@ -253,7 +254,7 @@ add_action( 'wp_footer', static function () {
 } );
 add_action( 'wp_head', static function () {
     if ( is_page( array( 'contact','plan-your-trip' ) ) ) {
-        echo '<style>.tpm-enquiry form{display:grid;gap:1rem;padding:clamp(1rem,4vw,2rem);background:var(--tp-sand);border-radius:var(--tp-radius)}.tpm-enquiry label{display:grid;gap:.35rem;font-weight:600;min-width:0}.tpm-enquiry :is(input,textarea){width:100%;min-width:0;background:white;color:var(--tp-ink);border:1px solid var(--tp-silver);border-radius:8px;padding:.8rem;font:inherit;font-weight:400}.tpm-enquiry form p{margin:0;font-size:.9rem}</style>';
+        echo '<style>.tpm-enquiry form{display:grid;gap:1rem;padding:clamp(1rem,4vw,2rem);background:var(--tp-sand);border-radius:var(--tp-radius)}.tpm-enquiry label{display:grid;gap:.35rem;font-weight:600;min-width:0}.tpm-enquiry :is(input,textarea,select){width:100%;min-width:0;background:white;color:var(--tp-ink);border:1px solid var(--tp-silver);border-radius:8px;padding:.8rem;font:inherit;font-weight:400}.tpm-enquiry form p{margin:0;font-size:.9rem}</style>';
     }
 } );
 

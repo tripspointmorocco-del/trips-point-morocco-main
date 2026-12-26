@@ -2,6 +2,10 @@
 defined( 'ABSPATH' ) || exit;
 
 add_filter( 'template_include', static function ( $template ) {
+    // A published "Tours archive" layout in the visual editor takes over the main Tours page.
+    if ( is_post_type_archive( 'mde_tour' ) && function_exists( 'tpm9_layout_post' ) && tpm9_layout_post( 'tours' ) ) {
+        return $template;
+    }
     if ( function_exists( 'tpm9_tour_card' ) && ( is_tax( array( 'mde_destination', 'mde_tour_type' ) ) || is_post_type_archive( 'mde_tour' ) ) ) {
         return dirname( __DIR__ ) . '/archive-mde_tour.php';
     }

@@ -91,10 +91,6 @@ function tpm9_render_section_block( $slug, $attrs = array() ) {
         }
         if ( 'tours-results' === $slug ) {
             $part = 'template-parts/tours/archive-results';
-        } else {
-            ob_start();
-            'tours-hero' === $slug ? tpm9_tour_archive_hero() : tpm9_tour_archive_category();
-            return trim( (string) ob_get_clean() );
         }
     } elseif ( 'tour' === $defs[ $slug ]['group'] ) {
         // Tour blocks print one section of the tour page, from the data single-mde_tour.php prepared.
@@ -120,7 +116,13 @@ function tpm9_render_section_block( $slug, $attrs = array() ) {
         $args = tpm9_post_layout_flags();
     }
     ob_start();
-    get_template_part( $part, null, $args );
+    if ( 'tours-hero' === $slug ) {
+        tpm9_tour_archive_hero();
+    } elseif ( 'tours-category' === $slug ) {
+        tpm9_tour_archive_category();
+    } else {
+        get_template_part( $part, null, $args );
+    }
     $html = trim( (string) ob_get_clean() );
     if ( '' === $html ) {
         return '';
@@ -139,6 +141,11 @@ function tpm9_render_section_block( $slug, $attrs = array() ) {
     }
     if ( in_array( $attrs['textSize'] ?? '', array( 'small', 'large', 'xlarge' ), true ) ) {
         $classes .= ' tpm9-text-' . $attrs['textSize'];
+    }
+    foreach ( array( 'textSizeTablet' => 'tablet', 'textSizeMobile' => 'phone' ) as $key => $device ) {
+        if ( in_array( $attrs[ $key ] ?? '', array( 'normal', 'small', 'large', 'xlarge' ), true ) ) {
+            $classes .= ' tpm9-text-' . $device . '-' . $attrs[ $key ];
+        }
     }
     if ( ! empty( $attrs['backgroundColor'] ) || ! empty( $attrs['textColor'] ) || ! empty( $attrs['style'] ) ) {
         $classes .= ' tpm9-section-block--styled';
@@ -248,6 +255,8 @@ function tpm9_register_section_blocks() {
                 'hideDesktop' => array( 'type' => 'boolean', 'default' => false ),
                 'hideTablet'  => array( 'type' => 'boolean', 'default' => false ),
                 'animate'     => array( 'type' => 'boolean', 'default' => false ),
+                'textSizeTablet' => array( 'type' => 'string', 'default' => '', 'enum' => array( '', 'normal', 'small', 'large', 'xlarge' ) ),
+                'textSizeMobile' => array( 'type' => 'string', 'default' => '', 'enum' => array( '', 'normal', 'small', 'large', 'xlarge' ) ),
                 'textSize'    => array( 'type' => 'string', 'default' => '', 'enum' => array( '', 'small', 'large', 'xlarge' ) ),
             ),
             'supports'    => array(
@@ -409,7 +418,7 @@ function tpm9_layout_default_markup( $type ) {
     }
     if ( 'tours' === $type ) {
         // The tour list is locked against removal: without it the page shows no tours.
-        return "<!-- wp:tpm/tours-hero /-->\n\n<!-- wp:tpm/tours-results {\"lock\":{\"remove\":true}} /-->\n\n<!-- wp:tpm/tours-category /-->\n\n<!-- wp:tpm/home-final /-->";
+        return "<!-- wp:tpm/tours-hero /-->\n\n<!-- wp:tpm/tours-results {\"lock\":{\"remove\":true}} /-->\n\n<!-- wp:tpm/tours-category /-->" . ( function_exists( 'tpm_catalog_hero' ) ? '' : "\n\n<!-- wp:tpm/home-final /-->" ); // The plugin's page has no closing banner.
     }
     $blocks = array(
         'header'       => array( 'site-brand', 'primary-menu', 'header-actions' ),
@@ -430,7 +439,8 @@ function tpm9_render_layout( $type ) {
     if ( ! $post || ! has_blocks( $post->post_content ) ) {
         return '';
     }
-    return do_blocks( $post->post_content );
+    $html = do_blocks( $post->post_content );
+    return 'footer' === $type ? str_replace( '{year}', wp_date( 'Y' ), $html ) : $html;
 }
 
 /**

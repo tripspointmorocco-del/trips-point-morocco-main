@@ -59,7 +59,10 @@
         h(InspectorControls, null,
           h(PanelBody, { title: __("Text size", "mde"), initialOpen: false },
             h(SelectControl, { label: __("Text size in this section", "mde"), value: attributes.textSize || "", onChange: (v) => setAttributes({ textSize: v }),
-              options: [{ label: __("Normal", "mde"), value: "" }, { label: __("Small", "mde"), value: "small" }, { label: __("Large", "mde"), value: "large" }, { label: __("Extra large", "mde"), value: "xlarge" }] })),
+              options: [{ label: __("Normal", "mde"), value: "" }, { label: __("Small", "mde"), value: "small" }, { label: __("Large", "mde"), value: "large" }, { label: __("Extra large", "mde"), value: "xlarge" }] }),
+            [["textSizeTablet", __("Different size on tablets", "mde")], ["textSizeMobile", __("Different size on phones", "mde")]].map(([key, label]) =>
+              h(SelectControl, { key, label, value: attributes[key] || "", onChange: (v) => setAttributes({ [key]: v }),
+                options: [{ label: __("Same as above", "mde"), value: "" }, { label: __("Normal", "mde"), value: "normal" }, { label: __("Small", "mde"), value: "small" }, { label: __("Large", "mde"), value: "large" }, { label: __("Extra large", "mde"), value: "xlarge" }] }))),
           h(PanelBody, { title: __("Animation", "mde"), initialOpen: false },
             h(ToggleControl, { label: __("Fade in when scrolled to", "mde"), checked: !!attributes.animate, onChange: (v) => setAttributes({ animate: v }) })),
           h(PanelBody, { title: __("Visibility", "mde"), initialOpen: false },

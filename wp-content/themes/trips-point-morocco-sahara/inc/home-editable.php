@@ -237,8 +237,9 @@ function tpm9_head_blocks( $kicker, $title, $intro, $anchor, $extra_class = '', 
         return null;
     }
     $parts = array( tpm9_blk_group( array( 'className' => 'tp-section-head__text' ), 'div', $text ) );
-    if ( '' !== trim( (string) $aside_html ) ) {
-        $parts[] = tpm9_blk_group( array( 'className' => 'tp-section-head__aside' ), 'div', array( tpm9_blk_leaf( 'core/html', array(), $aside_html ) ) );
+    if ( is_array( $aside_html ) || '' !== trim( (string) $aside_html ) ) {
+        $aside   = is_array( $aside_html ) ? $aside_html : tpm9_blk_leaf( 'core/html', array(), $aside_html );
+        $parts[] = tpm9_blk_group( array( 'className' => 'tp-section-head__aside' ), 'div', array( $aside ) );
     }
     return tpm9_blk_group( array( 'tagName' => 'header', 'className' => trim( 'tp-section-head tp-section-head--start ' . $extra_class ) ), 'header', $parts );
 }
@@ -286,50 +287,24 @@ function tpm9_blk_paragraphs( $text ) {
 }
 
 /**
- * Traveller reviews: the latest approved reviews copied into quote blocks. After converting, the
- * reviews are fixed text on the page and no longer update when new reviews are approved.
+ * Traveller reviews: the heading becomes blocks you type into; the review cards stay live.
  */
 function tpm9_reviews_editable_markup() {
     if ( ! post_type_exists( 'mde_tour' ) ) {
         return '';
     }
-    $reviews = get_comments( array(
-        'status'    => 'approve',
-        'number'    => tpm9_display_count( 'mde_home_review_count', 3 ),
-        'post_type' => 'mde_tour',
-        'meta_key'  => 'mde_rating', // phpcs:ignore WordPress.DB.SlowDBQuery
-    ) );
-    if ( ! $reviews ) {
+    if ( ! tpm9_site_rating()['count'] ) {
         return '';
     }
-    $cards = array();
-    foreach ( $reviews as $review ) {
-        $stars   = max( 1, min( 5, (int) get_comment_meta( $review->comment_ID, 'mde_rating', true ) ) );
-        $quote_p = tpm9_blk_leaf( 'core/paragraph', array(), '<p>' . esc_html( wp_trim_words( $review->comment_content, 42 ) ) . '</p>' );
-        $quote   = array(
-            'blockName'    => 'core/quote',
-            'attrs'        => array(),
-            'innerBlocks'  => array( $quote_p ),
-            'innerHTML'    => '<blockquote class="wp-block-quote"></blockquote>',
-            'innerContent' => array( '<blockquote class="wp-block-quote">', null, '</blockquote>' ),
-        );
-        $caption = '<figcaption><span class="tp-quote__avatar" aria-hidden="true">' . esc_html( mb_strtoupper( mb_substr( $review->comment_author, 0, 1 ) ) ) . '</span>'
-            . '<span><strong>' . esc_html( $review->comment_author ) . '</strong><a href="' . esc_url( get_permalink( $review->comment_post_ID ) ) . '">' . esc_html( get_the_title( $review->comment_post_ID ) ) . '</a></span></figcaption>';
-        $cards[] = tpm9_blk_group( array( 'className' => 'tp-quote' ), 'div', array(
-            tpm9_blk_leaf( 'core/html', array(), tpm9_rating_html( $stars ) ),
-            $quote,
-            tpm9_blk_leaf( 'core/html', array(), $caption ),
-        ) );
-    }
 
-    $rating = tpm9_site_rating();
-    $head   = tpm9_head_blocks( tpm9_mod( 'mde_reviews_kicker' ), tpm9_mod( 'mde_reviews_title' ), tpm9_mod( 'mde_reviews_intro' ), 'tp-reviews-title',
-        '', tpm9_rating_html( (float) $rating['average'], (int) $rating['count'] ) );
+    // Stars, count and cards are live blocks, so newly approved reviews appear on their own.
+    $head = tpm9_head_blocks( tpm9_mod( 'mde_reviews_kicker' ), tpm9_mod( 'mde_reviews_title' ), tpm9_mod( 'mde_reviews_intro' ), 'tp-reviews-title',
+        '', tpm9_blk_live( 'tpm/rating-summary' ) );
     $inner  = array();
     if ( $head ) {
         $inner[] = $head;
     }
-    $inner[] = tpm9_blk_group( array( 'className' => 'tp-grid tp-grid--cards' ), 'div', $cards );
+    $inner[] = tpm9_blk_live( 'tpm/tour-reviews', array( 'count' => tpm9_display_count( 'mde_home_review_count', 3 ) ) );
 
     return serialize_blocks( array(
         tpm9_blk_group( array( 'tagName' => 'section', 'className' => 'tp-section tp-section--paper' ), 'section', array(
@@ -555,6 +530,11 @@ function tpm9_footer_legal_items() {
     return $out;
 }
 
+/** A server-rendered block with no saved markup. */
+function tpm9_blk_live( $name, $attrs = array() ) {
+    return array( 'blockName' => $name, 'attrs' => $attrs, 'innerBlocks' => array(), 'innerHTML' => '', 'innerContent' => array() );
+}
+
 /**
  * A list block of links (class tp-footer__links or tp-footer__legal).
  */
@@ -627,20 +607,17 @@ function tpm9_footer_editable_markup() {
     );
     foreach ( $cols as $location => $title ) {
         $col  = array( tpm9_blk_heading( 2, 'tp-footer__title', esc_html( $title ) ) );
-        $list = tpm9_blk_link_list( 'tp-footer__links', tpm9_footer_link_items( $location ) );
-        if ( $list ) {
-            $col[] = $list;
-        }
-        if ( 'footer_links' === $location && tpm9_language_links() && get_theme_mod( 'mde_show_footer_language', true ) ) {
-            $col[] = tpm9_blk_group( array( 'className' => 'tp-footer__lang' ), 'div', array(
-                tpm9_blk_heading( 2, 'tp-footer__title', esc_html( get_theme_mod( 'mde_ui_language', __( 'Language', 'mde' ) ) ) ),
-                array( 'blockName' => 'tpm/language-switcher', 'attrs' => array(), 'innerBlocks' => array(), 'innerHTML' => '', 'innerContent' => array() ),
-            ) );
+        // Live, so links added in Appearance → Menus appear without editing the footer.
+        $col[] = tpm9_blk_live( 'tpm/footer-links', array( 'location' => $location ) );
+        // Always added: the block decides on the live page which language list to print, if any.
+        if ( 'footer_links' === $location ) {
+            $col[] = tpm9_blk_live( 'tpm/language-switcher', array( 'heading' => true ) );
         }
         $grid[] = tpm9_blk_group( array( 'className' => 'tp-footer__col' ), 'div', $col );
     }
 
-    $copy = '&copy; ' . esc_html( wp_date( 'Y' ) . ' ' . get_bloginfo( 'name' ) ) . '. ' . esc_html( get_theme_mod( 'mde_footer_rights', __( 'All rights reserved.', 'mde' ) ) );
+    // {year} becomes the current year when the footer is shown.
+    $copy = '&copy; {year} ' . esc_html( get_bloginfo( 'name' ) ) . '. ' . esc_html( get_theme_mod( 'mde_footer_rights', __( 'All rights reserved.', 'mde' ) ) );
     if ( tpm9_opt( 'license' ) ) {
         $copy .= ' <span class="tp-footer__license">' . esc_html( tpm9_opt( 'license' ) ) . '</span>';
     }

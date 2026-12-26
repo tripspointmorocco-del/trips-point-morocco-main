@@ -53,7 +53,12 @@ function tpm9_register_home_blocks() {
             'links' => array( 'type' => 'string', 'default' => '' ),
         ) ),
         'header-actions' => array( __( 'Header buttons (language, book now, menu button)', 'mde' ), array() ),
-        'language-switcher' => array( __( 'Language switcher', 'mde' ), array() ),
+        'language-switcher' => array( __( 'Language switcher', 'mde' ), array(
+            'heading' => array( 'type' => 'boolean', 'default' => false ),
+        ) ),
+        'footer-links' => array( __( 'Footer links (from Appearance → Menus)', 'mde' ), array(
+            'location' => array( 'type' => 'string', 'enum' => array( 'footer_tours', 'footer_trips', 'footer_links' ), 'default' => 'footer_links' ),
+        ) ),
         'latest-guides' => array( __( 'Latest travel guides', 'mde' ), array(
             'count' => array( 'type' => 'integer', 'default' => 3 ),
         ) ),
@@ -141,9 +146,24 @@ function tpm9_render_home_block( $slug, $attrs, $content ) {
             get_template_part( 'template-parts/header/actions' );
             return (string) ob_get_clean();
         case 'language-switcher':
+            // The catalog plugin adds its own list to the built-in footer; show the same one here.
+            if ( ! empty( $attrs['heading'] ) && function_exists( 'tpm_language_choices' ) ) {
+                $label = esc_html( get_theme_mod( 'mde_ui_language', __( 'Language', 'mde' ) ) );
+                return '<div class="tp-footer__lang"><h2 class="tp-footer__title">' . $label . '</h2><nav aria-label="' . $label . '">' . tpm_language_choices( 'footer' ) . '</nav></div>';
+            }
             ob_start();
             tpm9_language_switcher( 'footer' );
-            return (string) ob_get_clean();
+            $html = (string) ob_get_clean();
+            if ( empty( $attrs['heading'] ) || '' === trim( $html ) ) {
+                return $html;
+            }
+            return '<div class="wp-block-group tp-footer__lang"><h2 class="wp-block-heading tp-footer__title">' . esc_html( get_theme_mod( 'mde_ui_language', __( 'Language', 'mde' ) ) ) . '</h2>' . $html . '</div>';
+        case 'footer-links':
+            $items = '';
+            foreach ( tpm9_footer_link_items( $attrs['location'] ?? 'footer_links' ) as $item ) {
+                $items .= '<li><a href="' . esc_url( $item[1] ) . '">' . esc_html( $item[0] ) . '</a></li>';
+            }
+            return $items ? '<ul class="wp-block-list tp-footer__links">' . $items . '</ul>' : '';
         case 'latest-guides':
             $posts = get_posts( array(
                 'numberposts'         => max( 1, min( 12, absint( $attrs['count'] ?? 3 ) ) ),
