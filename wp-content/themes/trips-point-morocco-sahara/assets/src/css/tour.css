@@ -2524,6 +2524,11 @@ body:has(.tpm92-terms[open]) { overflow: hidden; }
 /* Accommodation page: the tour page's layout, one tinted intro then ruled sections. */
 .tpm9-stay .tpm92-layout { padding-block: 1.5rem 2rem; }
 .tpm9-stay + .tp-footer { margin-top: 0; }
+
+/* Phones: the tab bar is as wide as the photo, not the screen. */
+@media (max-width: 719px) {
+  body .tpm9-stay nav.tpm92-tabs { width: min(100%, var(--tpm92-frame-width, 100%)); }
+}
 .tpm9-stay .tpm9-stay__single { grid-template-columns: minmax(0, 1fr); }
 .tpm9-stay .tpm92-content { min-width: 0; }
 .tpm9-stay .tpm92-section { max-width: none; padding-block: 1.5rem; scroll-margin-top: calc(var(--tp-header-h) + var(--tpm92-tabs-height) + 1rem); }
