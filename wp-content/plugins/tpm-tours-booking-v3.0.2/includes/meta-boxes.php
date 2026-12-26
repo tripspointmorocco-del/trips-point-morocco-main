@@ -69,7 +69,19 @@ function tpmtours3_render_details( $post ) {
 
 function tpmtours3_price_number( $value ) {
     $value = preg_replace( '/[^0-9,\.]/', '', (string) $value );
-    if ( false !== strpos( $value, ',' ) && false === strpos( $value, '.' ) ) { $value = str_replace( ',', '.', $value ); }
+    // Same rules as the theme's tpm9_price_number(), so a booking charges the price shown.
+    $comma = strrpos( $value, ',' );
+    $dot   = strrpos( $value, '.' );
+    if ( false !== $comma && false !== $dot ) {
+        // The last separator marks the decimals: 1,250.50 or 1.250,50.
+        $value = str_replace( $comma > $dot ? '.' : ',', '', $value );
+        $value = str_replace( ',', '.', $value );
+    } elseif ( false !== $comma ) {
+        // 1,250 is thousands; 95,50 is decimals.
+        $value = preg_match( '/^\d{1,3}(,\d{3})+$/', $value ) ? str_replace( ',', '', $value ) : str_replace( ',', '.', $value );
+    } elseif ( preg_match( '/^\d{1,3}(\.\d{3}){2,}$/', $value ) ) {
+        $value = str_replace( '.', '', $value );
+    }
     return max( 0, (float) $value );
 }
 
