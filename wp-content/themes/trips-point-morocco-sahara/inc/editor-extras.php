@@ -1,7 +1,8 @@
 <?php
 /**
  * Visual editor extras: tour card layout and parts, "Duplicate" for pages and tours,
- * and a page check (missing photo descriptions, empty links) in the block editor.
+ * a page check (missing photo descriptions, empty links) in the block editor, and a
+ * broken-link check under Trips Point.
  *
  * @package TripsPoint
  */
@@ -150,3 +151,111 @@ add_action( 'enqueue_block_editor_assets', static function () {
     wp_enqueue_script( 'tpm9-editor-checks', get_theme_file_uri( 'assets/js/editor-checks.js' ),
         array( 'wp-plugins', 'wp-editor', 'wp-data', 'wp-element', 'wp-i18n' ), tpm9_asset_version( 'assets/js/editor-checks.js' ), true );
 } );
+
+/* Broken links -------------------------------------------------------- */
+
+/** Full URL to check, or '' for anchors, e-mail, phone and other non-web links. */
+function tpm9_link_url( $href ) {
+    $href = trim( html_entity_decode( (string) $href ) );
+    $href = explode( '#', $href )[0];
+    if ( '' === $href ) {
+        return '';
+    }
+    if ( 0 === strpos( $href, '//' ) ) {
+        return 'https:' . $href;
+    }
+    if ( '/' === $href[0] ) {
+        $home = wp_parse_url( home_url() );
+        return $home['scheme'] . '://' . $home['host'] . ( isset( $home['port'] ) ? ':' . $home['port'] : '' ) . $href;
+    }
+    return preg_match( '~^https?://~i', $href ) ? $href : '';
+}
+
+/** Links in published content and menus: URL => titles of where it is used. */
+function tpm9_collect_links() {
+    $links = array();
+    $add   = static function ( $href, $where ) use ( &$links ) {
+        $url = tpm9_link_url( $href );
+        if ( '' !== $url ) {
+            $links[ $url ][ $where ] = true;
+        }
+    };
+    $posts = get_posts( array( 'post_type' => array( 'page', 'post', 'mde_tour', 'tpm_layout' ), 'post_status' => 'publish', 'numberposts' => -1, 'suppress_filters' => true ) );
+    foreach ( $posts as $post ) {
+        preg_match_all( '~<(?:a|img)\s[^>]*?(?:href|src)=(["\'])(.*?)\1~is', $post->post_content, $found );
+        foreach ( $found[2] as $href ) {
+            $add( $href, $post->post_title );
+        }
+    }
+    foreach ( wp_get_nav_menus() as $menu ) {
+        foreach ( (array) wp_get_nav_menu_items( $menu ) as $item ) {
+            /* translators: %s: menu name. */
+            $add( $item->url, sprintf( __( 'Menu: %s', 'mde' ), $menu->name ) );
+        }
+    }
+    return $links;
+}
+
+/** Why a link is broken, or '' when it answers. 401, 403 and 429 are usually sites refusing robots. */
+function tpm9_link_problem( $url ) {
+    $args     = array( 'timeout' => 5, 'redirection' => 5 );
+    $response = wp_safe_remote_head( $url, $args );
+    if ( ! is_wp_error( $response ) && in_array( wp_remote_retrieve_response_code( $response ), array( 405, 501 ), true ) ) {
+        $response = wp_safe_remote_get( $url, $args + array( 'limit_response_size' => 1024 ) );
+    }
+    if ( is_wp_error( $response ) ) {
+        return $response->get_error_message();
+    }
+    $code = (int) wp_remote_retrieve_response_code( $response );
+    /* translators: %d: HTTP status code. */
+    return 404 === $code || 410 === $code || $code >= 500 ? sprintf( __( 'Error %d', 'mde' ), $code ) : '';
+}
+
+function tpm9_link_check_screen() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        return;
+    }
+    echo '<div class="wrap"><h1>' . esc_html__( 'Broken links', 'mde' ) . '</h1><p>' . esc_html__( 'Checks the links and pictures in published pages, posts, tours, layouts and menus.', 'mde' ) . '</p><form method="post">';
+    wp_nonce_field( 'tpm9_links' );
+    // shortcut: each run checks what fits in 25 seconds and remembers working links for an hour; move to a background job if the site outgrows that.
+    submit_button( __( 'Check links', 'mde' ), 'primary', 'tpm9_links_check' );
+    echo '</form>';
+    if ( isset( $_POST['tpm9_links_check'] ) ) {
+        check_admin_referer( 'tpm9_links' );
+        $good  = (array) get_transient( 'tpm9_good_links' );
+        $links = tpm9_collect_links();
+        $stop  = time() + 25;
+        $left  = 0;
+        $rows  = '';
+        foreach ( $links as $url => $where ) {
+            if ( isset( $good[ $url ] ) ) {
+                continue;
+            }
+            if ( time() >= $stop ) {
+                $left++;
+                continue;
+            }
+            $problem = tpm9_link_problem( $url );
+            if ( '' === $problem ) {
+                $good[ $url ] = true;
+                continue;
+            }
+            $rows .= '<tr><td><a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html( $url ) . '</a></td><td>' . esc_html( $problem ) . '</td><td>' . esc_html( implode( ', ', array_keys( $where ) ) ) . '</td></tr>';
+        }
+        set_transient( 'tpm9_good_links', $good, HOUR_IN_SECONDS );
+        if ( $rows ) {
+            echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Link', 'mde' ) . '</th><th>' . esc_html__( 'Problem', 'mde' ) . '</th><th>' . esc_html__( 'Used on', 'mde' ) . '</th></tr></thead><tbody>' . $rows . '</tbody></table>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where built.
+        } else {
+            echo '<p>' . esc_html__( 'No broken links found in what was checked.', 'mde' ) . '</p>';
+        }
+        if ( $left ) {
+            /* translators: %d: number of links. */
+            echo '<p><strong>' . esc_html( sprintf( __( '%d links not checked yet. Press Check links again.', 'mde' ), $left ) ) . '</strong></p>';
+        }
+    }
+    echo '</div>';
+}
+
+add_action( 'admin_menu', static function () {
+    add_submenu_page( TPM9_DASHBOARD_SLUG, __( 'Broken links', 'mde' ), __( 'Broken links', 'mde' ), 'manage_options', 'tpm9-links', 'tpm9_link_check_screen' );
+}, 20 );

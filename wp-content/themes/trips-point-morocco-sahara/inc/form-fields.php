@@ -1,6 +1,6 @@
 <?php
 /**
- * Trips Point → Enquiry forms: hide optional fields and add the owner's own,
+ * Trips Point → Enquiry forms: order the fields, hide optional ones and add the owner's own,
  * on the contact and "Plan your trip" forms. The booking form is not touched.
  *
  * @package TripsPoint
@@ -29,11 +29,90 @@ function tpm9_form_settings( $form ) {
     return array(
         'hide'  => (array) ( $all[ $form ]['hide'] ?? array() ),
         'extra' => (string) ( $all[ $form ]['extra'] ?? '' ),
+        'order' => (array) ( $all[ $form ]['order'] ?? array() ),
     );
 }
 
 function tpm9_form_shows( $form, $key ) {
     return ! in_array( $key, tpm9_form_settings( $form )['hide'], true );
+}
+
+/**
+ * Built-in fields in their original order: key => array( admin label, full width, input attributes ).
+ * Null attributes mark a text box.
+ */
+function tpm9_form_builtin( $form ) {
+    $name  = array( __( 'Name', 'mde' ), false, 'required maxlength="80" autocomplete="name"' );
+    $email = array( __( 'Email', 'mde' ), false, 'type="email" maxlength="120" autocomplete="email"' );
+    if ( 'contact' === $form ) {
+        return array(
+            'name'    => $name,
+            'email'   => $email,
+            'phone'   => array( __( 'Phone', 'mde' ), true, 'type="tel" maxlength="30" autocomplete="tel"' ),
+            'message' => array( __( 'Message', 'mde' ), true, null ),
+        );
+    }
+    return array(
+        'destinations' => array( __( 'Destinations', 'mde' ), true, 'required maxlength="120"' ),
+        'duration'     => array( __( 'Duration', 'mde' ), false, 'maxlength="60"' ),
+        'budget'       => array( __( 'Budget', 'mde' ), false, 'maxlength="60"' ),
+        'date'         => array( __( 'Date', 'mde' ), false, 'type="date" min="' . esc_attr( wp_date( 'Y-m-d' ) ) . '"' ),
+        'guests'       => array( __( 'Guests', 'mde' ), false, 'required maxlength="80"' ),
+        'info'         => array( __( 'Extra information', 'mde' ), true, null ),
+        'name'         => $name,
+        'email'        => $email,
+    );
+}
+
+/** Keys in the owner's order; fields without a saved place keep their original one. */
+function tpm9_form_order( $form ) {
+    $keys  = array_keys( tpm9_form_builtin( $form ) );
+    $saved = tpm9_form_settings( $form )['order'];
+    return array_values( array_unique( array_merge( array_intersect( $saved, $keys ), $keys ) ) );
+}
+
+function tpm9_form_field_html( $form, $key, $attrs ) {
+    $mod   = 'mde_' . $form . '_form_' . $key . '_';
+    $label = '<label>' . esc_html( tpm9_mod( $mod . 'label' ) );
+    if ( 'message' === $key ) {
+        return $label . '<textarea name="text" rows="4" maxlength="800" required></textarea></label>';
+    }
+    $hint = 'date' === $key ? '' : ' placeholder="' . esc_attr( tpm9_mod( $mod . 'placeholder' ) ) . '"';
+    if ( 'info' === $key ) {
+        return $label . '<textarea name="text" data-draft="' . esc_attr( tpm9_mod( $mod . 'draft' ) ) . '" rows="2" maxlength="800"' . $hint . '></textarea></label>';
+    }
+    return $label . '<input data-field="' . esc_attr( tpm9_mod( $mod . 'draft' ) ) . '" ' . $attrs . $hint . '></label>';
+}
+
+/** The visible built-in fields; short fields that follow each other share a row. */
+function tpm9_form_builtin_fields( $form ) {
+    $fields = tpm9_form_builtin( $form );
+    $html   = '';
+    $row    = array();
+    $flush  = static function () use ( &$html, &$row ) {
+        if ( $row ) {
+            $html .= '<div class="tpm-enquiry__row">' . implode( '', $row ) . '</div>';
+            $row = array();
+        }
+    };
+    foreach ( tpm9_form_order( $form ) as $key ) {
+        if ( ! tpm9_form_shows( $form, $key ) ) {
+            continue;
+        }
+        list( , $full, $attrs ) = $fields[ $key ];
+        $field = tpm9_form_field_html( $form, $key, $attrs );
+        if ( $full ) {
+            $flush();
+            $html .= $field;
+            continue;
+        }
+        $row[] = $field;
+        if ( 2 === count( $row ) ) {
+            $flush();
+        }
+    }
+    $flush();
+    return $html;
 }
 
 /**
@@ -100,7 +179,10 @@ function tpm9_form_fields_screen() {
         $save = array();
         foreach ( tpm9_form_optional_fields() as $form => $optional ) {
             $hide          = isset( $_POST['hide'][ $form ] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['hide'][ $form ] ) ) : array();
+            $places        = isset( $_POST['place'][ $form ] ) ? array_map( 'absint', (array) wp_unslash( $_POST['place'][ $form ] ) ) : array();
+            asort( $places );
             $save[ $form ] = array(
+                'order' => array_values( array_intersect( array_map( 'sanitize_key', array_keys( $places ) ), array_keys( tpm9_form_builtin( $form ) ) ) ),
                 'hide'  => array_values( array_intersect( array_keys( $optional ), $hide ) ),
                 'extra' => sanitize_textarea_field( wp_unslash( $_POST['extra'][ $form ] ?? '' ) ),
             );
@@ -118,6 +200,11 @@ function tpm9_form_fields_screen() {
             <?php foreach ( tpm9_form_optional_fields() as $form => $optional ) : ?>
                 <?php $settings = tpm9_form_settings( $form ); ?>
                 <h2><?php echo esc_html( $names[ $form ] ); ?></h2>
+                <p><?php esc_html_e( 'Position of each field (1 is first):', 'mde' ); ?>
+                    <?php foreach ( tpm9_form_order( $form ) as $index => $key ) : ?>
+                        <label style="display:inline-block;margin:0 12px 6px 0"><?php echo esc_html( tpm9_form_builtin( $form )[ $key ][0] ); ?> <input type="number" min="1" max="20" class="small-text" name="place[<?php echo esc_attr( $form ); ?>][<?php echo esc_attr( $key ); ?>]" value="<?php echo (int) $index + 1; ?>"></label>
+                    <?php endforeach; ?>
+                </p>
                 <p><?php esc_html_e( 'Hide:', 'mde' ); ?>
                     <?php foreach ( $optional as $key => $label ) : ?>
                         <label style="margin-right:12px"><input type="checkbox" name="hide[<?php echo esc_attr( $form ); ?>][]" value="<?php echo esc_attr( $key ); ?>" <?php checked( in_array( $key, $settings['hide'], true ) ); ?>> <?php echo esc_html( $label ); ?></label>
