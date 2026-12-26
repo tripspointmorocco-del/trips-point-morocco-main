@@ -822,7 +822,7 @@ function tpm9_customize_register( $wp_customize ) {
 	foreach ( $copy_fields as $section => $fields ) {
 		foreach ( $fields as $id => list( $label, $type ) ) {
 			$wp_customize->add_setting( $id, array(
-				'default'           => $copy_defaults[ $id ],
+				'default'           => $copy_defaults[ $id ] ?? '',
 				'sanitize_callback' => 'textarea' === $type ? 'sanitize_textarea_field' : 'sanitize_text_field',
 			) );
 			$wp_customize->add_control( $id, array( 'label' => $label, 'section' => $section, 'type' => $type ) );
