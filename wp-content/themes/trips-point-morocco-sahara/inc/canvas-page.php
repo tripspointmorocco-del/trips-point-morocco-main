@@ -69,7 +69,7 @@ function tpm9_page_texts( $n, $block, $change ) {
 /** Text from before the block editor, edited as one piece unless something in it would break. */
 function tpm9_page_is_freeform( $block ) {
     $html = $block['innerHTML'];
-    return null === $block['blockName'] && '' !== trim( $html ) && strip_shortcodes( $html ) === $html
+    return in_array( $block['blockName'], array( null, 'core/freeform' ), true ) && '' !== trim( $html ) && strip_shortcodes( $html ) === $html
         && ! preg_match( '~<(script|style|form|iframe)\b~i', $html );
 }
 
@@ -175,6 +175,7 @@ function tpm9_page_config( $post ) {
         'add'    => array_map( static function ( $section ) {
             return array_slice( $section, 0, 2 );
         }, tpm9_new_sections( $post ) ),
+        'look'   => tpm9_look_config(),
         'raw'    => (object) tpm9_page_marked( $post )[1],
         'images' => $upload,
         'cover'  => $upload && null !== $header ? absint( $header['backgroundImage'] ?? 0 ) : null,
