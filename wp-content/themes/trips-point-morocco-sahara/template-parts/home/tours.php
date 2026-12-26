@@ -58,7 +58,7 @@ if ( ! $tpm9_ids && ! current_user_can( 'edit_posts' ) ) {
 }
 ?>
 <?php if ( ! $tpm9_inner ) : ?>
-<section class="tp-section tp-section--paper" id="tours" aria-labelledby="tp-tours-title">
+<section data-tpm9-part="tours" class="tp-section tp-section--paper" id="tours" aria-labelledby="tp-tours-title">
     <div class="tp-container">
         <?php
         tpm9_section_head( array(

@@ -27,7 +27,7 @@ if ( ! $tpm9_items ) {
     return;
 }
 ?>
-<section class="tp-section tp-section--night" aria-labelledby="tp-why-title">
+<section data-tpm9-part="why" class="tp-section tp-section--night" aria-labelledby="tp-why-title">
     <div class="tp-container tp-why">
         <?php
         tpm9_section_head( array(

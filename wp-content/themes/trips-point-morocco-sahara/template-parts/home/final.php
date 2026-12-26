@@ -14,7 +14,7 @@ if ( '' === $tpm9_title ) {
     return;
 }
 ?>
-<section class="tp-final" aria-labelledby="tp-final-title">
+<section data-tpm9-part="final" class="tp-final" aria-labelledby="tp-final-title">
     <div class="tp-container tp-final__inner">
         <h2 class="tp-final__title" id="tp-final-title"><?php echo esc_html( $tpm9_title ); ?></h2>
         <?php if ( '' !== $tpm9_text ) : ?>

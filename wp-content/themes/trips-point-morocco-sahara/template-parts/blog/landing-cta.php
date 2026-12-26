@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 ?>
 
-<section class="tp-final" aria-labelledby="tp-blog-cta-title">
+<section data-tpm9-part="blog-cta" class="tp-final" aria-labelledby="tp-blog-cta-title">
     <div class="tp-container tp-final__inner">
         <h2 class="tp-final__title" id="tp-blog-cta-title"><?php echo esc_html( get_theme_mod( 'mde_blog_cta_title', __( 'Turn inspiration into an itinerary', 'mde' ) ) ); ?></h2>
         <p class="tp-final__text"><?php echo esc_html( get_theme_mod( 'mde_blog_cta_text', __( 'Browse our tours or ask the team to shape a route around your dates.', 'mde' ) ) ); ?></p>

@@ -32,7 +32,7 @@ $tpm9_rating = $tpm9_scoped ? null : tpm9_site_rating();
 $tpm9_inner  = ! empty( $args['inner_only'] );
 ?>
 <?php if ( ! $tpm9_inner ) : ?>
-<section class="tp-section tp-section--paper" aria-labelledby="tp-reviews-title">
+<section data-tpm9-part="reviews" class="tp-section tp-section--paper" aria-labelledby="tp-reviews-title">
     <div class="tp-container">
         <?php
         tpm9_section_head( array(
