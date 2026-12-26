@@ -1,4 +1,4 @@
-/* Canvas: makes the marked parts of a tour or page editable. Server side: inc/canvas.php and inc/canvas-page.php. */
+/* Canvas: makes the marked parts of a tour or page editable. Server side: inc/canvas*.php. */
 (function () {
   "use strict";
   const cfg = window.tpm9Canvas;
@@ -136,6 +136,15 @@
   let photos = cfg.photos;
   let style = cfg.style ? { scope: cfg.style.scope, ...structuredClone(cfg.style.current) } : { sections: {}, order: [] };
 
+  // The header and footer, or null when this person may not change them.
+  const site = cfg.site && { ...cfg.site.values };
+  const ts = cfg.site?.text;
+  const siteTexts = site ? qa("[data-tpm9-site]") : [];
+  siteTexts.forEach((node) => {
+    const key = node.dataset.tpm9Site;
+    editable(node, key === "mde_footer_about" ? "body" : "plain", cfg.site.labels[key]);
+  });
+
   /** Everything on the page, by part, so only edited parts are sent. */
   function read() {
     const parts = { price, photos, style, cover };
@@ -147,6 +156,8 @@
     settings.filter(here).forEach((node) => (parts["settings." + node.dataset.tpm9Setting] = plain(node)));
     linked.filter(here).forEach((node) => (parts["links." + node.dataset.tpm9Link] = node.getAttribute("href")));
     images.filter(here).forEach((node) => (parts["images." + node.dataset.tpm9Image] = Number(node.dataset.tpm9Photo || 0)));
+    Object.keys(site || {}).forEach((key) => (parts["site." + key] = site[key]));
+    siteTexts.forEach((node) => (parts["site." + node.dataset.tpm9Site] = node.dataset.tpm9Edit === "body" ? html(node) : plain(node)));
     Object.keys(lists).forEach((key) => {
       parts["lists." + key] = Array.from(lists[key].children).map((item) => readItem(item, key));
     });
@@ -206,6 +217,7 @@
   const backButton = button(t.putBack, () => putBack());
   backButton.hidden = true;
   if (canArrange) bar.append(backButton, button(t.addTitle, () => openAdd(rows[rows.length - 1])));
+  if (site) bar.append(button(ts.open, () => openSite()));
   bar.append(undoButton, button(t.exit, () => (location.href = cfg.exit)), saveButton);
   document.body.append(bar);
 
@@ -259,7 +271,10 @@
     status.classList.add("is-error");
   }
   function save() {
-    if (isDirty()) send(changes(), t.saved);
+    if (!isDirty()) return;
+    const body = changes();
+    if (body.site) body.siteWas = cfg.site.values; // Refused if someone changed the header meanwhile.
+    send(body, t.saved);
   }
 
   /* Tools beside the text being edited ---------------------------------- */
@@ -707,6 +722,240 @@
     });
   }
   images.forEach(addPhotoButton);
+
+  /* Header and footer --------------------------------------------------- */
+
+  /** A window with Done and Cancel; done() runs only for Done. */
+  function openForm(name, kids, done) {
+    const form = el("form", { method: "dialog" }, el("h2", { textContent: name }), ...kids);
+    const dialog = el("dialog", { className: "tpm9-cv-dialog" }, form);
+    if (done) {
+      form.addEventListener("submit", () => {
+        done();
+        changed();
+      });
+      form.append(el("div", { className: "tpm9-cv-actions" }, el("button", { className: "is-main", textContent: t.done }), button(ts.cancel, () => dialog.close())));
+    } else {
+      form.append(el("div", { className: "tpm9-cv-actions" }, button(t.close, () => dialog.close())));
+    }
+    dialog.addEventListener("close", () => dialog.remove());
+    q("#tp-drawer")?.close?.(); // The phone menu would stay on top of the photo library.
+    document.body.append(dialog);
+    dialog.showModal();
+    return dialog;
+  }
+  const siteField = (key) => {
+    const input = el("input", { type: "text", value: site[key] });
+    return { key, input, node: el("label", {}, cfg.site.labels[key], input) };
+  };
+  const keep = (fields) => fields.forEach(({ key, input }) => (site[key] = input.value.trim()));
+
+  function openLogo() {
+    const fields = [siteField("blogname"), siteField("blogdescription")];
+    const show = el("input", { type: "checkbox", checked: !!site.mde_show_site_title });
+    const done = () => {
+      keep(fields);
+      site.mde_show_site_title = show.checked ? 1 : 0;
+      qa(".tp-brand__name").forEach((node) => (node.textContent = site.blogname));
+      qa(".tp-brand__tagline").forEach((node) => (node.textContent = site.blogdescription));
+      qa(".tp-brand > :is(.tp-brand__name, .tp-brand__text)").forEach((node) => (node.hidden = !show.checked));
+    };
+    const choose = (use) => () => {
+      done();
+      dialog.close();
+      changed();
+      pickPhoto(use);
+    };
+    const logo = q(".tp-brand__logo");
+    const photos = cfg.site.images ? [
+      ...(logo ? [el("img", { className: "tpm9-cv-logo", src: logo.currentSrc || logo.src, alt: "" })] : []),
+      el("p", { className: "tpm9-cv-actions" }, el("strong", { textContent: cfg.site.labels.custom_logo }),
+        button(ts.pick, choose((photo) => {
+          site.custom_logo = photo.id;
+          qa(".tp-brand").forEach((brand) => {
+            const img = q(".tp-brand__logo", brand) || el("img", { className: "tp-brand__logo" });
+            qa("source, .tp-brand__mark", brand).forEach((node) => node.remove());
+            if (!img.isConnected) brand.prepend(img);
+            ["width", "height"].forEach((name) => img.removeAttribute(name));
+            swap(img, photo);
+            img.alt = "";
+          });
+          changed();
+        }))),
+      el("p", { className: "tpm9-cv-actions" }, el("strong", { textContent: cfg.site.labels.mde_logo_small }),
+        button(ts.pick, choose((photo) => {
+          site.mde_logo_small = photo.id;
+          changed(ts.later);
+        })),
+        ...(site.mde_logo_small ? [button(ts.noPhone, () => {
+          site.mde_logo_small = 0;
+          done();
+          dialog.close();
+          changed(ts.later);
+        })] : [])),
+    ] : [];
+    const dialog = openForm(ts.logo, [...photos, ...fields.map((f) => f.node), el("p", { textContent: ts.nameNote }),
+      el("label", { className: "tpm9-cv-check" }, show, cfg.site.labels.mde_show_site_title)], done);
+  }
+
+  function openSocial() {
+    const fields = ["mde_facebook", "mde_instagram", "mde_youtube", "mde_tripadvisor"].map(siteField);
+    openForm(ts.social, [el("p", { textContent: ts.socialNote }), ...fields.map((f) => f.node)], () => {
+      keep(fields);
+      setTimeout(() => changed(ts.later)); // After the form's own message.
+    });
+  }
+
+  /** "Label|address" lines; "- " before a label puts it in the dropdown above. */
+  const readLine = (raw) => {
+    const [, dash, label, url] = raw.match(/^\s*(-?)\s*([^|]*)\|?(.*)$/);
+    return { raw, label: label.trim(), url: url.trim(), sub: !!dash };
+  };
+  function writeLine(row) {
+    const was = readLine(row.raw || "");
+    if (row.raw && ["label", "url", "sub"].every((name) => was[name] === row[name])) return row.raw;
+    return (row.sub ? "- " : "") + row.label.replace(/\|/g, "/") + "|" + row.url;
+  }
+  function showLinks(key, links) {
+    const isMenu = key === "mde_menu_fallback";
+    const item = (row) => el("li", { className: isMenu ? "menu-item" : "" }, el("a", { href: "#", textContent: row.label }));
+    const targets = isMenu ? qa(".tp-menu") : [q("ul", q(`[data-tpm9-site="${titleOf(key)}"]`)?.closest("nav") || el("i"))].filter(Boolean);
+    targets.forEach((list) => {
+      list.replaceChildren();
+      links.forEach((row) => {
+        const parent = row.sub && list.lastElementChild;
+        if (!parent) return list.append(item(row));
+        if (!q("ul", parent)) {
+          parent.classList.add("menu-item-has-children");
+          parent.append(el("ul", { className: "sub-menu" }));
+        }
+        q("ul", parent).append(item(row));
+      });
+    });
+  }
+  const titleOf = (key) => (key === "mde_footer_links_links" ? "mde_footer_info_title" : key.replace("_links", "_title"));
+
+  function openLinks(key) {
+    const isMenu = key === "mde_menu_fallback";
+    const title = q(`[data-tpm9-site="${titleOf(key)}"]`);
+    const name = isMenu ? ts.menu : ts.links + ": " + (title ? plain(title) : site[titleOf(key)]);
+    const book = isMenu ? [siteField("mde_book_label")] : [];
+    const saveBook = () => {
+      keep(book);
+      if (isMenu) qa(".tp-header__book > span, .tp-drawer__cta .tp-btn > span").forEach((node) => (node.textContent = site.mde_book_label));
+    };
+    if (cfg.site.lists[key]) {
+      const link = el("a", { href: cfg.site.lists[key], target: "_blank", textContent: ts.elsewhere });
+      openForm(name, [el("p", {}, link), ...book.map((f) => f.node)], isMenu ? saveBook : null);
+      return;
+    }
+    let links = site[key].split("\n").filter((line) => line.trim()).map(readLine);
+    const list = el("div", { className: "tpm9-cv-links" });
+    /** A menu link moves together with its dropdown. */
+    const group = (i) => {
+      let end = i + 1;
+      while (!links[i].sub && links[end]?.sub) end++;
+      return [i, end];
+    };
+    const shift = (row, by) => {
+      const [from, to] = group(links.indexOf(row));
+      const moved = links.slice(from, to);
+      let at = by > 0 ? to : from - 1;
+      if (at < 0 || at >= links.length) return;
+      if (!row.sub) {
+        if (by > 0) at = group(at)[1] - moved.length;
+        else while (links[at].sub && at > 0) at--;
+      }
+      links.splice(from, moved.length);
+      links.splice(at, 0, ...moved);
+      if (links[0].sub) links[0].sub = false;
+      draw(row, by > 0 ? t.down : t.up);
+    };
+    const draw = (focus, on) => {
+      list.replaceChildren(...links.map((row, i) => {
+        const input = (field) => {
+          const node = el("input", { type: "text", value: row[field], placeholder: ts[field] });
+          node.setAttribute("aria-label", ts[field] + " " + (i + 1));
+          node.addEventListener("input", () => (row[field] = field === "label" ? node.value.replace(/\s+/g, " ").trim() : node.value.trim()));
+          if (field === "url") node.setAttribute("list", "tpm9-cv-places");
+          return node;
+        };
+        const up = icon(t.up, "↑", () => shift(row, -1));
+        const down = icon(t.down, "↓", () => shift(row, 1));
+        up.disabled = i === 0;
+        down.disabled = group(i)[1] >= links.length;
+        const level = icon(row.sub ? ts.main : ts.sub, row.sub ? "←" : "→", () => {
+          row.sub = !row.sub;
+          draw(row, row.sub ? ts.main : ts.sub);
+        });
+        level.disabled = i === 0;
+        const off = icon(t.remove, "×", () => {
+          links = links.filter((x) => x !== row);
+          if (links[0]?.sub) links[0].sub = false;
+          draw(links[Math.min(i, links.length - 1)], t.remove);
+        });
+        off.disabled = links.length === 1;
+        const line = el("div", { className: "tpm9-cv-link" + (row.sub ? " is-sub" : "") }, input("label"), input("url"), up, down, ...(isMenu ? [level] : []), off);
+        if (row === focus) setTimeout(() => (on ? qa("button", line).find((b) => b.title === on && !b.disabled) || q("input", line) : q("input", line)).focus());
+        return line;
+      }));
+    };
+    draw();
+    const places = el("datalist", { id: "tpm9-cv-places" }, ...Object.entries(cfg.site.places).map(([value, label]) => el("option", { value, label })));
+    openForm(name, [el("p", { textContent: ts.linkNote }), list, places,
+      button("+ " + ts.addLink, () => {
+        links.push({ raw: "", label: "", url: "", sub: false });
+        draw(links[links.length - 1]);
+      }), ...book.map((f) => f.node)], () => {
+      links = links.filter((row) => row.label || row.url);
+      if (!links.length) return;
+      const next = links.map(writeLine).join("\n");
+      if (next !== site[key].split("\n").filter((line) => line.trim()).join("\n")) {
+        site[key] = next;
+        showLinks(key, links);
+      }
+      saveBook();
+    }).classList.add("is-wide");
+  }
+
+  function openSite() {
+    const choices = el("div", { className: "tpm9-cv-choices" });
+    const choice = (name, run) => choices.append(button(name, () => {
+      dialog.close();
+      run();
+    }));
+    choice(ts.logo, openLogo);
+    choice(ts.menu, () => openLinks("mde_menu_fallback"));
+    ["mde_footer_tours_links", "mde_footer_trips_links", "mde_footer_links_links"].forEach((key) => {
+      const title = q(`[data-tpm9-site="${titleOf(key)}"]`);
+      choice(ts.links + ": " + (title ? plain(title) : site[titleOf(key)]), () => openLinks(key));
+    });
+    choice(ts.social, openSocial);
+    if (siteTexts.length) {
+      choice(ts.texts, () => {
+        siteTexts[0].scrollIntoView({ block: "center", behavior: "instant" });
+        siteTexts[0].focus({ preventScroll: true });
+      });
+    }
+    const dialog = openForm(ts.open, [el("p", { textContent: ts.note }), choices]);
+  }
+
+  // Clicking the logo, a menu link or a footer link edits it instead of leaving the page.
+  if (site) {
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest?.(".tp-header a, .tp-drawer a, .tp-footer a");
+      if (!link || link.closest(".tp-lang")) return;
+      const column = link.closest(".tp-footer__links") && q("[data-tpm9-site]", link.closest("nav") || link);
+      const run = link.matches(".tp-brand") ? openLogo
+        : link.closest(".tp-menu, .tp-header__book, .tp-drawer__cta") ? () => openLinks("mde_menu_fallback")
+        : link.closest(".tp-footer__social") ? openSocial
+        : column ? () => openLinks(Object.keys(cfg.site.lists).find((key) => titleOf(key) === column.dataset.tpm9Site)) : null;
+      if (!run && !q("[data-tpm9-site]", link) && !link.closest("[data-tpm9-site]")) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      run?.();
+    }, true);
+  }
 
   /* Sections of a page -------------------------------------------------- */
 
