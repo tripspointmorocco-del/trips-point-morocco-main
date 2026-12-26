@@ -42,7 +42,13 @@ function tpm9_section_block_defs() {
     $tour = static function ( $title, $description ) {
         return array( 'title' => $title, 'part' => '', 'group' => 'tour', 'single' => true, 'description' => $description );
     };
+    $archive = static function ( $title, $description ) {
+        return array( 'title' => $title, 'part' => '', 'group' => 'archive', 'single' => true, 'description' => $description );
+    };
     return array(
+        'tours-hero'        => $archive( __( 'Tours hero', 'mde' ), __( 'Photo, heading, totals and introduction.', 'mde' ) ),
+        'tours-results'     => $archive( __( 'Tour list and filters', 'mde' ), __( 'Type tabs, filters, tour cards and page numbers. Filled from your tours.', 'mde' ) ),
+        'tours-category'    => $archive( __( 'Tour category text', 'mde' ), __( 'The text about the chosen tour type or destination.', 'mde' ) ),
         'tour-overview'     => $tour( __( 'Tour overview', 'mde' ), __( 'The overview text, highlights and who the tour suits.', 'mde' ) ),
         'tour-itinerary'    => $tour( __( 'Tour itinerary and map', 'mde' ), __( 'The route map and the day-by-day plan.', 'mde' ) ),
         'tour-included'     => $tour( __( 'Included and excluded', 'mde' ), __( 'What the price includes and what it does not.', 'mde' ) ),
@@ -79,7 +85,18 @@ function tpm9_render_section_block( $slug, $attrs = array() ) {
     }
     $part = $defs[ $slug ]['part'];
     $args = array();
-    if ( 'tour' === $defs[ $slug ]['group'] ) {
+    if ( 'archive' === $defs[ $slug ]['group'] ) {
+        if ( ! is_post_type_archive( 'mde_tour' ) && ! is_tax( array( 'mde_destination', 'mde_tour_type' ) ) ) {
+            return '';
+        }
+        if ( 'tours-results' === $slug ) {
+            $part = 'template-parts/tours/archive-results';
+        } else {
+            ob_start();
+            'tours-hero' === $slug ? tpm9_tour_archive_hero() : tpm9_tour_archive_category();
+            return trim( (string) ob_get_clean() );
+        }
+    } elseif ( 'tour' === $defs[ $slug ]['group'] ) {
         // Tour blocks print one section of the tour page, from the data single-mde_tour.php prepared.
         $args = tpm9_tour_layout_flags();
         if ( ! $args ) {
@@ -116,6 +133,12 @@ function tpm9_render_section_block( $slug, $attrs = array() ) {
     }
     if ( ! empty( $attrs['hideDesktop'] ) ) {
         $classes .= ' tpm9-hide-desktop';
+    }
+    if ( ! empty( $attrs['hideTablet'] ) ) {
+        $classes .= ' tpm9-hide-tablet';
+    }
+    if ( in_array( $attrs['textSize'] ?? '', array( 'small', 'large', 'xlarge' ), true ) ) {
+        $classes .= ' tpm9-text-' . $attrs['textSize'];
     }
     if ( ! empty( $attrs['backgroundColor'] ) || ! empty( $attrs['textColor'] ) || ! empty( $attrs['style'] ) ) {
         $classes .= ' tpm9-section-block--styled';
@@ -221,6 +244,8 @@ function tpm9_register_section_blocks() {
             'attributes'  => array(
                 'hideMobile'  => array( 'type' => 'boolean', 'default' => false ),
                 'hideDesktop' => array( 'type' => 'boolean', 'default' => false ),
+                'hideTablet'  => array( 'type' => 'boolean', 'default' => false ),
+                'textSize'    => array( 'type' => 'string', 'default' => '', 'enum' => array( '', 'small', 'large', 'xlarge' ) ),
             ),
             'supports'    => array(
                 'html'            => false,
@@ -270,6 +295,7 @@ function tpm9_layout_types() {
     return array(
         'blog-listing' => __( 'Blog listing', 'mde' ),
         'tour'         => __( 'Single tour', 'mde' ),
+        'tours'        => __( 'Tours archive', 'mde' ),
         'post'         => __( 'Blog post', 'mde' ),
         'header'       => __( 'Header', 'mde' ),
         'footer'       => __( 'Footer', 'mde' ),
@@ -361,6 +387,10 @@ function tpm9_layout_default_markup( $type ) {
     }
     if ( in_array( $type, array( 'announcement', 'popup' ), true ) && function_exists( 'tpm9_notice_default_markup' ) ) {
         return tpm9_notice_default_markup( $type );
+    }
+    if ( 'tours' === $type ) {
+        // The tour list is locked against removal: without it the page shows no tours.
+        return "<!-- wp:tpm/tours-hero /-->\n\n<!-- wp:tpm/tours-results {\"lock\":{\"remove\":true}} /-->\n\n<!-- wp:tpm/tours-category /-->\n\n<!-- wp:tpm/home-final /-->";
     }
     $blocks = array(
         'header'       => array( 'site-brand', 'primary-menu', 'header-actions' ),
