@@ -76,7 +76,7 @@ function tpm9_enquiry_shortcode( $atts ) {
     if ( ! $chat ) {
         $email = tpm9_email();
         $intro = tpm9_mod( $plan ? 'mde_plan_form_email_intro' : 'mde_contact_form_email_intro' );
-        return '<div class="tpm-enquiry"><h2>' . esc_html( $title ) . '</h2><p>'
+        return '<div class="tpm-enquiry' . ( $plan ? ' tpm-enquiry--plan' : '' ) . '"><h2>' . esc_html( $title ) . '</h2><p>'
             . esc_html( $intro )
             . ( $email ? ' <a href="' . esc_url( 'mailto:' . $email ) . '">' . esc_html( $email ) . '</a>' : '' )
             . '</p></div>';

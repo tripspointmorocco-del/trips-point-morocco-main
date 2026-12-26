@@ -52,7 +52,7 @@ $tpm9_inner = ! empty( $args['inner_only'] );
 $tpm9_name  = $tpm9_inner ? wp_unique_id( 'tp-home-faq-' ) : 'tp-home-faq';
 ?>
 <?php if ( ! $tpm9_inner ) : ?>
-<section class="tp-section tp-section--sand" aria-labelledby="tp-faq-title">
+<section data-tpm9-part="faq" class="tp-section tp-section--sand" aria-labelledby="tp-faq-title">
     <div class="tp-container tp-split">
         <div class="tp-split__aside">
             <?php

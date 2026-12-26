@@ -18,7 +18,7 @@ if ( ! $tpm9_posts ) {
     return;
 }
 ?>
-<section class="tp-section tp-section--paper" aria-labelledby="tp-blog-title">
+<section data-tpm9-part="blog" class="tp-section tp-section--paper" aria-labelledby="tp-blog-title">
     <div class="tp-container">
         <?php
         tpm9_section_head( array(

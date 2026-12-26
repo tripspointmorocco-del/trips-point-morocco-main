@@ -47,7 +47,7 @@ $tpm9_heading = $tpm9_data['heading'];
 $tpm9_kicker  = $tpm9_data['kicker'];
 $tpm9_start   = $tpm9_data['start'];
 ?>
-<section class="tp-ourstory"<?php echo '' !== $tpm9_heading ? ' aria-labelledby="tp-story-title"' : ''; ?>>
+<section data-tpm9-part="story" class="tp-ourstory"<?php echo '' !== $tpm9_heading ? ' aria-labelledby="tp-story-title"' : ''; ?>>
     <div class="tp-ourstory__inner">
         <?php if ( '' !== $tpm9_heading || '' !== $tpm9_kicker ) : ?>
             <header class="tp-ourstory__head">

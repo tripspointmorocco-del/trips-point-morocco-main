@@ -19,7 +19,7 @@ $tpm9_cols = array(
     get_theme_mod( 'mde_compare_col_3', 'Erg Chigaga' ),
 );
 ?>
-<section class="tp-section tp-section--sand" aria-labelledby="tp-compare-title">
+<section data-tpm9-part="comparison" class="tp-section tp-section--sand" aria-labelledby="tp-compare-title">
     <div class="tp-container">
         <?php
         tpm9_section_head( array(
