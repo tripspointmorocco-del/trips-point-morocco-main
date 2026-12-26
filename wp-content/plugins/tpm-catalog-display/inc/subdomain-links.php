@@ -149,7 +149,8 @@ add_action( 'wp_after_load_template', static function ( $file ) {
     echo false === $end ? $html : substr_replace( $html, $section, $end, 0 );
 }, 1 );
 add_filter( 'theme_mod_mde_show_header_language', static function ( $show ) {
-    if ( ! did_action( 'get_template_part_template-parts/header/site-header' ) || ! function_exists( 'tpm9_icon' ) ) return $show;
+    // Not during wp_footer: the preview reads every setting there, and printing would break its script.
+    if ( ! did_action( 'get_template_part_template-parts/header/site-header' ) || doing_action( 'wp_footer' ) || ! function_exists( 'tpm9_icon' ) ) return $show;
     echo '<details class="tp-lang tpm-subdomains" data-dismissable><summary class="tp-lang__button" aria-label="Language: English">' . tpm9_icon( 'globe', 18 ) . '<span>EN</span></summary><nav class="tp-lang__menu" aria-label="Language">' . tpm_language_choices( 'header' ) . '</nav></details>';
     return false;
 }, 99 );
