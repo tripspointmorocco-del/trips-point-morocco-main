@@ -80,10 +80,11 @@
 
   let price = structuredClone(cfg.price);
   let photos = cfg.photos;
+  let style = { scope: cfg.style.scope, ...structuredClone(cfg.style.current) };
 
   /** Everything on the page, by part, so only edited parts are sent. */
   function read() {
-    const parts = { price, photos };
+    const parts = { price, photos, style };
     if (title) parts.title = plain(title);
     texts.forEach((node) => (parts["text." + node.dataset.tpm9Text] = plain(node)));
     blocks.forEach((node) => (parts["blocks." + node.dataset.tpm9Block] = html(node)));
@@ -409,6 +410,175 @@
     dialog.showModal();
   }
   q("#tour-prices table")?.addEventListener("click", openPrice);
+
+  /* Style and order ----------------------------------------------------- */
+
+  const s = cfg.style;
+  const st = s.text;
+  const sections = {};
+  Object.entries(s.parts).forEach(([key, [selector]]) => {
+    const node = q(selector);
+    if (node) sections[key] = node;
+  });
+  const sheet = el("style");
+  document.head.append(sheet);
+  function showStyle() {
+    sheet.textContent = Object.entries(style.sections)
+      .flatMap(([key, row]) => Object.entries(row).map(([name, value]) =>
+        s.rules[name].replaceAll("{s}", `body ${s.parts[key][0]}:not(#_)`).replaceAll("{k}", key).replaceAll("{v}", value)))
+      .join("");
+  }
+  function showOrder() {
+    if (!s.movable.length) return;
+    const tabs = q(".tpm92-tabs ul");
+    style.order.forEach((key) => {
+      const node = sections[key];
+      if (!node) return;
+      const extra = node.nextElementSibling?.matches(".tpm92-fit") ? node.nextElementSibling : null;
+      node.parentElement.append(node, ...(extra ? [extra] : []));
+      const tab = q(`a[href="#${key}"]`, tabs)?.parentElement;
+      if (tab) tabs.append(tab);
+    });
+  }
+  showStyle();
+
+  let panel = null;
+  function closePanel() {
+    panel?.remove();
+    panel = null;
+    Object.values(sections).forEach((node) => node.classList.remove("is-tpm9-styling"));
+  }
+  function openStyle(key) {
+    closePanel();
+    tools.hidden = true;
+    const node = sections[key];
+    node.classList.add("is-tpm9-styling");
+    const row = () => style.sections[key] || {};
+    const set = (name, value) => {
+      const next = { ...row() };
+      if (value === null) delete next[name];
+      else next[name] = value;
+      // Rebuilt in a fixed order, so setting something back counts as no change.
+      const all = { ...style.sections, [key]: Object.fromEntries(Object.keys(s.rules).filter((n) => n in next).map((n) => [n, next[n]])) };
+      style.sections = Object.fromEntries(Object.keys(s.parts).filter((k) => all[k] && Object.keys(all[k]).length).map((k) => [k, all[k]]));
+      showStyle();
+      changed();
+    };
+    const control = (name, input, clearTo) => {
+      const value = el("span", { className: "tpm9-cv-value" });
+      const clear = button(st.clear, () => {
+        set(name, null);
+        refresh();
+      });
+      const refresh = () => {
+        const now = row()[name];
+        clear.hidden = now === undefined;
+        value.textContent = now === undefined ? st.current : name === "size" ? now + "%" : name === "pad" ? now + "px" : now;
+        input.value = now ?? clearTo();
+      };
+      input.addEventListener("input", () => {
+        set(name, input.type === "range" ? Number(input.value) : input.value);
+        if (name === "bg" && row().color === undefined) {
+          set("color", textOn(input.value)); // Keep the text readable on the new background.
+          controls.forEach((c) => c.refresh());
+        }
+        refresh();
+      });
+      refresh();
+      return { refresh, node: el("div", { className: "tpm9-cv-field" }, el("label", {}, st[name], input), value, clear) };
+    };
+    const css = getComputedStyle(node);
+    const hex = (rgb, fallback) => {
+      const n = rgb.match(/^rgb\((\d+), (\d+), (\d+)\)$/);
+      return n ? "#" + n.slice(1).map((x) => Number(x).toString(16).padStart(2, "0")).join("") : fallback;
+    };
+    const was = { bg: hex(css.backgroundColor, "#ffffff"), color: hex(css.color, "#000000"), pad: parseInt(css.paddingTop, 10) || 0 };
+    const controls = [
+      control("bg", el("input", { type: "color" }), () => was.bg),
+      control("color", el("input", { type: "color" }), () => was.color),
+      control("size", el("input", { type: "range", min: 80, max: 150, step: 5 }), () => 100),
+      control("pad", el("input", { type: "range", min: 0, max: 160, step: 4 }), () => was.pad),
+    ];
+    const hide = el("input", { type: "checkbox", checked: !!row().hide });
+    hide.addEventListener("change", () => set("hide", hide.checked ? 1 : null));
+
+    const present = () => style.order.filter((k) => sections[k]);
+    const shift = (by) => {
+      const shown = present();
+      const other = shown[shown.indexOf(key) + by];
+      if (!other) return;
+      const order = style.order.filter((k) => k !== key);
+      order.splice(order.indexOf(other) + (by > 0 ? 1 : 0), 0, key);
+      style.order = order;
+      showOrder();
+      moves();
+      node.scrollIntoView({ block: "start", behavior: "instant" });
+      changed();
+    };
+    const up = button("↑ " + t.up, () => shift(-1));
+    const down = button("↓ " + t.down, () => shift(1));
+    const moves = () => {
+      const shown = present();
+      up.disabled = shown[0] === key;
+      down.disabled = shown[shown.length - 1] === key;
+    };
+    moves();
+
+    const scope = el("select", {},
+      el("option", { value: "tour", textContent: st.tour }),
+      ...(s.all ? [el("option", { value: "all", textContent: st.allOpt })] : []),
+      el("option", { value: "shared", textContent: st.shared }));
+    scope.value = style.scope;
+    const note = el("p", { textContent: st.allNote, hidden: style.scope !== "all" });
+    scope.addEventListener("change", () => {
+      style = { ...(scope.value === "shared" ? structuredClone(s.shared) : style), scope: scope.value };
+      style = { scope: style.scope, order: style.order, sections: style.sections };
+      showStyle();
+      showOrder();
+      changed();
+      openStyle(key);
+    });
+
+    const close = button(st.close, () => {
+      closePanel();
+      q(".tpm9-cv-handle", node)?.focus();
+    });
+    panel = el("div", { className: "tpm9-cv-panel" },
+      el("div", { className: "tpm9-cv-panel__head" }, el("h2", { textContent: s.parts[key][1] }), close),
+      ...(s.movable.includes(key) ? [el("div", { className: "tpm9-cv-moves" }, up, down)] : []),
+      ...controls.map((c) => c.node),
+      el("label", { className: "tpm9-cv-check" }, hide, st.hide),
+      button(st.reset, () => {
+        Object.keys(row()).forEach((name) => set(name, null));
+        openStyle(key);
+      }),
+      el("label", { className: "tpm9-cv-scope" }, st.scope, scope), note);
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-label", st.style + ": " + s.parts[key][1]);
+    panel.addEventListener("keydown", (e) => e.key === "Escape" && close.click());
+    // Changing how a section looks makes a shared style this tour's own, unless "All tours" is chosen.
+    if (style.scope === "shared") {
+      [...controls.map((c) => c.node), hide, up, down].forEach((x) => x.addEventListener(x === hide ? "change" : x === up || x === down ? "click" : "input", () => {
+        style = { ...style, scope: "tour" };
+        scope.value = "tour";
+        changed();
+      }));
+    }
+    document.body.append(panel);
+    close.focus({ preventScroll: true });
+  }
+  function textOn(background) {
+    const [r, g, b] = [1, 3, 5].map((i) => {
+      const c = parseInt(background.slice(i, i + 2), 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? "#1a1a1a" : "#ffffff";
+  }
+  Object.entries(sections).forEach(([key, node]) => {
+    const handle = button(st.style + ": " + s.parts[key][1], () => openStyle(key), "tpm9-cv-handle");
+    node.classList.add("tpm9-cv-host");
+    node.append(handle);
+  });
 
   /* Photos -------------------------------------------------------------- */
 

@@ -94,6 +94,8 @@ while ( have_posts() ) :
     // content column, so each section runs at the same point in the page as the built-in markup did.
     if ( tpm9_layout_block_names( 'tour' ) ) {
         $tabs = tpm9_tour_tabs_for_layout( $tabs );
+    } else {
+        $tabs = tpm9_tour_sort_tabs( $id, $tabs );
     }
     ?>
     <main id="primary" tabindex="-1" class="tp-main tpm92-tour-page">
@@ -152,7 +154,7 @@ while ( have_posts() ) :
             <nav class="tpm92-tabs" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_ui_tour_sections', __( 'Tour sections', 'mde' ) ) ); ?>" data-section-nav>
                 <ul class="tp-container">
                     <?php foreach ( $tabs as $anchor => $label ) : ?>
-                        <li><a href="#<?php echo esc_attr( $anchor ); ?>"<?php if ( 'overview' === $anchor ) : ?> aria-current="true"<?php endif; ?>><?php echo esc_html( $label ); ?></a></li>
+                        <li><a href="#<?php echo esc_attr( $anchor ); ?>"<?php if ( array_key_first( $tabs ) === $anchor ) : ?> aria-current="true"<?php endif; ?>><?php echo esc_html( $label ); ?></a></li>
                     <?php endforeach; ?>
                 </ul>
             </nav>
@@ -167,7 +169,7 @@ while ( have_posts() ) :
                         if ( '' !== $tpm9_layout ) {
                             echo $tpm9_layout; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered by WordPress blocks.
                         } else {
-                            foreach ( array( 'overview', 'itinerary', 'included', 'info', 'faq', 'reviews' ) as $tpm9_part ) {
+                            foreach ( tpm9_tour_style( $id )['order'] as $tpm9_part ) {
                                 get_template_part( 'template-parts/tour/section-' . $tpm9_part, null, array( 'ctx' => $tpm9_ctx ) );
                             }
                         }
