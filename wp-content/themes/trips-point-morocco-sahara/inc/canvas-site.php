@@ -68,7 +68,7 @@ function tpm9_site_values() {
 
 /** Whether the header and footer can be edited in the open canvas. */
 function tpm9_canvas_site() {
-    return tpm9_canvas_id() && tpm9_site_allowed();
+    return ( tpm9_canvas_id() || tpm9_canvas_listing() ) && tpm9_site_allowed();
 }
 
 /** Escaped footer text; in the canvas, wrapped so it can be edited. */

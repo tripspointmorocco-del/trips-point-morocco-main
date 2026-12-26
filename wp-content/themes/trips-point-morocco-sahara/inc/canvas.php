@@ -105,26 +105,38 @@ add_filter( 'the_content', static function ( $content ) {
 
 /* Opening the canvas ---------------------------------------------------- */
 
+/** Address of the tour, page or tour list being viewed when it can be opened in the canvas, else ''. */
+function tpm9_canvas_offer() {
+    if ( is_admin() || tpm9_canvas_id() || tpm9_canvas_listing() ) {
+        return '';
+    }
+    if ( is_singular( array( 'mde_tour', 'page' ) ) ) {
+        return current_user_can( 'edit_post', get_queried_object_id() ) ? get_permalink( get_queried_object_id() ) : '';
+    }
+    return tpm9_listing_here()['url'] ?? '';
+}
+
 add_action( 'admin_bar_menu', static function ( $bar ) {
-    if ( is_admin() || ! is_singular( array( 'mde_tour', 'page' ) ) || ! current_user_can( 'edit_post', get_queried_object_id() ) || tpm9_canvas_id() ) {
+    $url = tpm9_canvas_offer();
+    if ( ! $url ) {
         return;
     }
     $bar->add_node( array(
         'id'    => 'tpm9-canvas',
         'title' => esc_html__( 'Open canvas', 'mde' ),
-        'href'  => add_query_arg( 'tpm9_canvas', '1', get_permalink( get_queried_object_id() ) ),
+        'href'  => add_query_arg( 'tpm9_canvas', '1', $url ),
     ) );
 }, 89 );
 
 // On phones the toolbar has room for one edit link: the canvas, which itself shows "Edit this page".
 add_action( 'wp_enqueue_scripts', static function () {
-    if ( is_admin_bar_showing() && is_singular( array( 'mde_tour', 'page' ) ) && ! tpm9_canvas_id() && current_user_can( 'edit_post', get_queried_object_id() ) ) {
+    if ( is_admin_bar_showing() && tpm9_canvas_offer() ) {
         wp_add_inline_style( 'admin-bar', '@media screen and (max-width:782px){#wpadminbar #wp-toolbar li#wp-admin-bar-tpm9-canvas{display:block}#wpadminbar #wp-toolbar li#wp-admin-bar-tpm9-canvas>.ab-item{font-size:14px;padding:0 10px}#wpadminbar #wp-toolbar li#wp-admin-bar-tpm9-edit{display:none}}' );
     }
 }, 20 );
 
 add_action( 'template_redirect', static function () {
-    if ( tpm9_canvas_id() ) {
+    if ( tpm9_canvas_id() || tpm9_canvas_listing() ) {
         nocache_headers();
         defined( 'DONOTCACHEPAGE' ) || define( 'DONOTCACHEPAGE', true );
         remove_action( 'wp_head', 'print_emoji_detection_script', 7 ); // It would swap emoji for images in edited text.
@@ -137,33 +149,19 @@ function tpm9_canvas_photos( $id ) {
     return array_values( array_unique( array_filter( $ids ) ) );
 }
 
-add_action( 'wp_enqueue_scripts', static function () {
-    $id = tpm9_canvas_id();
-    if ( ! $id ) {
-        return;
-    }
-    $photos = current_user_can( 'upload_files' );
-    if ( $photos ) { // Also for the logo.
-        wp_enqueue_media( array( 'post' => $id ) );
-    }
+/** What the canvas script needs to know about this tour or page. */
+function tpm9_canvas_config( $id, $photos ) {
     $post = get_post( $id );
     $undo = get_post_meta( $id, TPM9_CANVAS_UNDO, true );
     $page = tpm9_canvas_page() ? tpm9_page_config( $post ) : null;
-    tpm9_enqueue_style( 'tpm9-canvas', 'assets/css/canvas.css' );
-    wp_enqueue_script( 'tpm9-canvas', get_theme_file_uri( 'assets/js/canvas.js' ), array(), tpm9_asset_version( 'assets/js/canvas.js' ), true );
-    wp_add_inline_script( 'tpm9-canvas', 'window.tpm9Canvas=' . wp_json_encode( array(
+    return array(
         'url'      => rest_url( 'tpm9/v1/canvas/' . $id ),
-        'nonce'    => wp_create_nonce( 'wp_rest' ),
         'exit'     => get_permalink( $id ),
         'modified' => $post->post_modified_gmt,
         'undo'     => is_array( $undo ) && ( $undo['modified'] ?? '' ) === $post->post_modified_gmt,
         'page'     => $page,
         'photos'   => $page ? $page['photos'] : ( $photos ? tpm9_canvas_photos( $id ) : null ),
-        'site'     => tpm9_site_config(),
-        'types'    => tpm9_timeline_types(),
         'style'    => $page ? null : tpm9_tour_style_config( $id ),
-        'day'      => tpm9_format_mod( 'mde_label_day', __( 'Day %d', 'mde' ) ),
-        'maxRows'  => TPM9_GROUP_PRICE_ROWS,
         'price'    => $page ? null : array(
             'price'          => (string) tpm9_tour_meta( $id, 'price' ),
             'old_price'      => (string) tpm9_tour_meta( $id, 'old_price' ),
@@ -172,6 +170,32 @@ add_action( 'wp_enqueue_scripts', static function () {
             'languages'      => (string) tpm9_tour_meta( $id, 'languages' ),
             'rows'           => tpm9_group_prices( $id ),
         ),
+    );
+}
+
+add_action( 'wp_enqueue_scripts', static function () {
+    $id      = tpm9_canvas_id();
+    $listing = tpm9_canvas_listing();
+    if ( ! $id && ! $listing ) {
+        return;
+    }
+    $photos = current_user_can( 'upload_files' );
+    if ( $photos ) { // Also for the logo.
+        wp_enqueue_media( $id ? array( 'post' => $id ) : array() );
+    }
+    $own = $listing ? tpm9_listing_config( $listing ) : tpm9_canvas_config( $id, $photos );
+    tpm9_enqueue_style( 'tpm9-canvas', 'assets/css/canvas.css' );
+    wp_enqueue_script( 'tpm9-canvas', get_theme_file_uri( 'assets/js/canvas.js' ), array(), tpm9_asset_version( 'assets/js/canvas.js' ), true );
+    wp_add_inline_script( 'tpm9-canvas', 'window.tpm9Canvas=' . wp_json_encode( $own + array(
+        'nonce'    => wp_create_nonce( 'wp_rest' ),
+        'page'     => null,
+        'photos'   => null,
+        'style'    => null,
+        'price'    => null,
+        'site'     => tpm9_site_config(),
+        'types'    => tpm9_timeline_types(),
+        'day'      => tpm9_format_mod( 'mde_label_day', __( 'Day %d', 'mde' ) ),
+        'maxRows'  => TPM9_GROUP_PRICE_ROWS,
         'text'     => array(
             'write'     => __( 'Click to write', 'mde' ),
             'detail'    => __( 'Details', 'mde' ),
@@ -194,14 +218,15 @@ add_action( 'wp_enqueue_scripts', static function () {
             'copy'      => __( 'Make a copy', 'mde' ),
             'removeAll' => __( 'Remove section', 'mde' ),
             'removed'   => __( 'Section removed. Visitors still see it until you save.', 'mde' ),
-            'putBack'   => __( 'Put section back', 'mde' ),
+            'putBack'   => __( 'Put back', 'mde' ),
+            'itemGone'  => __( 'Removed. Visitors still see it until you save.', 'mde' ),
             'added'     => __( 'Section added. Write in it, then save.', 'mde' ),
             'adding'    => __( 'Adding…', 'mde' ),
             'nothing'   => __( 'That section has nothing to show yet, so it was not added.', 'mde' ),
             'addFailed' => __( 'The section could not be added. Check your connection and try again.', 'mde' ),
             'close'     => __( 'Close', 'mde' ),
             'cover'     => __( 'Title photo', 'mde' ),
-            'coverOff'  => __( 'Remove title photo', 'mde' ),
+            'coverOff'  => $listing ? __( 'Use a photo from the tours', 'mde' ) : __( 'Remove title photo', 'mde' ),
             'photosSet' => __( 'Photos chosen. Save to see them on the page.', 'mde' ),
             'bold'      => __( 'Bold', 'mde' ),
             'italic'    => __( 'Italic', 'mde' ),

@@ -12,7 +12,19 @@
     return node;
   };
   const plain = (node) => node.textContent.replace(/\s+/g, " ").trim();
-  const html = (node) => (plain(node) || q("img", node) ? node.innerHTML.trim() : "");
+  const wasOpen = new WeakSet();
+  function html(node) {
+    if (!plain(node) && !q("img", node)) return "";
+    if (!page || !q("details", node)) return node.innerHTML.trim();
+    // Questions written in the text itself: leave out empty ones, and that they are open for editing.
+    const copy = node.cloneNode(true);
+    const shown = qa("details", node);
+    qa("details", copy).forEach((item, i) => {
+      if (!plain(item)) item.remove();
+      else item.toggleAttribute("open", wasOpen.has(shown[i]));
+    });
+    return copy.innerHTML.trim();
+  }
   document.documentElement.classList.add("tpm9-canvas");
   document.execCommand("defaultParagraphSeparator", false, "p");
   document.execCommand("styleWithCSS", false, false);
@@ -57,6 +69,13 @@
     node.addEventListener("click", (e) => e.target.closest("summary") && e.preventDefault());
   }
 
+  /** A question written in the text itself, not a block of its own. */
+  function holdText(item) {
+    if (item.open) wasOpen.add(item);
+    item.open = true;
+    holdOpen(item);
+  }
+
   const lists = {};
   qa("[data-tpm9-list]").forEach((list) => {
     const key = list.dataset.tpm9List;
@@ -89,7 +108,15 @@
   const title = q(".tpm92-title, .tp-page-header__title");
   editable(title, "plain");
   const texts = qa("[data-tpm9-text]");
-  texts.forEach((node) => editable(node, "plain"));
+  texts.forEach((node) => editable(node, node.dataset.tpm9Rich === undefined ? "plain" : "rich", node.dataset.tpm9Label));
+  // Headings on tour lists that are theme settings, shared by all of them.
+  Object.entries(cfg.marks || {}).forEach(([selector, [setting, link]]) => {
+    const node = q(selector);
+    if (!node) return;
+    node.dataset.tpm9Setting = setting;
+    if (link) node.dataset.tpm9Link = link;
+    node.title = cfg.shared;
+  });
   const blocks = [];
   const settings = [];
   const linked = [];
@@ -109,18 +136,20 @@
         question.open = true;
         holdOpen(question);
       }
+      if (page && node.dataset.tpm9Kind === "body") qa("details", node).forEach(holdText);
     });
     find("[data-tpm9-setting]").forEach((node) => {
       settings.push(node);
       editable(node, "plain");
     });
+    find(".tp-ourstory__rows").forEach((list) => (list.tpm9Flip = !!list.firstElementChild?.matches(".tp-ourstory__row--flip")));
     linked.push(...find("a[data-tpm9-link]"));
     const photos = page?.images ? find("img[data-tpm9-image]") : [];
     images.push(...photos);
     return photos;
   }
   setup(document, page?.raw);
-  let cover = page?.cover;
+  let cover = page ? page.cover : cfg.cover;
 
   function readItem(item, key) {
     const part = (name) => q(`[data-tpm9-part="${name}"]`, item);
@@ -150,13 +179,18 @@
   function read() {
     const parts = { price, photos, style, cover };
     if (title) parts.title = plain(title);
-    texts.forEach((node) => (parts["text." + node.dataset.tpm9Text] = plain(node)));
+    texts.forEach((node) => (parts["text." + node.dataset.tpm9Text] = node.dataset.tpm9Edit === "rich" ? html(node) : plain(node)));
     const here = (node) => node.isConnected; // Not in a section that was removed.
     if (canArrange) parts.sections = rows.map((row) => (JSON.stringify(row.look) === JSON.stringify(row.saved) ? row.entry : { ...row.entry, look: row.look }));
     blocks.filter(here).forEach((node) => (parts["blocks." + node.dataset.tpm9Block] = html(node)));
     settings.filter(here).forEach((node) => (parts["settings." + node.dataset.tpm9Setting] = plain(node)));
     linked.filter(here).forEach((node) => (parts["links." + node.dataset.tpm9Link] = node.getAttribute("href")));
     images.filter(here).forEach((node) => (parts["images." + node.dataset.tpm9Image] = Number(node.dataset.tpm9Photo || 0)));
+    qa("[data-tpm9-item]").forEach((node) => {
+      const [list, n] = node.dataset.tpm9Item.split(":");
+      const id = node.dataset.tpm9Added;
+      (parts["items." + list] = parts["items." + list] || []).push(id ? { copy: Number(n), id } : { n: Number(n) });
+    });
     Object.keys(site || {}).forEach((key) => (parts["site." + key] = site[key]));
     siteTexts.forEach((node) => (parts["site." + node.dataset.tpm9Site] = node.dataset.tpm9Edit === "body" ? html(node) : plain(node)));
     Object.keys(lists).forEach((key) => {
@@ -201,13 +235,13 @@
       off.hidden = true;
       const shown = q(".tp-page-header__background");
       if (shown) shown.hidden = true;
-      changed();
+      changed(page ? "" : t.photosSet); // A tour list shows a tour's photo instead, after saving.
     });
     off.hidden = !cover;
     bar.append(button(t.cover, () => pickPhoto((photo) => {
       cover = photo.id;
       off.hidden = false;
-      const shown = q(".tp-page-header__background");
+      const shown = q(".tp-page-header__background, .tpm-landscape__photo");
       if (shown) {
         swap(shown, photo);
         shown.hidden = false;
@@ -217,7 +251,8 @@
   }
   const backButton = button(t.putBack, () => putBack());
   backButton.hidden = true;
-  if (canArrange) bar.append(backButton, button(t.addTitle, () => openAdd(rows[rows.length - 1])));
+  if (page) bar.append(backButton);
+  if (canArrange) bar.append(button(t.addTitle, () => openAdd(rows[rows.length - 1])));
   if (site) bar.append(button(ts.open, () => openSite()));
   bar.append(undoButton, button(t.exit, () => (location.href = cfg.exit)), saveButton);
   document.body.append(bar);
@@ -281,9 +316,24 @@
   /* Tools beside the text being edited ---------------------------------- */
 
   let active = null;
+  /** The question the cursor is in, when the questions are part of one text. */
+  const textItem = (node) => {
+    const at = getSelection().anchorNode;
+    const item = page && node?.dataset.tpm9Kind === "body" && node.contains(at) && (at.closest ? at : at.parentElement).closest("details");
+    return item && node.contains(item) ? item : null;
+  };
+  /** The item before or after; on a page only one of the same kind. */
+  const beside = (item, by) => {
+    const other = by < 0 ? item.previousElementSibling : item.nextElementSibling;
+    const list = (x) => x.dataset.tpm9Item?.split(":")[0];
+    return !page || (other && other.nodeName === item.nodeName && list(other) === list(item)) ? other : null;
+  };
   const itemOf = (node) => {
     const list = node?.closest("[data-tpm9-list]");
-    if (!list) return null;
+    if (!list) {
+      const item = textItem(node) || node?.closest("[data-tpm9-item]");
+      return item ? { item, page: true } : null;
+    }
     let item = node;
     while (item.parentElement !== list) item = item.parentElement;
     return { list, item, key: list.dataset.tpm9List };
@@ -340,11 +390,12 @@
     dayLabels();
     changed();
   });
+  const removeTool = icon(t.remove, "×", () => remove());
   const itemTools = el("span", {},
     icon(t.up, "↑", () => move(-1)),
     icon(t.down, "↓", () => move(1)),
     icon(t.add, "+", () => add()),
-    icon(t.remove, "×", () => remove()));
+    removeTool);
   const rowOf = (node) => rows.find((row) => row.nodes.some((n) => n.contains(node)));
   /** A single text or list has no room for a handle, so its section button is in the text tools. */
   const isBare = (row) => rowElement(row)?.matches("[data-tpm9-block], ul, ol");
@@ -356,7 +407,7 @@
 
   function placeTools() {
     if (!active || tools.hidden) return;
-    const box = active.getBoundingClientRect();
+    const box = (textItem(active) || active).getBoundingClientRect();
     const above = box.top - tools.offsetHeight - 8;
     const top = above > 90 ? above : box.bottom + 8;
     tools.style.top = Math.min(top, innerHeight - tools.offsetHeight - bar.offsetHeight - 8) + "px";
@@ -372,11 +423,18 @@
       return;
     }
     active = node;
+    showTools();
+  });
+  // In a text with questions, the tools follow the cursor.
+  document.addEventListener("selectionchange", () => page && active?.dataset.tpm9Kind === "body" && active === document.activeElement && showTools());
+  function showTools() {
+    const node = active;
     const found = itemOf(node);
     const isPlain = node.dataset.tpm9Edit === "plain";
     letterTools.forEach((b) => (b.hidden = isPlain));
     textTools.hidden = isPlain && !node.dataset.tpm9Link;
     itemTools.hidden = !found;
+    removeTool.hidden = !!found?.page && !beside(found.item, -1) && !beside(found.item, 1); // One always stays.
     stepTools.hidden = found?.key !== "timeline";
     if (found?.key === "timeline") {
       typeSelect.value = found.item.tpm9Step.type;
@@ -386,7 +444,7 @@
     rowTool.hidden = !row || !isBare(row);
     tools.hidden = textTools.hidden && itemTools.hidden && rowTool.hidden;
     placeTools();
-  });
+  }
   document.addEventListener("mousedown", (e) => {
     if (!tools.contains(e.target) && !e.target.closest("[data-tpm9-edit]")) tools.hidden = true;
   });
@@ -413,19 +471,36 @@
       dayLabels();
       Array.from(lists.timeline.children).forEach((x, i, all) => x.classList.toggle("is-last", i === all.length - 1));
     }
-    (item.matches("[data-tpm9-edit]") ? item : q("[data-tpm9-edit]", item)).focus();
+    if (page) flipRows(item);
+    const own = item.matches("[data-tpm9-edit]") ? item : q("[data-tpm9-edit]", item);
+    if (own) own.focus();
+    else {
+      active.focus();
+      getSelection().collapse(q("summary", item), 0);
+    }
+    showTools();
     changed();
+  }
+  /** Story rows have their photo left and right in turn; the server does the same. */
+  function flipRows(item) {
+    if (!item.matches(".tp-ourstory__row")) return;
+    const all = qa(":scope > .tp-ourstory__row", item.parentElement);
+    all.forEach((x, i) => x.classList.toggle("tp-ourstory__row--flip", (i % 2 === 0) === item.parentElement.tpm9Flip));
   }
   function move(by) {
     const { item, key } = itemOf(active);
-    const other = by < 0 ? item.previousElementSibling : item.nextElementSibling;
+    const other = beside(item, by);
     if (!other) return;
     if (by < 0) other.before(item);
     else other.after(item);
     afterMove(item, key);
   }
   function add() {
-    const { item, key } = itemOf(active);
+    const { item, key, page: onPage } = itemOf(active);
+    if (onPage) {
+      addItem(item);
+      return;
+    }
     const copy = item.cloneNode(true);
     (copy.matches("[data-tpm9-edit]") ? [copy] : qa("[data-tpm9-edit]", copy)).forEach((node) => (node.textContent = ""));
     if (key === "timeline") {
@@ -440,8 +515,54 @@
     setupItem(copy, key);
     afterMove(copy, key);
   }
+  /** One more of the same, empty. */
+  function addItem(item) {
+    const copy = item.cloneNode(true);
+    qa(".tpm9-cv-handle", copy).forEach((x) => x.remove());
+    if (!item.dataset.tpm9Item) {
+      const answer = el("p", {}, el("br"));
+      const question = q("summary", copy);
+      question.textContent = "";
+      copy.replaceChildren(question, answer);
+      item.after(copy);
+      holdOpen(copy);
+      afterMove(copy);
+      return;
+    }
+    // Lists inside it start with one line.
+    const seen = {};
+    qa("[data-tpm9-item]", copy).forEach((node) => {
+      const [list] = node.dataset.tpm9Item.split(":");
+      if (seen[list]) node.remove();
+      seen[list] = true;
+    });
+    const place = item.dataset.tpm9Item;
+    copy.dataset.tpm9Added = "i" + nextKey;
+    const sources = rekey([copy], "i" + nextKey++, copy);
+    copy.dataset.tpm9Item = place;
+    (copy.dataset.tpm9Block === undefined ? [] : [copy]).concat(qa("[data-tpm9-block]", copy)).forEach((node) => (node.textContent = ""));
+    item.after(copy);
+    setup(copy, null).forEach(addPhotoButton);
+    remember(sources);
+    afterMove(copy);
+  }
   function remove() {
-    const { list, item, key } = itemOf(active);
+    const { list, item, key, page: onPage } = itemOf(active);
+    if (onPage) {
+      const near = beside(item, -1) || beside(item, 1);
+      if (!near) return;
+      const { parentNode, nextSibling } = item;
+      removed.push(() => {
+        parentNode.insertBefore(item, nextSibling?.parentNode === parentNode ? nextSibling : null);
+        flipRows(item);
+        return item;
+      });
+      item.remove();
+      backButton.hidden = false;
+      afterMove(near);
+      changed(t.itemGone);
+      return;
+    }
     if (list.children.length === 1) add(); // Always leave one line to write in.
     const next = item.previousElementSibling || item.nextElementSibling;
     item.remove();
@@ -462,7 +583,8 @@
       document.execCommand("insertText", false, " ");
     } else if (e.key === "Enter" && kind !== "body") {
       e.preventDefault();
-      if (node.dataset.tpm9Block !== undefined) document.execCommand("insertLineBreak");
+      if (node.matches("li[data-tpm9-item]")) add();
+      else if (node.dataset.tpm9Block !== undefined) document.execCommand("insertLineBreak");
       else if (itemOf(node)) add();
     } else if (kind === "plain" && (e.ctrlKey || e.metaKey) && /^[biu]$/i.test(e.key)) {
       e.preventDefault();
@@ -1061,7 +1183,12 @@
 
   const removed = [];
   function removeRow(row) {
-    removed.push([row, rows.indexOf(row)]);
+    const index = rows.indexOf(row);
+    removed.push(() => {
+      rows.splice(index, 0, row);
+      putNodes(row, index);
+      return rowElement(row);
+    });
     rows = rows.filter((x) => x !== row);
     row.nodes.forEach((node) => node.remove());
     closePanel();
@@ -1070,55 +1197,67 @@
     backButton.focus();
   }
   function putBack() {
-    const [row, index] = removed.pop();
-    rows.splice(index, 0, row);
-    putNodes(row, rows.indexOf(row));
+    const node = removed.pop()();
     backButton.hidden = !removed.length;
     changed();
-    rowElement(row).scrollIntoView({ block: "center", behavior: "instant" });
+    node.scrollIntoView({ block: "center", behavior: "instant" });
   }
 
   let nextKey = 1;
-  /** Shows a new row below another. baseOf(key) gives the saved value a copied part is compared with. */
-  function insertRow(row, below, raw, baseOf) {
+  /** Gives the parts of a copy their own keys. Returns new key => the key it was copied from. */
+  function rekey(roots, id, own) {
+    const sources = {};
+    const bare = (key) => key.replace(/^[ci]\d+_/, "");
+    const all = roots.flatMap((root) => [root, ...qa("*", root)]);
+    all.forEach((node) => node !== own && node.dataset?.tpm9Added && (node.dataset.tpm9Added = "i" + nextKey++));
+    const name = (from, inside) => {
+      const key = (inside?.closest("[data-tpm9-added]")?.dataset.tpm9Added || id) + "_" + bare(from);
+      sources[key] = from;
+      return key;
+    };
+    all.forEach((node) => {
+      node.classList.remove("is-tpm9-styling");
+      node.removeAttribute("data-tpm9-look");
+      node.removeAttribute("id");
+      ["tpm9Block", "tpm9Image", "tpm9Link"].forEach((part) => {
+        if (node.dataset[part] !== undefined) node.dataset[part] = name(node.dataset[part], node);
+      });
+      if (node.dataset.tpm9Item) {
+        const [list, n] = node.dataset.tpm9Item.split(":");
+        node.dataset.tpm9Item = name(list, node.parentElement) + ":" + n;
+      }
+    });
+    return sources;
+  }
+  /** Parts that are new here count as changed when they differ from what they were copied from. */
+  function remember(sources = {}) {
+    Object.entries(read()).forEach(([key, value]) => {
+      const [group, name] = key.split(".");
+      if (!(key in original)) original[key] = original[group + "." + sources[name]] ?? JSON.stringify(value);
+    });
+  }
+  /** Shows a new row below another. */
+  function insertRow(row, below, raw, sources) {
     const index = below ? rows.indexOf(below) + 1 : rows.length;
     rows.splice(index, 0, row);
     putNodes(row, index);
     row.nodes.forEach((node) => node.nodeType === 1 && setup(node, raw).forEach(addPhotoButton));
     showLook(row);
     addRowHandle(row);
-    Object.entries(read()).forEach(([key, value]) => {
-      if (!(key in original)) original[key] = baseOf?.(key) ?? JSON.stringify(value);
-    });
+    remember(sources);
     changed(t.added);
     openRow(row);
     rowElement(row).scrollIntoView({ block: "center", behavior: "instant" });
   }
   function copyRow(row) {
     const id = "c" + nextKey++;
-    const bare = (key) => key.replace(/^c\d+_/, "");
-    const sources = {};
     const nodes = row.nodes.map((node) => node.cloneNode(true));
-    nodes.filter((node) => node.nodeType === 1).forEach((root) => {
-      qa(".tpm9-cv-handle", root).forEach((x) => x.remove());
-      [root, ...qa("*", root)].forEach((node) => {
-        node.classList.remove("is-tpm9-styling");
-        node.removeAttribute("data-tpm9-look");
-        node.removeAttribute("id");
-        ["tpm9Block", "tpm9Image", "tpm9Link"].forEach((name) => {
-          const from = node.dataset[name];
-          if (from === undefined) return;
-          node.dataset[name] = id + "_" + bare(from);
-          sources[node.dataset[name]] = from;
-        });
-      });
-    });
+    const roots = nodes.filter((node) => node.nodeType === 1);
+    roots.forEach((root) => qa(".tpm9-cv-handle", root).forEach((x) => x.remove()));
+    const sources = rekey(roots, id);
     const { entry } = row;
     const copy = entry.new ? { new: entry.new, id } : { copy: entry.n ?? entry.copy, id };
-    insertRow({ entry: copy, copy: true, nodes, look: row.look, saved: row.saved }, row, null, (key) => {
-      const [group, name] = key.split(".");
-      return original[group + "." + sources[name]];
-    });
+    insertRow({ entry: copy, copy: true, nodes, look: row.look, saved: row.saved }, row, null, sources);
   }
 
   function openAdd(below) {

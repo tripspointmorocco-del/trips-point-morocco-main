@@ -158,7 +158,7 @@ function tpm9_new_sections( $post ) {
 function tpm9_section_prune( $block ) {
     $name  = (string) $block['blockName'];
     $blank = '' === trim( str_replace( "\xc2\xa0", ' ', html_entity_decode( wp_strip_all_tags( $block['innerHTML'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) );
-    if ( in_array( $name, array( 'core/paragraph', 'core/heading', 'core/button' ), true ) ) {
+    if ( in_array( $name, array( 'core/paragraph', 'core/heading', 'core/button' ), true ) || ( 'core/list-item' === $name && ! $block['innerBlocks'] ) ) {
         return $blank ? null : $block;
     }
     if ( ! $block['innerBlocks'] ) {
