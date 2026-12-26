@@ -575,7 +575,7 @@ function tpm9_footer_editable_markup() {
     if ( $about ) {
         $brand[] = tpm9_blk_group( array( 'className' => 'tp-footer__about' ), 'div', $about );
     }
-    if ( $address || preg_replace( '/\D+/', '', $phone ) || $email ) {
+    if ( $address || preg_replace( '/\D+/', '', $phone ) || $email || tpm9_opt( 'hours' ) ) {
         $html = '<ul class="tp-footer__contact">';
         if ( $address ) {
             $html .= '<li>' . tpm9_icon( 'pin', 18 ) . '<span>' . esc_html( $address ) . '</span></li>';
@@ -585,6 +585,9 @@ function tpm9_footer_editable_markup() {
         }
         if ( $email ) {
             $html .= '<li>' . tpm9_icon( 'mail', 18 ) . '<a href="' . esc_url( 'mailto:' . $email ) . '">' . esc_html( $email ) . '</a></li>';
+        }
+        if ( tpm9_opt( 'hours' ) ) {
+            $html .= '<li>' . tpm9_icon( 'clock', 18 ) . '<span>' . esc_html( tpm9_opt( 'hours' ) ) . '</span></li>';
         }
         $brand[] = tpm9_blk_leaf( 'core/html', array(), $html . '</ul>' );
     }

@@ -147,7 +147,7 @@ function tpm9_render_section_block( $slug, $attrs = array() ) {
             $classes .= ' tpm9-text-' . $device . '-' . $attrs[ $key ];
         }
     }
-    if ( ! empty( $attrs['backgroundColor'] ) || ! empty( $attrs['textColor'] ) || ! empty( $attrs['style'] ) ) {
+    if ( ! empty( $attrs['backgroundColor'] ) || ! empty( $attrs['textColor'] ) || ! empty( $attrs['gradient'] ) || ! empty( $attrs['style'] ) ) {
         $classes .= ' tpm9-section-block--styled';
     }
     $wrapper = function_exists( 'get_block_wrapper_attributes' ) ? get_block_wrapper_attributes( array( 'class' => $classes ) ) : 'class="' . esc_attr( $classes ) . '"';
@@ -263,8 +263,8 @@ function tpm9_register_section_blocks() {
                 'html'            => false,
                 'multiple'        => ! $def['single'],
                 'customClassName' => false,
-                'reusable'        => false,
-                'color'           => array( 'background' => true, 'text' => true, 'link' => false ),
+                'reusable'        => true, // Can be saved as a pattern and used on other pages.
+                'color'           => array( 'background' => true, 'gradients' => true, 'text' => true, 'link' => false ),
                 'spacing'         => array( 'padding' => true, 'margin' => true ),
             ),
         );

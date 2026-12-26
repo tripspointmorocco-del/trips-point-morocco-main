@@ -615,6 +615,7 @@ function tpm9_customize_register( $wp_customize ) {
 		'mde_whatsapp'    => array( 'WhatsApp digits', '212600000000', 'text' ),
 		'mde_email'       => array( 'Email', 'contact@example.com', 'email' ),
 		'mde_address'     => array( 'Address', 'Marrakech, Morocco', 'text' ),
+		'mde_hours'       => array( 'Business hours (shown in the footer; empty = hidden)', '', 'text' ),
 		'mde_book_url'    => array( 'Book button URL', '', 'url' ),
 		'mde_book_label'  => array( 'Book button label', 'Book Now', 'text' ),
 		'mde_license'     => array( 'Licence / registration text', '', 'text' ),
