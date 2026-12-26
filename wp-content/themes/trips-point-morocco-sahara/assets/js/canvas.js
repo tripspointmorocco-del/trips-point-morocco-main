@@ -73,7 +73,8 @@
   let rows = markers.map((marker) => {
     const nodes = [];
     for (let node = marker.nextSibling; node && !isMarker(node); node = node.nextSibling) nodes.push(node);
-    return { entry: { n: Number(marker.dataset.tpm9Section) }, copy: marker.dataset.tpm9Copy !== undefined, nodes };
+    const look = JSON.parse(marker.dataset.tpm9Look);
+    return { entry: { n: Number(marker.dataset.tpm9Section) }, copy: marker.dataset.tpm9Copy !== undefined, nodes, look, saved: look };
   });
   // Some layouts (Accommodation) spread the sections over the page; there they cannot be moved.
   const canArrange = !!sectionEnd && markers.every((marker) => marker.parentNode === sectionEnd.parentNode);
@@ -151,7 +152,7 @@
     if (title) parts.title = plain(title);
     texts.forEach((node) => (parts["text." + node.dataset.tpm9Text] = plain(node)));
     const here = (node) => node.isConnected; // Not in a section that was removed.
-    if (canArrange) parts.sections = rows.map((row) => row.entry);
+    if (canArrange) parts.sections = rows.map((row) => (JSON.stringify(row.look) === JSON.stringify(row.saved) ? row.entry : { ...row.entry, look: row.look }));
     blocks.filter(here).forEach((node) => (parts["blocks." + node.dataset.tpm9Block] = html(node)));
     settings.filter(here).forEach((node) => (parts["settings." + node.dataset.tpm9Setting] = plain(node)));
     linked.filter(here).forEach((node) => (parts["links." + node.dataset.tpm9Link] = node.getAttribute("href")));
@@ -526,8 +527,8 @@
 
   /* Style and order ----------------------------------------------------- */
 
-  const s = cfg.style || { parts: {}, movable: [], text: {} }; // Pages have no section styles yet.
-  const st = s.text;
+  const s = cfg.style || { parts: {}, movable: [] };
+  const st = cfg.style?.text || page?.look.text;
   const sections = {};
   Object.entries(s.parts).forEach(([key, [selector]]) => {
     const node = q(selector);
@@ -561,20 +562,14 @@
     panel = null;
     qa(".is-tpm9-styling").forEach((node) => node.classList.remove("is-tpm9-styling"));
   }
-  function openStyle(key) {
-    closePanel();
-    tools.hidden = true;
-    const node = sections[key];
-    node.classList.add("is-tpm9-styling");
-    const row = () => style.sections[key] || {};
+  /** The colour, size and spacing controls for one section. row() gives its settings and put(settings) shows new ones. */
+  function styleControls(node, names, row, put) {
     const set = (name, value) => {
       const next = { ...row() };
       if (value === null) delete next[name];
       else next[name] = value;
       // Rebuilt in a fixed order, so setting something back counts as no change.
-      const all = { ...style.sections, [key]: Object.fromEntries(Object.keys(s.rules).filter((n) => n in next).map((n) => [n, next[n]])) };
-      style.sections = Object.fromEntries(Object.keys(s.parts).filter((k) => all[k] && Object.keys(all[k]).length).map((k) => [k, all[k]]));
-      showStyle();
+      put(Object.fromEntries(["bg", "color", "size", "pad", "hide"].filter((n) => n in next).map((n) => [n, next[n]])));
       changed();
     };
     const control = (name, input, clearTo) => {
@@ -598,7 +593,7 @@
         refresh();
       });
       refresh();
-      return { refresh, node: el("div", { className: "tpm9-cv-field" }, el("label", {}, st[name], input), value, clear) };
+      return { name, refresh, node: el("div", { className: "tpm9-cv-field" }, el("label", {}, st[name], input), value, clear) };
     };
     const css = getComputedStyle(node);
     const hex = (rgb, fallback) => {
@@ -611,9 +606,22 @@
       control("color", el("input", { type: "color" }), () => was.color),
       control("size", el("input", { type: "range", min: 80, max: 150, step: 5 }), () => 100),
       control("pad", el("input", { type: "range", min: 0, max: 160, step: 4 }), () => was.pad),
-    ];
+    ].filter((c) => names.includes(c.name));
     const hide = el("input", { type: "checkbox", checked: !!row().hide });
     hide.addEventListener("change", () => set("hide", hide.checked ? 1 : null));
+    return { fields: controls.map((c) => c.node), hide, nodes: [...controls.map((c) => c.node), el("label", { className: "tpm9-cv-check" }, hide, st.hide)] };
+  }
+  function openStyle(key) {
+    closePanel();
+    tools.hidden = true;
+    const node = sections[key];
+    node.classList.add("is-tpm9-styling");
+    const put = (next) => {
+      const all = { ...style.sections, [key]: next };
+      style.sections = Object.fromEntries(Object.keys(s.parts).filter((k) => all[k] && Object.keys(all[k]).length).map((k) => [k, all[k]]));
+      showStyle();
+    };
+    const { fields, hide, nodes } = styleControls(node, ["bg", "color", "size", "pad"], () => style.sections[key] || {}, put);
 
     const present = () => style.order.filter((k) => sections[k]);
     const shift = (by) => {
@@ -659,10 +667,10 @@
     panel = el("div", { className: "tpm9-cv-panel" },
       el("div", { className: "tpm9-cv-panel__head" }, el("h2", { textContent: s.parts[key][1] }), close),
       ...(s.movable.includes(key) ? [el("div", { className: "tpm9-cv-moves" }, up, down)] : []),
-      ...controls.map((c) => c.node),
-      el("label", { className: "tpm9-cv-check" }, hide, st.hide),
+      ...nodes,
       button(st.reset, () => {
-        Object.keys(row()).forEach((name) => set(name, null));
+        put({});
+        changed();
         openStyle(key);
       }),
       el("label", { className: "tpm9-cv-scope" }, st.scope, scope), note);
@@ -671,7 +679,7 @@
     panel.addEventListener("keydown", (e) => e.key === "Escape" && close.click());
     // Changing how a section looks makes a shared style this tour's own, unless "All tours" is chosen.
     if (style.scope === "shared") {
-      [...controls.map((c) => c.node), hide, up, down].forEach((x) => x.addEventListener(x === hide ? "change" : x === up || x === down ? "click" : "input", () => {
+      [...fields, hide, up, down].forEach((x) => x.addEventListener(x === hide ? "change" : x === up || x === down ? "click" : "input", () => {
         style = { ...style, scope: "tour" };
         scope.value = "tour";
         changed();
@@ -970,6 +978,24 @@
     const next = rows.slice(index + 1).find((other) => other.nodes.length);
     row.nodes.forEach((node) => sectionEnd.parentNode.insertBefore(node, next ? next.nodes[0] : sectionEnd));
   }
+  /** The box that carries a row's colours: never a live section's wrapper, which may have no box. */
+  const lookElement = (row) => {
+    const node = rowElement(row);
+    return node.matches(".tpm9-section-block") ? node.firstElementChild : node;
+  };
+  let nextLook = 1;
+  function showLook(row) {
+    row.sheet?.remove();
+    if (!Object.keys(row.look).length) return;
+    const node = lookElement(row);
+    node.dataset.tpm9Look = row.mark = row.mark || String(nextLook++);
+    row.sheet = el("style", {
+      textContent: Object.entries(row.look).map(([name, value]) =>
+        page.look.rules[name].replaceAll("{s}", `body [data-tpm9-look="${row.mark}"]:not(#_)`).replaceAll("{v}", value)).join(""),
+    });
+    document.head.append(row.sheet);
+  }
+  rows.filter(rowElement).forEach(showLook);
   function addRowHandle(row) {
     const node = rowElement(row);
     if (!node || isBare(row) || node.matches("img, hr")) return;
@@ -983,6 +1009,12 @@
     tools.hidden = true;
     const node = rowElement(row);
     node.classList.add("is-tpm9-styling");
+    const styled = lookElement(row);
+    // The slideshow's photos cover its background.
+    const { nodes } = styleControls(styled, styled.matches(".tp-hero") ? ["color", "size", "pad"] : ["bg", "color", "size", "pad"], () => row.look, (next) => {
+      row.look = next;
+      showLook(row);
+    });
     const shift = (by) => {
       const shown = shownRows();
       const other = shown[shown.indexOf(row) + by];
@@ -1010,6 +1042,13 @@
     panel = el("div", { className: "tpm9-cv-panel" },
       el("div", { className: "tpm9-cv-panel__head" }, el("h2", { textContent: rowName(row) }), close),
       el("div", { className: "tpm9-cv-moves" }, up, down),
+      ...nodes,
+      button(st.reset, () => {
+        row.look = {};
+        showLook(row);
+        changed();
+        openRow(row);
+      }),
       button(t.addBelow, () => openAdd(row)),
       ...(row.copy ? [button(t.copy, () => copyRow(row))] : []),
       button(t.removeAll, () => removeRow(row)));
@@ -1046,6 +1085,7 @@
     rows.splice(index, 0, row);
     putNodes(row, index);
     row.nodes.forEach((node) => node.nodeType === 1 && setup(node, raw).forEach(addPhotoButton));
+    showLook(row);
     addRowHandle(row);
     Object.entries(read()).forEach(([key, value]) => {
       if (!(key in original)) original[key] = baseOf?.(key) ?? JSON.stringify(value);
@@ -1063,6 +1103,7 @@
       qa(".tpm9-cv-handle", root).forEach((x) => x.remove());
       [root, ...qa("*", root)].forEach((node) => {
         node.classList.remove("is-tpm9-styling");
+        node.removeAttribute("data-tpm9-look");
         node.removeAttribute("id");
         ["tpm9Block", "tpm9Image", "tpm9Link"].forEach((name) => {
           const from = node.dataset[name];
@@ -1074,7 +1115,7 @@
     });
     const { entry } = row;
     const copy = entry.new ? { new: entry.new, id } : { copy: entry.n ?? entry.copy, id };
-    insertRow({ entry: copy, copy: true, nodes }, row, null, (key) => {
+    insertRow({ entry: copy, copy: true, nodes, look: row.look, saved: row.saved }, row, null, (key) => {
       const [group, name] = key.split(".");
       return original[group + "." + sources[name]];
     });
@@ -1104,7 +1145,7 @@
           if (response.ok) result = await response.json();
         } catch (e) {} // Told below.
         const holder = el("div", { innerHTML: result?.html || "" });
-        const row = { entry: { new: type, id }, copy: !type.startsWith("home-"), nodes: Array.from(holder.childNodes) };
+        const row = { entry: { new: type, id }, copy: !type.startsWith("home-"), nodes: Array.from(holder.childNodes), look: {}, saved: {} };
         if (!rowElement(row)) {
           status.textContent = result ? t.nothing : t.addFailed;
           qa("button", list).forEach((b) => (b.disabled = false));

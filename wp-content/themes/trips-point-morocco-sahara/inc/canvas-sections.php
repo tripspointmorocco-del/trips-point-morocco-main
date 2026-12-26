@@ -81,7 +81,8 @@ function tpm9_page_mark_sections( $blocks, $marked ) {
     $out = array();
     foreach ( $list as $i => $block ) {
         if ( isset( $at['items'][ $i ] ) ) {
-            $out[] = '<template data-tpm9-section="' . $at['items'][ $i ] . '"' . ( 0 === strpos( (string) $block['blockName'], 'tpm/' ) ? '' : ' data-tpm9-copy' ) . '></template>';
+            $out[] = '<template data-tpm9-section="' . $at['items'][ $i ] . '"' . ( 0 === strpos( (string) $block['blockName'], 'tpm/' ) ? '' : ' data-tpm9-copy' )
+                . ' data-tpm9-look="' . esc_attr( wp_json_encode( (object) tpm9_style_row_clean( $block['attrs'][ TPM9_LOOK ] ?? null ) ) ) . '"></template>';
         }
         $out[] = $block;
     }
@@ -203,7 +204,7 @@ function tpm9_section_without_ids( $blocks ) {
 
 /**
  * Rebuilds the page from the canvas's list of sections: { n } kept, { copy, id } copied, { new, id }
- * added. A section that is not in the list is removed.
+ * added. Each may carry 'look', its colours and spacing. A section that is not in the list is removed.
  *
  * @param callable $edit Applies the edits: ( blocks, first number, key prefix ) => blocks.
  * @return array|WP_Error The page's blocks.
@@ -246,6 +247,7 @@ function tpm9_page_arrange( $post, $blocks, $wanted, $edit ) {
         }
         $used[ $id ] = true;
         foreach ( $found as $block ) {
+            $block = isset( $entry['look'] ) ? tpm9_look_set( $block, $entry['look'] ) : $block;
             array_push( $out, "\n\n", $block );
             ++$count;
         }

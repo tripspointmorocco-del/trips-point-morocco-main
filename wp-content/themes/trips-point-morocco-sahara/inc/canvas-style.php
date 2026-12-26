@@ -59,6 +59,45 @@ function tpm9_tour_style_rules() {
     );
 }
 
+/** One section's settings with only known names and safe values. */
+function tpm9_style_row_clean( $in ) {
+    $row = array();
+    if ( ! is_array( $in ) ) {
+        return $row;
+    }
+    foreach ( array( 'bg', 'color' ) as $name ) {
+        $hex = isset( $in[ $name ] ) && is_string( $in[ $name ] ) ? sanitize_hex_color( $in[ $name ] ) : '';
+        if ( $hex ) {
+            $row[ $name ] = $hex;
+        }
+    }
+    foreach ( array( 'size' => array( 80, 150 ), 'pad' => array( 0, 160 ) ) as $name => $range ) {
+        if ( isset( $in[ $name ] ) && is_numeric( $in[ $name ] ) ) {
+            $row[ $name ] = max( $range[0], min( $range[1], (int) $in[ $name ] ) );
+        }
+    }
+    if ( ! empty( $in['hide'] ) ) {
+        $row['hide'] = 1;
+    }
+    return $row;
+}
+
+/** Words for the style controls, on tours and pages. */
+function tpm9_style_texts() {
+    return array(
+        'style'   => __( 'Style', 'mde' ),
+        'bg'      => __( 'Background', 'mde' ),
+        'color'   => __( 'Text colour', 'mde' ),
+        'size'    => __( 'Text size', 'mde' ),
+        'pad'     => __( 'Space above and below', 'mde' ),
+        'hide'    => __( 'Hide on phones', 'mde' ),
+        'current' => __( 'as designed', 'mde' ),
+        'clear'   => __( 'Clear', 'mde' ),
+        'reset'   => __( 'Reset section', 'mde' ),
+        'close'   => __( 'Close', 'mde' ),
+    );
+}
+
 /** @return array{order:string[],sections:array<string,array>} */
 function tpm9_tour_style_clean( $style ) {
     $style = is_array( $style ) ? $style : array();
@@ -67,25 +106,7 @@ function tpm9_tour_style_clean( $style ) {
     $order = array_merge( $order, array_values( array_diff( TPM9_TOUR_SECTIONS, $order ) ) );
     $clean = array( 'order' => $order, 'sections' => array() );
     foreach ( array_keys( tpm9_tour_style_parts() ) as $key ) {
-        $in  = $style['sections'][ $key ] ?? null;
-        $row = array();
-        if ( ! is_array( $in ) ) {
-            continue;
-        }
-        foreach ( array( 'bg', 'color' ) as $name ) {
-            $hex = isset( $in[ $name ] ) && is_string( $in[ $name ] ) ? sanitize_hex_color( $in[ $name ] ) : '';
-            if ( $hex ) {
-                $row[ $name ] = $hex;
-            }
-        }
-        foreach ( array( 'size' => array( 80, 150 ), 'pad' => array( 0, 160 ) ) as $name => $range ) {
-            if ( isset( $in[ $name ] ) && is_numeric( $in[ $name ] ) ) {
-                $row[ $name ] = max( $range[0], min( $range[1], (int) $in[ $name ] ) );
-            }
-        }
-        if ( ! empty( $in['hide'] ) ) {
-            $row['hide'] = 1;
-        }
+        $row = tpm9_style_row_clean( $style['sections'][ $key ] ?? null );
         if ( $row ) {
             $clean['sections'][ $key ] = $row;
         }
@@ -139,17 +160,7 @@ function tpm9_tour_style_config( $id ) {
         'movable'  => tpm9_layout_block_names( 'tour' ) ? array() : TPM9_TOUR_SECTIONS, // A saved page layout sets its own order.
         'parts'    => $parts,
         'rules'    => array_replace( tpm9_tour_style_rules(), array( 'hide' => '{s}{opacity:.45}' ) ), // Still there to edit, but faded.
-        'text'     => array(
-            'style'   => __( 'Style', 'mde' ),
-            'bg'      => __( 'Background', 'mde' ),
-            'color'   => __( 'Text colour', 'mde' ),
-            'size'    => __( 'Text size', 'mde' ),
-            'pad'     => __( 'Space above and below', 'mde' ),
-            'hide'    => __( 'Hide on phones', 'mde' ),
-            'current' => __( 'as designed', 'mde' ),
-            'clear'   => __( 'Clear', 'mde' ),
-            'reset'   => __( 'Reset section', 'mde' ),
-            'close'   => __( 'Close', 'mde' ),
+        'text'     => tpm9_style_texts() + array(
             'scope'   => __( 'Use this style and order on', 'mde' ),
             'tour'    => __( 'This tour only', 'mde' ),
             'allOpt'  => __( 'All tours', 'mde' ),
