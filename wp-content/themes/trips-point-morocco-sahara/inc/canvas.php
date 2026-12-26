@@ -143,7 +143,7 @@ add_action( 'wp_enqueue_scripts', static function () {
         return;
     }
     $photos = current_user_can( 'upload_files' );
-    if ( $photos ) {
+    if ( $photos ) { // Also for the logo.
         wp_enqueue_media( array( 'post' => $id ) );
     }
     $post = get_post( $id );
@@ -159,6 +159,7 @@ add_action( 'wp_enqueue_scripts', static function () {
         'undo'     => is_array( $undo ) && ( $undo['modified'] ?? '' ) === $post->post_modified_gmt,
         'page'     => $page,
         'photos'   => $page ? $page['photos'] : ( $photos ? tpm9_canvas_photos( $id ) : null ),
+        'site'     => tpm9_site_config(),
         'types'    => tpm9_timeline_types(),
         'style'    => $page ? null : tpm9_tour_style_config( $id ),
         'day'      => tpm9_format_mod( 'mde_label_day', __( 'Day %d', 'mde' ) ),
@@ -245,9 +246,19 @@ function tpm9_canvas_raw_meta( $id, $key ) {
     return isset( $all[ $key ][0] ) ? maybe_unserialize( $all[ $key ][0] ) : null;
 }
 
-/** A theme setting exactly as saved, or null when it was never set. */
+/** A theme setting (or the site name or tagline) exactly as saved, or null when it was never set. */
 function tpm9_canvas_raw_setting( $key ) {
-    return get_theme_mods()[ $key ] ?? null;
+    return tpm9_site_is_option( $key ) ? get_option( $key ) : get_theme_mods()[ $key ] ?? null;
+}
+
+function tpm9_canvas_put_setting( $key, $value ) {
+    if ( tpm9_site_is_option( $key ) ) {
+        update_option( $key, $value );
+    } elseif ( null === $value ) {
+        remove_theme_mod( $key );
+    } else {
+        set_theme_mod( $key, $value );
+    }
 }
 
 function tpm9_canvas_put_meta( $id, $key, $value ) {
@@ -277,7 +288,7 @@ function tpm9_canvas_save( $request ) {
         }
         foreach ( $undo['settings']['new'] ?? array() as $key => $value ) {
             if ( tpm9_canvas_raw_setting( $key ) !== $value ) {
-                return new WP_Error( 'tpm9_no_undo', __( 'This section was changed again somewhere else since that save, so it cannot be undone.', 'mde' ), array( 'status' => 409 ) );
+                return new WP_Error( 'tpm9_no_undo', __( 'Something in that save was changed again somewhere else, so it cannot be undone.', 'mde' ), array( 'status' => 409 ) );
             }
         }
         $settings = $undo['settings']['old'] ?? array();
@@ -291,7 +302,11 @@ function tpm9_canvas_save( $request ) {
             return $change;
         }
         list( $meta, $fields, $shared ) = $change;
-        $settings = $change[3] ?? array();
+        $site = tpm9_site_changes( $data );
+        if ( is_wp_error( $site ) ) {
+            return $site;
+        }
+        $settings = ( $change[3] ?? array() ) + $site;
         $undo = array( 'post' => array() );
         foreach ( $fields as $key => $value ) {
             $undo['post'][ $key ] = $post->$key;
@@ -325,11 +340,7 @@ function tpm9_canvas_save( $request ) {
         $old = array();
         foreach ( $settings as $key => $value ) {
             $old[ $key ] = tpm9_canvas_raw_setting( $key );
-            if ( null === $value ) {
-                remove_theme_mod( $key );
-            } else {
-                set_theme_mod( $key, $value );
-            }
+            tpm9_canvas_put_setting( $key, $value );
         }
         if ( empty( $data['undo'] ) ) {
             $undo['settings'] = array( 'old' => $old, 'new' => $settings );
