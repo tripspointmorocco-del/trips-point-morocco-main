@@ -46,12 +46,11 @@ function tpm9_group_prices_table( $tour_id, $name, $count = TPM9_GROUP_PRICE_ROW
 }
 
 /**
- * Save posted price rows for one tour; empty rows are dropped.
+ * Posted price rows, cleaned and sorted; empty rows are dropped.
  *
- * @param int   $tour_id Tour ID.
- * @param array $input   Posted rows (unslashed).
+ * @param array $input Posted rows (unslashed).
  */
-function tpm9_group_prices_store( $tour_id, $input ) {
+function tpm9_group_prices_clean( $input ) {
     $rows = array();
     foreach ( array_slice( is_array( $input ) ? $input : array(), 0, TPM9_GROUP_PRICE_ROWS ) as $row ) {
         $min   = isset( $row['min'] ) ? absint( $row['min'] ) : 0;
@@ -61,14 +60,19 @@ function tpm9_group_prices_store( $tour_id, $input ) {
             $rows[] = array( 'min' => $min, 'max' => max( $min, $max ), 'price' => round( $price, 2 ) );
         }
     }
-    if ( ! $rows ) {
-        delete_post_meta( $tour_id, '_mde_group_prices' );
-        return;
-    }
     usort( $rows, static function ( $a, $b ) {
         return $a['min'] <=> $b['min'];
     } );
-    update_post_meta( $tour_id, '_mde_group_prices', $rows );
+    return $rows;
+}
+
+function tpm9_group_prices_store( $tour_id, $input ) {
+    $rows = tpm9_group_prices_clean( $input );
+    if ( $rows ) {
+        update_post_meta( $tour_id, '_mde_group_prices', $rows );
+    } else {
+        delete_post_meta( $tour_id, '_mde_group_prices' );
+    }
 }
 
 /* Tour editor box ------------------------------------------------------- */

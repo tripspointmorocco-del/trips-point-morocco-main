@@ -1,0 +1,44 @@
+/* Tour canvas controls. Loaded only for an editor with ?tpm9_canvas=1. */
+.tpm9-canvas body { padding-bottom: 5rem; }
+/* The phone booking bar would cover the canvas bar; the pencils would cover the text. */
+.tpm9-canvas :is(.tpm92-mobile-book, .tpm9-pencil, #wp-admin-bar-tpm9-pencils) { display: none !important; }
+
+[data-tpm9-edit] { outline: 1px dashed currentColor; outline-offset: 3px; cursor: text; user-select: text; }
+[data-tpm9-edit]:hover { outline-style: solid; }
+[data-tpm9-edit]:focus { outline: 2px solid #2271b1; background: rgb(34 113 177 / .08); }
+[data-tpm9-edit]:empty::before { content: attr(data-tpm9-hint); opacity: .6; }
+:is(strong, small)[data-tpm9-part] { display: block; width: fit-content; min-width: 3rem; margin-block: .4rem; }
+.tpm9-canvas #tour-prices table { cursor: pointer; outline: 1px dashed #2271b1; outline-offset: 3px; }
+
+/* WordPress gallery window: these options do nothing for a tour. */
+.tpm9-canvas .media-modal :is(.gallery-settings, .attachments .describe) { display: none; }
+
+.tpm9-cv-bar, .tpm9-cv-tools, .tpm9-cv-dialog { color: #1d2327; font: 14px/1.4 system-ui, sans-serif; }
+.tpm9-cv-bar { position: fixed; inset: auto 0 0; z-index: 99990; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .625rem 1rem; background: #fff; border-top: 1px solid #c3c4c7; }
+.tpm9-cv-status { flex: 1 1 14rem; }
+.tpm9-cv-status.is-error { color: #b32d2e; font-weight: 600; }
+.tpm9-cv-tools { position: fixed; z-index: 99991; display: flex; flex-wrap: wrap; gap: .25rem; max-width: calc(100vw - 16px); padding: .25rem; background: #fff; border: 1px solid #8c8f94; }
+.tpm9-cv-tools span { display: flex; gap: .25rem; }
+.tpm9-cv-tools[hidden], .tpm9-cv-tools [hidden], .tpm9-cv-bar [hidden] { display: none; }
+:is(.tpm9-cv-bar, .tpm9-cv-tools, .tpm9-cv-dialog) :is(button, select, input) { min-height: 40px; padding: 0 .75rem; color: inherit; font: inherit; background: #fff; border: 1px solid #8c8f94; }
+:is(.tpm9-cv-bar, .tpm9-cv-tools, .tpm9-cv-dialog) button { min-width: 40px; cursor: pointer; }
+:is(.tpm9-cv-bar, .tpm9-cv-tools, .tpm9-cv-dialog) button:hover { background: #f0f0f1; }
+:is(.tpm9-cv-bar, .tpm9-cv-dialog) button.is-main { color: #fff; background: #2271b1; border-color: #2271b1; }
+:is(.tpm9-cv-bar, .tpm9-cv-dialog) button.is-main:hover { background: #135e96; }
+.tpm9-cv-bar button:disabled { opacity: .5; cursor: default; }
+:is(.tpm9-cv-bar, .tpm9-cv-tools, .tpm9-cv-dialog) :focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; }
+
+.tpm9-cv-dialog { width: min(32rem, calc(100vw - 2rem)); max-height: 85vh; margin: auto; padding: 1.25rem; overflow: auto; background: #fff; border: 1px solid #8c8f94; }
+.tpm9-cv-dialog::backdrop { background: rgb(0 0 0 / .5); }
+.tpm9-cv-dialog :is(h2, h3) { margin: 0 0 .75rem; color: inherit; font: 600 1.125rem/1.3 system-ui, sans-serif; }
+.tpm9-cv-dialog h3 { margin-top: 1.25rem; font-size: 1rem; }
+.tpm9-cv-dialog label { display: block; margin-bottom: .75rem; }
+.tpm9-cv-dialog input { width: 100%; }
+.tpm9-cv-dialog table { width: 100%; border-collapse: collapse; }
+.tpm9-cv-dialog :is(th, td) { padding: .125rem; text-align: left; }
+
+@media (max-width: 600px) {
+  .tpm9-cv-bar { padding: .5rem; }
+  .tpm9-cv-status { flex-basis: 100%; }
+  .tpm9-cv-bar button { padding: 0 .625rem; }
+}

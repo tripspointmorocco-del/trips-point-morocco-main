@@ -52,23 +52,29 @@ while ( have_posts() ) :
     $itinerary     = tpm9_tour_list( $id, 'itinerary' );
     $accommodation = $itinerary ? (array) get_post_meta( $id, '_tpm9_itinerary_accommodation', true ) : array();
     $timeline      = tpm9_tour_timeline( $id );
+    $timeline      = $itinerary ? $timeline : tpm9_canvas_fill( $timeline, array( 'type' => 'stop', 'title' => ' ', 'detail' => '', 'duration' => '', 'day' => '' ) );
     $has_itinerary = $itinerary || $timeline || $map_images || $has_route || '' !== $itinerary_map;
     $included      = tpm9_tour_list( $id, 'included' );
     $excluded      = tpm9_tour_list( $id, 'excluded' );
     $important     = tpm92_lines( tpm92_meta( $id, 'important_info' ) );
     $not_suitable  = tpm92_lines( tpm92_meta( $id, 'not_suitable' ) );
-    $faq           = tpm9_tour_list( $id, 'faq' );
+    $faq           = tpm9_canvas_fill( tpm9_tour_list( $id, 'faq' ) );
+    $highlights    = tpm9_canvas_fill( $highlights );
+    $included      = tpm9_canvas_fill( $included );
+    $excluded      = tpm9_canvas_fill( $excluded );
+    $important     = tpm9_canvas_fill( $important );
+    $not_suitable  = tpm9_canvas_fill( $not_suitable );
     // Good to know: the site-wide text from the Customizer when set (it applies to every tour), otherwise the tour's own cancellation summary.
     $info_cancellation = trim( (string) get_theme_mod( 'mde_info_cancellation_text', '' ) ) ?: trim( $cancellation );
     $has_info      = $important || $not_suitable || $info_cancellation;
     $has_included  = $included || $excluded;
     $facts         = array_filter( array(
-        array( 'clock', get_theme_mod( 'mde_label_duration', __( 'Duration', 'mde' ) ), $duration ),
-        array( 'users', get_theme_mod( 'mde_label_group_size', __( 'Group size', 'mde' ) ), $group_size ),
-        array( 'car', get_theme_mod( 'mde_label_transport', __( 'Transport', 'mde' ) ), $transport ),
-        array( 'shield', get_theme_mod( 'mde_label_cancellation', __( 'Cancellation', 'mde' ) ), $cancellation ),
+        array( 'clock', get_theme_mod( 'mde_label_duration', __( 'Duration', 'mde' ) ), $duration, 'duration' ),
+        array( 'users', get_theme_mod( 'mde_label_group_size', __( 'Group size', 'mde' ) ), $group_size, 'group_size' ),
+        array( 'car', get_theme_mod( 'mde_label_transport', __( 'Transport', 'mde' ) ), $transport, 'transport' ),
+        array( 'shield', get_theme_mod( 'mde_label_cancellation', __( 'Cancellation', 'mde' ) ), $cancellation, 'cancellation' ),
     ), static function ( $fact ) {
-        return '' !== trim( (string) $fact[2] );
+        return tpm9_canvas_tour() || '' !== trim( (string) $fact[2] );
     } );
     $tabs = array_filter( array(
         'overview'  => get_theme_mod( 'mde_label_overview', __( 'Overview', 'mde' ) ),
@@ -111,8 +117,8 @@ while ( have_posts() ) :
                         <?php if ( $rating['count'] ) : ?>
                             <li><a href="#reviews"><?php echo tpm9_rating_html( (float) $rating['average'], (int) $rating['count'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></li>
                         <?php endif; ?>
-                        <?php if ( $route ) : ?>
-                            <li><?php echo tpm9_icon( 'pin', 18 ); // phpcs:ignore ?><?php echo esc_html( $route ); ?></li>
+                        <?php if ( $route || tpm9_canvas_tour() ) : ?>
+                            <li><?php echo tpm9_icon( 'pin', 18 ); // phpcs:ignore ?><?php echo tpm9_canvas_text( 'location', $route ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the helper. ?></li>
                         <?php endif; ?>
                         <?php if ( $style ) : ?>
                             <li><?php echo tpm9_icon( 'users', 18 ); // phpcs:ignore ?><?php echo esc_html( $style ); ?></li>
@@ -135,7 +141,7 @@ while ( have_posts() ) :
                             <div>
                                 <span class="tpm92-facts__icon"><?php echo tpm9_icon( $fact[0], 22 ); // phpcs:ignore ?></span>
                                 <dt><?php echo esc_html( $fact[1] ); ?></dt>
-                                <dd><?php echo esc_html( $fact[2] ); ?></dd>
+                                <dd><?php echo tpm9_canvas_text( $fact[3], $fact[2] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the helper. ?></dd>
                             </div>
                         <?php endforeach; ?>
                     </dl>
