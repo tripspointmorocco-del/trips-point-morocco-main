@@ -1,4 +1,4 @@
-/* Tour canvas: makes the marked parts of a tour page editable. Server side: inc/canvas.php. */
+/* Canvas: makes the marked parts of a tour or page editable. Server side: inc/canvas.php and inc/canvas-page.php. */
 (function () {
   "use strict";
   const cfg = window.tpm9Canvas;
@@ -46,26 +46,46 @@
     }
   }
 
+  /** Questions stay open while editing; this also stops the page's own scripts closing the others. */
+  function holdOpen(node) {
+    node.addEventListener("toggle", (e) => {
+      e.stopImmediatePropagation();
+      if (!e.target.open) e.target.open = true;
+    }, true);
+    node.addEventListener("click", (e) => e.target.closest("summary") && e.preventDefault());
+  }
+
   const lists = {};
   qa("[data-tpm9-list]").forEach((list) => {
     const key = list.dataset.tpm9List;
     lists[key] = list;
-    if (key === "faq") {
-      // Questions stay open while editing; this also stops tour.js closing the others.
-      list.addEventListener("toggle", (e) => {
-        e.stopImmediatePropagation();
-        if (!e.target.open) e.target.open = true;
-      }, true);
-      list.addEventListener("click", (e) => e.target.closest("summary") && e.preventDefault());
-    }
+    if (key === "faq") holdOpen(list);
     Array.from(list.children).forEach((item) => setupItem(item, key));
   });
-  const title = q(".tpm92-title");
+  const page = cfg.page;
+  const title = q(".tpm92-title, .tp-page-header__title");
   editable(title, "plain");
   const texts = qa("[data-tpm9-text]");
   texts.forEach((node) => editable(node, "plain"));
-  const blocks = qa("[data-tpm9-block]");
-  blocks.forEach((node) => editable(node, node.dataset.tpm9Block === "all" ? "body" : "rich"));
+  const blocks = qa("[data-tpm9-block]").filter((node) => {
+    // On a page, edit the saved HTML: what is shown has extras such as automatic links.
+    if (page) node.innerHTML = page.raw[node.dataset.tpm9Block];
+    return plain(node) || !q("svg, iframe, video, input", node);
+  });
+  blocks.forEach((node) => {
+    editable(node, node.dataset.tpm9Block === "all" || node.dataset.tpm9Kind === "body" ? "body" : "rich");
+    const question = page && node.closest("details");
+    if (question && !question.open) {
+      question.removeAttribute("name");
+      question.open = true;
+      holdOpen(question);
+    }
+  });
+  const settings = qa("[data-tpm9-setting]");
+  settings.forEach((node) => editable(node, "plain"));
+  const linked = qa("a[data-tpm9-link]");
+  const images = page?.images ? qa("img[data-tpm9-image]") : [];
+  let cover = page?.cover;
 
   function readItem(item, key) {
     const part = (name) => q(`[data-tpm9-part="${name}"]`, item);
@@ -80,14 +100,17 @@
 
   let price = structuredClone(cfg.price);
   let photos = cfg.photos;
-  let style = { scope: cfg.style.scope, ...structuredClone(cfg.style.current) };
+  let style = cfg.style ? { scope: cfg.style.scope, ...structuredClone(cfg.style.current) } : { sections: {}, order: [] };
 
   /** Everything on the page, by part, so only edited parts are sent. */
   function read() {
-    const parts = { price, photos, style };
+    const parts = { price, photos, style, cover };
     if (title) parts.title = plain(title);
     texts.forEach((node) => (parts["text." + node.dataset.tpm9Text] = plain(node)));
     blocks.forEach((node) => (parts["blocks." + node.dataset.tpm9Block] = html(node)));
+    settings.forEach((node) => (parts["settings." + node.dataset.tpm9Setting] = plain(node)));
+    linked.forEach((node) => (parts["links." + node.dataset.tpm9Link] = node.getAttribute("href")));
+    images.forEach((node) => (parts["images." + node.dataset.tpm9Image] = Number(node.dataset.tpm9Photo || 0)));
     Object.keys(lists).forEach((key) => {
       parts["lists." + key] = Array.from(lists[key].children).map((item) => readItem(item, key));
     });
@@ -121,8 +144,29 @@
   saveButton.disabled = true;
   const undoButton = button(t.undo, () => send({ undo: true }, t.undone));
   undoButton.hidden = !cfg.undo;
-  const bar = el("div", { className: "tpm9-cv-bar" }, status, button(t.price, () => openPrice()));
+  const bar = el("div", { className: "tpm9-cv-bar" }, status);
+  if (cfg.price) bar.append(button(t.price, () => openPrice()));
   if (cfg.photos) bar.append(button(t.photos, () => openPhotos()));
+  if (typeof cover === "number") {
+    const off = button(t.coverOff, () => {
+      cover = 0;
+      off.hidden = true;
+      const shown = q(".tp-page-header__background");
+      if (shown) shown.hidden = true;
+      changed();
+    });
+    off.hidden = !cover;
+    bar.append(button(t.cover, () => pickPhoto((photo) => {
+      cover = photo.id;
+      off.hidden = false;
+      const shown = q(".tp-page-header__background");
+      if (shown) {
+        swap(shown, photo);
+        shown.hidden = false;
+      }
+      changed(t.photosSet);
+    })), off);
+  }
   bar.append(undoButton, button(t.exit, () => (location.href = cfg.exit)), saveButton);
   document.body.append(bar);
 
@@ -200,10 +244,16 @@
     b.setAttribute("aria-label", label);
     return b;
   };
-  const textTools = el("span", {},
-    icon(t.bold, "B", format("bold")),
-    icon(t.italic, "I", format("italic")),
+  const letterTools = [icon(t.bold, "B", format("bold")), icon(t.italic, "I", format("italic"))];
+  const textTools = el("span", {}, ...letterTools,
     button(t.link, () => {
+      if (active.dataset.tpm9Link) {
+        const url = prompt(t.buttonAsk, active.getAttribute("href"));
+        if (url?.trim()) active.setAttribute("href", url.trim());
+        active.focus();
+        changed();
+        return;
+      }
       const selection = getSelection();
       const range = selection.rangeCount ? selection.getRangeAt(0).cloneRange() : null;
       const current = selection.anchorNode?.parentElement?.closest("a");
@@ -213,7 +263,8 @@
       selection.removeAllRanges();
       selection.addRange(range);
       if (current && selection.isCollapsed) selection.selectAllChildren(current);
-      if (url.trim() && url.trim() !== "https://") document.execCommand("createLink", false, url.trim());
+      if (current && url.trim()) current.setAttribute("href", url.trim()); // Keeps a button looking like a button.
+      else if (url.trim() && url.trim() !== "https://") document.execCommand("createLink", false, url.trim());
       else document.execCommand("unlink");
       changed();
     }));
@@ -263,7 +314,9 @@
     }
     active = node;
     const found = itemOf(node);
-    textTools.hidden = node.dataset.tpm9Edit === "plain";
+    const isPlain = node.dataset.tpm9Edit === "plain";
+    letterTools.forEach((b) => (b.hidden = isPlain));
+    textTools.hidden = isPlain && !node.dataset.tpm9Link;
     itemTools.hidden = !found;
     stepTools.hidden = found?.key !== "timeline";
     if (found?.key === "timeline") {
@@ -413,7 +466,7 @@
 
   /* Style and order ----------------------------------------------------- */
 
-  const s = cfg.style;
+  const s = cfg.style || { parts: {}, movable: [], text: {} }; // Pages have no section styles yet.
   const st = s.text;
   const sections = {};
   Object.entries(s.parts).forEach(([key, [selector]]) => {
@@ -581,6 +634,33 @@
   });
 
   /* Photos -------------------------------------------------------------- */
+
+  function pickPhoto(use) {
+    const frame = wp.media({ title: t.photo, library: { type: "image" }, multiple: false });
+    frame.on("select", () => use(frame.state().get("selection").first().toJSON()));
+    frame.open();
+  }
+  function swap(img, photo) {
+    img.removeAttribute("srcset");
+    img.removeAttribute("sizes");
+    img.src = photo.sizes?.large?.url || photo.url;
+    img.alt = photo.alt || "";
+  }
+  images.forEach((img) => {
+    const change = button(t.photo, () => pickPhoto((photo) => {
+      swap(img, photo);
+      img.dataset.tpm9Photo = photo.id;
+      changed();
+    }), "tpm9-cv-handle");
+    const host = img.closest(".wp-block-cover, .wp-block-media-text__media, figure") || img.parentElement;
+    host.classList.add("tpm9-cv-host");
+    if ((getComputedStyle(host).maskImage || "none") !== "none") change.classList.add("is-centred"); // A shaped photo would cut off its corner.
+    host.append(change);
+    img.addEventListener("click", (e) => {
+      e.preventDefault();
+      change.click();
+    });
+  });
 
   // WordPress's own gallery window: add, remove and drag to reorder. The first photo is the cover.
   function openPhotos() {

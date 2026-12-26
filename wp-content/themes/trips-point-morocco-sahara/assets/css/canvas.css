@@ -1,4 +1,4 @@
-/* Tour canvas controls. Loaded only for an editor with ?tpm9_canvas=1. */
+/* Canvas controls. Loaded only for an editor with ?tpm9_canvas=1. */
 .tpm9-canvas body { padding-bottom: 5rem; }
 /* The phone booking bar would cover the canvas bar; the pencils would cover the text. */
 .tpm9-canvas :is(.tpm92-mobile-book, .tpm9-pencil, #wp-admin-bar-tpm9-pencils) { display: none !important; }
@@ -40,6 +40,7 @@
 .tpm9-cv-host { position: relative; }
 .tpm9-cv-host.is-tpm9-styling { outline: 2px solid #2271b1; outline-offset: 4px; }
 .tpm9-cv-host > .tpm9-cv-handle { position: absolute; top: 0; right: 0; z-index: 5; min-height: 32px; padding: 0 .625rem; color: #fff; font: 600 12px/1 system-ui, sans-serif; background: #2271b1; border: 0; cursor: pointer; }
+.tpm9-cv-host > .tpm9-cv-handle.is-centred { top: 50%; right: 50%; transform: translate(50%, -50%); }
 .tpm9-cv-handle:hover { background: #135e96; }
 .tpm9-cv-handle:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 
