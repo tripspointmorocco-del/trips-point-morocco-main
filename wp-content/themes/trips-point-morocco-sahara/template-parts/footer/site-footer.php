@@ -30,7 +30,7 @@ $tpm9_columns = array(
         <div class="tp-footer__brand">
             <?php tpm9_branding( 'tp-brand tp-brand--light' ); ?>
             <div class="tp-footer__about"><?php echo wp_kses_post( wpautop( tpm9_mod( 'mde_footer_about' ) ) ); ?></div>
-            <?php if ( $tpm9_address || preg_replace( '/\D+/', '', $tpm9_phone ) || $tpm9_email ) : ?>
+            <?php if ( $tpm9_address || preg_replace( '/\D+/', '', $tpm9_phone ) || $tpm9_email || tpm9_opt( 'hours' ) ) : ?>
                 <ul class="tp-footer__contact">
                     <?php if ( $tpm9_address ) : ?>
                         <li><?php echo tpm9_icon( 'pin', 18 ); // phpcs:ignore ?><span><?php echo esc_html( $tpm9_address ); ?></span></li>
@@ -40,6 +40,9 @@ $tpm9_columns = array(
                     <?php endif; ?>
                     <?php if ( $tpm9_email ) : ?>
                         <li><?php echo tpm9_icon( 'mail', 18 ); // phpcs:ignore ?><a href="<?php echo esc_url( 'mailto:' . $tpm9_email ); ?>"><?php echo esc_html( $tpm9_email ); ?></a></li>
+                    <?php endif; ?>
+                    <?php if ( tpm9_opt( 'hours' ) ) : ?>
+                        <li><?php echo tpm9_icon( 'clock', 18 ); // phpcs:ignore ?><span><?php echo esc_html( tpm9_opt( 'hours' ) ); ?></span></li>
                     <?php endif; ?>
                 </ul>
             <?php endif; ?>

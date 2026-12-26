@@ -82,6 +82,7 @@ foreach ( array(
     'edit-button',
     'style-extras',
     'form-fields',
+    'editor-extras',
 ) as $tpm9_file ) {
     require_once TPM9_THEME_DIR . '/inc/' . $tpm9_file . '.php';
 }
