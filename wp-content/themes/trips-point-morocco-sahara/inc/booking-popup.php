@@ -4,7 +4,7 @@
  *
  * A link under the request form opens a native <dialog> that states the booking terms
  * (free cancellation, reserve now and pay later, and so on). Every text is edited in
- * Appearance → Customize → Trips Point → Booking Popup; colours, corner radius and fonts
+ * Appearance → Customize → Trips Point → Booking Popup; colours and fonts
  * come from the global theme settings through the --tp-* tokens.
  *
  * The default wording restates the Refund Policy page (free cancellation up to 48 hours,
@@ -48,7 +48,7 @@ function tpm9_booking_popup_mod( $key ) {
 function tpm9_booking_popup_customize( $wp_customize ) {
     $wp_customize->add_section( 'mde_booking_popup', array(
         'title'       => __( 'Booking Popup', 'mde' ),
-        'description' => __( 'The "How booking works" popup on the booking request page: cancellation and payment terms. Colours, fonts and corner radius follow Brand & Design. Make sure the texts match your Refund Policy page.', 'mde' ),
+        'description' => __( 'The "How booking works" popup on the booking request page: cancellation and payment terms. Colours and fonts follow Brand & Design. Make sure the texts match your Refund Policy page.', 'mde' ),
         'panel'       => 'mde_panel',
     ) );
     $defaults = tpm9_booking_popup_defaults();

@@ -20,11 +20,7 @@ function tpm9_customize_register( $wp_customize ) {
 		$wp_customize->add_setting( $id, array( 'default' => $setting[1], 'sanitize_callback' => 'sanitize_hex_color' ) );
 		$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, $id, array( 'label' => $labels[ $id ][0], 'description' => $labels[ $id ][1], 'section' => 'mde_brand' ) ) );
 	}
-	$wp_customize->add_setting( 'mde_radius', array( 'default' => 12, 'sanitize_callback' => 'absint' ) );
-	$wp_customize->add_control( 'mde_radius', array( 'label' => __( 'Corner radius for cards and buttons (px)', 'mde' ), 'section' => 'mde_brand', 'type' => 'number', 'input_attrs' => array( 'min' => 0, 'max' => 28 ) ) );
 
-	$wp_customize->add_setting( 'mde_button_shape', array( 'default' => 'rounded', 'sanitize_callback' => 'tpm9_sanitize_button_shape' ) );
-	$wp_customize->add_control( 'mde_button_shape', array( 'label' => __( 'Button shape', 'mde' ), 'section' => 'mde_brand', 'type' => 'select', 'choices' => tpm9_button_shapes() ) );
 	$wp_customize->add_setting( 'mde_section_space', array( 'default' => 100, 'sanitize_callback' => 'tpm9_sanitize_section_space' ) );
 	$wp_customize->add_control( 'mde_section_space', array( 'label' => __( 'Space between sections (%)', 'mde' ), 'description' => __( '100 is the current spacing. Lower is tighter, higher is airier.', 'mde' ), 'section' => 'mde_brand', 'type' => 'number', 'input_attrs' => array( 'min' => 60, 'max' => 160, 'step' => 5 ) ) );
 	$wp_customize->add_setting( 'mde_page_width', array( 'default' => 1240, 'sanitize_callback' => 'tpm9_sanitize_page_width' ) );
