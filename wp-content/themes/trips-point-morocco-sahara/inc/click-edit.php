@@ -180,7 +180,12 @@ add_action( 'wp_footer', static function () {
     .tpm9-pencil{position:absolute;z-index:9990;display:flex;align-items:center;gap:4px;min-width:32px;height:32px;padding:0 10px;justify-content:center;border:2px solid #fff;border-radius:999px;background:#0a6c74;color:#fff!important;font:600 12px/1 sans-serif;text-decoration:none!important;box-shadow:0 2px 8px rgba(0,0,0,.35)}
     .tpm9-pencil:hover,.tpm9-pencil:focus{background:#0073aa;outline:2px solid #ffb900}
     .tpm9-pencils-off .tpm9-pencil{display:none!important}
-    @media (max-width:782px){#wpadminbar li#wp-admin-bar-tpm9-pencils{display:block}}
+    /* A pencil icon on phones: the words push the profile picture onto the menu button. */
+    @media (max-width:782px){
+        #wpadminbar li#wp-admin-bar-tpm9-pencils{display:block}
+        #wpadminbar li#wp-admin-bar-tpm9-pencils a{font-size:0;padding:0 12px}
+        #wpadminbar li#wp-admin-bar-tpm9-pencils a::before{content:'\270e';font-size:22px;line-height:46px}
+    }
     </style>
     <script>
     (function (data) {
