@@ -1247,9 +1247,9 @@ h4 {
 }
 
 .tp-tour-card {
-  border: 1px solid rgb(0 0 0 / 0.05);
+  border: var(--tp-card-border, 1px solid rgb(0 0 0 / 0.05));
   border-radius: 16px;
-  background: var(--tp-surface);
+  background: var(--tp-card-bg, var(--tp-surface));
   box-shadow: var(--tp-shadow-card);
   transition: transform var(--tp-transition), box-shadow var(--tp-transition);
 }
@@ -2236,3 +2236,13 @@ body :is(.tp-post-card:not(.tp-post-card--featured), .tp-why__item, .tp-about__f
 body :is(.tp-post-card:not(.tp-post-card--featured), .tpm-catalog-card):hover {
   box-shadow: var(--tp-shadow-card-hover);
 }
+
+/* Review cards in a grid: the text is a summary of the review, so it is set as plain text,
+   not as a quotation; the tour sits under the reviewer as one tidy link. */
+.tp-grid--cards > .tp-quote { border-top: 4px solid var(--tp-accent-ink); }
+.tp-grid--cards > .tp-quote::before { content: none; }
+.tp-grid--cards > .tp-quote blockquote { font-family: inherit; font-size: 1.0625rem; font-style: normal; line-height: 1.65; }
+.tp-grid--cards > .tp-quote figcaption { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; column-gap: 0.875rem; row-gap: 0.875rem; }
+.tp-grid--cards > .tp-quote figcaption > span:last-child { display: contents; }
+.tp-grid--cards > .tp-quote figcaption strong { align-self: center; font-size: 1rem; overflow-wrap: anywhere; }
+.tp-grid--cards > .tp-quote figcaption a { grid-column: 1 / -1; padding: 0.625rem 0.875rem; border-radius: var(--tp-radius-sm); background: var(--tp-sand-soft); color: var(--tp-accent-ink); font-size: var(--tp-fs-sm); line-height: 1.45; text-wrap: balance; }

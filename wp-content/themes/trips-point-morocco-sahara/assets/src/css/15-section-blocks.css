@@ -34,6 +34,26 @@
   }
 }
 
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tpm9-section-block.tpm9-hide-tablet:not(.block-editor-block-list__block) {
+    display: none;
+  }
+}
+
+/* Text size per section. zoom scales each text element from its own size, whatever that is. */
+.tpm9-text-small { --tpm9-zoom: 0.9; }
+.tpm9-text-large { --tpm9-zoom: 1.15; }
+.tpm9-text-xlarge { --tpm9-zoom: 1.3; }
+
+:is(.tpm9-text-small, .tpm9-text-large, .tpm9-text-xlarge) :is(h1, h2, h3, h4, p, li, dt, dd, summary) {
+  zoom: var(--tpm9-zoom);
+}
+
+/* Not twice for text inside text. */
+:is(.tpm9-text-small, .tpm9-text-large, .tpm9-text-xlarge) :is(li, dt, dd, summary) :is(h1, h2, h3, h4, p, li) {
+  zoom: 1;
+}
+
 .tpm9-section-block.is-partly-hidden {
   outline: 1px dashed currentcolor;
   outline-offset: -1px;
@@ -591,3 +611,9 @@ a:not(:hover):not(:focus-visible) {
 .tp-contact__split .tp-contact__intro :is(h2, p) { color: inherit; }
 .type-page .tp-contact .tp-contact__split .tp-contact__intro a { color: var(--tp-surface); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
 .tp-contact .tp-contact__split > .tp-contact__form { border: 0; border-radius: 0; box-shadow: none; }
+
+/* Icons added to a button from the editor (tpm9_button_icons). */
+.wp-block-button__link .tp-icon {
+  display: inline-block;
+  vertical-align: -0.25em;
+}

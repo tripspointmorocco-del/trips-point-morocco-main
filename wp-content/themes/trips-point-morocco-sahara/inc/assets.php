@@ -363,6 +363,7 @@ function tpm9_token_declarations() {
     $css['--tp-gold']      = $css['--tp-star'];
     $css['--tp-gold-ink']  = tpm9_ink_on( $css['--tp-star'], $light );
     $css['--tp-radius']     = max( 0, min( 28, absint( get_theme_mod( 'mde_radius', 12 ) ) ) ) . 'px';
+    $css    = array_merge( $css, tpm9_card_tokens() ); // inc/style-extras.php
     $shape = tpm9_button_shape();
     if ( 'rounded' !== $shape ) {
         $css['--tp-btn-radius'] = tpm9_button_shapes_css()[ $shape ];

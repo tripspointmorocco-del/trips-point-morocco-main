@@ -80,7 +80,7 @@ if ( $tpm_mig_undo ) {
 /* ------------------------------------------------------------- definitions */
 $tpm_mig_claim_badges = array( 'best seller', 'bestseller', 'great value', 'likely to sell out', 'popular', 'top rated', 'most popular', 'selling fast' );
 $tpm_mig_demo_facts   = array(
-	'cancellation'         => array( 'Free cancellation up to 24 hours before departure' ),
+	'cancellation'         => array( 'Free cancellation up to 48 hours before departure' ),
 	'group_size'           => array( 'Up to 12 guests' ),
 	'transport'            => array( 'Air-conditioned vehicle' ),
 	'languages'            => array( 'English, French, Arabic' ),

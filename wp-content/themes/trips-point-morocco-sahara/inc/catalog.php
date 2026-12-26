@@ -283,6 +283,41 @@ function tpm9_catalog_hero( $type = '', $destination = '' ) {
 }
 
 /**
+ * Tour type and destination the archive is showing ('' for none). On a term archive the term is
+ * the only filter applied to the results (see tpm9_archive_filter_query()).
+ *
+ * @return array{0:string, 1:string} Type slug, destination slug.
+ */
+function tpm9_tour_archive_filters() {
+    if ( is_tax( 'mde_tour_type' ) ) {
+        return array( get_queried_object()->slug, '' );
+    }
+    if ( is_tax( 'mde_destination' ) ) {
+        return array( '', get_queried_object()->slug );
+    }
+    return array( sanitize_title( tpm9_get_query_value( 'type' ) ), sanitize_title( tpm9_get_query_value( 'destination' ) ) );
+}
+
+/**
+ * Photo hero with live totals. Its copy comes from the tour type or destination description,
+ * so it is edited under Tours → Tour types / Destinations.
+ */
+function tpm9_tour_archive_hero() {
+    list( $type, $destination ) = tpm9_tour_archive_filters();
+    tpm9_catalog_hero( $type, $destination );
+}
+
+/**
+ * Text about the chosen category, under the tour cards.
+ */
+function tpm9_tour_archive_category() {
+    list( $type, $destination ) = tpm9_tour_archive_filters();
+    get_template_part( 'template-parts/tours/category', null, array(
+        'filters' => array( 'mde_tour_type' => $type, 'mde_destination' => $destination ),
+    ) );
+}
+
+/**
  * Editorial introduction under the archive hero: small label, optional heading, the
  * description as a lead paragraph, and an optional "Quick answer" card. On a tour type or
  * destination the texts come from the term (Tours → Tour types / Destinations → Edit); on
