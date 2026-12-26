@@ -1247,9 +1247,9 @@ h4 {
 }
 
 .tp-tour-card {
-  border: 1px solid rgb(0 0 0 / 0.05);
+  border: var(--tp-card-border, 1px solid rgb(0 0 0 / 0.05));
   border-radius: 16px;
-  background: var(--tp-surface);
+  background: var(--tp-card-bg, var(--tp-surface));
   box-shadow: var(--tp-shadow-card);
   transition: transform var(--tp-transition), box-shadow var(--tp-transition);
 }

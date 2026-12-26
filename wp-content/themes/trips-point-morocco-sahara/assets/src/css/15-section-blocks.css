@@ -611,3 +611,9 @@ a:not(:hover):not(:focus-visible) {
 .tp-contact__split .tp-contact__intro :is(h2, p) { color: inherit; }
 .type-page .tp-contact .tp-contact__split .tp-contact__intro a { color: var(--tp-surface); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
 .tp-contact .tp-contact__split > .tp-contact__form { border: 0; border-radius: 0; box-shadow: none; }
+
+/* Icons added to a button from the editor (tpm9_button_icons). */
+.wp-block-button__link .tp-icon {
+  display: inline-block;
+  vertical-align: -0.25em;
+}

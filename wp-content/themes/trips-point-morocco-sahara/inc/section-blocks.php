@@ -144,7 +144,9 @@ function tpm9_render_section_block( $slug, $attrs = array() ) {
         $classes .= ' tpm9-section-block--styled';
     }
     $wrapper = function_exists( 'get_block_wrapper_attributes' ) ? get_block_wrapper_attributes( array( 'class' => $classes ) ) : 'class="' . esc_attr( $classes ) . '"';
-    return '<div ' . $wrapper . '>' . $html . '</div>';
+    // app.js fades these in on scroll (09-motion.css); reduced motion turns it off.
+    $reveal = empty( $attrs['animate'] ) ? '' : ' data-reveal-group';
+    return '<div ' . $wrapper . $reveal . '>' . $html . '</div>';
 }
 
 /**
@@ -227,7 +229,7 @@ function tpm9_post_layout_flags( $set = null ) {
 function tpm9_register_section_blocks() {
     $script = 'tpm9-section-blocks-editor';
     wp_register_script( $script, get_theme_file_uri( 'assets/js/section-blocks-editor.js' ), array(
-        'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-i18n', 'wp-server-side-render', 'wp-data',
+        'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-i18n', 'wp-server-side-render', 'wp-data', 'wp-hooks', 'wp-compose',
     ), tpm9_asset_version( 'assets/js/section-blocks-editor.js' ), true );
 
     $editor = array();
@@ -245,6 +247,7 @@ function tpm9_register_section_blocks() {
                 'hideMobile'  => array( 'type' => 'boolean', 'default' => false ),
                 'hideDesktop' => array( 'type' => 'boolean', 'default' => false ),
                 'hideTablet'  => array( 'type' => 'boolean', 'default' => false ),
+                'animate'     => array( 'type' => 'boolean', 'default' => false ),
                 'textSize'    => array( 'type' => 'string', 'default' => '', 'enum' => array( '', 'small', 'large', 'xlarge' ) ),
             ),
             'supports'    => array(
@@ -267,6 +270,7 @@ function tpm9_register_section_blocks() {
     wp_add_inline_script( $script, 'window.TPM9SectionBlocks = ' . wp_json_encode( array(
         'blocks'     => $editor,
         'panelSlot'  => 'tpm9-home-panel/home',
+        'icons'      => array_keys( tpm9_icon_paths() ),
         'editable'   => array( 'tpm/home-story' => 'story', 'tpm/home-trust' => 'trust', 'tpm/home-why' => 'why', 'tpm/home-final' => 'final', 'tpm/home-hero' => 'hero', 'tpm/home-comparison' => 'comparison', 'tpm/home-reviews' => 'reviews', 'tpm/home-faq' => 'faq', 'tpm/home-tours' => 'tours', 'tpm/home-blog' => 'blog' ),
     ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
 }
@@ -280,6 +284,21 @@ function tpm9_section_block_categories( $categories ) {
     return $categories;
 }
 add_filter( 'block_categories_all', 'tpm9_section_block_categories' );
+
+function tpm9_button_icons( $html, $block ) {
+    foreach ( array( 'tpmIcon' => true, 'tpmIconAfter' => false ) as $key => $before ) {
+        $icon = tpm9_icon( (string) ( $block['attrs'][ $key ] ?? '' ), 18 );
+        if ( '' === $icon ) {
+            continue;
+        }
+        $pattern = $before ? '~(<(?:a|button)\b[^>]*wp-block-button__link[^>]*>)~' : '~(</(?:a|button)>)~';
+        $html    = preg_replace_callback( $pattern, static function ( $m ) use ( $icon, $before ) {
+            return $before ? $m[1] . $icon . ' ' : ' ' . $icon . $m[1];
+        }, $html, 1 );
+    }
+    return $html;
+}
+add_filter( 'render_block_core/button', 'tpm9_button_icons', 10, 2 );
 
 function tpm9_register_section_pattern_category() {
     register_block_pattern_category( 'tpm-sections', array( 'label' => __( 'Trips Point sections', 'mde' ) ) );

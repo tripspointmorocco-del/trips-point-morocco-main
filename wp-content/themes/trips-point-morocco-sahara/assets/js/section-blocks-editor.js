@@ -13,6 +13,19 @@
   const { __ } = wp.i18n;
   const Preview = wp.serverSideRender.ServerSideRender || wp.serverSideRender.default || wp.serverSideRender;
 
+  // Icon before or after a button's label; PHP (tpm9_button_icons) draws it on the live page.
+  const iconOptions = [{ label: __("No icon", "mde"), value: "" }, ...(TPM9SectionBlocks.icons || []).map((n) => ({ label: n, value: n }))];
+  wp.hooks.addFilter("blocks.registerBlockType", "tpm9/button-icons", (settings, name) => name !== "core/button" ? settings
+    : { ...settings, attributes: { ...settings.attributes, tpmIcon: { type: "string", default: "" }, tpmIconAfter: { type: "string", default: "" } } });
+  wp.hooks.addFilter("editor.BlockEdit", "tpm9/button-icons", wp.compose.createHigherOrderComponent((BlockEdit) => (props) => {
+    if (props.name !== "core/button") return h(BlockEdit, props);
+    const pick = (key, label) => h(SelectControl, { label, value: props.attributes[key] || "", options: iconOptions, onChange: (v) => props.setAttributes({ [key]: v }) });
+    return h(Fragment, null, h(BlockEdit, props),
+      h(InspectorControls, null, h(PanelBody, { title: __("Button icon", "mde"), initialOpen: false },
+        pick("tpmIcon", __("Icon before the text", "mde")), pick("tpmIconAfter", __("Icon after the text", "mde")),
+        h("p", null, __("The icon shows on the live page, not here in the editor.", "mde")))));
+  }, "tpm9ButtonIcons"));
+
   const openPanel = () => {
     try { dispatch("core/edit-post").openGeneralSidebar(TPM9SectionBlocks.panelSlot); } catch (e) { /* panel not on this screen */ }
   };
@@ -47,6 +60,8 @@
           h(PanelBody, { title: __("Text size", "mde"), initialOpen: false },
             h(SelectControl, { label: __("Text size in this section", "mde"), value: attributes.textSize || "", onChange: (v) => setAttributes({ textSize: v }),
               options: [{ label: __("Normal", "mde"), value: "" }, { label: __("Small", "mde"), value: "small" }, { label: __("Large", "mde"), value: "large" }, { label: __("Extra large", "mde"), value: "xlarge" }] })),
+          h(PanelBody, { title: __("Animation", "mde"), initialOpen: false },
+            h(ToggleControl, { label: __("Fade in when scrolled to", "mde"), checked: !!attributes.animate, onChange: (v) => setAttributes({ animate: v }) })),
           h(PanelBody, { title: __("Visibility", "mde"), initialOpen: false },
             h(ToggleControl, { label: __("Hide on phones", "mde"), checked: !!attributes.hideMobile, onChange: (v) => setAttributes({ hideMobile: v }) }),
             h(ToggleControl, { label: __("Hide on tablets", "mde"), checked: !!attributes.hideTablet, onChange: (v) => setAttributes({ hideTablet: v }) }),
