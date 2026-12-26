@@ -84,6 +84,7 @@ foreach ( array(
     'form-fields',
     'editor-extras',
     'click-edit',
+    'canvas',
 ) as $tpm9_file ) {
     require_once TPM9_THEME_DIR . '/inc/' . $tpm9_file . '.php';
 }

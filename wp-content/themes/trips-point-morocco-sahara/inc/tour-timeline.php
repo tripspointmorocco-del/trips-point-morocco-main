@@ -216,7 +216,7 @@ function tpm9_render_timeline( $steps, $list_id = '' ) {
     $day_format   = tpm9_format_mod( 'mde_label_day', __( 'Day %d', 'mde' ) );
     $shown_day    = '';
     ?>
-    <ol class="tpm92-timeline"<?php if ( $list_id ) : ?> id="<?php echo esc_attr( $list_id ); ?>"<?php endif; ?> role="list" aria-label="<?php echo esc_attr( tpm9_mod( 'mde_tour_timeline_label' ) ); ?>">
+    <ol class="tpm92-timeline"<?php if ( $list_id ) : ?> id="<?php echo esc_attr( $list_id ); ?>"<?php endif; ?> role="list" aria-label="<?php echo esc_attr( tpm9_mod( 'mde_tour_timeline_label' ) ); ?>"<?php echo tpm9_canvas_list( 'timeline' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
         <?php foreach ( $steps as $i => $step ) : ?>
             <?php
             $type  = $step['type'];
@@ -230,14 +230,19 @@ function tpm9_render_timeline( $steps, $list_id = '' ) {
                 $shown_day = $step['day'];
             }
             $day_label = '' !== $shown_day ? sprintf( $day_format, (int) $shown_day ) : '';
-            $secondary = in_array( $type, array( 'travel', 'stop', 'optional' ), true );
+            $secondary = ! tpm9_canvas_tour() && in_array( $type, array( 'travel', 'stop', 'optional' ), true ); // The canvas shows every step.
             ?>
             <li class="tpm92-timeline__step tpm92-timeline__step--<?php echo esc_attr( $type ); ?><?php echo $i === $last ? ' is-last' : ''; ?>"<?php if ( $secondary ) : ?> data-timeline-secondary<?php endif; ?>>
                 <span class="tpm92-timeline__node" aria-hidden="true"><?php echo 'travel' === $type ? tpm9_icon( 'pin', 18 ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
                 <div class="tpm92-timeline__text">
                     <?php if ( '' !== $day_label ) : ?><span class="tpm92-timeline__day" data-timeline-day="<?php echo esc_attr( $shown_day ); ?>"<?php echo $starts_day ? '' : ' hidden'; ?>><?php echo esc_html( $day_label ); ?></span><?php endif; ?>
+                    <?php if ( tpm9_canvas_tour() ) : ?>
+                        <?php echo tpm9_canvas_step( $step ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the helper. ?>
+                    <?php else : ?>
                     <strong><?php echo esc_html( $title ); ?></strong>
-                    <?php if ( 'travel' === $type ) : ?>
+                    <?php endif; ?>
+                    <?php if ( tpm9_canvas_tour() ) : ?>
+                    <?php elseif ( 'travel' === $type ) : ?>
                         <?php if ( '' !== $step['duration'] ) : ?><small>(<?php echo esc_html( $step['duration'] ); ?>)</small><?php endif; ?>
                         <?php if ( '' !== $step['detail'] ) : ?><small><?php echo tpm9_inline_html( $step['detail'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Passed through wp_kses. ?></small><?php endif; ?>
                     <?php elseif ( $meta ) : ?>

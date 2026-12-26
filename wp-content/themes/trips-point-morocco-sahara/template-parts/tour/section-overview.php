@@ -31,7 +31,7 @@ extract( $args['ctx'], EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract --
     <?php if ( $highlights ) : ?>
         <div class="tpm92-highlights">
             <h3><?php echo esc_html( get_theme_mod( 'mde_label_highlights', __( 'Highlights', 'mde' ) ) ); ?></h3>
-            <ul class="tp-checklist">
+            <ul class="tp-checklist"<?php echo tpm9_canvas_list( 'highlights' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
                 <?php foreach ( $highlights as $h ) : ?>
                     <li><?php echo tpm9_icon( 'check', 18 ); // phpcs:ignore ?><span><?php echo tpm9_inline_html( $h ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Passed through wp_kses. ?></span></li>
                 <?php endforeach; ?>

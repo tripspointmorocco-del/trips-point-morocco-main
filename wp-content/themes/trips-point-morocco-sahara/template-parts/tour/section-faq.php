@@ -20,7 +20,7 @@ extract( $args['ctx'], EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract --
 <?php if ( $faq ) : ?>
     <section id="faq" class="tpm92-section" aria-labelledby="faq-title">
         <h2 id="faq-title"><?php echo esc_html( get_theme_mod( 'mde_label_faq', __( 'Frequently asked questions', 'mde' ) ) ); ?></h2>
-        <div class="tp-accordion tpm92-faq">
+        <div class="tp-accordion tpm92-faq"<?php echo tpm9_canvas_list( 'faq' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
             <?php foreach ( $faq as $line ) : ?>
                 <?php $p = array_map( 'trim', explode( '|', $line, 2 ) ); ?>
                 <details class="tp-accordion__item" name="tpm92-faq">
