@@ -147,6 +147,7 @@ add_action( 'wp_enqueue_scripts', static function () {
         'undo'     => is_array( $undo ) && ( $undo['modified'] ?? '' ) === $post->post_modified_gmt,
         'photos'   => $photos ? tpm9_canvas_photos( $id ) : null,
         'types'    => tpm9_timeline_types(),
+        'style'    => tpm9_tour_style_config( $id ),
         'day'      => tpm9_format_mod( 'mde_label_day', __( 'Day %d', 'mde' ) ),
         'maxRows'  => TPM9_GROUP_PRICE_ROWS,
         'price'    => array(
@@ -237,15 +238,19 @@ function tpm9_canvas_save( $request ) {
         if ( ! is_array( $undo ) || $undo['modified'] !== $post->post_modified_gmt ) {
             return new WP_Error( 'tpm9_no_undo', __( 'There is no save to undo.', 'mde' ), array( 'status' => 409 ) );
         }
+        if ( isset( $undo['shared'] ) && get_option( TPM9_TOUR_STYLE_OPTION ) !== $undo['shared']['new'] ) {
+            return new WP_Error( 'tpm9_no_undo', __( 'The style for all tours was changed again since that save, so it cannot be undone.', 'mde' ), array( 'status' => 409 ) );
+        }
         $meta   = $undo['meta'];
         $fields = $undo['post'];
+        $shared = $undo['shared']['old'] ?? null;
         delete_post_meta( $id, TPM9_CANVAS_UNDO );
     } else {
         $change = tpm9_canvas_changes( $post, $data );
         if ( is_wp_error( $change ) ) {
             return $change;
         }
-        list( $meta, $fields ) = $change;
+        list( $meta, $fields, $shared ) = $change;
         $undo = array( 'post' => array() );
         foreach ( $fields as $key => $value ) {
             $undo['post'][ $key ] = $post->$key;
@@ -268,6 +273,13 @@ function tpm9_canvas_save( $request ) {
         }
         return $result;
     }
+    if ( null !== $shared ) {
+        if ( empty( $data['undo'] ) ) {
+            $undo['shared'] = array( 'old' => get_option( TPM9_TOUR_STYLE_OPTION, array() ), 'new' => $shared );
+        }
+        update_option( TPM9_TOUR_STYLE_OPTION, $shared );
+        do_action( 'litespeed_purge_all' ); // Does nothing without LiteSpeed Cache.
+    }
     if ( empty( $data['undo'] ) ) {
         $undo['meta']     = $now;
         $undo['modified'] = get_post( $id )->post_modified_gmt;
@@ -279,11 +291,12 @@ function tpm9_canvas_save( $request ) {
 /**
  * Cleans the edited parts the same way the tour editor does.
  *
- * @return array{0:array,1:array}|WP_Error Meta values and post fields to write.
+ * @return array{0:array,1:array,2:?array}|WP_Error Meta values, post fields and the shared tour style to write.
  */
 function tpm9_canvas_changes( $post, $data ) {
     $meta   = array();
     $fields = array();
+    $shared = null;
     $string = static function ( $value ) {
         return is_scalar( $value ) ? (string) $value : '';
     };
@@ -346,6 +359,18 @@ function tpm9_canvas_changes( $post, $data ) {
         $meta['_mde_gallery_ids'] = implode( ',', $ids );
     }
 
+    if ( isset( $data['style'] ) && is_array( $data['style'] ) ) {
+        $style = tpm9_tour_style_clean( $data['style'] );
+        $scope = $data['style']['scope'] ?? 'tour';
+        if ( 'all' === $scope ) {
+            if ( ! current_user_can( 'edit_theme_options' ) ) {
+                return new WP_Error( 'tpm9_style', __( 'You may change the style of this tour only.', 'mde' ), array( 'status' => 403 ) );
+            }
+            $shared = $style;
+        }
+        $meta[ TPM9_TOUR_STYLE_META ] = 'tour' === $scope ? $style : null; // Without its own style a tour follows the shared one.
+    }
+
     $blocks = parse_blocks( $post->post_content );
     $before = serialize_blocks( $blocks );
     if ( isset( $data['title'] ) ) {
@@ -380,5 +405,5 @@ function tpm9_canvas_changes( $post, $data ) {
     } elseif ( $after !== $before ) {
         $fields['post_content'] = $after;
     }
-    return array( $meta, $fields );
+    return array( $meta, $fields, $shared );
 }
