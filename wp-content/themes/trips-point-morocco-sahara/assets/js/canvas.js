@@ -108,7 +108,15 @@
   const title = q(".tpm92-title, .tp-page-header__title");
   editable(title, "plain");
   const texts = qa("[data-tpm9-text]");
-  texts.forEach((node) => editable(node, "plain"));
+  texts.forEach((node) => editable(node, node.dataset.tpm9Rich === undefined ? "plain" : "rich", node.dataset.tpm9Label));
+  // Headings on tour lists that are theme settings, shared by all of them.
+  Object.entries(cfg.marks || {}).forEach(([selector, [setting, link]]) => {
+    const node = q(selector);
+    if (!node) return;
+    node.dataset.tpm9Setting = setting;
+    if (link) node.dataset.tpm9Link = link;
+    node.title = cfg.shared;
+  });
   const blocks = [];
   const settings = [];
   const linked = [];
@@ -141,7 +149,7 @@
     return photos;
   }
   setup(document, page?.raw);
-  let cover = page?.cover;
+  let cover = page ? page.cover : cfg.cover;
 
   function readItem(item, key) {
     const part = (name) => q(`[data-tpm9-part="${name}"]`, item);
@@ -171,7 +179,7 @@
   function read() {
     const parts = { price, photos, style, cover };
     if (title) parts.title = plain(title);
-    texts.forEach((node) => (parts["text." + node.dataset.tpm9Text] = plain(node)));
+    texts.forEach((node) => (parts["text." + node.dataset.tpm9Text] = node.dataset.tpm9Edit === "rich" ? html(node) : plain(node)));
     const here = (node) => node.isConnected; // Not in a section that was removed.
     if (canArrange) parts.sections = rows.map((row) => (JSON.stringify(row.look) === JSON.stringify(row.saved) ? row.entry : { ...row.entry, look: row.look }));
     blocks.filter(here).forEach((node) => (parts["blocks." + node.dataset.tpm9Block] = html(node)));
@@ -227,13 +235,13 @@
       off.hidden = true;
       const shown = q(".tp-page-header__background");
       if (shown) shown.hidden = true;
-      changed();
+      changed(page ? "" : t.photosSet); // A tour list shows a tour's photo instead, after saving.
     });
     off.hidden = !cover;
     bar.append(button(t.cover, () => pickPhoto((photo) => {
       cover = photo.id;
       off.hidden = false;
-      const shown = q(".tp-page-header__background");
+      const shown = q(".tp-page-header__background, .tpm-landscape__photo");
       if (shown) {
         swap(shown, photo);
         shown.hidden = false;

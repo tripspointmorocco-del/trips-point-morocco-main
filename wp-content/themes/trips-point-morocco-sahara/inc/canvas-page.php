@@ -140,6 +140,7 @@ function tpm9_page_settings() {
             'tp-section-head__intro'   => array( 'mde_' . $section . '_intro' ),
         );
     }
+    $map['tour-list'] = array( array( 'mde_catalog_glance_title' ) ); // Not a block: only on tour lists.
     $map['tpm/home-final'] = array(
         'tp-final__title' => array( 'mde_final_title' ),
         'tp-final__text'  => array( 'mde_final_text' ),

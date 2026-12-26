@@ -215,7 +215,8 @@ function tpm9_catalog_hero( $type = '', $destination = '' ) {
     // The matching page under Pages may replace the heading and photo (not for combined filters).
     $link  = $type && $destination ? '' : ( $term ? get_term_link( $term ) : get_post_type_archive_link( 'mde_tour' ) );
     $hero  = is_string( $link ) && $link ? tpm9_listing_hero( $link ) : array( 'title' => '', 'image' => 0 );
-    $title = $hero['title'] ?: $title;
+    $own   = $term && ! ( $type && $destination ) ? trim( (string) get_term_meta( $term->term_id, 'tpm_hero_title', true ) ) : ''; // Set in the canvas when there is no such page.
+    $title = $hero['title'] ?: ( $own ?: $title );
     $intro_term = $style ?: $place;
     $intro = $intro_term ? trim( wp_strip_all_tags( term_description( $intro_term->term_id, $intro_term->taxonomy ) ) ) : '';
     if ( '' === $intro ) {
@@ -269,7 +270,7 @@ function tpm9_catalog_hero( $type = '', $destination = '' ) {
         <div class="tp-container">
             <p class="tpm-label"><span aria-hidden="true">★</span> <?php echo esc_html( implode( ' · ', $label ) ); ?></p>
             <nav class="tpm-path" aria-label="<?php echo esc_attr( get_theme_mod( 'mde_ui_breadcrumb', __( 'Breadcrumb', 'mde' ) ) ); ?>"><a href="<?php echo esc_url( tpm9_localized_home_url() ); ?>"><?php echo esc_html( get_theme_mod( 'mde_label_home', __( 'Home', 'mde' ) ) ); ?></a> / <span aria-current="page"><?php echo esc_html( $title ); ?></span></nav>
-            <h1><?php echo esc_html( $words[0] ); ?><?php if ( ! empty( $words[1] ) ) : ?> <em><?php echo esc_html( $words[1] ); ?></em><?php endif; ?></h1>
+            <h1<?php tpm9_listing_mark( 'title' ); ?>><?php echo esc_html( $words[0] ); ?><?php if ( ! empty( $words[1] ) ) : ?> <em><?php echo esc_html( $words[1] ); ?></em><?php endif; ?></h1>
             <dl class="tpm-totals">
                 <?php foreach ( $stats as list( $stat_label, $stat_value ) ) : ?>
                     <div><dt><?php echo esc_html( $stat_label ); ?></dt><dd><?php echo esc_html( $stat_value ); ?></dd></div>
@@ -343,23 +344,24 @@ function tpm9_catalog_intro( $term, $intro ) {
         $answer  = (string) get_theme_mod( 'mde_tour_archive_quick_answer', '' );
     }
     $answer = trim( tpm9_quick_answer_kses( $answer ) );
-    $lead   = wp_trim_words( wp_strip_all_tags( $intro ), 35 );
+    $canvas = (bool) tpm9_canvas_listing(); // Shows empty parts too, and the whole introduction.
+    $lead   = $canvas ? wp_strip_all_tags( $intro ) : wp_trim_words( wp_strip_all_tags( $intro ), TPM9_LISTING_WORDS );
     ?>
     <div class="tpm-tour-intro">
         <div class="tp-container">
-            <?php if ( '' !== $kicker ) : ?>
-                <p class="tp-kicker tpm-tour-intro__kicker"><?php echo esc_html( $kicker ); ?></p>
+            <?php if ( $canvas || '' !== $kicker ) : ?>
+                <p class="tp-kicker tpm-tour-intro__kicker"<?php tpm9_listing_mark( 'kicker', __( 'Small label', 'mde' ) ); ?>><?php echo esc_html( $kicker ); ?></p>
             <?php endif; ?>
-            <?php if ( '' !== $heading ) : ?>
-                <h2 class="tpm-tour-intro__title"><?php echo esc_html( $heading ); ?></h2>
+            <?php if ( $canvas || '' !== $heading ) : ?>
+                <h2 class="tpm-tour-intro__title"<?php tpm9_listing_mark( 'heading', __( 'Heading', 'mde' ) ); ?>><?php echo esc_html( $heading ); ?></h2>
             <?php endif; ?>
-            <?php if ( '' !== $lead ) : ?>
-                <p class="tpm-tour-intro__lead"><?php echo esc_html( $lead ); ?></p>
+            <?php if ( $canvas || '' !== $lead ) : ?>
+                <p class="tpm-tour-intro__lead"<?php tpm9_listing_mark( 'intro', __( 'Introduction', 'mde' ) ); ?>><?php echo esc_html( $lead ); ?></p>
             <?php endif; ?>
-            <?php if ( '' !== $answer ) : ?>
+            <?php if ( $canvas || '' !== $answer ) : ?>
                 <aside class="tpm-quick-answer" aria-labelledby="tpm-quick-answer-label">
                     <p class="tpm-quick-answer__label" id="tpm-quick-answer-label"><?php echo esc_html( get_theme_mod( 'mde_label_quick_answer', __( 'Quick answer', 'mde' ) ) ); ?></p>
-                    <p class="tpm-quick-answer__text"><?php echo $answer; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- filtered by tpm9_quick_answer_kses(). ?></p>
+                    <p class="tpm-quick-answer__text"<?php tpm9_listing_mark( 'answer', __( 'Short answer: prices, what is included, departures', 'mde' ) ); ?>><?php echo $answer; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- filtered by tpm9_quick_answer_kses(). ?></p>
                 </aside>
             <?php endif; ?>
         </div>
