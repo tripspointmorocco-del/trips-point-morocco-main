@@ -1,6 +1,7 @@
 <?php
 /**
- * Tour canvas: edit a tour on its own page (?tpm9_canvas=1) and save it there.
+ * Canvas: edit a tour or a page on its own address (?tpm9_canvas=1) and save it there.
+ * This file opens it and holds the tour parts; page parts are in canvas-page.php.
  *
  * Templates call the small helpers below. They print markers for the canvas script only for an
  * editor in canvas mode; visitors get the same markup as before.
@@ -12,17 +13,27 @@ defined( 'ABSPATH' ) || exit;
 
 const TPM9_CANVAS_UNDO = '_tpm9_canvas_undo';
 
-/** The tour open in the canvas, or 0. */
-function tpm9_canvas_tour() {
+/** The tour or page open in the canvas, or 0. */
+function tpm9_canvas_id() {
     static $id = null;
     if ( null === $id ) {
         if ( ! did_action( 'wp' ) ) {
             return 0;
         }
-        $id = isset( $_GET['tpm9_canvas'] ) && is_singular( 'mde_tour' ) && ! is_customize_preview() && current_user_can( 'edit_post', get_queried_object_id() ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only opens the canvas.
+        $id = isset( $_GET['tpm9_canvas'] ) && is_singular( array( 'mde_tour', 'page' ) ) && ! is_customize_preview() && current_user_can( 'edit_post', get_queried_object_id() ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only opens the canvas.
             ? get_queried_object_id() : 0;
     }
     return $id;
+}
+
+/** The tour open in the canvas, or 0. */
+function tpm9_canvas_tour() {
+    return 'mde_tour' === get_post_type( tpm9_canvas_id() ?: null ) ? tpm9_canvas_id() : 0;
+}
+
+/** The page open in the canvas, or 0. */
+function tpm9_canvas_page() {
+    return tpm9_canvas_id() && ! tpm9_canvas_tour() ? tpm9_canvas_id() : 0;
 }
 
 /** Escaped text; in the canvas, wrapped so it can be edited. */
@@ -95,7 +106,7 @@ add_filter( 'the_content', static function ( $content ) {
 /* Opening the canvas ---------------------------------------------------- */
 
 add_action( 'admin_bar_menu', static function ( $bar ) {
-    if ( is_admin() || ! is_singular( 'mde_tour' ) || ! current_user_can( 'edit_post', get_queried_object_id() ) || tpm9_canvas_tour() ) {
+    if ( is_admin() || ! is_singular( array( 'mde_tour', 'page' ) ) || ! current_user_can( 'edit_post', get_queried_object_id() ) || tpm9_canvas_id() ) {
         return;
     }
     $bar->add_node( array(
@@ -107,13 +118,13 @@ add_action( 'admin_bar_menu', static function ( $bar ) {
 
 // On phones the toolbar has room for one edit link: the canvas, which itself shows "Edit this page".
 add_action( 'wp_enqueue_scripts', static function () {
-    if ( is_admin_bar_showing() && is_singular( 'mde_tour' ) && ! tpm9_canvas_tour() && current_user_can( 'edit_post', get_queried_object_id() ) ) {
+    if ( is_admin_bar_showing() && is_singular( array( 'mde_tour', 'page' ) ) && ! tpm9_canvas_id() && current_user_can( 'edit_post', get_queried_object_id() ) ) {
         wp_add_inline_style( 'admin-bar', '@media screen and (max-width:782px){#wpadminbar #wp-toolbar li#wp-admin-bar-tpm9-canvas{display:block}#wpadminbar #wp-toolbar li#wp-admin-bar-tpm9-canvas>.ab-item{font-size:14px;padding:0 10px}#wpadminbar #wp-toolbar li#wp-admin-bar-tpm9-edit{display:none}}' );
     }
 }, 20 );
 
 add_action( 'template_redirect', static function () {
-    if ( tpm9_canvas_tour() ) {
+    if ( tpm9_canvas_id() ) {
         nocache_headers();
         defined( 'DONOTCACHEPAGE' ) || define( 'DONOTCACHEPAGE', true );
         remove_action( 'wp_head', 'print_emoji_detection_script', 7 ); // It would swap emoji for images in edited text.
@@ -127,7 +138,7 @@ function tpm9_canvas_photos( $id ) {
 }
 
 add_action( 'wp_enqueue_scripts', static function () {
-    $id = tpm9_canvas_tour();
+    $id = tpm9_canvas_id();
     if ( ! $id ) {
         return;
     }
@@ -137,6 +148,7 @@ add_action( 'wp_enqueue_scripts', static function () {
     }
     $post = get_post( $id );
     $undo = get_post_meta( $id, TPM9_CANVAS_UNDO, true );
+    $page = tpm9_canvas_page() ? tpm9_page_config( $post ) : null;
     tpm9_enqueue_style( 'tpm9-canvas', 'assets/css/canvas.css' );
     wp_enqueue_script( 'tpm9-canvas', get_theme_file_uri( 'assets/js/canvas.js' ), array(), tpm9_asset_version( 'assets/js/canvas.js' ), true );
     wp_add_inline_script( 'tpm9-canvas', 'window.tpm9Canvas=' . wp_json_encode( array(
@@ -145,12 +157,13 @@ add_action( 'wp_enqueue_scripts', static function () {
         'exit'     => get_permalink( $id ),
         'modified' => $post->post_modified_gmt,
         'undo'     => is_array( $undo ) && ( $undo['modified'] ?? '' ) === $post->post_modified_gmt,
-        'photos'   => $photos ? tpm9_canvas_photos( $id ) : null,
+        'page'     => $page,
+        'photos'   => $page ? $page['photos'] : ( $photos ? tpm9_canvas_photos( $id ) : null ),
         'types'    => tpm9_timeline_types(),
-        'style'    => tpm9_tour_style_config( $id ),
+        'style'    => $page ? null : tpm9_tour_style_config( $id ),
         'day'      => tpm9_format_mod( 'mde_label_day', __( 'Day %d', 'mde' ) ),
         'maxRows'  => TPM9_GROUP_PRICE_ROWS,
-        'price'    => array(
+        'price'    => $page ? null : array(
             'price'          => (string) tpm9_tour_meta( $id, 'price' ),
             'old_price'      => (string) tpm9_tour_meta( $id, 'old_price' ),
             'currency'       => (string) tpm9_tour_meta( $id, 'currency', 'EUR' ),
@@ -173,10 +186,14 @@ add_action( 'wp_enqueue_scripts', static function () {
             'undo'      => __( 'Undo last save', 'mde' ),
             'price'     => __( 'Price', 'mde' ),
             'photos'    => __( 'Photos', 'mde' ),
+            'photo'     => __( 'Change photo', 'mde' ),
+            'cover'     => __( 'Title photo', 'mde' ),
+            'coverOff'  => __( 'Remove title photo', 'mde' ),
             'photosSet' => __( 'Photos chosen. Save to see them on the page.', 'mde' ),
             'bold'      => __( 'Bold', 'mde' ),
             'italic'    => __( 'Italic', 'mde' ),
             'link'      => __( 'Link', 'mde' ),
+            'buttonAsk' => __( 'Web address this button opens', 'mde' ),
             'linkAsk'   => __( 'Web address for the selected words (leave empty to remove the link)', 'mde' ),
             'up'        => __( 'Move up', 'mde' ),
             'down'      => __( 'Move down', 'mde' ),
@@ -205,7 +222,7 @@ add_action( 'rest_api_init', static function () {
         'methods'             => 'POST',
         'callback'            => 'tpm9_canvas_save',
         'permission_callback' => static function ( $request ) {
-            return 'mde_tour' === get_post_type( (int) $request['id'] ) && current_user_can( 'edit_post', (int) $request['id'] );
+            return in_array( get_post_type( (int) $request['id'] ), array( 'mde_tour', 'page' ), true ) && current_user_can( 'edit_post', (int) $request['id'] );
         },
     ) );
 } );
@@ -214,6 +231,11 @@ add_action( 'rest_api_init', static function () {
 function tpm9_canvas_raw_meta( $id, $key ) {
     $all = get_post_meta( $id );
     return isset( $all[ $key ][0] ) ? maybe_unserialize( $all[ $key ][0] ) : null;
+}
+
+/** A theme setting exactly as saved, or null when it was never set. */
+function tpm9_canvas_raw_setting( $key ) {
+    return get_theme_mods()[ $key ] ?? null;
 }
 
 function tpm9_canvas_put_meta( $id, $key, $value ) {
@@ -230,7 +252,7 @@ function tpm9_canvas_save( $request ) {
     $data = (array) $request->get_json_params();
     $post = get_post( $id );
     if ( ( $data['modified'] ?? '' ) !== $post->post_modified_gmt ) {
-        return new WP_Error( 'tpm9_changed', __( 'This tour was changed somewhere else since you opened it. Copy anything you need, then reload the page.', 'mde' ), array( 'status' => 409 ) );
+        return new WP_Error( 'tpm9_changed', __( 'This page was changed somewhere else since you opened it. Copy anything you need, then reload the page.', 'mde' ), array( 'status' => 409 ) );
     }
 
     if ( ! empty( $data['undo'] ) ) {
@@ -241,16 +263,23 @@ function tpm9_canvas_save( $request ) {
         if ( isset( $undo['shared'] ) && get_option( TPM9_TOUR_STYLE_OPTION ) !== $undo['shared']['new'] ) {
             return new WP_Error( 'tpm9_no_undo', __( 'The style for all tours was changed again since that save, so it cannot be undone.', 'mde' ), array( 'status' => 409 ) );
         }
+        foreach ( $undo['settings']['new'] ?? array() as $key => $value ) {
+            if ( tpm9_canvas_raw_setting( $key ) !== $value ) {
+                return new WP_Error( 'tpm9_no_undo', __( 'This section was changed again somewhere else since that save, so it cannot be undone.', 'mde' ), array( 'status' => 409 ) );
+            }
+        }
+        $settings = $undo['settings']['old'] ?? array();
         $meta   = $undo['meta'];
         $fields = $undo['post'];
         $shared = $undo['shared']['old'] ?? null;
         delete_post_meta( $id, TPM9_CANVAS_UNDO );
     } else {
-        $change = tpm9_canvas_changes( $post, $data );
+        $change = 'page' === $post->post_type ? tpm9_page_changes( $post, $data ) : tpm9_canvas_changes( $post, $data );
         if ( is_wp_error( $change ) ) {
             return $change;
         }
         list( $meta, $fields, $shared ) = $change;
+        $settings = $change[3] ?? array();
         $undo = array( 'post' => array() );
         foreach ( $fields as $key => $value ) {
             $undo['post'][ $key ] = $post->$key;
@@ -279,6 +308,21 @@ function tpm9_canvas_save( $request ) {
         }
         update_option( TPM9_TOUR_STYLE_OPTION, $shared );
         do_action( 'litespeed_purge_all' ); // Does nothing without LiteSpeed Cache.
+    }
+    if ( $settings ) {
+        $old = array();
+        foreach ( $settings as $key => $value ) {
+            $old[ $key ] = tpm9_canvas_raw_setting( $key );
+            if ( null === $value ) {
+                remove_theme_mod( $key );
+            } else {
+                set_theme_mod( $key, $value );
+            }
+        }
+        if ( empty( $data['undo'] ) ) {
+            $undo['settings'] = array( 'old' => $old, 'new' => $settings );
+        }
+        do_action( 'litespeed_purge_all' );
     }
     if ( empty( $data['undo'] ) ) {
         $undo['meta']     = $now;
